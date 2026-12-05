@@ -1,0 +1,154 @@
+FXHW60 PHFO 051338
+AFDHFO
+
+Area Forecast Discussion
+National Weather Service Honolulu HI
+338 AM HST Sat Dec 5 2026
+
+.SYNOPSIS...
+High pressure to the north will drift eastward and build through 
+the weekend. Expect increasing trade winds with periods of 
+enhanced showers as an upper level disturbance passes over the 
+region over the next couple of days. Wind speeds may exceed Wind 
+Advisory thresholds for windier areas of each island at times into
+Tuesday. Breezy trade winds will continue through the end of next
+week in a wet trade wind weather pattern.
+
+
+&&
+
+.DISCUSSION...
+The most significant change to the forecast this morning was the
+issuance of a Wind Advisory for portions of Maui County and the
+Big Island. A number of gages on Maui and the Big Island have been
+reporting advisory level winds overnight, and with winds expected
+to remain elevated, or increase further, felt the advisory was 
+warranted now for those areas. Additional areas of the state may 
+need to be added to the advisory as the event unfolds. Other
+changes to the forecast were to bring the forecast in line with
+the latest model consensus. This decreased PoPs over the smaller
+island a bit today, and boosted winds. Otherwise the forecast
+remains in line with the previous forecast package. 
+
+High pressure north of the state will maintain the trade wind flow
+over the region for much of the week. The system is expected to
+strength over the next couple of days, which will cause the uptick
+in the winds over the weekend. The strongest winds will be over
+and downwind of the island terrain. The windy trade winds will 
+likely peak late this weekend, then hold into Monday and possibly 
+increase again slightly by Tuesday. 
+
+The long range forecast for the rest of next week looks similar to
+early in the week, with breezy to windy conditions persisting and
+showers generally favoring windward and mountain regions. Another
+upper trough and eventual low aloft looks to develop during the 
+second half of next week, keeping periods of showers in the 
+extended forecast. 
+
+
+&&
+
+.AVIATION...
+
+Strengthening breezy to locally windy trade winds and a passing 
+upper level disturbance will bring periods of shower across the 
+Hawaiian Islands through the weekend. Expect periods of MVFR 
+conditions in showers with isolated IFR mainly over higher terrain
+airfields, and during heavier shower activity. 
+
+AIRMET Sierra for mountain obscuration is in effect for all
+islands. This AIRMET will decrease in coverage during the daylight
+hours then likely expand again each night.
+
+AIRMET Tango is in effect for moderate turbulence over and
+downstream of low level island mountains, and in the upper levels
+ahead of a deepening trough. 
+
+
+&&
+
+.MARINE...
+A large area of strengthening surface high pressure far north 
+northeast of the islands will result in a tighter pressure 
+gradient that will produce much stronger trade winds across the 
+state. Strong winds will near or frequently gust to gale force 
+across the typically windier waters surrounding Maui County and 
+Big Island the next several days. A Gale Watch is in effect for 
+the windier bays and channels surrounding Maui County and Big 
+Island, as well as waters south of Big Island, through Sunday 
+afternoon. The combination of these strong to near gale force 
+winds and large northwest swell will produce elevated seas and 
+create hazardous maritime conditions well into next week. 
+
+A reinforcing north-northwest (320 to 330 deg) swell right on the
+heels of yesterday's fading northwest swell is maintaining 
+advisory level surf through today. This swell will decline this 
+afternoon with yet another bump in northwest swell anticipated 
+tonight. The combination of these three overlapping swells will 
+keep the High Surf Advisory up for the north and west facing
+shores through Sunday afternoon and possibly into early evening. 
+
+An XL northwest swell (310 to 320 deg) will arrive early Monday 
+morning and be within all state waters by Monday evening. This 
+swell's origin is from a deep low passing across the western 
+Aleutian Islands this morning directing hurricane force winds 
+toward Hawaii. Recent ASCAT data has confirmed this large fetch of
+hurricane force winds pointed down the northwest great circle 
+route. This swell will significantly lift surf to High Surf 
+Warning levels along all north and many west-facing shores from 
+Sunday night through Tuesday.
+
+Very rough and choppy surf will impact east-facing shores. A High
+Surf Advisory for all east-facing shores is now in effect in 
+response to a large fetch area of strong trades just east and 
+upstream of Hawaii. Northeastern exposures can also expect to 
+experience wrap from the XL northwest swell arriving early next 
+week. Surf along south-facing shores will also see some trade wind
+swell wrap, especially the next few days.
+
+
+&&
+
+.FIRE WEATHER...
+A windy trade wind pattern will be in place into the first half 
+of next week, which will warrant monitoring fire weather 
+conditions, particularly for Maui. Despite these increased winds, 
+however, an increase in showers and moisture may serve as a 
+limiting factor that could prevent reaching critical fire weather 
+thresholds. Temperature inversion heights near 10,000 feet are 
+expected through tonight.
+
+
+&&
+
+.HFO WATCHES/WARNINGS/ADVISORIES...
+High Surf Advisory until 6 AM HST Sunday for Big Island East-Big 
+Island Southeast-Kauai East-Kauai North-Kauai Southwest-Kipahulu-
+Koolau Windward-Maui Central Valley North-Maui Windward West-
+Molokai North-Molokai West-Molokai Windward-Niihau-Oahu North 
+Shore-Olomana-Waianae Coast-Windward Haleakala.
+
+Wind Advisory until 6 AM HST Monday for Big Island North-Big 
+Island South-Big Island Southeast-Kahoolawe-Kohala-Maui Central 
+Valley South-Maui Leeward West.
+
+Small Craft Advisory until 6 PM HST Sunday for Big Island 
+Windward Waters-Kaiwi Channel-Kauai Channel-Kauai Leeward Waters-
+Kauai Northwest Waters-Kauai Windward Waters-Maui County Leeward 
+Waters-Maui County Windward Waters-Oahu Leeward Waters-Oahu 
+Windward Waters.
+
+Gale Watch through Sunday afternoon for Alenuihaha Channel-Big 
+Island Leeward Waters-Big Island Southeast Waters-Maalaea Bay-
+Pailolo Channel.
+
+
+&&
+
+$$
+
+DISCUSSION...M Ballard
+AVIATION...Bohlin
+MARINE...Blood
+
+
