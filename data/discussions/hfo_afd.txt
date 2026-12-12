@@ -1,0 +1,133 @@
+FXHW60 PHFO 121329
+AFDHFO
+
+Area Forecast Discussion
+National Weather Service Honolulu HI
+329 AM HST Sat Dec 12 2026
+
+.SYNOPSIS...
+Breezy trade winds are expected through the weekend, with high 
+pressure far northeast of the islands. An upper level disturbance 
+lingering over the eastern islands will help to enhance some 
+showers through the weekend, mainly over the eastern end of the 
+state. Clouds and showers will be focused over the windward and 
+mauka areas in the trade wind flow, mainly during the overnight 
+and early morning hours. 
+
+&&
+
+.DISCUSSION...
+A 1032 mb surface high is centered to the northeast of Hawaii and
+nearly stationary this morning. A ridge extends towards the west 
+southwest passing north of the islands. Breezy trades winds will 
+remain persistent across the islands through the weekend as a 
+result. Trades will carry showers across the islands from time to 
+time, mostly during the overnight and early morning hours focused 
+across windward slopes. The breezy winds will also push occasional
+showers to leeward sides of the smaller islands.
+
+An upper trough and associated midlevel low east of Hawaii will
+linger near the islands through Sunday morning before pushing off
+to the east. This feature will help to enhance showers across the
+state, but focused mostly over windward Maui and Big Island.
+
+Two fronts will pass well north of Hawaii, but will briefly 
+weaken the high pressure system to the northeast, resulting in a
+slight weakening of the trade winds next week. Upper ridging will
+move over the islands, which will bring about a bit drier trade
+wind weather pattern. A front will approach the islands from the 
+northwest next weekend, but there are differences between the GFS 
+and ECMWF mainly with the placement and strength of the front. 
+
+&&
+
+.AVIATION...
+Moderate to locally breezy trades will gradually begin to ease 
+throughout today. Showers will focus mainly across windward and 
+mountain areas, especially during overnight and early morning 
+hours. Brief MVFR ceilings and visibilities possible in passing 
+showers. Otherwise, VFR conditions prevail.
+
+AIRMET Sierra remains in effect for mountain obscuration over most
+islands due to persistent overnight showers and lower ceilings. 
+These conditions are expected to improve throughout the morning.
+
+AIRMET Tango remains in effect for moderate upper-level turbulence 
+between FL280 and FL480 due to a passing disturbance, as well as 
+moderate low-level turbulence due to moderate surface winds. Low-
+level turbulence should gradually improve through the weekend as 
+trades start to ease. Off to the east of the state, a lingering 
+upper-level trough associated with a mid-level low may enhance 
+trade wind showers for the eastern islands, while also bringing 
+renewed upper-level turbulence later this evening into Sunday.
+
+&&
+
+.MARINE...
+High pressure to the northeast of the state will continue to drive
+fresh to locally strong trade winds across the coastal waters 
+through the remainder of this weekend. A combination of locally 
+strong trade winds and elevated, short period, trade wind swell 
+will maintain Small Craft Advisory (SCA) conditions across the  
+windward Hawaiian coastal waters through at least late today. 
+Several leeward zones off of the smaller islands were dropped 
+from the advisory during the morning package. More zones will 
+likely be dropped by this evening, while the typical windy waters
+remain. Trade winds will ease slightly through early next week as
+ridging to the north weakens and shifts south, closer to the 
+islands. Trades will then strengthen once again as another area of
+transient high pressure moves north then northeast of the state 
+by midweek.
+
+East facing shores will continue to see rough and choppy surf
+today, driven by fresh to locally strong trade winds. However,
+surf heights should remain slightly below advisory levels. 
+
+A series of storms in the Northwest Pacific will keep a steady 
+supply of northwest swell in the forecast through the next week. 
+The current north northwest swell will continue to decline today,
+followed by a small reinforcing long period northwest (310) swell
+that will arrive by this afternoon. This small swell will 
+maintain small/below average surf through the weekend. This swell 
+will be quickly followed by a moderate, long period, northwest 
+(310-330) swell that will begin filling in on Sunday night and 
+should peak near advisory levels on Monday night. Then a large, 
+long period, northwest swell (320-330) is expected to arrive 
+Tuesday night, peaking Wednesday and Wednesday night at warning 
+levels along exposed north and west facing shores. 
+
+Surf along south facing shores should remain tiny to small 
+through the forecast period.
+
+&&
+
+.FIRE WEATHER...
+Breezy trade winds will continue through the weekend. Humidity 
+and moisture levels will remain elevated enough to limit critical 
+fire weather concerns in those areas with locally breezy winds. 
+Drier humidity levels may develop by next week by Tuesday and 
+Wednesday. The winds in combination of drier conditions could 
+elevate the potential for extreme fire behavior for some leeward 
+areas. Subsidence temperature inversion heights will be elevated
+due to an upper trough to the northeast, around 11,000 feet for
+Big Island to 7,000 feet for Kauai.
+
+&&
+
+.HFO WATCHES/WARNINGS/ADVISORIES...
+Small Craft Advisory until 6 PM HST this evening for Kauai 
+Northwest Waters-Kauai Windward Waters-Oahu Windward Waters-
+Kaiwi Channel-Maui County Windward Waters-Maalaea Bay-Pailolo 
+Channel-Alenuihaha Channel-Big Island Windward Waters-Big Island 
+Leeward Waters-Big Island Southeast Waters.
+
+&&
+
+$$
+
+
+DISCUSSION/FIRE WEATHER...Foster
+AVIATION...Corry
+MARINE...Thomas
+
+

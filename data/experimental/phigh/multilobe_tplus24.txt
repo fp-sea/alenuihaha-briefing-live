@@ -1,0 +1,4 @@
+Forecast (+24h) valid: 2026-12-13 12:00 UTC / 2026-12-13 02:00 HST
+  Lobes detected: 2 (ranked by along-axis PGF)
+  [1] 36.50°N, 136.25°W | 1032.0 mb | Δ2@1030.0 | PGF 5.27 mb/1000 km (along 5.12 mb/1000 km) → Vg(total) 16.4 kt; Vg(along) 16.0 kt (PGF align cos=0.97) | angle eff 14°
+  [2] 35.25°N, 177.00°W | 1020.8 mb | Δ1@1019.8 | PGF 0.99 mb/1000 km (along 0.54 mb/1000 km) → Vg(total) 3.1 kt; Vg(along) 1.7 kt (PGF align cos=0.54) | angle eff 57°

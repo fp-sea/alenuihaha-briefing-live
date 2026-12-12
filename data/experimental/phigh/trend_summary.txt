@@ -1,0 +1,18 @@
+Valid (Latest):      2026-12-12 12:00 UTC / 2026-12-12 02:00 HST
+Valid (T-24h prior): 2026-12-11 12:00 UTC / 2026-12-11 02:00 HST
+
+[Latest snapshot]
+  High center:      37.50°N, 137.00°W  |  1032.2 mb
+  Channel pressure: 1016.7 mb
+  High→Channel:     2634 km toward 229°
+  Gradient:         5.91 mb/1000 km
+  Geos wind:        18.4 kt
+
+[T-24h snapshot]
+  High center:      38.25°N, 143.00°W  |  1033.2 mb
+  Channel pressure: 1017.0 mb
+  High→Channel:     2338 km toward 216°
+  Gradient:         6.96 mb/1000 km
+  Geos wind:        21.7 kt
+
+Δ Central Pressure: -1.0 mb
