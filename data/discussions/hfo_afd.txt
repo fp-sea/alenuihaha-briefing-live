@@ -1,0 +1,166 @@
+FXHW60 PHFO 190200
+AFDHFO
+
+Area Forecast Discussion
+National Weather Service Honolulu HI
+400 PM HST Fri Dec 18 2026
+
+.SYNOPSIS...
+High pressure northeast of the islands will continue to weaken 
+through Saturday. Trade wind speeds will continue a weakening 
+trend, with sea breezes developing during the day over terrain 
+sheltered areas. Brief passing showers will favor windward and 
+mountain areas, with increasing coverage over the next several 
+days as an upper level low approaches the islands through Saturday
+and passes over the state from Sunday into Tuesday. A stronger 
+high pressure center will build in just north of the islands by 
+the end of next week with cool and strong northerly winds 
+potentially exceeding wind advisory thresholds for some islands.
+
+&&
+
+.DISCUSSION...
+Afternoon satellite imagery shows continued, predominantly 
+stable, stratocumulus clouds upstream of the state moving eastward
+and becoming more unsettled as they approach the islands. These 
+are embedded within light to moderate east-southeasterly 
+background flow, as seen on a late morning advanced scatterometer 
+pass and in surface observations from around the state. A few 
+showers have been moving over the islands throughout the day, and 
+given the lighter southeast background flow, some showers have 
+occurred over interior and leeward areas as well. 
+
+The lighter background winds that have been observed today 
+compared with earlier this week are due to weakening surface high 
+pressure centered far northeast of Hawaii. Meanwhile, a frontal 
+boundary stretches from California to nearly the International 
+Date Line, approximately 650 miles north and west of Kauai, and a 
+trough is located nearly the same distance to our west. As the 
+cold front north of the islands progresses eastward over the next
+day or so, the surface high to our northeast will continue to 
+break down and shift farther away. This will result in a continued
+weakening trend of background winds, allowing for sea breezes to 
+develop during the day again Saturday over sheltered areas.
+
+An upper low will approach the islands from the west by Saturday
+night, which will decrease subsidence aloft and lift inversion 
+heights. This will increase cloud heights, and expand rainfall 
+coverage and amounts as the upper low passes from west to east 
+directly over the state from Sunday through Tuesday. Meanwhile,
+early next week a stronger high will make its way across the 
+North Pacific, but due to it's center being farther north, a 
+stationary frontal boundary being located in between the high and 
+the main Hawaiian Islands, and the due to the trough that will 
+move over the state near roughly the same time, winds will only 
+slightly increase from Saturday onward into the moderate to 
+locally breezy range.
+
+Following the surface trough and low aloft's passage over the
+islands, typical trade wind weather can be expected near the
+middle of the week as a couple of fronts pass north of the state.
+This will keep trades in the moderate range for Wednesday into
+Thursday. However, as the previous discussions have mentioned,
+near the end of the seven day forecast period global forecast
+models show that a trough (which will be the southern extension 
+of a cold front passing to our north) will move down the island
+chain. This could increase showers across the islands once again.
+Perhaps even more notable, strong high pressure will rapidly 
+build following this trough's passage, ushering in much stronger 
+north to northeasterly winds that could potentially exceed wind 
+advisory thresholds near the end of next week.
+
+&&
+
+.AVIATION...
+Moderate E-ESE trade winds are expected to persist tonight before
+a gradual and slight increase into the moderate to locally breezy
+range Saturday through the weekend. Embedded trade wind showers 
+will primarily impact windward and mountain areas, but leeward 
+areas may see spillover and afternoon showers as well.
+ 
+MVFR conditions are possible within showers, while VFR prevails
+most elsewhere. Showers will likely be enhanced this weekend due 
+to a disturbance decreasing subsidence aloft, resulting in more 
+frequent MVFR conditions as stratocumulus clouds riding the trades
+become more unsettled upon approach near the state.
+
+AIRMET Sierra for mountain obscurations are in effect for windward
+areas of Kauai and Molokai, and for the entire area of Oahu, due
+to clouds and showers. Embedded trade showers over windward areas
+could keep mountain obscurations possible for entire areas, 
+especially over Kauai and Oahu. This may also go into effect for 
+the rest of the islands as we head into the evening, but ceilings 
+should lift during the day.
+
+No other AIRMETs are in effect, nor anticipated.
+
+&&
+
+.MARINE...
+High pressure far to the northeast will briefly be disrupted by a
+front to the north tonight into Saturday before the rebuilding to
+the northeast. This will result in weaker, moderate trade winds
+over the next 24 hours. Trades will briefly strengthen again as
+the front weakens, and then begin to gradually taper off next week
+as another stronger front slowly approaches. 
+
+A declining, large northwest swell will continue to drop off
+tonight falling below High Surf Advisory levels by Saturday. A
+Small Craft Advisory is also posted for coastal waters exposed to
+this swell through tonight. This swell will shift more northerly 
+over the weekend. A larger, long period north northwest swell will
+build in Tuesday and Wednesday, and then peak on Thursday before 
+declining Friday into next weekend. This swell will initially 
+bring advisory level surf to north and west shores, but reach 
+warning levels Thursday.
+
+Declining wind waves across east facing shores through Saturday
+followed by a brief increase Sunday before gradually lowering next
+week as trade winds taper. Surf along south-facing shores will remain
+tiny to small size.
+
+With some of the highest tides of the year expected during next 
+week's full moon, minor flooding will impact coastal low-lying 
+areas. The water levels will generally be the highest during the 
+Dec 23rd through Dec 25th morning high tides. 
+
+&&
+
+.FIRE WEATHER...
+A downturn in background wind speeds will continue through 
+Saturday, with sea breezes developing over terrain sheltered 
+leeward slopes during the day. Humidity levels, clouds and shower 
+activity will trend higher each day for the next several days as 
+an upper level low approaches the state from the west through 
+Saturday, and then passes from west to east across the Hawaiian 
+Islands from Sunday into Tuesday. The highest rainfall coverage 
+will develop as the upper low passes directly over the state. 
+Weather conditions will remain below critical thresholds until 
+late next week when strong winds could return to the islands. 
+Inversion heights will range near 6,000 to 7,000 feet into 
+Saturday.
+
+&&
+
+.HFO WATCHES/WARNINGS/ADVISORIES...
+High Surf Advisory until 6 AM HST Saturday for Kauai North-Kauai 
+Southwest-Maui Central Valley North-Maui Windward West-Molokai 
+North-Molokai West-Molokai Windward-Niihau-Oahu North Shore-
+Waianae Coast-Windward Haleakala.
+
+Small Craft Advisory until 6 AM HST Saturday for Alenuihaha 
+Channel-Big Island Leeward Waters-Big Island Southeast Waters-
+Big Island Windward Waters-Kaiwi Channel-Kauai Channel-Kauai 
+Northwest Waters-Kauai Windward Waters-Maalaea Bay-Maui County 
+Windward Waters-Oahu Windward Waters-Pailolo Channel.
+
+&&
+
+$$
+
+DISCUSSION...Vaughan
+AVIATION...Corry
+MARINE...Foster
+FIRE WEATHER...Vaughan
+
+

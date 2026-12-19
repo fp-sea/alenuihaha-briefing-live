@@ -1,0 +1,4 @@
+Latest valid: 2026-12-19 00:00 UTC / 2026-12-18 14:00 HST
+  Lobes detected: 2 (ranked by along-axis PGF)
+  [1] 40.25°N, 173.75°W | 1032.5 mb | Δ2@1030.5 | PGF 6.06 mb/1000 km (along 1.95 mb/1000 km) → Vg(total) 18.9 kt; Vg(along) 6.1 kt (PGF align cos=0.32) | angle eff 71° | Strong high but poor alignment
+  [2] 42.25°N, 160.25°W | 1020.5 mb | Δ0@1020.5 | PGF 1.97 mb/1000 km (along 0.45 mb/1000 km) → Vg(total) 6.1 kt; Vg(along) 1.4 kt (PGF align cos=0.23) | angle eff 77°

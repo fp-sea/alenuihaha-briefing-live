@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The channel in 3D: Alenuihāhā Channel</title>
+<script>
+(function(){try{var p=JSON.parse(localStorage.getItem('prefs')||'{}')||{};
+if(p.theme==='dark'||p.theme==='light')document.documentElement.setAttribute('data-theme',p.theme);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.outlook{border:1px solid #d5dae1;border-radius:10px;padding:12px 16px;margin:6px 0 18px;background:#f8fafc}
+.outlook h2{margin:0;border:none;padding:0;font-size:1.3em}
+.ol-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.ol-dim{color:#667;font-size:13px}
+.ol-heads{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+.ol-head{font-size:13px;font-weight:600;border-radius:4px;padding:3px 9px}
+.ol-warn{background:#fde2e0;color:#8f1d15}.ol-adv{background:#fff2d6;color:#7a4f00}.ol-stmt{background:#e8eef7;color:#26405e}
+.ol-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:10px}
+.ol-card{background:#fff;border:1px solid #e1e5ea;border-radius:8px;padding:8px 12px}
+.ol-card h3{margin:0 0 6px;font-size:14px}
+.ol-card h3 a{text-decoration:none}
+.ol-list{list-style:none;margin:0;padding:0;font-size:14px}
+.ol-list li{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;padding:3px 0;border-bottom:1px solid #eef0f3}
+.ol-list li:last-child{border-bottom:none}
+.ol-list span{flex:1 1 150px;color:#445}
+.ol-list em{font-style:normal;color:#667;font-size:12.5px}
+.ol-v{font-size:12.5px;border-radius:10px;padding:1px 8px}
+.ol-links{margin:10px 0 0;font-size:13.5px}
+.ol-cross{margin:8px 0 2px;font-size:14.5px}
+html[data-theme="dark"] .outlook{background:#1a212b;border-color:#2c3643}
+html[data-theme="dark"] .ol-card{background:#161c24;border-color:#2c3643}
+html[data-theme="dark"] .ol-list li{border-bottom-color:#2c3643}
+html[data-theme="dark"] .ol-list span{color:#c7d0da}
+html[data-theme="dark"] .ol-dim,html[data-theme="dark"] .ol-list em{color:#9aa7b4}
+html[data-theme="dark"] .ol-warn{background:#3a1d20;color:#ffb4b4}
+html[data-theme="dark"] .ol-adv{background:#3b2f14;color:#ffd98a}
+html[data-theme="dark"] .ol-stmt{background:#1b2a3c;color:#b7cde6}
+@media (prefers-color-scheme: dark){
+html:not([data-theme="light"]) .outlook{background:#1a212b;border-color:#2c3643}
+html:not([data-theme="light"]) .ol-card{background:#161c24;border-color:#2c3643}
+html:not([data-theme="light"]) .ol-list li{border-bottom-color:#2c3643}
+html:not([data-theme="light"]) .ol-list span{color:#c7d0da}
+html:not([data-theme="light"]) .ol-dim,html:not([data-theme="light"]) .ol-list em{color:#9aa7b4}
+html:not([data-theme="light"]) .ol-warn{background:#3a1d20;color:#ffb4b4}
+html:not([data-theme="light"]) .ol-adv{background:#3b2f14;color:#ffd98a}
+html:not([data-theme="light"]) .ol-stmt{background:#1b2a3c;color:#b7cde6}
+}
+</style>
+<style>
+.bl-chart{margin:6px 0 8px;overflow-x:auto;-webkit-overflow-scrolling:touch}.bl-chart .rv{max-width:none}.bl-chart p{margin:2px 0 0;font-size:12px}
+.bl{margin:10px 0 4px}
+.bl-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.bl-head h3{margin:0;font-size:15px}
+.bl-sum{margin:4px 0 8px;font-size:14.5px;font-weight:600}
+.bl-strip{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+.bl-day{flex:0 0 auto}
+.bl-date{font-size:12px;font-weight:600;color:#445;margin:0 0 3px 2px;white-space:nowrap}
+.bl-cells{display:flex;gap:3px}
+.bl-cell{display:flex;flex-direction:column;align-items:center;min-width:64px;padding:4px 4px 3px;border-radius:6px;line-height:1.25}
+.bl-cell b{font-size:15.5px;white-space:nowrap}
+.bl-part{font-size:11.5px;font-weight:600;white-space:nowrap}
+.bl-where{font-size:11px;opacity:.85;white-space:nowrap}
+.bl-mid{font-size:11px;opacity:.85;white-space:nowrap}
+.bl-typ{font-size:11px;white-space:nowrap;border-top:1px solid currentColor;margin-top:1px;padding-top:1px;opacity:.9}
+.bl-nws{font-size:11.5px;white-space:nowrap}
+.bl-sure{font-size:9px;letter-spacing:1px;opacity:.8}
+.bl-thin{outline:1.5px dashed #8a8f96;outline-offset:-2px;opacity:.82}
+.bl-legend{margin:6px 0 0;font-size:12px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.bl-key{border-radius:4px;padding:1px 6px}
+.lv-light{background:#e3f4e8;color:#1d5b31}.lv-moderate{background:#dcecfb;color:#1d4a73}
+.lv-fresh{background:#fbf3bd;color:#5e5200}.lv-sca{background:#ffcf99;color:#7a3500}
+.lv-strong{background:#ffb8b0;color:#7d1410}.lv-gale{background:#e2c4f0;color:#4b1466}
+.lv-none{background:#eef1f5;color:#556}
+html[data-theme="dark"] .bl-date{color:#c7d0da}
+html[data-theme="dark"] .lv-light{background:#183626;color:#a9e2bb}html[data-theme="dark"] .lv-moderate{background:#172c45;color:#a9cdf2}
+html[data-theme="dark"] .lv-fresh{background:#33361a;color:#e9e39a}html[data-theme="dark"] .lv-sca{background:#5a2a06;color:#ffb877}
+html[data-theme="dark"] .lv-strong{background:#4a1c19;color:#ffaaa2}html[data-theme="dark"] .lv-gale{background:#35193f;color:#e0b8f2}
+html[data-theme="dark"] .lv-none{background:#232b36;color:#9aa7b4}
+@media (prefers-color-scheme: dark){
+html:not([data-theme="light"]) .bl-date{color:#c7d0da}
+html:not([data-theme="light"]) .lv-light{background:#183626;color:#a9e2bb}html:not([data-theme="light"]) .lv-moderate{background:#172c45;color:#a9cdf2}
+html:not([data-theme="light"]) .lv-fresh{background:#33361a;color:#e9e39a}html:not([data-theme="light"]) .lv-sca{background:#5a2a06;color:#ffb877}
+html:not([data-theme="light"]) .lv-strong{background:#4a1c19;color:#ffaaa2}html:not([data-theme="light"]) .lv-gale{background:#35193f;color:#e0b8f2}
+html:not([data-theme="light"]) .lv-none{background:#232b36;color:#9aa7b4}
+}
+</style>
+<style>
+.rc td.rc-in{background:#e3f4e6}.rc td.rc-hi{background:#fbe3e1}.rc td.rc-lo{background:#e2ecfa}
+html[data-theme="dark"] .rc td.rc-in{background:#1f3a26}html[data-theme="dark"] .rc td.rc-hi{background:#45242a}
+html[data-theme="dark"] .rc td.rc-lo{background:#1f2f4a}
+.rc-svg{width:100%;max-width:620px;height:auto;font:11px system-ui,sans-serif}
+.rc-grid{stroke:#ddd;stroke-width:1}.rc-ax{fill:#667}
+.rc-nws{fill:#cfd6df}.rc-mod{stroke:#d9822b;stroke-width:2.5}.rc-p90{stroke:#333;stroke-width:1.5}
+.rc-dot-in{fill:#2a8a43}.rc-dot-hi{fill:#c8372d}.rc-dot-lo{fill:#2f6db5}.rc-dot{fill:#333}
+html[data-theme="dark"] .rc-grid{stroke:#333}html[data-theme="dark"] .rc-nws{fill:#3a4452}
+html[data-theme="dark"] .rc-p90{stroke:#ccc}html[data-theme="dark"] .rc-mod{stroke:#f0a04b}
+</style>
+<style>
+.rv{max-width:100%;height:auto;font:11px system-ui,sans-serif;display:block}
+.rv-grid{stroke:#e3e6ea;stroke-width:1}.rv-ax,.rv-grp{fill:#667}.rv-grp{font-weight:600}.rv-name{fill:#333}
+.rv-sep{stroke:#c9ced6;stroke-width:1}.rv-thr{stroke:#c8372d;stroke-width:1;stroke-dasharray:4 3;opacity:.55}
+.rv-nws{fill:#cfd6df}.rv-mod{stroke:#d9822b;stroke-width:3}.rv-modbar{fill:#f2c18e}.rv-an{fill:#9fd6cf}
+.rv-midline{stroke:#333;stroke-width:2}.rv-hit{fill:transparent}.rv-typ{stroke:#333;stroke-width:2}
+.rv-in{fill:#2a8a43}.rv-hi{fill:#c8372d}.rv-lo{fill:#2f6db5}.rv-dot{fill:#333}
+html[data-theme="dark"] .rv-grid{stroke:#2c3440}html[data-theme="dark"] .rv-name{fill:#ccd}
+html[data-theme="dark"] .rv-nws{fill:#3a4452}html[data-theme="dark"] .rv-mod{stroke:#f0a04b}
+html[data-theme="dark"] .rv-modbar{fill:#7a5326}html[data-theme="dark"] .rv-an{fill:#2b625c}
+html[data-theme="dark"] .rv-midline{stroke:#ddd}html[data-theme="dark"] .rv-typ{stroke:#ddd}html[data-theme="dark"] .rv-sep{stroke:#3a4452}
+</style>
+<style>
+.ai{margin:14px 0 4px;padding:12px 14px;border:1px dashed var(--border,#c8ccd2);border-radius:10px}
+.ai h3{margin:0 0 4px;font-size:16px}
+.ai-badge{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:2px 7px;
+  border-radius:9px;background:#efe3ff;color:#5b2a9a;vertical-align:middle;margin-left:6px}
+html[data-theme="dark"] .ai-badge{background:#3a2a55;color:#e2d2ff}
+html[data-theme="dark"] .ai{border-color:#3a4656}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) .ai-badge{background:#3a2a55;color:#e2d2ff}
+  html:not([data-theme="light"]) .ai{border-color:#3a4656}}
+.ai-note{font-size:12.5px;opacity:.75;margin:4px 0}
+.ai-head{font-weight:600;font-size:15px}
+.ai p{margin:6px 0;line-height:1.45}
+.ai ul{margin:4px 0;padding-left:20px}
+.ai-lesson summary{cursor:pointer;font-weight:600;margin-top:6px}
+.ai-refs{font-size:12.5px}
+</style>
+<style>
+.an-big{font-size:16px}
+.an-chart{max-width:640px;margin:6px 0 10px}.an-chart p{margin:2px 0 0;font-size:12px}
+.an-t{border-collapse:collapse;font-size:13px}.an-t td,.an-t th{padding:3px 8px;border-bottom:1px solid #ddd;text-align:right}
+.an-t td:first-child,.an-t th:first-child{text-align:left}
+.an-t tr.an-today td{background:#fff6dc;font-weight:600;border-bottom:2px solid #c9a227}
+html[data-theme="dark"] .an-t tr.an-today td{background:#3a3218}
+</style>
+<style>
+.run-line{margin:-18px 0 8px;color:#445;font-size:14px}
+.run-warn{color:#a3261b}
+.jumpbar{position:sticky;top:0;z-index:40;display:flex;flex-wrap:wrap;gap:4px;
+  background:#fff;border-bottom:1px solid #e1e5ea;padding:6px 70px 6px 0;margin:0 0 10px}
+.jumpbar a{font-size:13.5px;padding:4px 10px;border-radius:14px;text-decoration:none;background:#eef2f7;color:#1d3557;white-space:nowrap}
+.jumpbar a:hover{background:#dde6f2}
+details.about,details.toc{border:1px solid #e1e5ea;border-radius:8px;padding:8px 12px;margin:10px 0}
+details.about>summary,details.toc>summary,details.ss-more>summary,details.zone-more>summary{cursor:pointer;font-weight:600}
+details.toc>ul{margin:8px 0 0}
+details.zone-more>summary{font-weight:500;color:#2b6cb0}
+.ascat-wrap img{max-width:min(820px,100%) !important}
+.tw{overflow-x:auto;max-width:100%}          /* wide tables scroll in their box, not the page */
+html[data-theme="dark"] .jumpbar{background:#161c24;border-bottom-color:#2c3643}
+html[data-theme="dark"] .jumpbar a{background:#1c2430;color:#b7cde6}
+html[data-theme="dark"] .run-line{color:#b4bec9}
+html[data-theme="dark"] .run-warn{color:#ff8a80}
+html[data-theme="dark"] details.about,html[data-theme="dark"] details.toc{border-color:#2c3643}
+html[data-theme="dark"] details.zone-more>summary{color:#7cb7ff}
+@media (prefers-color-scheme: dark){
+html:not([data-theme="light"]) .jumpbar{background:#161c24;border-bottom-color:#2c3643}
+html:not([data-theme="light"]) .jumpbar a{background:#1c2430;color:#b7cde6}
+html:not([data-theme="light"]) .run-line{color:#b4bec9}
+html:not([data-theme="light"]) .run-warn{color:#ff8a80}
+html:not([data-theme="light"]) details.about,html:not([data-theme="light"]) details.toc{border-color:#2c3643}
+html:not([data-theme="light"]) details.zone-more>summary{color:#7cb7ff}
+}
+@media (max-width:700px){.run-line{margin-top:-10px}
+/* phones: one row that scrolls sideways, so the pinned bar stays one line tall; the chip cut off at the edge
+   says there is more, and the spacer lets the last link scroll clear of the theme button */
+.jumpbar{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;gap:4px;padding:6px 0}
+.jumpbar::-webkit-scrollbar{display:none}
+.jumpbar::after{content:"";flex:0 0 64px}
+.jumpbar a{font-size:13px;padding:5px 10px;flex:0 0 auto}}
+</style>
+<style>
+.theme-toggle{position:fixed;top:10px;right:12px;z-index:50;font:inherit;font-size:13px;padding:5px 12px;
+  border:1px solid #c3cad3;border-radius:16px;background:#fff;color:#222;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+@media print{.theme-toggle{display:none}}
+
+html[data-theme="dark"]{color-scheme:dark;
+  --ch-grid:#2a333e;--ch-axis:#9aa7b4;--ch-ink:#d3dae2;--ch-ink2:#b4bec9;--ch-day:#465261;--ch-band:#8fa3b8;
+  --ch-med:#c3ccd6;--ch-now:#7cb7ff;--ch-cursor:#e6edf3;--ch-halo:#161c24;--ch-nws:#f2f5f8;--ch-band-op:.38}
+html[data-theme="dark"] body{background:#0f141a;color:#d8dee6}
+html[data-theme="dark"] .container{background:#161c24;box-shadow:0 2px 12px rgba(0,0,0,.5)}
+html[data-theme="dark"] h1,html[data-theme="dark"] h2,html[data-theme="dark"] h3,html[data-theme="dark"] h4{color:#e6edf3}
+html[data-theme="dark"] h5{color:#b4bec9}
+html[data-theme="dark"] h1{border-bottom-color:#2b6ea8}
+html[data-theme="dark"] h2{border-left-color:#2b6ea8}
+html[data-theme="dark"] a{color:#7cb7ff}
+html[data-theme="dark"] a:visited{color:#b39ddb}
+html[data-theme="dark"] img{filter:brightness(.88);border-radius:6px}
+html[data-theme="dark"] img.dk{filter:invert(.93) hue-rotate(180deg) brightness(1.05) contrast(.95);border-radius:6px}
+html[data-theme="dark"] hr{border-color:#2c3643}
+html[data-theme="dark"] table{background:transparent;color:inherit}
+html[data-theme="dark"] th,html[data-theme="dark"] td{border-color:#2c3643}
+html[data-theme="dark"] th,html[data-theme="dark"] .source-summary .ss-table th,html[data-theme="dark"] .opc-matrix thead th,html[data-theme="dark"] .opc-matrix tr:first-child th{background-color:#23507a;color:#eef3f8}
+html[data-theme="dark"] .table-container{background:#161c24;border-color:#2c3643}
+html[data-theme="dark"] pre,html[data-theme="dark"] code{background:#10161d;color:#d8dee6}
+html[data-theme="dark"] .report-description,html[data-theme="dark"] .toc,html[data-theme="dark"] .nav-controls{background:#1a212b;border-color:#2c3643;color:#d8dee6}
+html[data-theme="dark"] .collapsible{background-color:#23507a}
+html[data-theme="dark"] .collapsible:hover,html[data-theme="dark"] .collapsible.active{background-color:#2b6ea8}
+html[data-theme="dark"] .content,html[data-theme="dark"] .scrollable-container{background:#161c24;border-color:#2c3643;color:#d8dee6}
+html[data-theme="dark"] .error-message{background:#3a1d20;color:#ffb4b4;border-color:#5c2b30}
+html[data-theme="dark"] [style*="color:#444"],html[data-theme="dark"] [style*="color:#555"],html[data-theme="dark"] [style*="color: #444"],html[data-theme="dark"] [style*="color: #555"]{color:#aab4bf !important}
+html[data-theme="dark"] [style*="color:#b00"]{color:#ff8a80 !important}
+html[data-theme="dark"] [style*="background:#eef7ff"]{background:#16283d !important}
+html[data-theme="dark"] iframe{border-color:#2c3643 !important;background:#161c24 !important}
+html[data-theme="dark"] .refresh-note{color:#9aa7b4}
+html[data-theme="dark"] .refreshbtn,html[data-theme="dark"] .theme-toggle{background:#1c2430;border-color:#3a4656;color:#d8dee6}
+html[data-theme="dark"] .bulletin{background:#161c24;border-color:#2c3643}
+html[data-theme="dark"] .bulletin-head{background:#1c2430;border-bottom-color:#2c3643}
+html[data-theme="dark"] .bulletin-head .b-utc,html[data-theme="dark"] .bulletin .b-muted,html[data-theme="dark"] .source-summary .b-utc,html[data-theme="dark"] .source-summary .ss-note{color:#9aa7b4}
+html[data-theme="dark"] .b-segment{color:#e6edf3;border-top-color:#2c3643}
+html[data-theme="dark"] .b-section>.b-title{color:#c7d0da}
+html[data-theme="dark"] .bulletin details summary{color:#7cb7ff}
+html[data-theme="dark"] .bulletin details pre{background:#10161d;border-color:#2c3643}
+html[data-theme="dark"] .b-badge.current,html[data-theme="dark"] .ss-state.current,html[data-theme="dark"] .opc-matrix .opc-badge.fresh,html[data-theme="dark"] .mc-settled{background:#1d3a27;color:#9be3b0}
+html[data-theme="dark"] .b-badge.expired,html[data-theme="dark"] .b-badge.stale,html[data-theme="dark"] .b-badge.missing,html[data-theme="dark"] .ss-state.stale,html[data-theme="dark"] .ss-state.expired,html[data-theme="dark"] .ss-state.missing,html[data-theme="dark"] .opc-matrix .opc-badge.stale,html[data-theme="dark"] .mc-unsettled{background:#4a1f1f;color:#ffb4b4}
+html[data-theme="dark"] .b-badge.late,html[data-theme="dark"] .ss-state.late,html[data-theme="dark"] .ss-state.partial,html[data-theme="dark"] .opc-matrix .opc-badge.late,html[data-theme="dark"] .mc-some-change{background:#4a3a14;color:#ffd98a}
+html[data-theme="dark"] .b-badge.live,html[data-theme="dark"] .b-badge.unknown,html[data-theme="dark"] .ss-state.live,html[data-theme="dark"] .ss-state.unknown,html[data-theme="dark"] .ss-state.not_issued{background:#26303c;color:#c7d0da}
+html[data-theme="dark"] .b-headline.warning,html[data-theme="dark"] .source-summary .ss-alarm{background:#3a1d20;color:#ffb4b4}
+html[data-theme="dark"] .b-headline.watch{background:#3b2a14;color:#ffcf8a}
+html[data-theme="dark"] .b-headline.advisory{background:#35300f;color:#f3df84}
+html[data-theme="dark"] .b-headline.statement{background:#1b2a3c;color:#b7cde6}
+html[data-theme="dark"] .source-summary .ss-counts{color:#b4bec9}
+html[data-theme="dark"] .source-summary .ss-table tr.ss-group td{background:#1c2430;color:#e6edf3}
+html[data-theme="dark"] .opc-matrix th,html[data-theme="dark"] .opc-matrix td{border-color:#2c3643}
+html[data-theme="dark"] .opc-matrix .opc-row-head strong{color:#e6edf3}
+html[data-theme="dark"] .opc-matrix .opc-row-head small,html[data-theme="dark"] .opc-matrix .opc-utc,html[data-theme="dark"] .opc-matrix .opc-note{color:#9aa7b4}
+html[data-theme="dark"] .opc-matrix td.opc-cell.opc-empty{background:#1c2430;color:#9aa7b4}
+html[data-theme="dark"] .mc .mc-dim,html[data-theme="dark"] .chgeos .fitstats{color:#9aa7b4}
+html[data-theme="dark"] .mc-tab,html[data-theme="dark"] .mc-chip,html[data-theme="dark"] .mc-tile{background:#1c2430;border-color:#3a4656;color:#d8dee6}
+html[data-theme="dark"] .mc-tab[aria-pressed=true]{background:#4ea3e6;border-color:#4ea3e6;color:#0f141a}
+html[data-theme="dark"] .mc-chip[aria-pressed=true]{background:#22324a;border-color:#4ea3e6}
+html[data-theme="dark"] .mc-tile[aria-current=true]{border-color:#4ea3e6;box-shadow:0 0 0 2px #4ea3e633}
+html[data-theme="dark"] .mc-readout td,html[data-theme="dark"] .mc-sources td{border-bottom-color:#2c3643}
+html[data-theme="dark"] .mc-readout th,html[data-theme="dark"] .mc-sources th{background:#23507a}
+html[data-theme="dark"] .mc-slider,html[data-theme="dark"] .rf-slider{accent-color:#4ea3e6}
+html[data-theme="dark"] .ch-areas img{border-color:#2c3643}
+html[data-theme="dark"] .chgeos th,html[data-theme="dark"] .exp-table.phigh-compact thead th,html[data-theme="dark"] .phigh-summary th,html[data-theme="dark"] .buoy-summary thead th,html[data-theme="dark"] .twi-summary thead th{background:#1c2430;color:#e6edf3}
+html[data-theme="dark"] .chgeos th,html[data-theme="dark"] .chgeos td,html[data-theme="dark"] .phigh-summary th,html[data-theme="dark"] .phigh-summary td,html[data-theme="dark"] .buoy-summary th,html[data-theme="dark"] .buoy-summary td,html[data-theme="dark"] .twi-summary th,html[data-theme="dark"] .twi-summary td{border-color:#2c3643}
+html[data-theme="dark"] .phigh-summary .good{background:#1d3a27}
+html[data-theme="dark"] .phigh-summary .moderate{background:#3b2f14}
+html[data-theme="dark"] .phigh-summary .poor{background:#3a1d20}
+
+@media (prefers-color-scheme: dark){
+
+html:not([data-theme="light"]){color-scheme:dark;
+  --ch-grid:#2a333e;--ch-axis:#9aa7b4;--ch-ink:#d3dae2;--ch-ink2:#b4bec9;--ch-day:#465261;--ch-band:#8fa3b8;
+  --ch-med:#c3ccd6;--ch-now:#7cb7ff;--ch-cursor:#e6edf3;--ch-halo:#161c24;--ch-nws:#f2f5f8;--ch-band-op:.38}
+html:not([data-theme="light"]) body{background:#0f141a;color:#d8dee6}
+html:not([data-theme="light"]) .container{background:#161c24;box-shadow:0 2px 12px rgba(0,0,0,.5)}
+html:not([data-theme="light"]) h1,html:not([data-theme="light"]) h2,html:not([data-theme="light"]) h3,html:not([data-theme="light"]) h4{color:#e6edf3}
+html:not([data-theme="light"]) h5{color:#b4bec9}
+html:not([data-theme="light"]) h1{border-bottom-color:#2b6ea8}
+html:not([data-theme="light"]) h2{border-left-color:#2b6ea8}
+html:not([data-theme="light"]) a{color:#7cb7ff}
+html:not([data-theme="light"]) a:visited{color:#b39ddb}
+html:not([data-theme="light"]) img{filter:brightness(.88);border-radius:6px}
+html:not([data-theme="light"]) img.dk{filter:invert(.93) hue-rotate(180deg) brightness(1.05) contrast(.95);border-radius:6px}
+html:not([data-theme="light"]) hr{border-color:#2c3643}
+html:not([data-theme="light"]) table{background:transparent;color:inherit}
+html:not([data-theme="light"]) th,html:not([data-theme="light"]) td{border-color:#2c3643}
+html:not([data-theme="light"]) th,html:not([data-theme="light"]) .source-summary .ss-table th,html:not([data-theme="light"]) .opc-matrix thead th,html:not([data-theme="light"]) .opc-matrix tr:first-child th{background-color:#23507a;color:#eef3f8}
+html:not([data-theme="light"]) .table-container{background:#161c24;border-color:#2c3643}
+html:not([data-theme="light"]) pre,html:not([data-theme="light"]) code{background:#10161d;color:#d8dee6}
+html:not([data-theme="light"]) .report-description,html:not([data-theme="light"]) .toc,html:not([data-theme="light"]) .nav-controls{background:#1a212b;border-color:#2c3643;color:#d8dee6}
+html:not([data-theme="light"]) .collapsible{background-color:#23507a}
+html:not([data-theme="light"]) .collapsible:hover,html:not([data-theme="light"]) .collapsible.active{background-color:#2b6ea8}
+html:not([data-theme="light"]) .content,html:not([data-theme="light"]) .scrollable-container{background:#161c24;border-color:#2c3643;color:#d8dee6}
+html:not([data-theme="light"]) .error-message{background:#3a1d20;color:#ffb4b4;border-color:#5c2b30}
+html:not([data-theme="light"]) [style*="color:#444"],html:not([data-theme="light"]) [style*="color:#555"],html:not([data-theme="light"]) [style*="color: #444"],html:not([data-theme="light"]) [style*="color: #555"]{color:#aab4bf !important}
+html:not([data-theme="light"]) [style*="color:#b00"]{color:#ff8a80 !important}
+html:not([data-theme="light"]) [style*="background:#eef7ff"]{background:#16283d !important}
+html:not([data-theme="light"]) iframe{border-color:#2c3643 !important;background:#161c24 !important}
+html:not([data-theme="light"]) .refresh-note{color:#9aa7b4}
+html:not([data-theme="light"]) .refreshbtn,html:not([data-theme="light"]) .theme-toggle{background:#1c2430;border-color:#3a4656;color:#d8dee6}
+html:not([data-theme="light"]) .bulletin{background:#161c24;border-color:#2c3643}
+html:not([data-theme="light"]) .bulletin-head{background:#1c2430;border-bottom-color:#2c3643}
+html:not([data-theme="light"]) .bulletin-head .b-utc,html:not([data-theme="light"]) .bulletin .b-muted,html:not([data-theme="light"]) .source-summary .b-utc,html:not([data-theme="light"]) .source-summary .ss-note{color:#9aa7b4}
+html:not([data-theme="light"]) .b-segment{color:#e6edf3;border-top-color:#2c3643}
+html:not([data-theme="light"]) .b-section>.b-title{color:#c7d0da}
+html:not([data-theme="light"]) .bulletin details summary{color:#7cb7ff}
+html:not([data-theme="light"]) .bulletin details pre{background:#10161d;border-color:#2c3643}
+html:not([data-theme="light"]) .b-badge.current,html:not([data-theme="light"]) .ss-state.current,html:not([data-theme="light"]) .opc-matrix .opc-badge.fresh,html:not([data-theme="light"]) .mc-settled{background:#1d3a27;color:#9be3b0}
+html:not([data-theme="light"]) .b-badge.expired,html:not([data-theme="light"]) .b-badge.stale,html:not([data-theme="light"]) .b-badge.missing,html:not([data-theme="light"]) .ss-state.stale,html:not([data-theme="light"]) .ss-state.expired,html:not([data-theme="light"]) .ss-state.missing,html:not([data-theme="light"]) .opc-matrix .opc-badge.stale,html:not([data-theme="light"]) .mc-unsettled{background:#4a1f1f;color:#ffb4b4}
+html:not([data-theme="light"]) .b-badge.late,html:not([data-theme="light"]) .ss-state.late,html:not([data-theme="light"]) .ss-state.partial,html:not([data-theme="light"]) .opc-matrix .opc-badge.late,html:not([data-theme="light"]) .mc-some-change{background:#4a3a14;color:#ffd98a}
+html:not([data-theme="light"]) .b-badge.live,html:not([data-theme="light"]) .b-badge.unknown,html:not([data-theme="light"]) .ss-state.live,html:not([data-theme="light"]) .ss-state.unknown,html:not([data-theme="light"]) .ss-state.not_issued{background:#26303c;color:#c7d0da}
+html:not([data-theme="light"]) .b-headline.warning,html:not([data-theme="light"]) .source-summary .ss-alarm{background:#3a1d20;color:#ffb4b4}
+html:not([data-theme="light"]) .b-headline.watch{background:#3b2a14;color:#ffcf8a}
+html:not([data-theme="light"]) .b-headline.advisory{background:#35300f;color:#f3df84}
+html:not([data-theme="light"]) .b-headline.statement{background:#1b2a3c;color:#b7cde6}
+html:not([data-theme="light"]) .source-summary .ss-counts{color:#b4bec9}
+html:not([data-theme="light"]) .source-summary .ss-table tr.ss-group td{background:#1c2430;color:#e6edf3}
+html:not([data-theme="light"]) .opc-matrix th,html:not([data-theme="light"]) .opc-matrix td{border-color:#2c3643}
+html:not([data-theme="light"]) .opc-matrix .opc-row-head strong{color:#e6edf3}
+html:not([data-theme="light"]) .opc-matrix .opc-row-head small,html:not([data-theme="light"]) .opc-matrix .opc-utc,html:not([data-theme="light"]) .opc-matrix .opc-note{color:#9aa7b4}
+html:not([data-theme="light"]) .opc-matrix td.opc-cell.opc-empty{background:#1c2430;color:#9aa7b4}
+html:not([data-theme="light"]) .mc .mc-dim,html:not([data-theme="light"]) .chgeos .fitstats{color:#9aa7b4}
+html:not([data-theme="light"]) .mc-tab,html:not([data-theme="light"]) .mc-chip,html:not([data-theme="light"]) .mc-tile{background:#1c2430;border-color:#3a4656;color:#d8dee6}
+html:not([data-theme="light"]) .mc-tab[aria-pressed=true]{background:#4ea3e6;border-color:#4ea3e6;color:#0f141a}
+html:not([data-theme="light"]) .mc-chip[aria-pressed=true]{background:#22324a;border-color:#4ea3e6}
+html:not([data-theme="light"]) .mc-tile[aria-current=true]{border-color:#4ea3e6;box-shadow:0 0 0 2px #4ea3e633}
+html:not([data-theme="light"]) .mc-readout td,html:not([data-theme="light"]) .mc-sources td{border-bottom-color:#2c3643}
+html:not([data-theme="light"]) .mc-readout th,html:not([data-theme="light"]) .mc-sources th{background:#23507a}
+html:not([data-theme="light"]) .mc-slider,html:not([data-theme="light"]) .rf-slider{accent-color:#4ea3e6}
+html:not([data-theme="light"]) .ch-areas img{border-color:#2c3643}
+html:not([data-theme="light"]) .chgeos th,html:not([data-theme="light"]) .exp-table.phigh-compact thead th,html:not([data-theme="light"]) .phigh-summary th,html:not([data-theme="light"]) .buoy-summary thead th,html:not([data-theme="light"]) .twi-summary thead th{background:#1c2430;color:#e6edf3}
+html:not([data-theme="light"]) .chgeos th,html:not([data-theme="light"]) .chgeos td,html:not([data-theme="light"]) .phigh-summary th,html:not([data-theme="light"]) .phigh-summary td,html:not([data-theme="light"]) .buoy-summary th,html:not([data-theme="light"]) .buoy-summary td,html:not([data-theme="light"]) .twi-summary th,html:not([data-theme="light"]) .twi-summary td{border-color:#2c3643}
+html:not([data-theme="light"]) .phigh-summary .good{background:#1d3a27}
+html:not([data-theme="light"]) .phigh-summary .moderate{background:#3b2f14}
+html:not([data-theme="light"]) .phigh-summary .poor{background:#3a1d20}
+
+}</style>
+<style>
+.c3-card{border:1px solid #d5dde6;border-radius:10px;padding:12px 14px;margin:10px 0}
+#c3{position:relative;width:100%;height:min(66vh,600px);border-radius:8px;overflow:hidden;background:#cfe0ec;touch-action:none}
+@media (max-width:700px){#c3{height:min(58vh,460px)}}
+.c3-btns{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px;align-items:center}
+.c3-btns .lab{font-size:12.5px;opacity:.75;margin-right:2px;min-width:44px}
+.c3-btns button{font:inherit;font-size:13px;padding:3px 10px;border:1px solid #b9c6d3;border-radius:14px;background:transparent;
+ color:inherit;cursor:pointer}
+.c3-btns button[aria-pressed=true]{background:#1f5f99;border-color:#1f5f99;color:#fff}
+.c3-lab{position:absolute;font-size:12px;color:#1d232b;background:rgba(255,255,255,.78);padding:1px 6px;border-radius:8px;
+ pointer-events:none;white-space:nowrap}
+.c3-key{font-size:12.5px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:6px;opacity:.85}
+.c3-ramp{display:inline-block;width:180px;height:10px;border-radius:5px;vertical-align:middle}
+#c3-read{font-size:14px;margin-top:8px}
+.c3-under>div:first-child{flex:1 1 260px}
+.c3-under{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
+#c3-prof{flex:0 1 470px;min-width:300px}
+#c3-prof svg{width:100%;height:auto;font-size:11px}
+#c3-prof .a{fill:currentColor;opacity:.65}#c3-prof .t{fill:currentColor;font-weight:600}
+#c3-prof .g{stroke:currentColor;opacity:.12}#c3-prof .lid{fill:#eaa35a;opacity:.22}
+#c3-prof .l{fill:none;stroke-width:2}#c3-prof .l.t,#c3-prof .d.t{stroke:#c0503a}#c3-prof .l.w,#c3-prof .d.w{stroke:#1f6fb2}
+#c3-prof .pk{stroke:currentColor;opacity:.28;stroke-dasharray:3 3}#c3-prof .pkm{fill:#8a8178}#c3-prof .pkm.up{fill:#6b5f55}
+.c3-intro{font-size:14.5px;max-width:62em}
+#c3-ts{margin-top:10px}#c3-ts svg{width:100%;height:auto;font-size:11px}
+#c3-ts .a{fill:currentColor;opacity:.65}#c3-ts .t{fill:currentColor;font-weight:600;font-size:11.5px}#c3-ts .g{stroke:currentColor;opacity:.25}
+#c3-ts .l{fill:none;stroke:#1f6fb2;stroke-width:1.8}
+#c3-ts .lw,#c3-ts .ls{fill:none;stroke-width:1.2;opacity:.75}#c3-ts .lw,#c3-ts .lw1{stroke:#2a9d8f}#c3-ts .ls,#c3-ts .ls1{stroke:#9b5de5}
+#c3-ts .lw1,#c3-ts .ls1{fill:none;stroke-width:1.8}
+.k{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin:0 3px 0 8px}
+.kw{background:#2a9d8f}.ks{background:#9b5de5}.kt{background:#1f6fb2}
+#waves{scroll-margin-top:56px}#c3-spec{margin-top:12px}#c3-spec svg{width:100%;height:auto;font-size:11px}
+#c3-spec .a{fill:currentColor;opacity:.7}#c3-spec .g{stroke:currentColor;opacity:.3}
+#c3-spec .sp{stroke-width:1.6;fill-opacity:.25}#c3-spec .sp.w{stroke:#2a9d8f;fill:#2a9d8f}#c3-spec .sp.s{stroke:#9b5de5;fill:#9b5de5}
+#c3-spec .tk{stroke-width:1.2;opacity:.8}#c3-spec .tk.w{stroke:#2a9d8f}#c3-spec .tk.s{stroke:#9b5de5}
+#c3-spec .off{opacity:.18}#c3-ts .big{fill:#d9622b}#c3-ts .now{fill:#1f6fb2}
+.c3-tsh{font-size:13.5px;font-weight:600}.c3-tsn{font-size:13px;opacity:.85}
+#c3-prof .d{fill:none;stroke-width:2;pointer-events:all}
+#c3-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:14px;opacity:.8}
+html[data-theme="dark"] #c3{background:#1a2733}
+html[data-theme="dark"] .c3-card{border-color:#2a333d}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) #c3{background:#1a2733}
+ html:not([data-theme="light"]) .c3-card{border-color:#2a333d}}
+</style>
+</head>
+<body>
+<button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch between light and dark">Dark</button>
+<div class="container">
+<h1 id="top">The channel in 3D</h1>
+<p class="run-line">Built with the briefing of <b>Fri 18 Dec 2026 18:30 HST</b> · wind from RRFS (NOAA, 2.5 km), seas from WaveWatch III Hawaiʻi (PacIOOS, 5 km) ·
+<span class="run-warn">a picture of one run of each model, not a forecast: the NWS forecast is the official one</span></p>
+<nav class="jumpbar" aria-label="Sections"><a href="report.html">← Briefing</a><a href="models.html">Wind maps</a>
+<a href="drivers.html#lid">The lid, from the archive</a><a href="guide.html#channel-3d">Guide</a></nav>
+<p class="c3-intro">A moving picture of the channel's lowest 3 km for the next two days, from two models: NOAA's RRFS for
+the wind, the temperature and the trade-wind inversion, and PacIOOS's WaveWatch III for the sea. Some of it is the
+models' numbers drawn as they are: the wind at each height, the lid, the wave heights, periods and directions, the
+range from mean wind to gust. Where a model gives only a summary, the picture fills in the detail the way ocean and
+atmospheric science says it looks: the individual waves and their sets, and where the gusts land. <a href="#sea">How the
+sea is made</a> and <a href="#gusts">how the gusts are made</a> are explained below the picture, and in more depth in
+<a href="guide.html#channel-3d">the guide</a>.</p>
+<div class="c3-card">
+<div id="c3"><div id="c3-msg">Loading the model…</div></div>
+<div class="c3-btns" id="c3-hours"><span class="lab">HST</span></div>
+<div class="c3-btns" id="c3-views"><span class="lab">View</span></div>
+<div class="c3-btns" id="c3-band"><span class="lab">Wind</span></div>
+<div class="c3-btns" id="c3-layers"><span class="lab">Show</span></div>
+<div class="c3-btns" id="c3-sea"><span class="lab">Sea</span></div>
+<div class="c3-btns" id="c3-parts"><span class="lab">Waves</span></div>
+<div class="c3-key" id="c3-seakey"><span>Wind, kt</span><span class="c3-ramp" id="c3-ramp"></span><span id="c3-rampv">0 · 10 · 20 · 30+</span>
+</div>
+<div class="c3-key"><span>The lid</span><span class="c3-ramp" id="c3-lidramp" style="width:120px"></span><span>weak → strong</span>
+<span>· bright mesh: its base · faint mesh: its top · heights ×3 · drag to turn, pinch or scroll to zoom</span></div>
+<div class="c3-under"><div><div id="c3-read"></div><div id="c3-gust" style="font-size:14px;margin-top:6px"></div></div><div id="c3-prof"></div></div>
+<div id="waves"><div id="c3-ts"></div>
+<div id="c3-spec"></div></div>
+</div>
+<h2 id="read">How to read it</h2>
+<ul>
+<li><b>The streaks</b> are carried by the model's wind at their height, coloured by its speed: the 10 m wind near
+the sea, then the wind on nine pressure levels up to 700 mb (about 3 km). They move only sideways: the model's rising
+and sinking air isn't drawn.</li>
+<li><b>The lid</b> is the trade-wind inversion, where the model has one. The bright mesh is its base: the lowest
+layer above 400 m where the temperature stops falling. The faint mesh is its top, where the temperature starts falling
+again, so the gap between them is its thickness. The colour is its strength: how much warmer, in potential temperature,
+its top is than its base (pale is weak, dark red strong). A strong lid holds the trade air down harder.</li>
+<li><b>The column over the gap</b>, beside the numbers: the model's temperature and wind from the sea to 3 km, with
+the lid shaded and dashed lines at the peaks either side (Mauna Kea, at 4,207 m, is off the top). Where a peak rises
+through the lid, the trade air under it has to go round or through the gap, not over. The temperature stops falling, or warms, with height through the lid; watch where the fastest air sits
+against it.</li>
+<li><b>How fine it is.</b> The model's levels are 250–550 m apart near the lid, so the base and top are only that
+precise, the lid looks thicker than a balloon sounding shows, and its strength reads larger than the Hilo sounding's.
+Compare hours and places with each other, not with the archive's numbers on
+<a href="drivers.html#lid">What drives the channel</a>.</li>
+<li><b>The sea</b> is coloured by the wave model's combined height (or by the wind, with <i>Sea: wind</i>);
+<i>Wind: Off</i> hides the streaks so it shows. How it's built is below.</li>
+<li><b>Gusts</b> (under Show) lay moving gust patches over the mean wind. How they're built is below.</li>
+<li><b>One model.</b> RRFS alone, not the median of models the briefing uses elsewhere. Use it to see the shape of
+the flow, not for the number.</li>
+</ul>
+<h2 id="sea">How the sea is made</h2>
+<p><b>What the model gives.</b> WaveWatch III works out the whole spectrum of the sea, how much energy there is at
+each wave period and direction, but its public grid gives a summary for each 5 km cell and hour, for the
+<i>wind sea</i> (the waves the local wind is raising: short, steep, from the trades' direction) and the <i>swell</i>
+(waves from distant storms: long, regular): a significant height, a peak period and a direction for each. Those
+numbers, and the colours, are the model's.</p>
+<p><b>What the picture adds.</b> A real sea isn't one wave repeating. It's many waves of slightly different
+periods and directions adding up, so the heights vary and come in groups (sets). The picture rebuilds that from the
+summary the standard way, as ocean engineers do: it takes the usual shape of a wave spectrum round the model's peak
+period (the JONSWAP shape, from wave measurements in the North Sea published in 1973), cuts it into 16 slices of equal energy, and
+adds one wave from each with a random starting point. A swell's spectrum is narrower than a wind sea's, so a swell
+comes in longer, more distinct sets, and the trade-wind sea in short, ragged ones. Nothing is on a timer: there are
+no "sets every ten seconds". The timing is random, but how often big waves and long groups come follows the
+spectrum, as at sea.</p>
+<p><b>One sea across the lee.</b> The wave model labels a train "wind sea" only while the local wind still drives it, so in Kohala's lee the same trade-wind waves are relabelled "swell" at a line the sea doesn't have. The page counts any such short "swell" running with the trades as wind sea, and fills the coast cells the 5 km grid leaves out, so the lee fades instead of stopping at an edge.</p>
+<p><b>Seeing the parts.</b> The <i>Waves</i> buttons show the wind sea or the swell alone, in the picture and in the
+four minutes, or both together. The spectrum chart under the four minutes shows what the model's sea is made of at
+mid-channel: energy by wave period for each system, its area the system's share, with a tick for each of the 16 waves
+the picture adds up (they bunch where the energy is).</p>
+<p><b>What that means for the heights.</b> The significant height is the average of the highest third of the
+waves; it's about what an observer calls the wave height. In a sea like this, one wave in ten is about 1.3 times
+it, and the biggest of about a thousand (a few hours) is near 1.9 times it. The chart under the numbers shows four
+minutes at one spot mid-channel at true height and timing, from the same waves the picture draws.</p>
+<p><b>Drawn larger and slower.</b> Real wavelengths (about 125 m at 9 s) would be invisible across 140 km, so the
+picture draws them 12 times longer and slows them by the square root of 12, as a wave tank scales a model: the sea
+moves as a real one 12 times bigger would.</p>
+<p><b>Whitecaps</b> break on the highest crests of the wind sea and cover the share of the sea that Monahan and
+O'Muircheartaigh's measured relation gives for the wind: about 1% at 20 kt, 4% at 30 kt, more in a gust.</p>
+<p><b>What it can't know.</b> Which wave arrives when can't be forecast; only the statistics can. The picture's
+waves are linear (real crests are a little sharper and troughs flatter), in deep water, and take no account of the
+tidal current, which steepens the sea where it runs against the waves (the briefing's seas section flags that).</p>
+<h2 id="gusts">How the gusts are made</h2>
+<p><b>Where gusts come from.</b> The wind a few hundred metres up is usually faster than at the sea (see the column
+chart). Turbulent eddies in the layer under the lid keep mixing that faster air down to the surface, and each time
+one arrives the wind at the sea jumps: a gust. The eddies come from two sources: the wind's own shear over the sea
+and the terrain (mechanical), and rising warm air when the air cools quickly with height (convective). Under the
+trade-wind inversion this mixed layer is capped: the eddies can't be much bigger than the layer is deep.</p>
+<p><b>What the model gives.</b> RRFS reports a gust for each grid cell, its estimate of the faster mixed-layer air
+that can be brought down. The picture uses the model's mean 10 m wind and its gust as the range: in a patch the wind
+runs from the mean up to the model's gust there, never past it.</p>
+<p><b>What the picture adds.</b> Where and how often gusts land isn't in the model, so the patches are a sketch from
+two features of each hour's setup:</p>
+<ul>
+<li><b>The lid's height</b> sets their size: the largest eddies in a mixed layer are about 1 to 1.5 times its depth
+across, so the patches are drawn about 1.5 times the lid's height (1.5–4 km).</li>
+<li><b>How fast the air cools with height under the lid</b> sets how often they come. Near 9.8 °C per km (the rate
+of rising dry air) the layer turns over freely and gusts are frequent; nearer 5 °C per km it's more stable and the
+wind steadier. The patches cover from 8% to 35% of the water at a time across that range.</li>
+</ul>
+<p>The patches drift downwind (slower than the streaks, so they don't flicker), grow and fade; the water darkens and
+whitecaps where one passes, and the low streaks speed up in the same patches. The line under the numbers says what
+each hour's setup gives.</p>
+<p><b>What it can't know.</b> The size and coverage rules are standard boundary-layer reasoning, not fitted to
+measurements here. Gusts set off by the terrain (round Upolu Point, off Haleakalā's slopes) and squalls (a shower's
+cold outflow) aren't drawn: watch the radar and the satellite for those.</p>
+<p class="dv-note" style="font-size:13px;opacity:.8">Terrain: AWS Terrarium elevation tiles. Model: NOAA RRFS
+(public). Waves: PacIOOS WaveWatch III Hawaiʻi (credit PacIOOS). Drawing: three.js (MIT licence).</p>
+</div>
+<script>
+(function(){
+  var btn = document.getElementById('theme-toggle'), root = document.documentElement;
+  function prefs(){ try { return JSON.parse(localStorage.getItem('prefs') || '{}') || {}; } catch (e) { return {}; } }
+  function isDark(){
+    var t = root.getAttribute('data-theme');
+    if (t) return t === 'dark';
+    return !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+  }
+  function label(){ if (btn) btn.textContent = isDark() ? 'Light' : 'Dark'; }
+  function apply(theme){
+    if (theme === 'dark' || theme === 'light') root.setAttribute('data-theme', theme); else root.removeAttribute('data-theme');
+    label();
+    window.dispatchEvent(new Event('themechange'));
+  }
+  if (btn) btn.addEventListener('click', function(){
+    var next = isDark() ? 'light' : 'dark', p = prefs();
+    p.theme = next;
+    try { localStorage.setItem('prefs', JSON.stringify(p)); } catch (e) {}
+    apply(next);
+  });
+  // another page on the site changed it (e.g. the briefing around a framed map viewer)
+  window.addEventListener('storage', function(e){ if (e.key === 'prefs') apply(prefs().theme); });
+  if (window.matchMedia) {
+    var mq = matchMedia('(prefers-color-scheme: dark)');
+    var onChange = function(){ if (!root.getAttribute('data-theme')) apply(null); };
+    if (mq.addEventListener) mq.addEventListener('change', onChange); else if (mq.addListener) mq.addListener(onChange);
+  }
+  label();
+})();
+</script>
+<script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.min.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from './assets/vendor/three/OrbitControls.js';
+const $ = id => document.getElementById(id), host = $('c3');
+let D;
+try { D = await (await fetch('channel3d/meta.json', {cache: 'no-cache'})).json(); }
+catch (e) { $('c3-msg').textContent = 'The 3D data for this build is missing.'; throw e; }
+$('c3-msg').remove();
+const EX = 3;
+const B = D.box, LAT0 = (B.s + B.n) / 2, LON0 = (B.w + B.e) / 2, KX = 111.32 * Math.cos(LAT0 * Math.PI / 180), KY = 110.57;
+const X = lo => (lo - LON0) * KX, Z = la => -(la - LAT0) * KY, Y = m => m / 1000 * EX;
+const W = (B.e - B.w) * KX, H = (B.n - B.s) * KY;
+const isDark = () => { const t = document.documentElement.getAttribute('data-theme');
+  return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; };
+const STOPS = [[0, '#2c5c8a'], [8, '#3d8fb8'], [14, '#4fb3a1'], [20, '#a8c94e'], [25, '#f0b43c'], [30, '#e2703a'], [38, '#c0365a']];
+const ramp = kt => { for (let i = 1; i < STOPS.length; i++) if (kt <= STOPS[i][0]) { const [a, ca] = STOPS[i - 1], [b, cb] = STOPS[i];
+  return new THREE.Color(ca).lerp(new THREE.Color(cb), (kt - a) / (b - a)); } return new THREE.Color(STOPS.at(-1)[1]); };
+
+const renderer = new THREE.WebGLRenderer({antialias: true, alpha: true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); host.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const sky = () => { const c = isDark() ? 0x1a2733 : 0xcfe0ec; scene.fog = new THREE.Fog(c, 45, 190); renderer.setClearColor(c, 1); };
+sky(); new MutationObserver(sky).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+const camera = new THREE.PerspectiveCamera(45, 1, 0.3, 1500);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.49; controls.maxDistance = 400; controls.minDistance = 3;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x445566, 1.6));
+const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(-60, 80, -40); scene.add(sun);
+
+// terrain, from Terrarium heights (row 0 south)
+const T = D.terrain, hgt = new Int16Array(Uint8Array.from(atob(T.b64), c => c.charCodeAt(0)).buffer);
+const tg = new THREE.PlaneGeometry(W, H, T.nlon - 1, T.nlat - 1); tg.rotateX(-Math.PI / 2);
+const tp = tg.attributes.position, tc = new Float32Array(tp.count * 3);
+const lo1 = new THREE.Color('#8a9a78'), mid = new THREE.Color('#a39486'), hi = new THREE.Color('#e9e6e1'), wet = new THREE.Color('#5c7f99');
+for (let i = 0; i < tp.count; i++) {
+  const col = i % T.nlon, row = Math.floor(i / T.nlon), h = hgt[(T.nlat - 1 - row) * T.nlon + col];
+  tp.setY(i, h > 0 ? Y(h) : -0.05);
+  const c = h <= 0 ? wet : h < 1500 ? lo1.clone().lerp(mid, h / 1500) : mid.clone().lerp(hi, Math.min((h - 1500) / 2500, 1));
+  tc.set([c.r, c.g, c.b], i * 3); }
+tg.setAttribute('color', new THREE.BufferAttribute(tc, 3)); tg.computeVertexNormals();
+scene.add(new THREE.Mesh(tg, new THREE.MeshLambertMaterial({vertexColors: true})));
+const terrainAt = (x, z) => { const c = Math.round((x + W / 2) / W * (T.nlon - 1)), r = Math.round((H / 2 - z) / H * (T.nlat - 1));
+  return (c < 0 || r < 0 || c >= T.nlon || r >= T.nlat) ? 0 : Math.max(hgt[r * T.nlon + c], 0); };
+const skirt = new THREE.Mesh(new THREE.PlaneGeometry(900, 900).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({color: '#24506a'}));
+skirt.position.y = -0.08; scene.add(skirt);                // open ocean beyond the model box, so it has no edge
+
+// the model grid
+const NY = D.lat.length, NX = D.lon.length;
+const gi = (x, z) => [(x / KX + LON0 - D.lon[0]) / (D.lon[NX - 1] - D.lon[0]) * (NX - 1),
+                      (-z / KY + LAT0 - D.lat[0]) / (D.lat[NY - 1] - D.lat[0]) * (NY - 1)];
+const bil = (A, fx, fy) => { const x0 = Math.max(0, Math.min(NX - 2, Math.floor(fx))), y0 = Math.max(0, Math.min(NY - 2, Math.floor(fy)));
+  const tx = Math.min(Math.max(fx - x0, 0), 1), ty = Math.min(Math.max(fy - y0, 0), 1);
+  return (A[y0][x0] * (1 - tx) + A[y0][x0 + 1] * tx) * (1 - ty) + (A[y0 + 1][x0] * (1 - tx) + A[y0 + 1][x0 + 1] * tx) * ty; };
+let HR = null; const cacheH = {};
+const SHOW = {lid: true, band: 'all'};
+
+// the sea. With WaveWatch III (the briefing's wave model): coloured by wave height, crests of the wind sea and the
+// swell moving the way each runs, spaced by its period (deep-water wavelength gT²/2π, drawn 12 times longer so it
+// reads at this scale), and whitecaps covering the share of the sea Monahan's relation gives for the 10 m wind.
+// Without it, the wind on the water. Sea: waves / wind / gusts.
+const WAVE = [[0, '#1d3f66'], [3, '#2b628f'], [6, '#3f8fa6'], [9, '#7fb59a'], [12, '#d1b65a'], [16, '#d9763b'], [20, '#b8334f']];
+// Each wave system (the wind sea, the swell) as NC linear waves, the standard random-phase way: the JONSWAP spectrum
+// round the model's peak period (peakedness gamma 3.3 for a wind sea, 7 for a swell: a narrower spectrum gives
+// longer, more distinct sets) is cut into NC slices of equal energy, one wave from each at a jittered frequency, all
+// with the same amplitude, a random phase and a direction spread round the system's (±35° wind sea, ±12° swell).
+// With no two frequencies on a grid the groups don't repeat. Weights are scaled so the surface's variance is 1
+// (in units of Hs/4). Seeded, so the sea looks the same each visit.
+const NC = 16;
+const jonswap = (f, gamma) => { const sg = f <= 1 ? .07 : .09;
+  return f ** -5 * Math.exp(-1.25 * f ** -4) * gamma ** Math.exp(-((f - 1) ** 2) / (2 * sg * sg)); };
+function comps(gamma, spread, seed) {
+  let r = seed; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647;
+  const fs = [], cdf = []; let acc = 0;
+  for (let f = .55; f <= 3; f += .005) { acc += jonswap(f, gamma); fs.push(f); cdf.push(acc); }
+  const out = [];
+  for (let i = 0; i < NC; i++) { const q = (i + .15 + .7 * rnd()) / NC * acc; let j = 0; while (cdf[j] < q) j++;
+    out.push(new THREE.Vector4(fs[j], 1 / Math.sqrt(NC), (rnd() * 2 - 1) * spread * Math.PI / 180, rnd() * 6.2832)); }
+  return out; }
+const S3 = D.sea, SNX = S3 ? S3.lon.length : 1, SNY = S3 ? S3.lat.length : 1;
+const seaU = {uData: {value: null}, uWA: {value: null}, uWB: {value: null}, uTime: {value: 0}, uMode: {value: S3 ? 0 : 1}, uHave: {value: 0}, uGOn: {value: 0}, uGTh: {value: .3}, uGL: {value: 3}, uWOn: {value: 1}, uSOn: {value: 1},
+  uSpan: {value: new THREE.Vector4(D.lon[0], D.lon[NX - 1], D.lat[0], D.lat[NY - 1])}, uBox: {value: new THREE.Vector4(B.w, B.e, B.s, B.n)},
+  uSSpan: {value: S3 ? new THREE.Vector4(S3.lon[0], S3.lon[SNX - 1], S3.lat[0], S3.lat[SNY - 1]) : new THREE.Vector4(0, 1, 0, 1)},
+  uKm: {value: new THREE.Vector2(W, H)},
+  uR: {value: STOPS.map(s => new THREE.Color(s[1]))}, uK: {value: STOPS.map(s => s[0])},
+  uWR: {value: WAVE.map(s => new THREE.Color(s[1]))}, uWK: {value: WAVE.map(s => s[0])},
+  uCW: {value: comps(3.3, 35, 7)}, uCS: {value: comps(7, 12, 11)}};
+const sea = new THREE.Mesh(new THREE.PlaneGeometry(W, H).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({uniforms: seaU, fog: false,
+  vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
+  fragmentShader: `uniform sampler2D uData,uWA,uWB; uniform float uTime,uMode,uHave,uGOn,uGTh,uGL,uWOn,uSOn; uniform vec4 uCW[16],uCS[16]; uniform vec4 uSpan,uBox,uSSpan; uniform vec2 uKm;
+  uniform vec3 uR[7]; uniform float uK[7]; uniform vec3 uWR[7]; uniform float uWK[7]; varying vec2 vUv;
+  float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+  float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+  // Gust patches: four travelling waves at fixed angles to the wind, added and cut at a threshold, so patches about
+  // uGL km across (longer along the wind) drift downwind, grow and fade; uGTh sets the share of water in a gust.
+  // The same function is in the script (gustAt), so the streaks speed up in the same patches.
+  float gust(vec2 q, float spd){
+    float s=0.; q.x-=spd*.086*uTime;
+    vec4 A=vec4(.3,1.2,2.1,2.9), M=vec4(1.,.8,1.15,.9), F=vec4(.4,2.1,4.3,5.6);
+    for(int i=0;i<4;i++){ vec2 k=vec2(cos(A[i])*.7,sin(A[i]))*M[i]*6.2832/uGL; s+=cos(dot(k,q)+F[i]+uTime*.5*(1.+.3*float(i))); }
+    return smoothstep(uGTh,uGTh+.25,s*.25); }
+  vec3 ramp(float k){vec3 c=uR[0];for(int i=1;i<7;i++){float t=clamp((k-uK[i-1])/(uK[i]-uK[i-1]),0.,1.);c=mix(c,uR[i],t);}return c;}
+  vec3 wramp(float k){vec3 c=uWR[0];for(int i=1;i<7;i++){float t=clamp((k-uWK[i-1])/(uWK[i]-uWK[i-1]),0.,1.);c=mix(c,uWR[i],t);}return c;}
+  // One wave system (the wind sea or the swell) as sixteen linear waves drawn from a JONSWAP spectrum round its peak
+  // period and spread in direction (uniforms uCW, uCS: frequency / peak, amplitude weight, direction offset, phase).
+  // Returns the surface height over its standard deviation (Hs/4): random-looking, with groups of bigger waves.
+  float sys(vec2 p, float tp, vec2 to, vec4 C[16]){
+    if(tp<1.) return 0.;
+    float e=0., fp=1./tp, pix=length(fwidth(p));       // km per pixel here: waves finer than a few pixels fade (no shimmer)
+    for(int i=0;i<16;i++){ float f=fp*C[i].x, L=9.80665/(6.2832*f*f)*12./1000.;   // deep-water wavelength, drawn 12x, km
+      float cs=cos(C[i].z), sn=sin(C[i].z); vec2 d=vec2(to.x*cs-to.y*sn,to.x*sn+to.y*cs);
+      e+=C[i].y*smoothstep(2.,5.,L/pix)*cos(6.2832/L*dot(p,d)-6.2832*f*.2887*uTime+C[i].w); }   // time x sqrt(12) with lengths x12 (Froude): moves as a sea 12x bigger would
+    return e*1.41421; }
+  void main(){ vec2 ll=vec2(mix(uBox.x,uBox.y,vUv.x),mix(uBox.z,uBox.w,vUv.y));
+    vec4 d=texture2D(uData,vec2((ll.x-uSpan.x)/(uSpan.y-uSpan.x),(ll.y-uSpan.z)/(uSpan.w-uSpan.z)));
+    float sp=length(d.xy); vec2 dir=sp>.1?d.xy/sp:vec2(1,0);
+    vec2 p=vUv*uKm;
+    float G=uGOn>.5?gust(vec2(dot(p,dir),dot(p,vec2(-dir.y,dir.x))),sp):0., kt=mix(sp,max(d.z,sp),G);
+    float hs=0., cr=0., z=0., zwind=0.;
+    if(uHave>.5){ vec2 st=vec2((ll.x-uSSpan.x)/(uSSpan.y-uSSpan.x),(ll.y-uSSpan.z)/(uSSpan.w-uSSpan.z));
+      vec4 a=texture2D(uWA,st), b=texture2D(uWB,st);       // wind sea: hs, tp, run-to unit vector; swell the same
+      a.x*=uWOn; b.x*=uSOn;                                  // the wind sea and the swell can be switched off
+      hs=sqrt(a.x*a.x+b.x*b.x);
+      // the wind sea and the swell add: height = sum of the two, each in units of its own Hs/4
+      float zw=sys(p,a.y,normalize(a.zw+1e-6),uCW), zs=sys(p,b.y,normalize(b.zw+1e-6),uCS);
+      z=hs>.05?(a.x*zw+b.x*zs)/hs:0.; zwind=zw*step(.05,a.x); }
+    else { vec2 q=vec2(dot(p,dir),dot(p,vec2(-dir.y,dir.x)));
+      cr=n(vec2(q.x*.35-uTime*sp*.05,q.y*3.))*n(vec2(q.x*.9-uTime*sp*.08,q.y*7.)); }
+    // Monahan & O'Muircheartaigh (1980): whitecap share W = 3.84e-6 U^3.41 (U m/s at 10 m), ~1% at 20 kt, ~4% at 30
+    float U=kt/1.943844, Wc=clamp(3.84e-6*pow(U,3.41),0.,.3);
+    // whitecaps on the highest crests of the wind sea, covering about that share: the surface (Gaussian, in units of
+    // Hs/4) tops x on about W of the sea for x = sqrt(-2 ln W) - 0.7 (within ~0.1 of the normal quantile at 1-10%)
+    float cap;
+    if(uHave>.5){ float x=sqrt(-2.*log(max(2.*Wc,1e-4)))-.7;     // half the crests over x break (the noise), so 2W
+      vec2 q=vec2(dot(p,dir),dot(p,vec2(-dir.y,dir.x)));
+      cap=step(x,zwind)*step(.5,n(q*vec2(9.,3.)+uTime*.3))*step(.002,Wc); cr=smoothstep(.6,2.6,z); }
+    else cap=step(1.-Wc*3.5,cr*(.6+.4*n(p*3.1+uTime*.2)));
+    vec3 ocean=vec3(.11,.31,.46), c;
+    if(uMode<.5&&uHave>.5) c=mix(ocean,wramp(hs*3.2808),.55)*(1.-.22*G); else c=mix(ocean,ramp(kt),.30+.25*G);   // a gust darkens the water (cat's paw)
+    c+=cr*.12+clamp(z,-2.5,2.5)*.018*uHave; c=mix(c,vec3(.96),cap*.8); gl_FragColor=vec4(c,1.); }`}));
+sea.position.y = 0.01; scene.add(sea);
+const seaTex = () => { const a = new Float32Array(NX * NY * 4);
+  for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) { const k = (j * NX + i) * 4;
+    a[k] = HR.u10[j][i]; a[k + 1] = HR.v10[j][i]; a[k + 2] = HR.gust[j][i]; a[k + 3] = 1; }
+  const t = new THREE.DataTexture(a, NX, NY, THREE.RGBAFormat, THREE.FloatType); t.magFilter = t.minFilter = THREE.LinearFilter;
+  t.needsUpdate = true; return t; };
+// wave trains as textures: height, period and the unit vector each runs toward (from + 180°); land and gaps are 0
+const waveTex = (hk, pk, dk) => { const a = new Float32Array(SNX * SNY * 4), w = HR.sea;
+  for (let j = 0; j < SNY; j++) for (let i = 0; i < SNX; i++) { const k = (j * SNX + i) * 4, hs = w[hk][j][i], tp = w[pk][j][i], dr = w[dk][j][i];
+    if (hs == null || tp == null || dr == null) continue;
+    const to = (dr + 180) * Math.PI / 180; a[k] = hs; a[k + 1] = tp; a[k + 2] = Math.sin(to); a[k + 3] = Math.cos(to); }
+  const t = new THREE.DataTexture(a, SNX, SNY, THREE.RGBAFormat, THREE.FloatType); t.magFilter = t.minFilter = THREE.LinearFilter;
+  t.needsUpdate = true; return t; };
+function setSea() { seaU.uData.value = seaTex();
+  if (S3 && HR.sea) { seaU.uWA.value = waveTex('whs', 'wper', 'wdir'); seaU.uWB.value = waveTex('shs', 'sper', 'sdir'); seaU.uHave.value = 1; }
+  else seaU.uHave.value = 0; }
+
+// the lid: the inversion's base, coloured by its strength (the rise in potential temperature to its top), and its top
+const LIDC = [[6, '#f3d9b0'], [10, '#eaa35a'], [14, '#d9622b'], [18, '#a8321e']];
+const lidCol = k => { if (k == null) return new THREE.Color(LIDC[1][1]); for (let i = 1; i < LIDC.length; i++) if (k <= LIDC[i][0]) {
+  const [a, ca] = LIDC[i - 1], [b, cb] = LIDC[i]; return new THREE.Color(ca).lerp(new THREE.Color(cb), Math.max(0, (k - a) / (b - a))); }
+  return new THREE.Color(LIDC.at(-1)[1]); };
+$('c3-lidramp').style.background = 'linear-gradient(90deg,' + LIDC.map(s => s[1]).join(',') + ')';
+let lidObj;
+function sheet(field, colour, fillOp, lineOp) {
+  const pos = [], col = [], idx = [], id = (j, i) => j * NX + i, ok = k => pos[k * 3 + 1] > -900;
+  for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) { const z = field[j][i]; pos.push(X(D.lon[i]), z == null ? -999 : Y(z), Z(D.lat[j]));
+    const c = colour(j, i); col.push(c.r, c.g, c.b); }
+  for (let j = 0; j < NY - 1; j++) for (let i = 0; i < NX - 1; i++) { const q = [id(j, i), id(j, i + 1), id(j + 1, i), id(j + 1, i + 1)];
+    if (q.every(ok)) idx.push(q[0], q[2], q[1], q[1], q[2], q[3]); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx);
+  const lp = [], lc = [], seg = (a, b) => { if (ok(a) && ok(b)) { lp.push(...pos.slice(a * 3, a * 3 + 3), ...pos.slice(b * 3, b * 3 + 3));
+    lc.push(...col.slice(a * 3, a * 3 + 3), ...col.slice(b * 3, b * 3 + 3)); } };
+  for (let j = 0; j < NY; j += 2) for (let i = 0; i < NX - 1; i++) seg(id(j, i), id(j, i + 1));
+  for (let i = 0; i < NX; i += 2) for (let j = 0; j < NY - 1; j++) seg(id(j, i), id(j + 1, i));
+  const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(lp, 3));
+  lg.setAttribute('color', new THREE.Float32BufferAttribute(lc, 3));
+  const grp = new THREE.Group();
+  grp.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({vertexColors: true, transparent: true, opacity: fillOp, side: THREE.DoubleSide, depthWrite: false})));
+  grp.add(new THREE.LineSegments(lg, new THREE.LineBasicMaterial({vertexColors: true, transparent: true, opacity: lineOp})));
+  return grp; }
+function buildLid() {
+  if (lidObj) { scene.remove(lidObj); lidObj.traverse(o => o.geometry && o.geometry.dispose()); }
+  const strength = (j, i) => lidCol(HR.lidstr ? HR.lidstr[j][i] : null);
+  lidObj = new THREE.Group();
+  lidObj.add(sheet(HR.lid, strength, .18, 1));
+  if (HR.lidtop) lidObj.add(sheet(HR.lidtop, strength, .06, .45));
+  lidObj.visible = SHOW.lid; scene.add(lidObj); }
+
+// wind: streaks carried by the horizontal wind, interpolated between the model's levels
+const N = matchMedia('(max-width: 700px)').matches ? 4000 : 7000;
+const segs = new Float32Array(N * 6), cols = new Float32Array(N * 6), heads = new Float32Array(N * 3), hcols = new Float32Array(N * 3), P = [];
+const pg = new THREE.BufferGeometry(), hg = new THREE.BufferGeometry();
+pg.setAttribute('position', new THREE.BufferAttribute(segs, 3)); pg.setAttribute('color', new THREE.BufferAttribute(cols, 3));
+hg.setAttribute('position', new THREE.BufferAttribute(heads, 3)); hg.setAttribute('color', new THREE.BufferAttribute(hcols, 3));
+const streaks = new THREE.LineSegments(pg, new THREE.LineBasicMaterial({vertexColors: true, transparent: true, opacity: .95}));
+const heads3 = new THREE.Points(hg, new THREE.PointsMaterial({size: 2.6, sizeAttenuation: false, vertexColors: true}));
+scene.add(streaks, heads3);
+function windAt(x, z, m) {
+  const [fx, fy] = gi(x, z), L = HR.levels;
+  const u10 = bil(HR.u10, fx, fy), v10 = bil(HR.v10, fx, fy);
+  if (m <= L[0].z) { const s = Math.min(Math.max((m - 10) / Math.max(L[0].z - 10, 1), 0), 1);
+    return [u10 * (1 - s) + bil(L[0].u, fx, fy) * s, v10 * (1 - s) + bil(L[0].v, fx, fy) * s]; }
+  let k = 0; while (k < L.length - 2 && L[k + 1].z < m) k++;
+  const a = L[k], b = L[k + 1], t = Math.min(Math.max((m - a.z) / (b.z - a.z), 0), 1);
+  return [bil(a.u, fx, fy) * (1 - t) + bil(b.u, fx, fy) * t, bil(a.v, fx, fy) * (1 - t) + bil(b.v, fx, fy) * t]; }
+const lidAt = (x, z) => { const [fx, fy] = gi(x, z), j = Math.round(fy), i = Math.round(fx); const r = HR.lid[j]; return r && r[i] != null ? r[i] : null; };
+function spawn(p) {
+  for (let tries = 0; tries < 25; tries++) {
+    const x = (Math.random() - .5) * W, z = (Math.random() - .5) * H, lid = lidAt(x, z) || 1800; let m;
+    if (SHOW.band === 'surface') m = 10 + Math.random() * 400;
+    else if (SHOW.band === 'under') m = 10 + Math.random() * Math.max(lid - 10, 50);
+    else if (SHOW.band === 'above') m = lid + 100 + Math.random() * 1600;
+    else m = 10 + Math.random() * 3000;
+    if (terrainAt(x, z) + 40 < m) { p.x = x; p.z = z; p.m = m; p.age = Math.random() * 120; return; } }
+  p.age = 999; p.x = p.z = 0; p.m = -1e4; }
+function stepParticles(dt) {
+  for (let i = 0; i < N; i++) { const p = P[i];
+    if (p.age > 160 || Math.abs(p.x) > W / 2 || Math.abs(p.z) > H / 2 || terrainAt(p.x, p.z) + 20 > p.m) spawn(p);
+    let [u, v] = windAt(p.x, p.z, p.m);
+    if (GU.on && p.m < 900) { const [fx, fy] = gi(p.x, p.z), mean = Math.hypot(bil(HR.u10, fx, fy), bil(HR.v10, fx, fy)),
+      g = gustAt(p.x, p.z, u, v) * (1 - p.m / 900), up = mean > 1 ? Math.max(bil(HR.gust, fx, fy) / mean - 1, 0) : 0;
+      u *= 1 + g * up; v *= 1 + g * up; }                    // in a gust the low air speeds up toward the model's gust
+    const sp = Math.hypot(u, v), k = 0.012 * dt * 60, x0 = p.x, z0 = p.z;
+    p.x += u * k; p.z -= v * k; p.age += dt * 60;
+    const y = Y(p.m), c = ramp(sp), tl = 6.6;
+    segs.set([x0 - u * k * tl, y, z0 + v * k * tl, p.x, y, p.z], i * 6);
+    cols.set([c.r * .35, c.g * .35, c.b * .35, c.r, c.g, c.b], i * 6); heads.set([p.x, y, p.z], i * 3); hcols.set([c.r, c.g, c.b], i * 3); }
+  pg.attributes.position.needsUpdate = pg.attributes.color.needsUpdate = hg.attributes.position.needsUpdate = hg.attributes.color.needsUpdate = true; }
+
+// gusts: the same pattern as the sea's shader, at a point in scene units (km); 0 outside a patch, 1 in its core
+const GU = {on: false};
+function gustAt(x, z, u, v) {
+  const spd = Math.hypot(u, v); if (!GU.on || spd < .1) return 0;
+  const px = x + W / 2, py = H / 2 - z, dx = u / spd, dy = v / spd, t = seaU.uTime.value, L = seaU.uGL.value;
+  let qx = px * dx + py * dy - spd * .086 * t; const qy = -px * dy + py * dx;
+  const A = [.3, 1.2, 2.1, 2.9], M = [1, .8, 1.15, .9], F = [.4, 2.1, 4.3, 5.6]; let s = 0;
+  for (let i = 0; i < 4; i++) { const kx = Math.cos(A[i]) * .7 * M[i] * 6.2832 / L, ky = Math.sin(A[i]) * M[i] * 6.2832 / L;
+    s += Math.cos(kx * qx + ky * qy + F[i] + t * .5 * (1 + .3 * i)); }
+  const th = seaU.uGTh.value, e = Math.min(Math.max((s * .25 - th) / .25, 0), 1); return e * e * (3 - 2 * e); }
+// The setup sets the gusts: how fast the air cools with height under the lid (near 9.8 °C per km it is well mixed
+// and gusts come often; nearer 5 it is steadier), and the lid's height, which bounds the eddies that bring the faster
+// air down: patches about 1.5 times its height across (1.5-4 km), covering 8-35% of the water at a time.
+function gustSetup(r) {
+  const pr = HR.prof, lid = r.lid; let lapse = null;
+  if (pr && pr[0].t != null && lid) { const below = pr.filter(q => q.z < lid && q.z > 200).at(-1);
+    if (below) lapse = (pr[0].t - below.t) / ((below.z - pr[0].z) / 1000); }
+  const f = lapse == null ? .2 : Math.min(Math.max(.1 + (lapse - 5) / 4.8 * .25, .08), .35);
+  const L = lid ? Math.min(Math.max(1.5 * lid / 1000, 1.5), 4) : 2.5;
+  seaU.uGL.value = L; seaU.uGTh.value = .354 * Math.min(Math.max(1.28 - (f - .1) * 3.8, .3), 1.5);
+  return {lapse, f, L}; }
+
+// labels
+const labels = [['Maui', 20.80, -156.30, 1800], ['Haleakalā', 20.71, -156.25, 3300], ['Kohala', 20.08, -155.72, 1900],
+  ['Mauna Kea', 19.82, -155.47, 4400], ['Alenuihāhā Channel', 20.45, -156.00, 200], ['trades from the ENE', 20.90, -155.45, 2400]]
+  .map(([t, la, lo, m]) => { const e = document.createElement('div'); e.className = 'c3-lab'; e.textContent = t; host.appendChild(e);
+    return {e, v: new THREE.Vector3(X(lo), Y(m), Z(la))}; });
+const placeLabels = () => labels.forEach(l => { const p = l.v.clone().project(camera);
+  const on = p.z < 1 && Math.abs(p.x) < 1.05 && Math.abs(p.y) < 1.05; l.e.style.display = on ? '' : 'none';
+  if (on) { l.e.style.left = ((p.x + 1) / 2 * host.clientWidth - l.e.offsetWidth / 2) + 'px'; l.e.style.top = ((1 - p.y) / 2 * host.clientHeight - 10) + 'px'; } });
+
+// views
+const GAP = new THREE.Vector3(X(-155.925), 0, Z(20.515)), v3 = (x, y, z) => new THREE.Vector3(x, y, z);
+const VIEWS = {
+  'From the south-west': [v3(X(-156.55), Y(14000), Z(19.80)), GAP.clone()],
+  'Up the channel': [v3(X(-156.22), Y(650), Z(20.33)), v3(X(-155.80), Y(450), Z(20.60))],
+  'Across from Kohala': [v3(X(-155.70), Y(3500), Z(20.05)), GAP.clone().add(v3(-8, 0, -4))],
+  'Top-down': [v3(GAP.x, 170, GAP.z + 0.01), GAP.clone()]};
+const mk = (where, label, on, fn) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label;
+  b.setAttribute('aria-pressed', on); b.onclick = () => fn(b); $(where).appendChild(b); return b; };
+const press = (where, b) => document.querySelectorAll('#' + where + ' button').forEach(x => x.setAttribute('aria-pressed', x === b));
+let VIEW = null;
+function setView(name, b) { VIEW = name; const [p, t] = VIEWS[name], back = camera.aspect < 1.3 ? Math.pow(1.3 / camera.aspect, .85) : 1;
+  camera.position.copy(t.clone().add(p.clone().sub(t).multiplyScalar(back))); controls.target.copy(t); controls.update(); if (b) press('c3-views', b); }
+Object.keys(VIEWS).forEach((n, i) => { const b = mk('c3-views', n, i === 0, b => setView(n, b)); if (i === 0) VIEW = n; });
+const band = (label, key) => { const b = mk('c3-band', label, key === 'all', b => { SHOW.band = key; const on = key !== 'off';
+  streaks.visible = heads3.visible = on; if (on) P.forEach(spawn); press('c3-band', b); }); };
+band('All heights', 'all'); band('Near the sea', 'surface'); band('Under the lid', 'under'); band('Above the lid', 'above'); band('Off', 'off');
+mk('c3-layers', 'Gusts', false, b => { GU.on = !GU.on; seaU.uGOn.value = +GU.on; b.setAttribute('aria-pressed', GU.on); showGust(); });
+mk('c3-layers', 'The lid', true, b => { SHOW.lid = !SHOW.lid; lidObj.visible = SHOW.lid; b.setAttribute('aria-pressed', SHOW.lid); });
+const seaKey = () => { const m = seaU.uMode.value, wv = m === 0;
+  $('c3-seakey').firstChild.textContent = wv ? 'Waves, ft' : 'Wind, kt';
+  $('c3-ramp').style.background = wv ? 'linear-gradient(90deg,' + WAVE.map(s => s[1] + ' ' + (s[0] / 20 * 100) + '%').join(',') + ')'
+    : 'linear-gradient(90deg,' + STOPS.map(s => s[1] + ' ' + (s[0] / 38 * 100) + '%').join(',') + ')';
+  $('c3-rampv').textContent = wv ? '0 · 5 · 10 · 15 · 20' : '0 · 10 · 20 · 30+'; };
+if (S3) [['Waves: both', 'b'], ['wind sea', 'w'], ['swell', 's']].forEach(([l, k], i) =>
+  mk('c3-parts', l, i === 0, b => { PART.w = k !== 's'; PART.s = k !== 'w'; seaU.uWOn.value = +PART.w; seaU.uSOn.value = +PART.s;
+    press('c3-parts', b); if (CUR) seaSeries(CUR); }));
+else $('c3-parts').remove();
+(S3 ? [['Sea: waves', 0], ['wind', 1]] : [['Sea: wind', 1]]).forEach(([l, m], i) =>
+  mk('c3-sea', l, i === 0, b => { seaU.uMode.value = m; press('c3-sea', b); seaKey(); }));
+seaKey();
+
+const hst = iso => { const d = new Date(iso.replace('Z', ':00Z')); d.setUTCHours(d.getUTCHours() - 10);
+  return d.toLocaleString('en-US', {timeZone: 'UTC', weekday: 'short', hour: 'numeric'}); };
+// the column over the gap: temperature and wind on one height scale, the lid shaded
+function profile(r) {
+  const pr = HR.prof; if (!pr) { $('c3-prof').innerHTML = ''; return; }
+  const W2 = 170, H2 = 250, top = 3300, py = z => 32 + (1 - z / top) * (H2 - 66), pad = 36;
+  const panel = (key, lo, hi, step, unit, title, x0) => {
+    const px = v => x0 + pad + (v - lo) / (hi - lo) * (W2 - pad - 10), pts = pr.filter(q => q[key] != null);
+    let g = `<text x="${x0 + pad}" y="${H2 - 4}" class="t">${title}</text>`;
+    for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) g += `<line x1="${px(v)}" x2="${px(v)}" y1="${py(top)}" y2="${py(0)}" class="g"/>`
+      + `<text x="${px(v)}" y="${py(0) + 13}" class="a" text-anchor="middle">${v}</text>`;
+    g += `<polyline points="${pts.map(q => px(q[key]) + ',' + py(q.z)).join(' ')}" class="l ${key}"/>`;
+    g += pts.map(q => `<circle cx="${px(q[key])}" cy="${py(q.z)}" r="4" class="d ${key}"><title>${q.p ? q.p + ' mb, ' : 'surface, '}`
+      + `${Math.round(q.z).toLocaleString()} m: ${q[key]} ${unit}</title></circle>`).join('');
+    return g; };
+  const ts = pr.map(q => q.t).filter(v => v != null), ws = pr.map(q => q.w);
+  const tlo = Math.floor(Math.min(...ts) / 5) * 5, thi = Math.ceil(Math.max(...ts) / 5) * 5, whi = Math.max(30, Math.ceil(Math.max(...ws) / 5) * 5);
+  let band = '';
+  if (r.lid && r.top) band = `<rect x="0" width="${2 * W2 + 140}" y="${py(r.top)}" height="${py(r.lid) - py(r.top)}" class="lid"/>`
+    + `<text x="${pad + 3}" y="${py(r.top) + 12}" class="a">the lid</text>`;
+  // the peaks either side of the gap, so the lid can be read against them; Mauna Kea runs off the top
+  const PEAKS = [['Kohala', 1670], ['Haleakalā', 3055], ['Mauna Kea', 4207]], X3 = 2 * W2;
+  let peaks = `<text x="${X3 + 4}" y="${H2 - 4}" class="t">Peaks</text>`;
+  for (const [n, z] of PEAKS) { const off = z > top, y = off ? 11 : py(z), lit = r.lid && z > r.lid;
+    peaks += (off ? '' : `<line x1="0" x2="${X3}" y1="${y}" y2="${y}" class="pk"/>`)
+      + (off ? `<path d="M${X3 + 10} ${y + 4} l5 -9 l5 9z" class="pkm"/><text x="${X3 + 24}" y="${y + 3}" class="a">${n} ↑ ${z.toLocaleString()} m</text>`
+             : `<path d="M${X3 + 6} ${y} l7 -10 l7 10z" class="pkm${lit ? ' up' : ''}"/><text x="${X3 + 24}" y="${y + 3}" class="a">${n} ${z.toLocaleString()} m</text>`); }
+  let axis = '';
+  for (let z = 0; z <= 3000; z += 1000) axis += `<text x="2" y="${py(z) + 4}" class="a">${z / 1000} km</text>`;
+  $('c3-prof').innerHTML = `<svg viewBox="0 0 ${2 * W2 + 140} ${H2}" role="img" aria-label="Temperature and wind over the gap by height, with the peaks either side">`
+    + band + peaks + axis + panel('t', tlo, thi, 5, '°C', 'Temperature, °C', 0) + panel('w', 0, whi, 10, 'kt', 'Wind, kt', W2) + '</svg>'; }
+
+const ft = m => Math.round(m * 3.2808), pt = d => ['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'][Math.round(d / 22.5) % 16];
+let CUR = null;
+// The sea going past one spot mid-channel, at true height and true time: the same waves as the picture (same
+// spectrum slices and phases) but at their real periods. Four minutes; a dot runs along it in real time.
+const TS = {secs: 240, t0: performance.now()};
+const PART = {w: true, s: true};
+let tsW = 0;
+addEventListener('resize', () => { const w = $('c3-ts').clientWidth; if (CUR && Math.abs(w - tsW) > 40) { tsW = w; seaSeries(CUR); } });
+function seaSeries(r) {
+  tsW = $('c3-ts').clientWidth;
+  const el = $('c3-ts'); if (!r.sea) { el.innerHTML = ''; $('c3-spec').innerHTML = ''; return; }
+  const w = r.sea, CW = seaU.uCW.value, CS = seaU.uCS.value;
+  const one = (C, hs, tp) => t => { if (!(hs > .05)) return 0; let e = 0;
+    for (const c of C) e += c.y * Math.cos(-6.2832 * c.x / tp * t + c.w); return e * hs / 4 * 1.41421 * 3.2808; };
+  const ew = one(CW, w.whs, w.wper), es = one(CS, w.shs, w.sper);
+  const dt = .25, n = TS.secs / dt, T = Array.from({length: n + 1}, (_, i) => i * dt);
+  const EW = T.map(ew), ES = T.map(es), E = T.map((_, i) => (PART.w ? EW[i] : 0) + (PART.s ? ES[i] : 0));
+  // waves by zero up-crossings: each one's height is its crest minus its trough
+  const ups = []; for (let i = 1; i <= n; i++) if (E[i - 1] < 0 && E[i] >= 0) ups.push(i);
+  const waves = []; for (let k = 1; k < ups.length; k++) { const seg = E.slice(ups[k - 1], ups[k]);
+    const hi = Math.max(...seg), lo = Math.min(...seg); waves.push({h: hi - lo, i: ups[k - 1] + seg.indexOf(hi)}); }
+  const big = waves.reduce((a, b) => b.h > a.h ? b : a, {h: 0, i: 0});
+  const third = waves.map(x => x.h).sort((a, b) => b - a), h3 = third.slice(0, Math.max(1, Math.round(third.length / 3)));
+  const all = T.map((_, i) => EW[i] + ES[i]), top = Math.max(4, Math.ceil(Math.max(...all.map(Math.abs)) / 2) * 2);
+  // one strip per part when both are on (the wind sea, the swell, then the two added), on one height scale
+  const strips = PART.w && PART.s && w.shs > .05 ? [['Wind sea', EW, 'lw1'], ['Swell', ES, 'ls1'], ['Together', E, 'l']]
+    : [[PART.w && PART.s ? 'Together' : PART.w ? 'Wind sea' : PART.s ? 'Swell' : 'Nothing switched on', E,
+        PART.w && !PART.s ? 'lw1' : !PART.w && PART.s ? 'ls1' : 'l']];
+  const Wd = chartW(el), SH = strips.length > 1 ? (Wd < 500 ? 70 : 78) : 120, Ht = 18 + SH * strips.length + 22, X = i => 64 + i / n * (Wd - 74);
+  const Ys = k => e => 18 + k * SH + (1 - (e + top) / (2 * top)) * (SH - 12);
+  let g = '';
+  strips.forEach(([name, A, cls], k) => { const Y = Ys(k);
+    g += `<line x1="64" x2="${Wd - 10}" y1="${Y(0)}" y2="${Y(0)}" class="g"/>`
+      + `<text x="58" y="${Y(top) + 8}" class="a" text-anchor="end">+${top}</text><text x="58" y="${Y(-top)}" class="a" text-anchor="end">−${top}</text>`
+      + `<text x="4" y="${Y(0) + 4}" class="t">${name}</text>`
+      + `<polyline class="${cls}" points="${A.map((e, i) => X(i).toFixed(1) + ',' + Y(e).toFixed(1)).join(' ')}"/>`; });
+  const YL = Ys(strips.length - 1), Yv = YL;
+  for (let ss = 0; ss <= TS.secs; ss += Wd < 500 ? 60 : 30) g += `<text x="${X(ss / dt)}" y="${Ht - 6}" class="a" text-anchor="${ss === TS.secs ? 'end' : 'middle'}">${ss ? ss / 60 % 1 ? ss + ' s' : ss / 60 + ' min' : '0'}</text>`;
+  if (big.h > 0) g += `<circle cx="${X(big.i)}" cy="${YL(E[big.i])}" r="4" class="big"/><text x="${X(big.i) + 7}" y="${YL(E[big.i]) - 3}" class="a">${Math.round(big.h)} ft</text>`;
+  g += `<circle id="c3-tsdot" r="4" class="now" cx="64" cy="${YL(0)}"/>`;
+  const which = PART.w && PART.s ? 'the wind sea and the swell, and the two added' : PART.w ? 'the wind sea alone' : PART.s ? 'the swell alone' : 'nothing (both switched off)';
+  el.innerHTML = `<div class="c3-tsh">The sea passing one spot mid-channel: one possible four minutes at true height and timing: ${which}</div>`
+    + `<svg viewBox="0 0 ${Wd} ${Ht}" role="img" aria-label="Sea surface height over four minutes mid-channel">${g}</svg>`
+    + `<div class="c3-tsn">${waves.length} waves; the highest third average ${h3.length ? (h3.reduce((a, b) => a + b, 0) / h3.length).toFixed(0) : 0} ft `
+    + `(the model's significant height: ${Math.round(w.hs * 3.2808)} ft together, wind sea ${Math.round(w.whs * 3.2808)}, swell ${Math.round(w.shs * 3.2808)}); `
+    + `the biggest here ${Math.round(big.h)} ft. Feet above and below the mean sea level, all strips on one scale; heights are crest to trough.</div>`;
+  TS.E = E; TS.X = X; TS.Y = YL; TS.dt = dt; TS.n = n; TS.t0 = performance.now();
+  spectrum(w); }
+// The model's sea as a spectrum: energy by wave period for the wind sea and the swell (the usual JONSWAP shape
+// scaled to each one's height and peak period), with the 16 waves each is built from marked on its curve.
+const chartW = el => Math.round(Math.max(340, Math.min(640, el.clientWidth || 640)));
+function spectrum(w) {
+  const el = $('c3-spec'), Wd = chartW(el), Ht = 170, P0 = 2, P1 = 22, X = T => 44 + (T - P0) / (P1 - P0) * (Wd - 60);
+  const sys = [[w.whs, w.wper, 3.3, seaU.uCW.value, 'w', 'wind sea', PART.w], [w.shs, w.sper, 7, seaU.uCS.value, 's', 'swell', PART.s]]
+    .filter(q => q[0] > .05 && q[1] > 1);
+  // density per second of period: S(T) = S(f)/T², scaled so its area is (Hs/4)², in ft²/s
+  const curves = sys.map(([hs, tp, gm, C, cls, name, on]) => {
+    const fp = 1 / tp, pts = []; let area = 0;
+    for (let T = P0; T <= P1; T += .1) { const f = 1 / T, v = jonswap(f / fp, gm) / (T * T); pts.push([T, v]); area += v * .1; }
+    const k = (hs * 3.2808 / 4) ** 2 / area; return {cls, name, on, tp, C, pts: pts.map(([T, v]) => [T, v * k])}; });
+  const ymax = Math.max(...curves.flatMap(c => c.pts.map(p => p[1])), 1e-6), Yv = v => 24 + (1 - v / ymax) * (Ht - 56);
+  let g = `<line x1="44" x2="${Wd - 16}" y1="${Yv(0)}" y2="${Yv(0)}" class="g"/>`;
+  for (let T = 4; T <= P1; T += 2) g += `<text x="${X(T)}" y="${Ht - 18}" class="a" text-anchor="middle">${T}</text>`;
+  g += `<text x="${(Wd + 44) / 2}" y="${Ht - 3}" class="a" text-anchor="middle">${Wd < 500 ? 'wave period, seconds' : 'wave period, seconds (short, steep waves left; long swell right)'}</text>`;
+  g += `<text x="6" y="${Yv(ymax) + 4}" class="a">energy</text>`;
+  for (const c of curves) {
+    const op = c.on ? '' : ' off';
+    g += `<path class="sp ${c.cls}${op}" d="M${X(P0)} ${Yv(0)} ${c.pts.map(([T, v]) => `L${X(T).toFixed(1)} ${Yv(v).toFixed(1)}`).join(' ')} L${X(P1)} ${Yv(0)}Z"/>`;
+    for (const q of c.C) { const T = c.tp / q.x; if (T < P0 || T > P1) continue;
+      const v = c.pts[Math.round((T - P0) / .1)]?.[1] ?? 0;
+      g += `<line class="tk ${c.cls}${op}" x1="${X(T)}" x2="${X(T)}" y1="${Yv(0)}" y2="${Yv(v)}"/>`; }
+    const pk = c.pts.reduce((a, b) => b[1] > a[1] ? b : a);
+    g += `<text x="${X(pk[0])}" y="${Yv(pk[1]) - 5}" class="a" text-anchor="middle">${c.name}, peak ${Math.round(c.tp)} s</text>`; }
+  el.innerHTML = `<div class="c3-tsh">What the sea is made of mid-channel: the model's energy by wave period</div>`
+    + `<svg viewBox="0 0 ${Wd} ${Ht}" role="img" aria-label="Wave spectrum mid-channel">${g}</svg>`
+    + `<div class="c3-tsn">The area under each curve is its share of the sea (height grows with the square root of the area). `
+    + `Each tick is one of the 16 waves the picture adds up for that system; they bunch where the energy is. `
+    + `Switch the wind sea or the swell off with the Waves buttons to see each alone, in the picture and in the four minutes.</div>`; }
+function tsTick(now) { if (!TS.E) return; const dot = document.getElementById('c3-tsdot'); if (!dot) return;
+  const i = Math.floor(((now - TS.t0) / 1000 % TS.secs) / TS.dt); dot.setAttribute('cx', TS.X(i)); dot.setAttribute('cy', TS.Y(TS.E[i])); }
+function showGust() {
+  const r = CUR; if (!r) return; const g = gustSetup(r), el = $('c3-gust');
+  if (!GU.on) { el.textContent = ''; return; }
+  const how = g.lapse == null ? '' : `Under the lid the air cools about ${g.lapse.toFixed(1)} °C per km of height (`
+    + (g.lapse >= 8 ? 'well mixed: gusts come often' : g.lapse >= 6.5 ? 'fairly mixed' : 'fairly stable: steadier wind') + '), ';
+  el.textContent = `Gusts: in the channel the model's mean is ${r.channel} kt and its gusts ${r.gust} kt (×${(r.gust / Math.max(r.channel, 1)).toFixed(2)}). `
+    + how + `so the patches are drawn about ${g.L.toFixed(1)} km across, covering about ${Math.round(g.f * 100)}% of the water at a time, `
+    + `each running from the mean up to the model's gust there. They are a sketch of the setup, not the model's own gusts, `
+    + `and drift slower than the streaks.`; }
+async function setHour(h, b) {
+  if (!cacheH[h.file]) cacheH[h.file] = await (await fetch('channel3d/' + h.file)).json();
+  HR = cacheH[h.file]; setSea(); buildLid();
+  if (!P.length) for (let i = 0; i < N; i++) { const p = {}; spawn(p); P.push(p); } else P.forEach(spawn);
+  const r = h.read;
+  const lid = !r.lid ? 'none found' : r.top ? `base ${r.lid.toLocaleString()} m, top ${r.top.toLocaleString()} m `
+    + `(${r.thick.toLocaleString()} m thick), strength ${r.strength} K` : `base ${r.lid.toLocaleString()} m`;
+  $('c3-read').textContent = `RRFS at ${hst(h.valid)} HST: upwind ${r.upwind} kt; in the channel ${r.channel} kt, gusts ${r.gust}; `
+    + `${r.w850} kt at 850 mb (about 1.5 km). The inversion over the gap: ${lid}.`
+    + (r.sea ? ` Seas mid-channel (WaveWatch III): ${ft(r.sea.hs)} ft; wind sea ${ft(r.sea.whs)} ft at ${Math.round(r.sea.wper)} s from `
+      + `${pt(r.sea.wdir)}, ` + (r.sea.shs * 3.2808 < .5 ? 'almost no swell' : `swell ${ft(r.sea.shs)} ft at ${Math.round(r.sea.sper)} s from ${pt(r.sea.sdir)}`)
+      + (r.sea.entry && r.sea.entry.shs * 3.2808 >= 1 ? ` (at the channel's east entrance, swell ${ft(r.sea.entry.shs)} ft at ${Math.round(r.sea.entry.sper)} s from ${pt(r.sea.entry.sdir)})` : '') + '. '
+      + `The waves vary round that: the biggest of about a thousand (two to three hours) is near ${ft(r.sea.hs * 1.86)} ft.` : '');
+  profile(r); CUR = r; gustSetup(r); showGust(); seaSeries(r);
+  if (location.hash === '#waves' && !setHour.jumped) { setHour.jumped = true; $('waves').scrollIntoView(); }  // after the charts fill in
+
+  if (b) press('c3-hours', b); }
+// open on the hour nearest the reader's clock (the data is from the last build; the hours run two days ahead)
+const tOf = h => Date.parse(h.valid.replace('Z', ':00Z')), NOW = Date.now();
+const START = D.hours.reduce((bi, h, i) => Math.abs(tOf(h) - NOW) < Math.abs(tOf(D.hours[bi]) - NOW) ? i : bi, 0);
+D.hours.forEach((h, i) => mk('c3-hours', hst(h.valid), i === START, b => setHour(h, b)));
+await setHour(D.hours[START]);
+if (NOW - tOf(D.hours.at(-1)) > 3 * 3600e3)
+  $('c3-read').insertAdjacentHTML('beforebegin', '<p class="run-warn">These hours are all past: the page is from an old build.</p>');
+
+let lastW = 0;
+const resize = () => { const w = host.clientWidth, h = host.clientHeight; renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix();
+  if (VIEW && Math.abs(w - lastW) > 40) setView(VIEW); lastW = w; };
+new ResizeObserver(resize).observe(host); resize(); setView(VIEW);
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches; let last = performance.now();
+if (still) stepParticles(0.5);
+renderer.setAnimationLoop(now => { const dt = Math.min((now - last) / 1000, .05); last = now;
+  if (!still) { seaU.uTime.value += dt; if (SHOW.band !== 'off') stepParticles(dt); } controls.update();
+  const dist = camera.position.distanceTo(controls.target); scene.fog.near = dist * .9; scene.fog.far = dist * 2.6 + 60;   // haze beyond the scene, not over it
+  renderer.render(scene, camera); placeLabels(); tsTick(now); });
+window.c3 = {stepParticles, camera, controls, render: () => renderer.render(scene, camera)};
+</script>
+</body></html>

@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Measuring the channel: Alenuihāhā Channel</title>
+<script>
+(function(){try{var p=JSON.parse(localStorage.getItem('prefs')||'{}')||{};
+if(p.theme==='dark'||p.theme==='light')document.documentElement.setAttribute('data-theme',p.theme);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.outlook{border:1px solid #d5dae1;border-radius:10px;padding:12px 16px;margin:6px 0 18px;background:#f8fafc}
+.outlook h2{margin:0;border:none;padding:0;font-size:1.3em}
+.ol-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.ol-dim{color:#667;font-size:13px}
+.ol-heads{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+.ol-head{font-size:13px;font-weight:600;border-radius:4px;padding:3px 9px}
+.ol-warn{background:#fde2e0;color:#8f1d15}.ol-adv{background:#fff2d6;color:#7a4f00}.ol-stmt{background:#e8eef7;color:#26405e}
+.ol-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:10px}
+.ol-card{background:#fff;border:1px solid #e1e5ea;border-radius:8px;padding:8px 12px}
+.ol-card h3{margin:0 0 6px;font-size:14px}
+.ol-card h3 a{text-decoration:none}
+.ol-list{list-style:none;margin:0;padding:0;font-size:14px}
+.ol-list li{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;padding:3px 0;border-bottom:1px solid #eef0f3}
+.ol-list li:last-child{border-bottom:none}
+.ol-list span{flex:1 1 150px;color:#445}
+.ol-list em{font-style:normal;color:#667;font-size:12.5px}
+.ol-v{font-size:12.5px;border-radius:10px;padding:1px 8px}
+.ol-links{margin:10px 0 0;font-size:13.5px}
+.ol-cross{margin:8px 0 2px;font-size:14.5px}
+html[data-theme="dark"] .outlook{background:#1a212b;border-color:#2c3643}
+html[data-theme="dark"] .ol-card{background:#161c24;border-color:#2c3643}
+html[data-theme="dark"] .ol-list li{border-bottom-color:#2c3643}
+html[data-theme="dark"] .ol-list span{color:#c7d0da}
+html[data-theme="dark"] .ol-dim,html[data-theme="dark"] .ol-list em{color:#9aa7b4}
+html[data-theme="dark"] .ol-warn{background:#3a1d20;color:#ffb4b4}
+html[data-theme="dark"] .ol-adv{background:#3b2f14;color:#ffd98a}
+html[data-theme="dark"] .ol-stmt{background:#1b2a3c;color:#b7cde6}
+@media (prefers-color-scheme: dark){
+html:not([data-theme="light"]) .outlook{background:#1a212b;border-color:#2c3643}
+html:not([data-theme="light"]) .ol-card{background:#161c24;border-color:#2c3643}
+html:not([data-theme="light"]) .ol-list li{border-bottom-color:#2c3643}
+html:not([data-theme="light"]) .ol-list span{color:#c7d0da}
+html:not([data-theme="light"]) .ol-dim,html:not([data-theme="light"]) .ol-list em{color:#9aa7b4}
+html:not([data-theme="light"]) .ol-warn{background:#3a1d20;color:#ffb4b4}
+html:not([data-theme="light"]) .ol-adv{background:#3b2f14;color:#ffd98a}
+html:not([data-theme="light"]) .ol-stmt{background:#1b2a3c;color:#b7cde6}
+}
+</style>
+<style>
+.bl-chart{margin:6px 0 8px;overflow-x:auto;-webkit-overflow-scrolling:touch}.bl-chart .rv{max-width:none}.bl-chart p{margin:2px 0 0;font-size:12px}
+.bl{margin:10px 0 4px}
+.bl-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.bl-head h3{margin:0;font-size:15px}
+.bl-sum{margin:4px 0 8px;font-size:14.5px;font-weight:600}
+.bl-strip{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+.bl-day{flex:0 0 auto}
+.bl-date{font-size:12px;font-weight:600;color:#445;margin:0 0 3px 2px;white-space:nowrap}
+.bl-cells{display:flex;gap:3px}
+.bl-cell{display:flex;flex-direction:column;align-items:center;min-width:64px;padding:4px 4px 3px;border-radius:6px;line-height:1.25}
+.bl-cell b{font-size:15.5px;white-space:nowrap}
+.bl-part{font-size:11.5px;font-weight:600;white-space:nowrap}
+.bl-where{font-size:11px;opacity:.85;white-space:nowrap}
+.bl-mid{font-size:11px;opacity:.85;white-space:nowrap}
+.bl-typ{font-size:11px;white-space:nowrap;border-top:1px solid currentColor;margin-top:1px;padding-top:1px;opacity:.9}
+.bl-nws{font-size:11.5px;white-space:nowrap}
+.bl-sure{font-size:9px;letter-spacing:1px;opacity:.8}
+.bl-thin{outline:1.5px dashed #8a8f96;outline-offset:-2px;opacity:.82}
+.bl-legend{margin:6px 0 0;font-size:12px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.bl-key{border-radius:4px;padding:1px 6px}
+.lv-light{background:#e3f4e8;color:#1d5b31}.lv-moderate{background:#dcecfb;color:#1d4a73}
+.lv-fresh{background:#fbf3bd;color:#5e5200}.lv-sca{background:#ffcf99;color:#7a3500}
+.lv-strong{background:#ffb8b0;color:#7d1410}.lv-gale{background:#e2c4f0;color:#4b1466}
+.lv-none{background:#eef1f5;color:#556}
+html[data-theme="dark"] .bl-date{color:#c7d0da}
+html[data-theme="dark"] .lv-light{background:#183626;color:#a9e2bb}html[data-theme="dark"] .lv-moderate{background:#172c45;color:#a9cdf2}
+html[data-theme="dark"] .lv-fresh{background:#33361a;color:#e9e39a}html[data-theme="dark"] .lv-sca{background:#5a2a06;color:#ffb877}
+html[data-theme="dark"] .lv-strong{background:#4a1c19;color:#ffaaa2}html[data-theme="dark"] .lv-gale{background:#35193f;color:#e0b8f2}
+html[data-theme="dark"] .lv-none{background:#232b36;color:#9aa7b4}
+@media (prefers-color-scheme: dark){
+html:not([data-theme="light"]) .bl-date{color:#c7d0da}
+html:not([data-theme="light"]) .lv-light{background:#183626;color:#a9e2bb}html:not([data-theme="light"]) .lv-moderate{background:#172c45;color:#a9cdf2}
+html:not([data-theme="light"]) .lv-fresh{background:#33361a;color:#e9e39a}html:not([data-theme="light"]) .lv-sca{background:#5a2a06;color:#ffb877}
+html:not([data-theme="light"]) .lv-strong{background:#4a1c19;color:#ffaaa2}html:not([data-theme="light"]) .lv-gale{background:#35193f;color:#e0b8f2}
+html:not([data-theme="light"]) .lv-none{background:#232b36;color:#9aa7b4}
+}
+</style>
+<style>
+.rc td.rc-in{background:#e3f4e6}.rc td.rc-hi{background:#fbe3e1}.rc td.rc-lo{background:#e2ecfa}
+html[data-theme="dark"] .rc td.rc-in{background:#1f3a26}html[data-theme="dark"] .rc td.rc-hi{background:#45242a}
+html[data-theme="dark"] .rc td.rc-lo{background:#1f2f4a}
+.rc-svg{width:100%;max-width:620px;height:auto;font:11px system-ui,sans-serif}
+.rc-grid{stroke:#ddd;stroke-width:1}.rc-ax{fill:#667}
+.rc-nws{fill:#cfd6df}.rc-mod{stroke:#d9822b;stroke-width:2.5}.rc-p90{stroke:#333;stroke-width:1.5}
+.rc-dot-in{fill:#2a8a43}.rc-dot-hi{fill:#c8372d}.rc-dot-lo{fill:#2f6db5}.rc-dot{fill:#333}
+html[data-theme="dark"] .rc-grid{stroke:#333}html[data-theme="dark"] .rc-nws{fill:#3a4452}
+html[data-theme="dark"] .rc-p90{stroke:#ccc}html[data-theme="dark"] .rc-mod{stroke:#f0a04b}
+</style>
+<style>
+.rv{max-width:100%;height:auto;font:11px system-ui,sans-serif;display:block}
+.rv-grid{stroke:#e3e6ea;stroke-width:1}.rv-ax,.rv-grp{fill:#667}.rv-grp{font-weight:600}.rv-name{fill:#333}
+.rv-sep{stroke:#c9ced6;stroke-width:1}.rv-thr{stroke:#c8372d;stroke-width:1;stroke-dasharray:4 3;opacity:.55}
+.rv-nws{fill:#cfd6df}.rv-mod{stroke:#d9822b;stroke-width:3}.rv-modbar{fill:#f2c18e}.rv-an{fill:#9fd6cf}
+.rv-midline{stroke:#333;stroke-width:2}.rv-hit{fill:transparent}.rv-typ{stroke:#333;stroke-width:2}
+.rv-in{fill:#2a8a43}.rv-hi{fill:#c8372d}.rv-lo{fill:#2f6db5}.rv-dot{fill:#333}
+html[data-theme="dark"] .rv-grid{stroke:#2c3440}html[data-theme="dark"] .rv-name{fill:#ccd}
+html[data-theme="dark"] .rv-nws{fill:#3a4452}html[data-theme="dark"] .rv-mod{stroke:#f0a04b}
+html[data-theme="dark"] .rv-modbar{fill:#7a5326}html[data-theme="dark"] .rv-an{fill:#2b625c}
+html[data-theme="dark"] .rv-midline{stroke:#ddd}html[data-theme="dark"] .rv-typ{stroke:#ddd}html[data-theme="dark"] .rv-sep{stroke:#3a4452}
+</style>
+<style>
+.ai{margin:14px 0 4px;padding:12px 14px;border:1px dashed var(--border,#c8ccd2);border-radius:10px}
+.ai h3{margin:0 0 4px;font-size:16px}
+.ai-badge{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:2px 7px;
+  border-radius:9px;background:#efe3ff;color:#5b2a9a;vertical-align:middle;margin-left:6px}
+html[data-theme="dark"] .ai-badge{background:#3a2a55;color:#e2d2ff}
+html[data-theme="dark"] .ai{border-color:#3a4656}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) .ai-badge{background:#3a2a55;color:#e2d2ff}
+  html:not([data-theme="light"]) .ai{border-color:#3a4656}}
+.ai-note{font-size:12.5px;opacity:.75;margin:4px 0}
+.ai-head{font-weight:600;font-size:15px}
+.ai p{margin:6px 0;line-height:1.45}
+.ai ul{margin:4px 0;padding-left:20px}
+.ai-lesson summary{cursor:pointer;font-weight:600;margin-top:6px}
+.ai-refs{font-size:12.5px}
+</style>
+<style>
+.an-big{font-size:16px}
+.an-chart{max-width:640px;margin:6px 0 10px}.an-chart p{margin:2px 0 0;font-size:12px}
+.an-t{border-collapse:collapse;font-size:13px}.an-t td,.an-t th{padding:3px 8px;border-bottom:1px solid #ddd;text-align:right}
+.an-t td:first-child,.an-t th:first-child{text-align:left}
+.an-t tr.an-today td{background:#fff6dc;font-weight:600;border-bottom:2px solid #c9a227}
+html[data-theme="dark"] .an-t tr.an-today td{background:#3a3218}
+</style>
+<style>
+.run-line{margin:-18px 0 8px;color:#445;font-size:14px}
+.run-warn{color:#a3261b}
+.jumpbar{position:sticky;top:0;z-index:40;display:flex;flex-wrap:wrap;gap:4px;
+  background:#fff;border-bottom:1px solid #e1e5ea;padding:6px 70px 6px 0;margin:0 0 10px}
+.jumpbar a{font-size:13.5px;padding:4px 10px;border-radius:14px;text-decoration:none;background:#eef2f7;color:#1d3557;white-space:nowrap}
+.jumpbar a:hover{background:#dde6f2}
+details.about,details.toc{border:1px solid #e1e5ea;border-radius:8px;padding:8px 12px;margin:10px 0}
+details.about>summary,details.toc>summary,details.ss-more>summary,details.zone-more>summary{cursor:pointer;font-weight:600}
+details.toc>ul{margin:8px 0 0}
+details.zone-more>summary{font-weight:500;color:#2b6cb0}
+.ascat-wrap img{max-width:min(820px,100%) !important}
+.tw{overflow-x:auto;max-width:100%}          /* wide tables scroll in their box, not the page */
+html[data-theme="dark"] .jumpbar{background:#161c24;border-bottom-color:#2c3643}
+html[data-theme="dark"] .jumpbar a{background:#1c2430;color:#b7cde6}
+html[data-theme="dark"] .run-line{color:#b4bec9}
+html[data-theme="dark"] .run-warn{color:#ff8a80}
+html[data-theme="dark"] details.about,html[data-theme="dark"] details.toc{border-color:#2c3643}
+html[data-theme="dark"] details.zone-more>summary{color:#7cb7ff}
+@media (prefers-color-scheme: dark){
+html:not([data-theme="light"]) .jumpbar{background:#161c24;border-bottom-color:#2c3643}
+html:not([data-theme="light"]) .jumpbar a{background:#1c2430;color:#b7cde6}
+html:not([data-theme="light"]) .run-line{color:#b4bec9}
+html:not([data-theme="light"]) .run-warn{color:#ff8a80}
+html:not([data-theme="light"]) details.about,html:not([data-theme="light"]) details.toc{border-color:#2c3643}
+html:not([data-theme="light"]) details.zone-more>summary{color:#7cb7ff}
+}
+@media (max-width:700px){.run-line{margin-top:-10px}
+/* phones: one row that scrolls sideways, so the pinned bar stays one line tall; the chip cut off at the edge
+   says there is more, and the spacer lets the last link scroll clear of the theme button */
+.jumpbar{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;gap:4px;padding:6px 0}
+.jumpbar::-webkit-scrollbar{display:none}
+.jumpbar::after{content:"";flex:0 0 64px}
+.jumpbar a{font-size:13px;padding:5px 10px;flex:0 0 auto}}
+</style>
+<style>
+.theme-toggle{position:fixed;top:10px;right:12px;z-index:50;font:inherit;font-size:13px;padding:5px 12px;
+  border:1px solid #c3cad3;border-radius:16px;background:#fff;color:#222;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+@media print{.theme-toggle{display:none}}
+
+html[data-theme="dark"]{color-scheme:dark;
+  --ch-grid:#2a333e;--ch-axis:#9aa7b4;--ch-ink:#d3dae2;--ch-ink2:#b4bec9;--ch-day:#465261;--ch-band:#8fa3b8;
+  --ch-med:#c3ccd6;--ch-now:#7cb7ff;--ch-cursor:#e6edf3;--ch-halo:#161c24;--ch-nws:#f2f5f8;--ch-band-op:.38}
+html[data-theme="dark"] body{background:#0f141a;color:#d8dee6}
+html[data-theme="dark"] .container{background:#161c24;box-shadow:0 2px 12px rgba(0,0,0,.5)}
+html[data-theme="dark"] h1,html[data-theme="dark"] h2,html[data-theme="dark"] h3,html[data-theme="dark"] h4{color:#e6edf3}
+html[data-theme="dark"] h5{color:#b4bec9}
+html[data-theme="dark"] h1{border-bottom-color:#2b6ea8}
+html[data-theme="dark"] h2{border-left-color:#2b6ea8}
+html[data-theme="dark"] a{color:#7cb7ff}
+html[data-theme="dark"] a:visited{color:#b39ddb}
+html[data-theme="dark"] img{filter:brightness(.88);border-radius:6px}
+html[data-theme="dark"] img.dk{filter:invert(.93) hue-rotate(180deg) brightness(1.05) contrast(.95);border-radius:6px}
+html[data-theme="dark"] hr{border-color:#2c3643}
+html[data-theme="dark"] table{background:transparent;color:inherit}
+html[data-theme="dark"] th,html[data-theme="dark"] td{border-color:#2c3643}
+html[data-theme="dark"] th,html[data-theme="dark"] .source-summary .ss-table th,html[data-theme="dark"] .opc-matrix thead th,html[data-theme="dark"] .opc-matrix tr:first-child th{background-color:#23507a;color:#eef3f8}
+html[data-theme="dark"] .table-container{background:#161c24;border-color:#2c3643}
+html[data-theme="dark"] pre,html[data-theme="dark"] code{background:#10161d;color:#d8dee6}
+html[data-theme="dark"] .report-description,html[data-theme="dark"] .toc,html[data-theme="dark"] .nav-controls{background:#1a212b;border-color:#2c3643;color:#d8dee6}
+html[data-theme="dark"] .collapsible{background-color:#23507a}
+html[data-theme="dark"] .collapsible:hover,html[data-theme="dark"] .collapsible.active{background-color:#2b6ea8}
+html[data-theme="dark"] .content,html[data-theme="dark"] .scrollable-container{background:#161c24;border-color:#2c3643;color:#d8dee6}
+html[data-theme="dark"] .error-message{background:#3a1d20;color:#ffb4b4;border-color:#5c2b30}
+html[data-theme="dark"] [style*="color:#444"],html[data-theme="dark"] [style*="color:#555"],html[data-theme="dark"] [style*="color: #444"],html[data-theme="dark"] [style*="color: #555"]{color:#aab4bf !important}
+html[data-theme="dark"] [style*="color:#b00"]{color:#ff8a80 !important}
+html[data-theme="dark"] [style*="background:#eef7ff"]{background:#16283d !important}
+html[data-theme="dark"] iframe{border-color:#2c3643 !important;background:#161c24 !important}
+html[data-theme="dark"] .refresh-note{color:#9aa7b4}
+html[data-theme="dark"] .refreshbtn,html[data-theme="dark"] .theme-toggle{background:#1c2430;border-color:#3a4656;color:#d8dee6}
+html[data-theme="dark"] .bulletin{background:#161c24;border-color:#2c3643}
+html[data-theme="dark"] .bulletin-head{background:#1c2430;border-bottom-color:#2c3643}
+html[data-theme="dark"] .bulletin-head .b-utc,html[data-theme="dark"] .bulletin .b-muted,html[data-theme="dark"] .source-summary .b-utc,html[data-theme="dark"] .source-summary .ss-note{color:#9aa7b4}
+html[data-theme="dark"] .b-segment{color:#e6edf3;border-top-color:#2c3643}
+html[data-theme="dark"] .b-section>.b-title{color:#c7d0da}
+html[data-theme="dark"] .bulletin details summary{color:#7cb7ff}
+html[data-theme="dark"] .bulletin details pre{background:#10161d;border-color:#2c3643}
+html[data-theme="dark"] .b-badge.current,html[data-theme="dark"] .ss-state.current,html[data-theme="dark"] .opc-matrix .opc-badge.fresh,html[data-theme="dark"] .mc-settled{background:#1d3a27;color:#9be3b0}
+html[data-theme="dark"] .b-badge.expired,html[data-theme="dark"] .b-badge.stale,html[data-theme="dark"] .b-badge.missing,html[data-theme="dark"] .ss-state.stale,html[data-theme="dark"] .ss-state.expired,html[data-theme="dark"] .ss-state.missing,html[data-theme="dark"] .opc-matrix .opc-badge.stale,html[data-theme="dark"] .mc-unsettled{background:#4a1f1f;color:#ffb4b4}
+html[data-theme="dark"] .b-badge.late,html[data-theme="dark"] .ss-state.late,html[data-theme="dark"] .ss-state.partial,html[data-theme="dark"] .opc-matrix .opc-badge.late,html[data-theme="dark"] .mc-some-change{background:#4a3a14;color:#ffd98a}
+html[data-theme="dark"] .b-badge.live,html[data-theme="dark"] .b-badge.unknown,html[data-theme="dark"] .ss-state.live,html[data-theme="dark"] .ss-state.unknown,html[data-theme="dark"] .ss-state.not_issued{background:#26303c;color:#c7d0da}
+html[data-theme="dark"] .b-headline.warning,html[data-theme="dark"] .source-summary .ss-alarm{background:#3a1d20;color:#ffb4b4}
+html[data-theme="dark"] .b-headline.watch{background:#3b2a14;color:#ffcf8a}
+html[data-theme="dark"] .b-headline.advisory{background:#35300f;color:#f3df84}
+html[data-theme="dark"] .b-headline.statement{background:#1b2a3c;color:#b7cde6}
+html[data-theme="dark"] .source-summary .ss-counts{color:#b4bec9}
+html[data-theme="dark"] .source-summary .ss-table tr.ss-group td{background:#1c2430;color:#e6edf3}
+html[data-theme="dark"] .opc-matrix th,html[data-theme="dark"] .opc-matrix td{border-color:#2c3643}
+html[data-theme="dark"] .opc-matrix .opc-row-head strong{color:#e6edf3}
+html[data-theme="dark"] .opc-matrix .opc-row-head small,html[data-theme="dark"] .opc-matrix .opc-utc,html[data-theme="dark"] .opc-matrix .opc-note{color:#9aa7b4}
+html[data-theme="dark"] .opc-matrix td.opc-cell.opc-empty{background:#1c2430;color:#9aa7b4}
+html[data-theme="dark"] .mc .mc-dim,html[data-theme="dark"] .chgeos .fitstats{color:#9aa7b4}
+html[data-theme="dark"] .mc-tab,html[data-theme="dark"] .mc-chip,html[data-theme="dark"] .mc-tile{background:#1c2430;border-color:#3a4656;color:#d8dee6}
+html[data-theme="dark"] .mc-tab[aria-pressed=true]{background:#4ea3e6;border-color:#4ea3e6;color:#0f141a}
+html[data-theme="dark"] .mc-chip[aria-pressed=true]{background:#22324a;border-color:#4ea3e6}
+html[data-theme="dark"] .mc-tile[aria-current=true]{border-color:#4ea3e6;box-shadow:0 0 0 2px #4ea3e633}
+html[data-theme="dark"] .mc-readout td,html[data-theme="dark"] .mc-sources td{border-bottom-color:#2c3643}
+html[data-theme="dark"] .mc-readout th,html[data-theme="dark"] .mc-sources th{background:#23507a}
+html[data-theme="dark"] .mc-slider,html[data-theme="dark"] .rf-slider{accent-color:#4ea3e6}
+html[data-theme="dark"] .ch-areas img{border-color:#2c3643}
+html[data-theme="dark"] .chgeos th,html[data-theme="dark"] .exp-table.phigh-compact thead th,html[data-theme="dark"] .phigh-summary th,html[data-theme="dark"] .buoy-summary thead th,html[data-theme="dark"] .twi-summary thead th{background:#1c2430;color:#e6edf3}
+html[data-theme="dark"] .chgeos th,html[data-theme="dark"] .chgeos td,html[data-theme="dark"] .phigh-summary th,html[data-theme="dark"] .phigh-summary td,html[data-theme="dark"] .buoy-summary th,html[data-theme="dark"] .buoy-summary td,html[data-theme="dark"] .twi-summary th,html[data-theme="dark"] .twi-summary td{border-color:#2c3643}
+html[data-theme="dark"] .phigh-summary .good{background:#1d3a27}
+html[data-theme="dark"] .phigh-summary .moderate{background:#3b2f14}
+html[data-theme="dark"] .phigh-summary .poor{background:#3a1d20}
+
+@media (prefers-color-scheme: dark){
+
+html:not([data-theme="light"]){color-scheme:dark;
+  --ch-grid:#2a333e;--ch-axis:#9aa7b4;--ch-ink:#d3dae2;--ch-ink2:#b4bec9;--ch-day:#465261;--ch-band:#8fa3b8;
+  --ch-med:#c3ccd6;--ch-now:#7cb7ff;--ch-cursor:#e6edf3;--ch-halo:#161c24;--ch-nws:#f2f5f8;--ch-band-op:.38}
+html:not([data-theme="light"]) body{background:#0f141a;color:#d8dee6}
+html:not([data-theme="light"]) .container{background:#161c24;box-shadow:0 2px 12px rgba(0,0,0,.5)}
+html:not([data-theme="light"]) h1,html:not([data-theme="light"]) h2,html:not([data-theme="light"]) h3,html:not([data-theme="light"]) h4{color:#e6edf3}
+html:not([data-theme="light"]) h5{color:#b4bec9}
+html:not([data-theme="light"]) h1{border-bottom-color:#2b6ea8}
+html:not([data-theme="light"]) h2{border-left-color:#2b6ea8}
+html:not([data-theme="light"]) a{color:#7cb7ff}
+html:not([data-theme="light"]) a:visited{color:#b39ddb}
+html:not([data-theme="light"]) img{filter:brightness(.88);border-radius:6px}
+html:not([data-theme="light"]) img.dk{filter:invert(.93) hue-rotate(180deg) brightness(1.05) contrast(.95);border-radius:6px}
+html:not([data-theme="light"]) hr{border-color:#2c3643}
+html:not([data-theme="light"]) table{background:transparent;color:inherit}
+html:not([data-theme="light"]) th,html:not([data-theme="light"]) td{border-color:#2c3643}
+html:not([data-theme="light"]) th,html:not([data-theme="light"]) .source-summary .ss-table th,html:not([data-theme="light"]) .opc-matrix thead th,html:not([data-theme="light"]) .opc-matrix tr:first-child th{background-color:#23507a;color:#eef3f8}
+html:not([data-theme="light"]) .table-container{background:#161c24;border-color:#2c3643}
+html:not([data-theme="light"]) pre,html:not([data-theme="light"]) code{background:#10161d;color:#d8dee6}
+html:not([data-theme="light"]) .report-description,html:not([data-theme="light"]) .toc,html:not([data-theme="light"]) .nav-controls{background:#1a212b;border-color:#2c3643;color:#d8dee6}
+html:not([data-theme="light"]) .collapsible{background-color:#23507a}
+html:not([data-theme="light"]) .collapsible:hover,html:not([data-theme="light"]) .collapsible.active{background-color:#2b6ea8}
+html:not([data-theme="light"]) .content,html:not([data-theme="light"]) .scrollable-container{background:#161c24;border-color:#2c3643;color:#d8dee6}
+html:not([data-theme="light"]) .error-message{background:#3a1d20;color:#ffb4b4;border-color:#5c2b30}
+html:not([data-theme="light"]) [style*="color:#444"],html:not([data-theme="light"]) [style*="color:#555"],html:not([data-theme="light"]) [style*="color: #444"],html:not([data-theme="light"]) [style*="color: #555"]{color:#aab4bf !important}
+html:not([data-theme="light"]) [style*="color:#b00"]{color:#ff8a80 !important}
+html:not([data-theme="light"]) [style*="background:#eef7ff"]{background:#16283d !important}
+html:not([data-theme="light"]) iframe{border-color:#2c3643 !important;background:#161c24 !important}
+html:not([data-theme="light"]) .refresh-note{color:#9aa7b4}
+html:not([data-theme="light"]) .refreshbtn,html:not([data-theme="light"]) .theme-toggle{background:#1c2430;border-color:#3a4656;color:#d8dee6}
+html:not([data-theme="light"]) .bulletin{background:#161c24;border-color:#2c3643}
+html:not([data-theme="light"]) .bulletin-head{background:#1c2430;border-bottom-color:#2c3643}
+html:not([data-theme="light"]) .bulletin-head .b-utc,html:not([data-theme="light"]) .bulletin .b-muted,html:not([data-theme="light"]) .source-summary .b-utc,html:not([data-theme="light"]) .source-summary .ss-note{color:#9aa7b4}
+html:not([data-theme="light"]) .b-segment{color:#e6edf3;border-top-color:#2c3643}
+html:not([data-theme="light"]) .b-section>.b-title{color:#c7d0da}
+html:not([data-theme="light"]) .bulletin details summary{color:#7cb7ff}
+html:not([data-theme="light"]) .bulletin details pre{background:#10161d;border-color:#2c3643}
+html:not([data-theme="light"]) .b-badge.current,html:not([data-theme="light"]) .ss-state.current,html:not([data-theme="light"]) .opc-matrix .opc-badge.fresh,html:not([data-theme="light"]) .mc-settled{background:#1d3a27;color:#9be3b0}
+html:not([data-theme="light"]) .b-badge.expired,html:not([data-theme="light"]) .b-badge.stale,html:not([data-theme="light"]) .b-badge.missing,html:not([data-theme="light"]) .ss-state.stale,html:not([data-theme="light"]) .ss-state.expired,html:not([data-theme="light"]) .ss-state.missing,html:not([data-theme="light"]) .opc-matrix .opc-badge.stale,html:not([data-theme="light"]) .mc-unsettled{background:#4a1f1f;color:#ffb4b4}
+html:not([data-theme="light"]) .b-badge.late,html:not([data-theme="light"]) .ss-state.late,html:not([data-theme="light"]) .ss-state.partial,html:not([data-theme="light"]) .opc-matrix .opc-badge.late,html:not([data-theme="light"]) .mc-some-change{background:#4a3a14;color:#ffd98a}
+html:not([data-theme="light"]) .b-badge.live,html:not([data-theme="light"]) .b-badge.unknown,html:not([data-theme="light"]) .ss-state.live,html:not([data-theme="light"]) .ss-state.unknown,html:not([data-theme="light"]) .ss-state.not_issued{background:#26303c;color:#c7d0da}
+html:not([data-theme="light"]) .b-headline.warning,html:not([data-theme="light"]) .source-summary .ss-alarm{background:#3a1d20;color:#ffb4b4}
+html:not([data-theme="light"]) .b-headline.watch{background:#3b2a14;color:#ffcf8a}
+html:not([data-theme="light"]) .b-headline.advisory{background:#35300f;color:#f3df84}
+html:not([data-theme="light"]) .b-headline.statement{background:#1b2a3c;color:#b7cde6}
+html:not([data-theme="light"]) .source-summary .ss-counts{color:#b4bec9}
+html:not([data-theme="light"]) .source-summary .ss-table tr.ss-group td{background:#1c2430;color:#e6edf3}
+html:not([data-theme="light"]) .opc-matrix th,html:not([data-theme="light"]) .opc-matrix td{border-color:#2c3643}
+html:not([data-theme="light"]) .opc-matrix .opc-row-head strong{color:#e6edf3}
+html:not([data-theme="light"]) .opc-matrix .opc-row-head small,html:not([data-theme="light"]) .opc-matrix .opc-utc,html:not([data-theme="light"]) .opc-matrix .opc-note{color:#9aa7b4}
+html:not([data-theme="light"]) .opc-matrix td.opc-cell.opc-empty{background:#1c2430;color:#9aa7b4}
+html:not([data-theme="light"]) .mc .mc-dim,html:not([data-theme="light"]) .chgeos .fitstats{color:#9aa7b4}
+html:not([data-theme="light"]) .mc-tab,html:not([data-theme="light"]) .mc-chip,html:not([data-theme="light"]) .mc-tile{background:#1c2430;border-color:#3a4656;color:#d8dee6}
+html:not([data-theme="light"]) .mc-tab[aria-pressed=true]{background:#4ea3e6;border-color:#4ea3e6;color:#0f141a}
+html:not([data-theme="light"]) .mc-chip[aria-pressed=true]{background:#22324a;border-color:#4ea3e6}
+html:not([data-theme="light"]) .mc-tile[aria-current=true]{border-color:#4ea3e6;box-shadow:0 0 0 2px #4ea3e633}
+html:not([data-theme="light"]) .mc-readout td,html:not([data-theme="light"]) .mc-sources td{border-bottom-color:#2c3643}
+html:not([data-theme="light"]) .mc-readout th,html:not([data-theme="light"]) .mc-sources th{background:#23507a}
+html:not([data-theme="light"]) .mc-slider,html:not([data-theme="light"]) .rf-slider{accent-color:#4ea3e6}
+html:not([data-theme="light"]) .ch-areas img{border-color:#2c3643}
+html:not([data-theme="light"]) .chgeos th,html:not([data-theme="light"]) .exp-table.phigh-compact thead th,html:not([data-theme="light"]) .phigh-summary th,html:not([data-theme="light"]) .buoy-summary thead th,html:not([data-theme="light"]) .twi-summary thead th{background:#1c2430;color:#e6edf3}
+html:not([data-theme="light"]) .chgeos th,html:not([data-theme="light"]) .chgeos td,html:not([data-theme="light"]) .phigh-summary th,html:not([data-theme="light"]) .phigh-summary td,html:not([data-theme="light"]) .buoy-summary th,html:not([data-theme="light"]) .buoy-summary td,html:not([data-theme="light"]) .twi-summary th,html:not([data-theme="light"]) .twi-summary td{border-color:#2c3643}
+html:not([data-theme="light"]) .phigh-summary .good{background:#1d3a27}
+html:not([data-theme="light"]) .phigh-summary .moderate{background:#3b2f14}
+html:not([data-theme="light"]) .phigh-summary .poor{background:#3a1d20}
+
+}</style>
+<style>
+.dv-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0 6px}
+.dv-tile{border:1px solid #d5dde6;border-radius:8px;padding:10px 12px;background:#fbfcfe}
+.dv-tile b{display:block;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}
+.dv-tile span{font-size:13px;color:#555}
+.dv-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.dv-row .lab{font-size:13px;color:#555;margin-right:4px}
+.dv-btn{font:inherit;font-size:13px;padding:3px 10px;border:1px solid #b9c6d3;border-radius:14px;background:#fff;cursor:pointer;color:inherit}
+.dv-btn[aria-pressed=true]{background:#1f5f99;border-color:#1f5f99;color:#fff}
+.dv-chart{position:relative;width:100%;overflow:visible}
+.dv-chart svg{display:block;width:100%;height:auto;overflow:visible}
+.dv-tip{position:absolute;pointer-events:none;background:#fff;border:1px solid #c9d3de;border-radius:6px;padding:6px 8px;
+  font-size:12.5px;line-height:1.35;box-shadow:0 2px 8px rgba(0,0,0,.12);z-index:5;max-width:260px;display:none;color:#222}
+.dv-small{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.dv-small h4{margin:4px 0 0;font-size:14px}
+.dv-note{font-size:13px;color:#555}
+.dv-sim{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:900px){.dv-sim{grid-template-columns:1fr}}
+.dv-ctl{border:1px solid #d5dde6;border-radius:8px;padding:8px 10px;margin:0 0 10px}
+.dv-ctl legend{font-weight:600;font-size:14px;padding:0 4px}
+.dv-dial{display:grid;grid-template-columns:22px 150px 1fr 74px;gap:6px;align-items:center;font-size:13px;margin:3px 0}
+.dv-dial input[type=range]{width:100%}
+.dv-dial output{font-variant-numeric:tabular-nums;text-align:right}
+.dv-dial.off label,.dv-dial.off output{opacity:.55}
+.dv-big{font-size:40px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.dv-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 6px}.dv-pair .dv-big{font-size:34px}
+.dv-out{border:1px solid #d5dde6;border-radius:8px;padding:10px 12px;margin-bottom:10px}
+.dv-tbl{border-collapse:collapse;font-size:13px;width:100%}
+.dv-tbl th,.dv-tbl td{padding:3px 6px;border-bottom:1px solid #e3e8ee;text-align:right;white-space:nowrap}
+.dv-tbl th:first-child,.dv-tbl td:first-child{text-align:left;white-space:normal}
+.dv-tbl tr.click{cursor:pointer}
+.dv-tbl tr.click:hover td{background:#eef5fc}
+.dv-warn{color:#a04000}
+.dv-handle{cursor:grab;touch-action:none}
+.dv-scroll{overflow-x:auto}
+.dv-evid td{white-space:normal;text-align:left;vertical-align:top;font-size:13.5px;line-height:1.4}
+.dv-evid td:first-child{min-width:150px}.dv-evid td:nth-child(2){min-width:320px}
+.dv-evid th{text-align:left}
+.dv-evid tr.dv-scale th{background:#eef3f8;color:#24303c;font-size:14px;padding:6px}
+.dv-v{display:inline-block;padding:1px 7px;border-radius:10px;font-size:12px;white-space:nowrap;border:1px solid}
+.dv-v-clear{border-color:#2f7d4a;color:#2f7d4a}
+.dv-v-few-passes{border-color:#9a6a00;color:#9a6a00}
+.dv-v-not-found{border-color:#888;color:#666}
+.dv-handle:active{cursor:grabbing}
+
+html[data-theme="dark"] .dv-tile,html[data-theme="dark"] .dv-ctl,html[data-theme="dark"] .dv-out{background:#1a212b;border-color:#2c3643}
+html[data-theme="dark"] .dv-tile span,html[data-theme="dark"] .dv-note,html[data-theme="dark"] .dv-row .lab{color:#aab4bf}
+html[data-theme="dark"] .dv-btn{background:#1c2430;border-color:#3a4656}
+html[data-theme="dark"] .dv-btn[aria-pressed=true]{background:#4ea3e6;border-color:#4ea3e6;color:#0f141a}
+html[data-theme="dark"] .dv-tip{background:#1c2430;border-color:#3a4656;color:#d8dee6}
+html[data-theme="dark"] .dv-tbl th,html[data-theme="dark"] .dv-tbl td{border-color:#2c3643}
+html[data-theme="dark"] .dv-tbl tr.click:hover td{background:#22324a}
+html[data-theme="dark"] .dv-warn{color:#ffb070}
+html[data-theme="dark"] .dv-evid tr.dv-scale th{background:#1f2a36;color:#d8dee6}
+html[data-theme="dark"] .dv-v-clear{border-color:#6cc28a;color:#6cc28a}
+html[data-theme="dark"] .dv-v-few-passes{border-color:#e0b050;color:#e0b050}
+html[data-theme="dark"] .dv-v-not-found{border-color:#8a96a3;color:#aab4bf}
+
+@media (prefers-color-scheme: dark){
+
+html:not([data-theme="light"]) .dv-tile,html:not([data-theme="light"]) .dv-ctl,html:not([data-theme="light"]) .dv-out{background:#1a212b;border-color:#2c3643}
+html:not([data-theme="light"]) .dv-tile span,html:not([data-theme="light"]) .dv-note,html:not([data-theme="light"]) .dv-row .lab{color:#aab4bf}
+html:not([data-theme="light"]) .dv-btn{background:#1c2430;border-color:#3a4656}
+html:not([data-theme="light"]) .dv-btn[aria-pressed=true]{background:#4ea3e6;border-color:#4ea3e6;color:#0f141a}
+html:not([data-theme="light"]) .dv-tip{background:#1c2430;border-color:#3a4656;color:#d8dee6}
+html:not([data-theme="light"]) .dv-tbl th,html:not([data-theme="light"]) .dv-tbl td{border-color:#2c3643}
+html:not([data-theme="light"]) .dv-tbl tr.click:hover td{background:#22324a}
+html:not([data-theme="light"]) .dv-warn{color:#ffb070}
+html:not([data-theme="light"]) .dv-evid tr.dv-scale th{background:#1f2a36;color:#d8dee6}
+html:not([data-theme="light"]) .dv-v-clear{border-color:#6cc28a;color:#6cc28a}
+html:not([data-theme="light"]) .dv-v-few-passes{border-color:#e0b050;color:#e0b050}
+html:not([data-theme="light"]) .dv-v-not-found{border-color:#8a96a3;color:#aab4bf}
+
+}</style>
+<style>
+.mt-tbl td{white-space:normal;text-align:left;vertical-align:top;font-size:13px;line-height:1.35}
+.mt-tbl th{text-align:left}
+.mt-tag{display:inline-block;padding:1px 7px;border-radius:10px;font-size:12px;border:1px solid;white-space:nowrap}
+.mt-yes{border-color:#2f7d4a;color:#2f7d4a}.mt-part{border-color:#9a6a00;color:#9a6a00}.mt-no{border-color:#888;color:#666}
+.mt-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:860px){.mt-two{grid-template-columns:1fr}}
+.mt-facts{font-size:13.5px;margin:6px 0 4px;padding-left:18px}.mt-facts li{margin:2px 0}
+.mt-how{border-left:3px solid #8a96a3;padding:4px 10px;background:rgba(127,127,127,.06)}
+.mt-one{max-width:520px}
+.mt-drift{border-left:4px solid var(--mt-c,#8a96a3);padding:6px 10px;margin:8px 0;font-size:14px;background:rgba(127,127,127,.07)}
+.mt-drift.mt-ok{--mt-c:#2f7d4a}.mt-drift.mt-bad{--mt-c:#c8402f}
+html[data-theme=dark] .mt-yes{border-color:#6cc28a;color:#6cc28a}html[data-theme=dark] .mt-part{border-color:#e0b050;color:#e0b050}
+</style>
+</head>
+<body>
+<button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch between light and dark">Dark</button>
+<div class="container">
+<h1 id="top">Measuring the channel's wind</h1>
+<p class="run-line">Built with the briefing of <b>Fri 18 Dec 2026 18:30 HST</b> · every method this project uses or has tried,
+scored against the same yardstick · <span class="run-warn">exploration, not a forecast</span></p>
+<nav class="jumpbar" aria-label="Sections"><a href="report.html">← Briefing</a><a href="#short">Short version</a>
+<a href="#yardstick">Yardstick</a><a href="#when">When</a><a href="#table">All methods</a><a href="#sar">SAR</a>
+<a href="#radar">Radar</a><a href="#stations">Stations</a><a href="#clouds">Clouds</a><a href="#cygnss">CYGNSS</a>
+<a href="#scores">Combined</a><a href="#method">Method</a><a href="sar.html">Inside the channel (SAR)</a><a href="drivers.html">What drives it</a><a href="guide.html#methods-page">Guide</a></nav>
+
+<h2 id="short">The short version</h2>
+
+<p>The channel is measured directly only when a satellite passes over it. Everything else either fills in between
+passes or explains what the satellites saw. Each method here is scored against the satellite passes (ASCAT) since
+Jan 2021, and ASCAT itself against a buoy's anemometer.</p>
+<div class="dv-tiles"><div class="dv-tile"><b>0.8 kt</b><span>ASCAT&#x27;s typical difference from buoy 51000&#x27;s anemometer: the yardstick holds</span></div><div class="dv-tile"><b>86%</b><span>of the channel&#x27;s ups and downs from the GFS gradient plus the island stations (held out)</span></div><div class="dv-tile"><b>88%</b><span>from the stations, buoys and radar together: all measured, no model (held out)</span></div><div class="dv-tile"><b>r 0.96</b><span>SAR winds against ASCAT passes 2–3 h away: a second, sharper yardstick</span></div></div>
+
+<h2 id="yardstick">The yardstick: ASCAT, checked against a buoy</h2>
+<p>ASCAT, on the MetOp-B and -C satellites, measures how rough the sea is across a 500 km swath and turns that into the
+wind 10 m up, in 12.5 km cells. Each pass gives about 70 cells over the channel. It is what the briefing's dots, the
+verification and every score on this page are measured against, so it gets checked first.</p>
+<p>Against buoy 51000's anemometer, 250 nm north-east of the islands on open ocean (its 4.1 m reading
+raised to 10 m with a standard sea-surface profile, ×1.09), every ASCAT cell within 25 km of the buoy agrees with it:
+<b>r 0.99, bias -0.2 kt, typical difference 0.8 kt (351 matches)</b> since January 2021, and the directions differ by a median of 2°. That is
+the agreement published validations report for ASCAT. It holds at every speed in the sample, light and strong. New passes
+over the buoy are added once a day.</p>
+<p class="mt-drift mt-ok"><b>Checked daily. </b>Last 30 days: bias +0.1 kt, typical difference 0.7 kt on 51 passes, within the limits.</p>
+<div class="dv-chart mt-one" id="ascat-buoy" aria-label="ASCAT against buoy 51000"></div>
+<div class="dv-chart" id="ascat-drift" aria-label="ASCAT minus buoy 51000, month by month"></div>
+<p class="dv-note">Month by month: ASCAT minus the buoy (the bar is the average difference, the dot the typical size of
+the difference). The shaded band is the drift limit, ±1 kt; a warning shows here and on the build-health page
+when the last 30 days leave it, or when the typical difference passes 2 kt.</p>
+<p class="dv-note">Each dot is one pass; the line is equal. ASCAT's limits: two satellites, four short windows a day;
+rain can mark the sea; cells next to the coast are left out; and the channel's narrowest part is only a few cells wide.</p>
+
+<h2 id="when">When each method sees the channel</h2>
+<p>Hours of the day (HST) each method covers. Satellites keep fixed local times, so ASCAT and SAR never see the
+afternoon; the radar and the stations never stop.</p>
+<div class="dv-chart" id="coverage" aria-label="Hours of the day each method covers"></div>
+
+<h2 id="table">All methods side by side</h2>
+<div class="dv-scroll"><table class="dv-tbl mt-tbl"><thead><tr><th>Method</th><th>What it measures</th><th>Where</th>
+<th>When</th><th>Detail</th><th>Live?</th><th>How well it matches</th><th>Status</th><th>Used for</th></tr></thead>
+<tbody><tr><td><b>ASCAT (MetOp-B, -C)</b></td><td>Sea roughness from a scatterometer, turned into 10 m wind</td><td>The channel zone, 12.5 km cells</td><td>About 9–10 am and 9–10 pm HST</td><td>12.5 km</td><td>Yes (hours)</td><td>Against buoy 51000: r 0.99, bias -0.2 kt, typical difference 0.8 kt (351 matches)</td><td><span class="mt-tag mt-yes">built in</span></td><td>The yardstick everything else is scored against; the dots on the briefing's charts</td></tr><tr><td><b>SAR winds (Sentinel-1, NOAA)</b></td><td>Sea roughness from a radar imager, 10 m wind; direction from GFS</td><td>The channel at 500 m</td><td>About 6:15 am and 6:30 pm HST</td><td>500 m</td><td>No (posted monthly)</td><td>Against ASCAT 2–4 h away: r 0.94, bias -1.4 kt, typical difference 2.3 kt (115 matches)</td><td><span class="mt-tag mt-part">archive / trial</span></td><td>A second yardstick at hours ASCAT misses; the jet's fine structure</td></tr><tr><td><b>Buoys 51000 and 51002</b></td><td>Pressure difference across the islands; wind upstream</td><td>Open ocean, ~250 nm NE and SW</td><td>Hourly</td><td>One point each</td><td>Yes</td><td>Held out: 70% of the channel</td><td><span class="mt-tag mt-yes">built in</span></td><td>The briefing's measured setup; the drivers page</td></tr><tr><td><b>Island stations</b></td><td>Pressure fall along the channel (Kahului, Hilo, Kona, Kawaihae)</td><td>Around the channel</td><td>Hourly</td><td>4 stations</td><td>Yes</td><td>Held out: 79%; with GFS 86%</td><td><span class="mt-tag mt-yes">built in</span></td><td>The briefing's station-gradient chart; the drivers page</td></tr><tr><td><b>Kohala radar (PHKM)</b></td><td>Share of the channel with faint returns (most likely the sea itself)</td><td>The channel</td><td>Every ~5 min</td><td>250 m gates</td><td>Yes</td><td>r 0.85; held out 71%, with buoys 83%</td><td><span class="mt-tag mt-yes">built in</span></td><td>The briefing's 48 h radar trace between passes</td></tr><tr><td><b>GFS pressure gradient</b></td><td>Model analysis of the gradient over the islands</td><td>Islands</td><td>Every 6 h</td><td>0.25°</td><td>Yes</td><td>Held out: 80%</td><td><span class="mt-tag mt-yes">built in</span></td><td>The drivers page; the analogs</td></tr><tr><td><b>GOES-18 cloud tracking</b></td><td>How far trade cumulus move between 5-min images</td><td>Open sea upwind of the channel</td><td>Daylight</td><td>0.5 km images</td><td>Could be</td><td>Low cloud only: against ASCAT upwind r 0.88, bias -0.0 kt, typical difference 2.4 kt (70 matches); against buoy 51000 r 0.87, bias +0.4 kt, typical difference 2.4 kt (47 matches)</td><td><span class="mt-tag mt-part">archive / trial</span></td><td>An upwind wind every 10 min in daylight, on low-cumulus days; tested, not yet built in</td></tr><tr><td><b>CYGNSS</b></td><td>GPS signals reflected off the sea</td><td>25 km footprint</td><td>Any hour, a few times a week</td><td>25 km</td><td>Days</td><td>Against ASCAT ±1 h: r 0.81, bias -4.0 kt, typical difference 5.3 kt (108 matches)</td><td><span class="mt-tag mt-no">not used</span></td><td>Too sparse and reads low; the only afternoon source</td></tr><tr><td><b>GOES derived motion winds</b></td><td>NOAA's own cloud-drift winds</td><td>Cloud level</td><td>Every 10 min</td><td>~10–30 km</td><td>Yes</td><td>Nearly all failed quality control over the channel</td><td><span class="mt-tag mt-no">not used</span></td><td>–</td></tr><tr><td><b>Radar Doppler winds (VAD)</b></td><td>Wind profile from the radar's own velocities</td><td>Above the radar</td><td>Every ~5 min</td><td>Profile</td><td>Yes</td><td>Agrees with Hilo's sounding; adds nothing beyond the buoys</td><td><span class="mt-tag mt-no">not used</span></td><td>–</td></tr><tr><td><b>Stations' geostrophic wind</b></td><td>Wind implied by the station pressure plane</td><td>Islands</td><td>Hourly</td><td>–</td><td>Yes</td><td>Gives 100+ kt: the gap's own fast air lowers the pressure in the lee</td><td><span class="mt-tag mt-no">not used</span></td><td>Used as a pressure drop instead</td></tr></tbody></table></div>
+<p class="dv-note">"Held out": the share of the channel's ups and downs a method explains on years its fit never saw
+(R², from the <a href="drivers.html#measured">drivers page</a>). r is a plain correlation; bias and typical difference
+(root-mean-square) are in knots against ASCAT unless said otherwise.</p>
+<p class="dv-note"><b>Reading a typical difference (RMSE):</b> about 7 times in 10 the two are within it, and 19 in 20
+within twice it; squaring the misses before averaging makes big ones count more. Bias is the average miss with its sign;
+a method can have none and still miss often both ways. Part of every figure is ASCAT's own error, about 0.9 kt against
+buoy 51000. More: <a href="guide.html#start-errors">reading the error figures</a>.</p>
+
+<h2 id="sar">SAR winds: a sharper second yardstick</h2>
+<p class="mt-how"><b>How it works.</b> The Sentinel-1 satellites carry a radar that looks down and to one side. Wind
+raises ripples a few centimetres long on the sea; they send the radar's pulses back toward the satellite, so a windier
+sea looks brighter and calm water, which reflects the pulse away like a mirror, looks dark. The radar sharpens its
+picture by combining the echoes from each patch of sea along several kilometres of its track, as if one antenna that
+long had taken them (the “synthetic aperture”). NOAA turns brightness into wind with CMOD, a formula fitted to radar
+images with known winds. One brightness per pixel cannot give both speed and direction, so the direction comes from the
+GFS model and only the speed is measured. ASCAT uses the same ripples but views each cell from three directions, so it
+gets the direction too, in much coarser cells. More background: <a href="guide.html#sar-page">the guide</a>.</p>
+<p>NOAA turns each Sentinel-1 radar image into a 10 m wind at 500 m: about 80 times finer than ASCAT's cells,
+fine enough to see the jet, the Kohala and Haleakalā lee shadows and the edge of the strong wind. Sentinel-1 crosses at
+about 6:15 am and 6:30 pm HST, hours ASCAT never sees. 318 scenes cover the channel since
+September 2022; 214 see at least 60% of the NWS zone (most morning scenes see only its
+eastern part).</p>
+<p>No ASCAT pass is ever within about 2 hours of a SAR scene (both satellites keep fixed local times), so the check pairs
+each scene with the nearest pass within 4 hours: <b>r 0.94, bias -1.4 kt, typical difference 2.3 kt (115 matches)</b>; within 3 hours, r 0.96, bias -1.2 kt, typical difference 1.9 kt (73 matches). The windiest
+part (90th percentile) agrees closely (-0.1 kt, r 0.94). The −1 kt or so on the typical
+wind is partly the wind changing between the two times (evening passes, ~3 h before ASCAT, run lower than the
+morning ones) and partly SAR seeing the calm lee strips near the coasts that ASCAT's coarser cells blur. The GFS wind the
+retrieval starts from scores r 0.91, bias -2.1 kt, typical difference 3.0 kt (115 matches): SAR adds real measurement to it.</p>
+<ul class="mt-facts"><li><b>Assumptions:</b> CMOD's link between roughness and wind; the GFS direction (a lee eddy the model
+misses gets the wrong direction and so a somewhat wrong speed); rain and slicks can mark the sea and are not flagged.</li>
+<li><b>Best use:</b> a second yardstick, at dawn and dusk, for verification and the archive; where the jet sits.
+<b>Not live:</b> NCEI posts each month after it ends.</li></ul>
+<div class="dv-chart mt-one" id="sar-chart" aria-label="SAR against ASCAT"></div>
+<p>What SAR shows inside the channel, the jet, its edges and the lees at 1 km, is on <a href="sar.html">Inside the
+channel (SAR)</a>; the forecasts scored against SAR instead of ASCAT, on <a href="verify_sar.html">the verification
+page's SAR view</a>.</p>
+
+<h2 id="radar">The Kohala radar</h2>
+<p class="mt-how"><b>How it works.</b> The NWS weather radar on Kohala (PHKM), 1,209 m up, sends pulses of 10 cm microwaves
+and listens for echoes: how strong they are, how far away, and, from the Doppler shift, how fast the target moves along
+the beam. It is built to see rain, but on a dry day its faintest echoes over the channel come from the sea itself: the
+beam's edge reaches the water, and the wind's centimetre ripples send some of it back, more the rougher the sea. So the
+<i>share</i> of the channel showing echoes rises with the wind. The radar never measures the wind there directly: the
+share, and the echoes' other properties, are turned into knots by a formula learned from about 3,000 ASCAT passes, and
+on the briefing the buoys' readings are added to it (2.2 kt typical miss with them, 2.9 without). More background:
+<a href="guide.html#exp-radar">the guide</a>.</p>
+<p>The Kohala radar sees the channel all the time. On a clear day the share of the channel with faint
+returns rises with the wind: a correlation r of 0.85 (very likely between 0.84 and 0.87) on 3,229 passes (1 would be
+a perfect straight-line match, 0 none), after
+leaving out showery passes (71) and ones in the radar's sensitive clear-air
+scan patterns (89), which both read 4–14 kt high.</p>
+<p><b>What the returns are.</b> On 200 passes, the lowest scan's returns move along the beam at about
+30% of the channel's wind, the speed of a wind-driven sea surface, while the scans above them,
+crossing the channel at much the same height, move at about 70% of it, like air. Their correlation
+coefficient falls as the wind rises, as sea clutter's does, and their differential reflectivity sits near −1 dB at every
+wind, so they are not insects. The far half of the channel fills only in strong wind. The best reading: the beam's edge
+reaches the sea, and a rougher sea sends more back. How it reaches the sea is open; no link to the inversion's height
+was found.</p>
+<ul class="mt-facts"><li><b>Assumptions:</b> that the share-to-wind relation found at ASCAT's hours holds at other hours
+(untested in the afternoon); a calibration by tenths of share.</li>
+<li><b>Biases:</b> rain and the clear-air scan patterns read high (screened); the share saturates near 90%, so it
+can't tell 25 kt from 30.</li><li><b>Best use:</b> the trend between passes, on the briefing's radar panel.</li></ul>
+<div class="mt-two"><div class="dv-chart" id="radar-chart" aria-label="Channel wind against radar share"></div>
+<div class="dv-chart" id="doppler-chart" aria-label="Radar Doppler speed against the wind along the beam"></div></div>
+
+<h2 id="stations">The island stations</h2>
+<p>The pressure falls along the channel toward its exit when the trades blow through: the island
+stations measure it hourly. The fall correlates r 0.84 with the channel's wind on 3,416 passes;
+alone it explains 79% on years held out, and 86% with the GFS gradient. It is
+partly the jet's own doing (fast air lowers the pressure in the lee at Kawaihae and Kona), so it measures the channel's
+state rather than predicting it. Turned into a geostrophic wind it gives 100+ kt, which is why it is used as a pressure
+drop instead.</p>
+<div class="dv-chart mt-one" id="stations-chart" aria-label="Channel wind against the stations' pressure fall"></div>
+
+<h2 id="clouds">Tracking clouds in GOES-18 images (on trial)</h2>
+<p>GOES-18 photographs Hawaii every 5 minutes at 0.5 km in visible light. Trade cumulus drift with the wind near their
+base, so how far the cloud pattern moves from one image to the next gives a wind, every 10 minutes in daylight. The
+method compares images 10 minutes apart in nine overlapping windows, ignores anything that doesn't move (coasts, clouds
+held by the mountains), and keeps a pass only when GOES's own cloud-top heights say the clouds are low (under 2.5 km,
+below the trade-wind inversion at about 2 km) and the windows agree.</p>
+<ul class="mt-facts"><li><b>Not in the channel itself:</b> the jet usually keeps it clear, and the clouds at its edges are
+stuck to Maui and Kohala. The method works upwind, over open sea.</li>
+<li><b>Height decides:</b> high cloud (cirrus) moves with the winds aloft and reads far too slow or too fast.</li></ul>
+<p><b>Upwind of the channel</b> (open sea north-east of it, where trade cumulus stream toward the gap),
+against ASCAT's cells there, on 239 morning passes. Every tracked pass together: r 0.29, bias -4.2 kt, typical difference 7.7 kt (157 matches), no use. Kept by the
+rule (GOES cloud tops under 2.5 km and the nine windows agreeing within 4 kt), 70 passes:
+<b>r 0.88, bias -0.0 kt, typical difference 2.4 kt (70 matches)</b>. The rule was set on the first 40 passes; on the 199 passes it was not chosen on it kept
+58 and they read <b>r 0.87, bias +0.1 kt, typical difference 2.4 kt (58 matches)</b>, as well as on the passes it was chosen on. High cloud: r 0.04, bias -8.9 kt, typical difference 11.5 kt (40 matches). The kept passes' direction runs
+19° clockwise of ASCAT's channel direction: the air upwind comes more from the east before the
+gap turns it. Against the channel's own wind they read r 0.77, bias -3.1 kt, typical difference 5.0 kt (70 matches): lower, because the gap speeds the
+wind up, as the buoys show.</p><p><b>At buoy 51000</b>, against its anemometer, on 204 daylight hours: all tracked hours
+r 0.23, bias -3.5 kt, typical difference 8.0 kt (122 matches); kept by the same rule, 47 hours: <b>r 0.87, bias +0.4 kt, typical difference 2.4 kt (47 matches)</b>, direction within
+4°. On open sea, low trade cumulus move at the surface wind's speed (10 m),
+not faster: the cloud layer's wind and the surface wind are about the same in the trades.</p><p><b>What it is good for.</b> On about a quarter to a third of daylight hours (low cumulus, no cirrus
+over them), an upwind wind within about 2.5 kt of the satellite, every 10 minutes, between the morning and evening passes:
+the hours nothing else measures at sea. Not the channel's own wind: that is about 3 kt more, and the gap's own structure
+still needs the radar and the stations. Not used by the briefing yet.</p>
+<div class="mt-two"><div class="dv-chart" id="goes-channel" aria-label="Cloud motion against ASCAT upwind"></div>
+<div class="dv-chart" id="goes-buoy" aria-label="Cloud motion against buoy 51000"></div></div>
+<h3 id="clouds-study">Do clouds improve the channel-now estimate? (December 2026)</h3>
+<p>A follow-up asked whether the clouds add to the radar and buoy estimate on the briefing, and whether motion is the best
+way to read them. On 797 morning ASCAT passes (2021–2026, all in daylight; GOES-17 before 2023, GOES-18 after), scored on
+years each model was not trained on:</p>
+<ul class="mt-facts">
+<li><b>Motion is the only part of the image that carries wind.</b> Dense optical flow over low cloud, across several frames,
+gives an upwind vector on 69% of passes (the tracker above: 21%), r = 0.61 against ASCAT, about 0.8× its speed and
+turned about 22°: it reads the trades coming in, not the channel's acceleration. Over the channel itself it has no skill
+(r = 0.13).</li>
+<li><b>Texture adds nothing:</b> cloud amount, cloud streets and their spacing and orientation (2-D FFT), cell size and
+contrast, and night-capable infrared statistics all change the error by −0.01 to +0.04 kt.</li>
+<li><b>Sun glint is never usable here:</b> at the ASCAT hours the glint angle over the channel is 57–98°, far from
+the sun's mirror reflection; it comes close only on summer afternoons, never in winter.</li>
+<li><b>Added to the radar and buoys:</b> 2.31 → 2.26 kt on the same passes (−0.06, 90% range −0.10 to −0.01), too
+small to be worth a daylight-only feed.</li>
+<li><b>With the radar down:</b> buoys plus cloud motion 3.66 → 3.50 kt in daylight; the radar alone (about 2.8) is still
+better.</li>
+<li><b>Coverage:</b> usable low cloud in 60% of daylight frames (57% in November–February), least at midday; none at night,
+and none at the SAR scenes' hours (dawn and dusk).</li>
+</ul>
+<p>So the clouds are not built into the channel-now estimate. Details and scripts: <code>research/goes_wind.md</code>.</p>
+
+<h2 id="cygnss">CYGNSS, and others not used</h2>
+<p>CYGNSS reads the sea's roughness from reflected GPS signals at any hour, which made it the only
+candidate for the afternoon. Matched within an hour of ASCAT: <b>r 0.81, bias -4.0 kt, typical difference 5.3 kt (108 matches)</b>, reading lower the windier it gets
+(about −9 kt above 25 kt). A sample crosses the channel only a few times a week, in a 25 km footprint about half the
+channel's width. Not built in; worth a look again only if the afternoon needs checking.</p>
+<div class="dv-chart mt-one" id="cyg-chart" aria-label="CYGNSS against ASCAT"></div>
+<p><b>GOES derived motion winds</b> (NOAA's own cloud-drift winds) put their low-level vectors at 930–990 mb, and nearly
+all of those over the channel fail NOAA's quality control. <b>The radar's own Doppler winds</b> (a VAD profile) agree with
+Hilo's sounding but add nothing beyond the buoys. <b>Hilo's sounding winds</b> are taken in the lee of Mauna Kea and Mauna
+Loa and describe the air above the trade-wind layer better than the channel; the sounding is used for the inversion's
+height.</p>
+
+<h2 id="scores">Measured together</h2>
+<p>Scored like the drivers page: each year predicted from the other years by matching passes with similar readings.</p>
+<div class="dv-chart" id="scores-chart" aria-label="Held-out scores by what is matched on"></div>
+<p class="dv-note">Blue: measured only (no model). Grey: uses the GFS analysis. "Stations + buoys + radar" uses no model at all.</p>
+
+<h2 id="method">Method and caveats</h2>
+<p><b>Matching.</b> Every method is matched to ASCAT passes whose coverage of the NWS zone (PHZ121) is at least 60%, using
+the passes' median wind ("typical") unless said otherwise. The radar uses the volume nearest each pass within 20 minutes;
+the stations the hour nearest; SAR and CYGNSS the nearest pass in time (SAR can never be within 2 hours of one).</p>
+<p><b>Chosen after looking.</b> Some rules were set after seeing the data: the radar's screening of showery and
+clear-air-mode readings, and the cloud-tracking rule (tops under 2.5 km, windows within 4 kt), which was then tested on
+200 passes it was not chosen on. Numbers on rules chosen after looking flatter a little.</p>
+<p><b>Where the studies live.</b> The one-off studies' data are in weather_reports/analogs/methods/ and their scripts in
+the repository's research/ folder; the built-in methods are phkm.py, stations.py, sar.py and drivers.py.</p>
+<p class="mc-dim" style="margin-top:24px"><a href="report.html">← Back to the briefing</a> ·
+<a href="drivers.html">What drives it</a> · <a href="gallery.html">Case gallery</a></p>
+</div>
+<div class="dv-tip" id="dv-tip"></div>
+<script>
+(function(){
+  var btn = document.getElementById('theme-toggle'), root = document.documentElement;
+  function prefs(){ try { return JSON.parse(localStorage.getItem('prefs') || '{}') || {}; } catch (e) { return {}; } }
+  function isDark(){
+    var t = root.getAttribute('data-theme');
+    if (t) return t === 'dark';
+    return !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+  }
+  function label(){ if (btn) btn.textContent = isDark() ? 'Light' : 'Dark'; }
+  function apply(theme){
+    if (theme === 'dark' || theme === 'light') root.setAttribute('data-theme', theme); else root.removeAttribute('data-theme');
+    label();
+    window.dispatchEvent(new Event('themechange'));
+  }
+  if (btn) btn.addEventListener('click', function(){
+    var next = isDark() ? 'light' : 'dark', p = prefs();
+    p.theme = next;
+    try { localStorage.setItem('prefs', JSON.stringify(p)); } catch (e) {}
+    apply(next);
+  });
+  // another page on the site changed it (e.g. the briefing around a framed map viewer)
+  window.addEventListener('storage', function(e){ if (e.key === 'prefs') apply(prefs().theme); });
+  if (window.matchMedia) {
+    var mq = matchMedia('(prefers-color-scheme: dark)');
+    var onChange = function(){ if (!root.getAttribute('data-theme')) apply(null); };
+    if (mq.addEventListener) mq.addEventListener('change', onChange); else if (mq.addListener) mq.addListener(onChange);
+  }
+  label();
+})();
+</script>
+<script>const M = {"scores":{"high":{"keys":["hp","hlat","hlon","a_km","eve"],"r2":0.29,"rmse":4.8,"n":2811,"in_band":0.82,"r2_90":0.3,"rmse_90":4.6,"in_band_90":0.81},"buoys":{"keys":["dp","u_along","off_axis","eve"],"r2":0.7,"rmse":3.2,"n":3455,"in_band":0.82,"r2_90":0.71,"rmse_90":3.1,"in_band_90":0.83},"gradient":{"keys":["g_along","g_cross","eve"],"r2":0.8,"rmse":2.6,"n":3335,"in_band":0.84,"r2_90":0.79,"rmse_90":2.6,"in_band_90":0.84},"stations":{"keys":["st_drop","st_xdrop","eve"],"r2":0.79,"rmse":2.7,"n":3416,"in_band":0.86,"r2_90":0.79,"rmse_90":2.6,"in_band_90":0.86},"gradient_stations":{"keys":["g_along","g_cross","st_drop","st_xdrop","eve"],"r2":0.86,"rmse":2.2,"n":3296,"in_band":0.82,"r2_90":0.86,"rmse_90":2.1,"in_band_90":0.82},"radar":{"keys":["rshare","eve"],"r2":0.71,"rmse":3.1,"n":3229,"in_band":0.83,"r2_90":0.7,"rmse_90":3.1,"in_band_90":0.83},"buoys_radar":{"keys":["dp","u_along","off_axis","eve","rshare"],"r2":0.83,"rmse":2.4,"n":3229,"in_band":0.82,"r2_90":0.83,"rmse_90":2.3,"in_band_90":0.82},"gradient_radar":{"keys":["g_along","g_cross","eve","rshare"],"r2":0.86,"rmse":2.1,"n":3120,"in_band":0.83,"r2_90":0.86,"rmse_90":2.0,"in_band_90":0.83},"observed":{"keys":["st_drop","st_xdrop","dp","u_along","off_axis","eve","rshare"],"r2":0.88,"rmse":2.0,"n":3193,"in_band":0.81,"r2_90":0.88,"rmse_90":1.9,"in_band_90":0.82},"buoys_r":{"keys":["dp","u_along","off_axis","eve"],"r2":0.71,"rmse":3.1,"n":3229,"in_band":0.82,"r2_90":0.71,"rmse_90":3.0,"in_band_90":0.82},"gradient_r":{"keys":["g_along","g_cross","eve"],"r2":0.8,"rmse":2.6,"n":3120,"in_band":0.84,"r2_90":0.8,"rmse_90":2.5,"in_band_90":0.84}},"n_passes":3455,"span":["Jan 2021","Dec 2026"],"ascat_buoy":{"stats":{"n":351,"r":0.99,"bias":-0.2,"rmse":0.8},"points":[[7.1,8.4],[9.0,8.8],[9.4,10.0],[13.8,13.9],[14.1,14.4],[19.8,20.4],[15.8,16.5],[16.8,16.1],[13.3,14.0],[13.5,13.8],[14.1,14.5],[17.7,17.6],[15.6,16.4],[14.8,15.1],[12.6,10.8],[11.8,10.3],[7.8,7.6],[9.5,8.1],[16.6,17.1],[16.4,16.4],[16.3,16.5],[17.1,17.5],[18.4,17.7],[18.4,18.8],[17.0,16.9],[17.6,17.3],[11.2,10.7],[12.0,11.9],[7.7,7.8],[6.8,7.2],[15.5,15.1],[14.8,14.8],[16.1,15.6],[15.5,15.7],[17.8,17.9],[18.9,18.6],[19.6,20.2],[14.3,12.4],[15.2,14.4],[7.8,9.9],[15.4,14.5],[18.1,17.7],[17.8,18.1],[21.3,21.2],[21.6,22.6],[11.3,11.3],[10.8,11.8],[14.1,12.3],[13.0,12.7],[2.4,4.7],[4.7,5.3],[10.1,8.7],[10.8,9.1],[18.9,18.4],[20.2,20.0],[8.5,8.4],[8.3,8.2],[3.5,4.6],[15.2,13.7],[8.9,9.3],[11.0,11.1],[12.0,12.5],[14.2,13.3],[12.8,12.7],[16.0,16.7],[17.5,18.1],[19.5,19.6],[19.5,19.3],[20.0,19.7],[19.3,19.9],[20.4,19.6],[20.5,20.2],[16.5,15.8],[19.0,18.1],[20.6,19.9],[20.2,19.6],[16.7,16.1],[17.7,17.3],[17.2,16.9],[17.3,16.2],[17.0,16.3],[17.4,15.7],[12.9,12.2],[12.8,12.5],[3.1,1.7],[3.6,2.8],[9.2,8.2],[15.6,13.6],[15.6,14.2],[14.7,12.9],[12.2,13.2],[20.0,18.6],[21.2,20.1],[20.4,19.7],[20.3,19.9],[17.1,16.6],[16.1,14.7],[18.6,17.5],[19.9,18.7],[18.8,17.3],[20.1,18.3],[13.3,12.6],[12.7,13.0],[17.4,16.7],[18.0,17.7],[16.6,15.9],[16.5,16.3],[23.6,23.9],[24.8,24.8],[25.4,26.2],[8.7,7.7],[9.1,8.5],[11.1,9.5],[9.4,9.2],[14.7,15.0],[15.4,15.8],[16.6,16.4],[18.1,16.9],[15.0,15.1],[16.5,16.4],[18.1,17.1],[16.7,16.9],[16.7,16.2],[10.4,8.0],[10.5,9.0],[8.1,7.5],[8.9,7.9],[17.8,16.7],[15.9,16.2],[20.0,19.7],[15.8,16.6],[16.1,14.7],[15.7,15.4],[17.1,16.1],[20.0,19.5],[18.9,18.9],[17.2,17.2],[18.5,18.3],[10.9,11.2],[18.0,17.6],[17.3,18.2],[16.8,17.1],[17.4,17.2],[18.7,18.4],[8.2,7.7],[6.1,5.7],[5.9,5.7],[12.9,12.6],[15.7,15.2],[15.9,15.2],[15.8,15.0],[15.2,15.2],[16.8,16.3],[17.4,16.9],[15.7,15.7],[7.9,7.2],[10.7,11.3],[9.7,10.2],[11.1,10.9],[10.4,10.2],[11.3,12.6],[13.0,12.3],[13.7,12.3],[13.5,12.1],[13.5,12.7],[11.2,10.6],[15.8,16.0],[17.3,17.3],[14.8,15.0],[14.1,14.5],[17.6,15.4],[11.0,10.4],[10.8,10.4],[11.9,11.1],[20.4,20.9],[20.2,21.4],[20.3,20.4],[4.3,6.1],[18.0,14.9],[3.7,4.3],[13.0,14.1],[12.6,13.3],[14.9,15.2],[13.5,13.8],[16.1,16.6],[17.6,18.6],[17.3,18.0],[20.1,19.1],[8.2,7.7],[4.1,3.3],[13.5,12.6],[10.0,11.0],[13.2,12.4],[12.2,11.8],[15.3,14.5],[18.2,16.7],[18.6,19.6],[17.7,18.8],[12.6,10.8],[8.5,8.0],[13.8,12.8],[13.7,12.7],[12.2,10.8],[13.7,12.2],[5.2,3.4],[8.9,7.4],[17.4,17.0],[17.3,16.8],[18.4,18.0],[15.6,15.3],[4.7,5.0],[7.1,7.7],[19.4,18.9],[17.5,16.5],[18.1,17.5],[8.2,8.4],[12.3,12.3],[12.6,12.3],[19.8,20.8],[19.3,20.2],[14.0,14.2],[15.4,14.6],[11.3,11.5],[11.6,11.3],[19.4,20.7],[12.4,11.8],[10.9,10.9],[10.9,10.6],[12.2,12.2],[22.5,23.9],[22.7,23.9],[23.5,24.6],[23.1,25.1],[14.8,16.8],[14.9,16.6],[13.2,14.1],[12.5,12.9],[10.9,10.1],[11.3,10.7],[13.0,12.7],[12.3,11.6],[19.6,20.4],[19.5,20.4],[18.0,19.2],[18.5,19.0],[17.3,17.4],[16.9,17.1],[15.2,16.0],[15.6,15.9],[17.9,17.6],[16.9,16.2],[15.9,15.5],[14.7,13.6],[18.5,18.2],[17.0,16.9],[16.9,17.1],[16.7,16.6],[16.5,16.7],[14.5,14.6],[15.0,15.1],[14.5,12.4],[15.1,14.8],[13.6,13.6],[13.4,13.9],[14.6,13.4],[13.6,13.4],[13.2,12.6],[12.9,13.1],[5.7,5.8],[5.0,5.6],[4.7,6.1],[18.7,18.7],[20.2,21.1],[20.7,20.2],[21.1,21.0],[15.2,15.3],[19.1,18.7],[15.3,14.4],[14.9,14.7],[16.2,15.8],[17.2,16.0],[14.8,14.1],[17.7,17.6],[17.4,17.0],[11.8,10.5],[14.8,14.3],[14.9,14.6],[15.0,14.2],[14.9,14.8],[19.5,19.8],[16.4,16.2],[17.0,16.2],[14.5,13.5],[17.1,16.6],[25.9,26.3],[25.5,25.6],[19.7,21.0],[21.7,21.7],[16.6,16.1],[16.2,15.6],[19.0,18.9],[20.2,20.2],[19.7,18.4],[19.7,20.9],[18.8,19.2],[8.6,8.7],[8.1,7.9],[2.8,1.4],[3.2,1.7],[6.4,6.4],[4.2,4.4],[14.2,13.7],[19.9,21.0],[17.5,17.6],[16.9,18.1],[17.3,17.1],[17.2,16.4],[17.6,16.6],[22.5,23.2],[23.2,23.8],[23.1,24.3],[20.7,21.9],[15.9,16.1],[18.0,17.6],[19.7,20.0],[18.5,18.4],[19.4,20.6],[18.9,19.6],[19.0,19.5],[23.6,24.9],[22.1,23.0],[23.9,24.0],[22.1,23.9],[21.6,21.6],[20.7,20.6],[21.9,22.8],[22.3,22.8],[21.1,21.9],[21.1,21.5],[21.6,21.4],[20.0,19.4],[19.4,19.4],[19.3,19.6],[17.2,17.1],[16.6,16.1],[16.1,15.4],[16.3,16.3],[18.5,18.4],[19.9,19.3],[18.6,18.3],[19.2,18.8]],"dir_diff":2.0,"drift":{"window_d":30,"stats":{"n":51,"r":0.99,"bias":0.1,"rmse":0.7},"n":51,"last":"2026-12-18T18:48:32+00:00","limits":[1.0,2.0],"status":"ok","text":"Last 30 days: bias +0.1 kt, typical difference 0.7 kt on 51 passes, within the limits."},"monthly":[["2021-01",0.33,0.66,8],["2021-03",0.48,0.51,3],["2021-04",-0.57,1.09,7],["2021-05",0.29,0.33,4],["2021-06",-0.13,0.38,12],["2021-07",0.11,0.38,3],["2021-08",-0.08,1.17,8],["2021-10",-0.17,1.34,8],["2022-01",-0.15,0.94,4],["2022-03",-0.11,0.49,4],["2022-04",-0.21,0.59,12],["2022-06",-0.61,0.67,4],["2022-07",-0.94,1.04,7],["2022-09",-1.09,1.6,4],["2022-11",-0.95,1.01,8],["2022-12",-0.68,0.92,8],["2023-03",0.34,0.47,3],["2023-04",-0.87,1.02,4],["2023-08",0.14,0.28,3],["2023-09",-0.42,0.68,6],["2024-01",-1.36,1.51,4],["2024-05",-0.92,1.01,3],["2024-06",-0.17,0.3,4],["2024-07",0.09,0.45,6],["2024-08",-0.36,0.38,3],["2024-10",-0.51,0.62,4],["2024-11",-0.1,0.53,6],["2024-12",-0.26,0.9,5],["2025-01",-0.28,0.69,7],["2025-02",-0.98,1.22,4],["2025-03",0.16,1.57,6],["2025-04",0.58,0.67,4],["2025-05",-0.03,0.75,6],["2025-06",-0.55,0.96,6],["2025-07",-0.05,1.18,4],["2025-08",-1.22,1.24,4],["2025-09",-0.82,0.99,6],["2025-10",-0.22,0.65,5],["2025-12",0.16,0.61,7],["2026-01",0.01,0.58,7],["2026-02",1.41,1.46,4],["2026-04",0.33,1.08,8],["2026-05",0.82,0.85,4],["2026-06",-0.13,0.54,10],["2026-07",0.08,0.17,3],["2026-10",-0.24,0.57,7],["2026-11",-0.14,0.71,52],["2026-12",0.25,0.68,31]],"first":"2021-01-12T07:45:04+00:00","last":"2026-12-18T18:48:32+00:00"},"radar":{"bins":[{"lo":0.0,"n":247,"p50":8.2,"p25":5.7,"p75":10.9},{"lo":0.1,"n":271,"p50":11.6,"p25":7.8,"p75":14.1},{"lo":0.2,"n":240,"p50":14.9,"p25":12.3,"p75":17.1},{"lo":0.3,"n":274,"p50":16.1,"p25":14.3,"p75":17.9},{"lo":0.4,"n":294,"p50":17.9,"p25":16.0,"p75":19.7},{"lo":0.5,"n":349,"p50":19.4,"p25":17.9,"p75":20.8},{"lo":0.6,"n":498,"p50":20.9,"p25":19.5,"p75":22.4},{"lo":0.7,"n":552,"p50":22.6,"p25":21.2,"p75":23.9},{"lo":0.8,"n":460,"p50":24.6,"p25":23.0,"p75":26.5},{"lo":0.9,"n":42,"p50":27.9,"p25":26.6,"p75":29.0}],"points":[[0.53,23.8],[0.59,24.1],[0.62,29.3],[0.69,29.5],[0.58,22.4],[0.66,22.3],[0.07,16.0],[0.05,15.8],[0.46,19.0],[0.37,18.6],[0.31,20.5],[0.43,20.1],[0.04,10.5],[0.02,8.2],[0.2,15.7],[0.13,15.2],[0.04,16.0],[0.1,16.6],[0.03,9.1],[0.04,10.6],[0.03,8.9],[0.04,15.0],[0.05,15.3],[0.14,15.6],[0.16,17.5],[0.2,17.7],[0.07,22.2],[0.08,20.9],[0.32,21.5],[0.34,22.3],[0.46,26.5],[0.49,26.1],[0.23,24.9],[0.27,25.7],[0.13,23.5],[0.1,23.9],[0.29,26.4],[0.34,29.3],[0.39,29.5],[0.26,27.1],[0.23,27.2],[0.68,24.8],[0.6,26.3],[0.49,23.5],[0.43,23.4],[0.17,16.3],[0.17,14.7],[0.01,7.8],[0.01,5.7],[0.07,16.9],[0.44,16.1],[0.04,9.0],[0.12,8.0],[0.21,6.9],[0.13,8.6],[0.08,10.5],[0.28,19.8],[0.29,20.0],[0.53,19.7],[0.55,20.4],[0.41,19.2],[0.13,16.8],[0.09,15.7],[0.22,18.6],[0.23,19.6],[0.15,16.3],[0.13,17.4],[0.06,16.1],[0.11,15.1],[0.22,19.5],[0.28,20.6],[0.22,20.7],[0.25,21.4],[0.33,21.7],[0.28,21.9],[0.24,21.4],[0.35,22.3],[0.56,25.0],[0.55,27.0],[0.61,26.0],[0.69,29.1],[0.67,29.9],[0.63,28.5],[0.55,26.7],[0.54,25.0],[0.58,25.1],[0.65,25.5],[0.6,26.1],[0.62,27.3],[0.58,26.5],[0.44,21.2],[0.43,22.5],[0.2,18.3],[0.19,18.8],[0.07,19.0],[0.16,18.6],[0.65,24.3],[0.38,20.8],[0.52,24.5],[0.01,6.7],[0.0,4.7],[0.66,24.3],[0.62,24.9],[0.49,24.6],[0.54,25.3],[0.54,25.1],[0.52,26.4],[0.64,27.8],[0.69,28.0],[0.5,23.0],[0.54,24.0],[0.02,7.4],[0.04,8.3],[0.01,6.2],[0.42,21.0],[0.38,21.5],[0.47,22.7],[0.47,23.4],[0.3,23.5],[0.34,24.5],[0.55,22.4],[0.4,21.5],[0.43,22.2],[0.41,21.0],[0.17,17.0],[0.17,17.5],[0.2,18.6],[0.34,19.4],[0.27,17.9],[0.22,18.7],[0.57,25.8],[0.63,27.4],[0.72,25.2],[0.65,23.9],[0.64,23.8],[0.69,20.5],[0.73,20.8],[0.23,20.4],[0.22,20.5],[0.09,13.5],[0.06,4.8],[0.27,14.9],[0.25,16.2],[0.2,13.4],[0.21,13.2],[0.57,21.5],[0.62,21.4],[0.27,15.3],[0.26,15.4],[0.41,18.1],[0.36,18.0],[0.39,13.3],[0.4,13.7],[0.21,12.1],[0.18,12.8],[0.11,11.0],[0.13,10.3],[0.37,17.9],[0.41,17.7],[0.59,22.3],[0.59,22.4],[0.62,24.0],[0.62,24.1],[0.66,21.0],[0.66,22.0],[0.17,5.9],[0.14,5.4],[0.07,3.7],[0.05,5.0],[0.49,18.2],[0.51,17.7],[0.35,14.6],[0.25,16.2],[0.62,22.7],[0.57,22.9],[0.63,21.7],[0.63,21.0],[0.29,15.9],[0.52,20.1],[0.58,20.1],[0.3,17.1],[0.27,18.3],[0.71,21.5],[0.75,21.9],[0.52,19.9],[0.5,21.1],[0.56,20.0],[0.61,20.4],[0.69,22.9],[0.75,23.2],[0.43,20.6],[0.51,20.9],[0.63,23.6],[0.67,23.9],[0.72,24.2],[0.74,24.6],[0.69,23.3],[0.74,23.8],[0.75,24.2],[0.72,25.6],[0.74,23.1],[0.7,23.6],[0.72,22.6],[0.71,23.5],[0.8,24.9],[0.79,24.8],[0.33,19.1],[0.59,15.7],[0.51,16.0],[0.26,10.8],[0.33,10.8],[0.16,14.2],[0.16,14.5],[0.36,16.8],[0.33,17.2],[0.38,18.2],[0.39,18.2],[0.08,12.6],[0.1,11.6],[0.12,8.9],[0.1,9.5],[0.05,11.5],[0.07,11.5],[0.54,20.5],[0.49,21.1],[0.43,16.8],[0.53,21.7],[0.59,21.9],[0.6,21.0],[0.57,22.2],[0.61,21.2],[0.54,21.7],[0.29,17.9],[0.45,22.2],[0.71,25.2],[0.66,25.2],[0.65,24.4],[0.65,25.1],[0.58,22.2],[0.59,22.7],[0.27,18.3],[0.24,18.6],[0.52,19.5],[0.56,19.6],[0.16,18.6],[0.26,19.1],[0.58,20.4],[0.57,19.8],[0.62,19.6],[0.64,19.7],[0.2,18.6],[0.19,19.0],[0.23,13.5],[0.09,14.2],[0.12,14.8],[0.46,14.5],[0.45,15.6],[0.14,18.1],[0.16,18.3],[0.1,10.9],[0.12,12.0],[0.42,13.5],[0.53,14.3],[0.4,15.8],[0.47,16.6],[0.28,14.7],[0.34,14.5],[0.21,11.2],[0.2,11.3],[0.61,21.8],[0.65,23.2],[0.62,22.1],[0.49,20.4],[0.44,20.4],[0.54,19.0],[0.61,18.7],[0.69,21.2],[0.59,22.6],[0.57,19.6],[0.48,17.1],[0.37,15.9],[0.29,16.9],[0.34,17.6],[0.37,17.9],[0.47,21.8],[0.43,21.7],[0.69,22.6],[0.68,22.7],[0.63,21.7],[0.69,22.6],[0.2,15.2],[0.19,15.8],[0.66,24.1],[0.64,24.9],[0.72,23.1],[0.71,23.8],[0.71,25.3],[0.72,26.1],[0.63,23.8],[0.71,24.8],[0.69,22.9],[0.77,21.8],[0.65,23.0],[0.71,23.9],[0.77,26.2],[0.78,27.3],[0.78,24.4],[0.75,24.4],[0.63,24.1],[0.7,25.0],[0.66,22.3],[0.61,23.1],[0.69,23.6],[0.69,23.6],[0.48,17.6],[0.52,18.2],[0.54,22.8],[0.76,24.4],[0.75,25.5],[0.88,26.8],[0.84,27.7],[0.82,26.0],[0.83,26.3],[0.77,25.6],[0.82,27.6],[0.75,23.9],[0.69,21.8],[0.72,26.4],[0.7,26.8],[0.65,22.5],[0.64,23.2],[0.65,21.6],[0.72,21.8],[0.42,15.5],[0.41,15.3],[0.41,19.8],[0.49,20.6],[0.56,20.4],[0.66,20.9],[0.42,19.5],[0.52,19.4],[0.23,17.2],[0.3,18.0],[0.07,7.0],[0.36,17.5],[0.34,17.9],[0.56,22.1],[0.58,22.8],[0.37,18.1],[0.43,19.5],[0.56,17.2],[0.57,17.8],[0.35,20.1],[0.4,20.1],[0.56,24.4],[0.6,24.9],[0.76,21.8],[0.67,22.1],[0.45,18.3],[0.5,18.3],[0.5,19.7],[0.44,18.9],[0.11,13.5],[0.18,11.6],[0.21,12.3],[0.05,8.0],[0.06,8.0],[0.19,19.4],[0.23,20.1],[0.54,21.3],[0.82,28.5],[0.65,23.8],[0.63,23.8],[0.18,16.4],[0.22,16.3],[0.21,17.4],[0.12,17.3],[0.43,19.4],[0.44,20.7],[0.33,15.7],[0.48,15.9],[0.31,11.5],[0.32,11.0],[0.27,17.5],[0.28,17.7],[0.21,18.4],[0.33,17.7],[0.38,18.4],[0.34,18.7],[0.17,12.6],[0.5,23.7],[0.57,24.4],[0.81,23.7],[0.87,24.2],[0.68,22.6],[0.71,23.0],[0.7,20.9],[0.74,21.1],[0.72,23.8],[0.75,25.0],[0.7,22.4],[0.61,22.2],[0.54,20.7],[0.48,21.0],[0.39,19.3],[0.46,18.7],[0.67,21.3],[0.74,24.5],[0.5,19.8],[0.55,21.9],[0.52,21.6],[0.29,14.4],[0.34,13.8],[0.42,19.3],[0.47,19.8],[0.81,21.7],[0.57,19.5],[0.51,19.8],[0.71,21.1],[0.69,21.1],[0.73,24.0],[0.7,23.2],[0.75,23.7],[0.74,23.8],[0.64,26.3],[0.69,25.8],[0.76,27.4],[0.78,28.7],[0.71,26.6],[0.77,27.2],[0.7,22.4],[0.7,22.5],[0.75,26.6],[0.76,27.7],[0.87,26.2],[0.62,22.3],[0.57,22.4],[0.58,20.8],[0.53,21.6],[0.62,23.4],[0.62,23.9],[0.67,20.0],[0.64,20.2],[0.03,11.3],[0.1,11.9],[0.62,23.2],[0.48,23.1],[0.37,22.2],[0.36,23.1],[0.75,24.8],[0.6,20.4],[0.26,14.1],[0.28,15.6],[0.33,15.0],[0.39,15.3],[0.33,15.6],[0.33,16.0],[0.15,13.6],[0.06,13.6],[0.05,7.5],[0.1,5.9],[0.11,4.7],[0.07,5.6],[0.1,5.5],[0.24,17.7],[0.2,18.5],[0.5,19.0],[0.43,20.8],[0.79,23.2],[0.73,23.6],[0.65,19.8],[0.51,20.1],[0.48,18.4],[0.53,18.2],[0.08,11.3],[0.1,11.2],[0.37,16.1],[0.41,16.8],[0.19,11.6],[0.15,11.6],[0.13,11.3],[0.05,8.8],[0.03,5.4],[0.03,5.3],[0.02,9.0],[0.03,9.9],[0.29,18.3],[0.29,19.2],[0.28,15.8],[0.36,15.9],[0.69,21.0],[0.56,21.0],[0.32,18.9],[0.08,12.9],[0.05,13.9],[0.32,21.9],[0.33,21.5],[0.16,18.7],[0.13,18.6],[0.03,13.4],[0.03,13.6],[0.31,17.6],[0.29,17.7],[0.4,18.9],[0.46,18.9],[0.48,16.9],[0.47,16.0],[0.04,7.2],[0.04,7.7],[0.44,14.0],[0.23,15.5],[0.73,24.6],[0.76,24.8],[0.49,24.8],[0.57,26.6],[0.86,25.4],[0.84,26.3],[0.78,26.8],[0.69,23.5],[0.67,23.8],[0.62,23.2],[0.63,25.0],[0.58,21.3],[0.5,21.8],[0.59,20.6],[0.67,21.8],[0.3,19.7],[0.25,19.0],[0.15,19.2],[0.23,20.7],[0.59,22.8],[0.55,25.3],[0.62,25.1],[0.81,22.4],[0.79,24.7],[0.85,27.0],[0.64,21.2],[0.58,21.7],[0.69,21.3],[0.62,21.3],[0.72,23.1],[0.71,23.9],[0.5,19.6],[0.79,21.9],[0.48,20.7],[0.45,19.1],[0.61,21.8],[0.56,21.9],[0.03,12.7],[0.03,11.7],[0.07,12.6],[0.07,11.4],[0.02,5.4],[0.03,5.3],[0.02,10.5],[0.02,10.4],[0.16,11.9],[0.1,13.3],[0.09,9.1],[0.09,9.3],[0.22,8.8],[0.14,8.7],[0.39,14.0],[0.55,15.6],[0.14,12.9],[0.12,13.2],[0.07,9.7],[0.11,11.2],[0.07,6.8],[0.07,7.2],[0.07,5.5],[0.11,5.2],[0.12,12.3],[0.19,12.1],[0.06,9.1],[0.05,8.5],[0.15,11.1],[0.57,19.4],[0.48,19.3],[0.59,19.9],[0.7,20.7],[0.7,19.7],[0.7,20.2],[0.61,21.0],[0.74,18.4],[0.7,18.7],[0.7,19.2],[0.47,20.4],[0.6,20.7],[0.23,15.8],[0.24,15.9],[0.12,10.3],[0.17,9.9],[0.58,20.3],[0.61,20.6],[0.56,18.6],[0.52,18.6],[0.42,16.9],[0.36,17.0],[0.61,16.0],[0.64,16.4],[0.29,14.4],[0.27,13.3],[0.65,20.2],[0.63,20.2],[0.46,15.4],[0.38,14.5],[0.62,19.8],[0.28,15.1],[0.02,5.8],[0.17,15.3],[0.2,15.3],[0.1,13.0],[0.12,13.3],[0.8,23.0],[0.82,22.9],[0.71,19.2],[0.72,19.0],[0.06,3.9],[0.07,3.5],[0.12,7.4],[0.1,7.1],[0.37,10.6],[0.3,11.0],[0.23,12.0],[0.16,12.2],[0.37,14.9],[0.37,14.3],[0.26,15.9],[0.32,16.3],[0.84,22.7],[0.8,23.2],[0.74,21.3],[0.75,20.9],[0.73,18.3],[0.7,18.3],[0.22,14.4],[0.34,15.3],[0.52,19.0],[0.51,19.8],[0.58,19.4],[0.86,22.9],[0.56,18.0],[0.12,11.5],[0.32,15.0],[0.36,15.9],[0.56,16.4],[0.7,17.3],[0.88,27.1],[0.88,28.4],[0.84,26.4],[0.63,22.8],[0.58,19.5],[0.59,19.4],[0.39,15.2],[0.36,15.4],[0.45,15.6],[0.44,16.6],[0.39,15.6],[0.43,15.8],[0.73,25.3],[0.74,26.1],[0.75,21.2],[0.77,22.4],[0.9,28.9],[0.9,29.3],[0.88,28.0],[0.88,28.3],[0.5,19.7],[0.58,19.4],[0.64,20.2],[0.83,25.6],[0.85,25.6],[0.75,22.4],[0.79,22.9],[0.73,21.4],[0.68,20.7],[0.74,20.3],[0.74,20.2],[0.53,20.3],[0.62,22.2],[0.72,23.3],[0.73,24.5],[0.69,19.6],[0.7,20.6],[0.42,21.5],[0.8,23.9],[0.73,21.2],[0.63,22.5],[0.63,22.4],[0.66,21.8],[0.63,22.4],[0.71,22.2],[0.77,23.2],[0.55,19.1],[0.63,20.8],[0.75,24.6],[0.8,25.1],[0.78,21.8],[0.79,22.7],[0.56,20.4],[0.58,20.8],[0.47,18.1],[0.4,18.5],[0.65,24.4],[0.62,23.9],[0.69,22.3],[0.57,21.9],[0.68,24.2],[0.67,24.6],[0.81,22.5],[0.72,23.2],[0.63,22.3],[0.58,23.0],[0.54,17.7],[0.52,17.6],[0.86,26.5],[0.89,28.8],[0.8,25.3],[0.77,26.0],[0.75,23.0],[0.81,23.7],[0.78,22.0],[0.8,22.0],[0.69,23.9],[0.65,23.9],[0.7,21.9],[0.7,23.0],[0.6,23.1],[0.58,24.0],[0.6,21.5],[0.62,21.4],[0.41,20.3],[0.26,15.7],[0.03,6.8],[0.29,9.2],[0.2,8.5],[0.23,9.9],[0.17,10.3],[0.07,12.9],[0.08,12.5],[0.29,15.0],[0.22,19.0],[0.23,19.4],[0.25,14.4],[0.31,14.9],[0.67,19.4],[0.58,20.0],[0.55,18.0],[0.63,18.1],[0.19,15.1],[0.2,14.4],[0.3,14.8],[0.33,15.3],[0.58,19.2],[0.57,19.8],[0.53,17.2],[0.51,17.6],[0.48,19.5],[0.47,20.3],[0.4,16.4],[0.53,19.2],[0.5,19.7],[0.63,18.3],[0.67,18.8],[0.58,16.5],[0.66,21.0],[0.69,21.9],[0.73,19.5],[0.68,20.3],[0.72,22.7],[0.69,22.7],[0.6,21.2],[0.52,20.6],[0.57,19.5],[0.61,20.7],[0.61,18.6],[0.63,18.3],[0.38,13.9],[0.44,14.3],[0.23,14.9],[0.27,15.0],[0.65,18.6],[0.7,19.4],[0.77,24.5],[0.83,24.2],[0.71,21.1],[0.76,22.2],[0.85,25.9],[0.87,26.6],[0.85,26.7],[0.88,27.9],[0.86,25.8],[0.89,26.3],[0.77,22.6],[0.82,23.0],[0.82,23.8],[0.81,23.4],[0.85,20.2],[0.87,19.8],[0.64,20.7],[0.67,21.5],[0.76,20.1],[0.76,21.8],[0.79,24.2],[0.82,25.4],[0.64,20.0],[0.6,19.8],[0.77,24.1],[0.78,25.9],[0.72,21.9],[0.77,24.6],[0.76,24.8],[0.77,23.3],[0.78,24.0],[0.87,25.0],[0.82,24.6],[0.78,23.8],[0.66,23.2],[0.62,19.7],[0.63,20.2],[0.63,19.2],[0.57,19.0],[0.69,21.9],[0.7,22.2],[0.59,19.2],[0.52,19.5],[0.64,23.3],[0.69,23.6],[0.77,22.9],[0.8,24.2],[0.64,20.8],[0.65,21.2],[0.27,15.8],[0.29,14.8],[0.69,20.5],[0.65,21.3],[0.81,24.6],[0.8,25.2],[0.74,22.2],[0.73,22.5],[0.78,19.9],[0.62,20.4],[0.16,14.0],[0.18,14.5],[0.15,7.8],[0.14,7.9],[0.36,19.5],[0.37,18.8],[0.72,19.8],[0.76,20.4],[0.82,22.6],[0.84,22.8],[0.78,21.9],[0.78,23.7],[0.8,26.7],[0.51,20.3],[0.54,20.6],[0.48,17.9],[0.54,18.1],[0.21,14.6],[0.15,14.9],[0.09,11.2],[0.2,15.8],[0.51,19.3],[0.5,20.6],[0.76,21.0],[0.74,21.7],[0.61,22.1],[0.7,21.2],[0.64,21.2],[0.59,21.1],[0.35,18.1],[0.23,17.4],[0.3,14.2],[0.39,13.9],[0.29,19.2],[0.36,19.5],[0.19,15.0],[0.18,15.3],[0.36,15.1],[0.45,16.0],[0.4,18.2],[0.47,18.3],[0.24,16.5],[0.28,16.3],[0.5,20.0],[0.56,19.5],[0.39,16.7],[0.55,17.0],[0.75,23.3],[0.67,23.5],[0.71,21.9],[0.68,21.3],[0.13,14.3],[0.14,12.5],[0.14,13.8],[0.17,13.9],[0.4,16.9],[0.43,17.1],[0.51,20.6],[0.48,20.2],[0.39,16.7],[0.17,14.0],[0.34,14.9],[0.32,15.5],[0.43,15.4],[0.46,16.0],[0.72,20.6],[0.64,21.4],[0.62,21.1],[0.65,21.4],[0.16,13.8],[0.21,14.1],[0.17,13.7],[0.22,14.0],[0.39,17.5],[0.39,17.9],[0.15,14.2],[0.18,14.2],[0.36,17.7],[0.32,18.3],[0.59,15.2],[0.66,15.8],[0.34,18.4],[0.43,18.9],[0.33,12.7],[0.26,12.6],[0.67,18.8],[0.6,18.6],[0.47,15.9],[0.47,15.7],[0.13,15.2],[0.11,14.7],[0.14,12.4],[0.23,12.8],[0.08,9.0],[0.03,7.6],[0.06,3.4],[0.04,5.2],[0.04,4.6],[0.1,5.8],[0.07,6.3],[0.31,7.8],[0.41,9.3],[0.1,6.6],[0.32,17.7],[0.33,17.8],[0.2,16.0],[0.26,16.6],[0.16,10.1],[0.12,10.6],[0.25,6.4],[0.11,4.9],[0.07,9.6],[0.12,10.2],[0.75,24.5],[0.79,24.1],[0.68,20.2],[0.58,20.9],[0.75,24.3],[0.79,25.4],[0.65,22.4],[0.66,22.0],[0.3,14.6],[0.35,15.0],[0.28,14.5],[0.34,14.7],[0.54,18.7],[0.48,18.6],[0.54,17.8],[0.55,17.3],[0.52,18.8],[0.53,17.9],[0.47,17.8],[0.59,18.5],[0.82,25.1],[0.71,24.4],[0.81,21.4],[0.72,21.5],[0.64,22.1],[0.8,22.2],[0.67,22.5],[0.82,23.8],[0.78,24.1],[0.78,22.6],[0.77,22.9],[0.67,19.1],[0.74,18.2],[0.85,17.9],[0.64,17.1],[0.46,20.3],[0.5,19.8],[0.65,18.6],[0.59,19.0],[0.69,19.6],[0.66,19.4],[0.69,18.9],[0.79,20.2],[0.77,22.9],[0.84,24.0],[0.75,24.0],[0.74,24.5],[0.84,28.5],[0.83,28.6],[0.81,27.0],[0.84,27.7],[0.81,21.7],[0.76,22.7],[0.77,21.8],[0.51,12.7],[0.23,11.5],[0.19,10.5],[0.22,10.5],[0.23,10.6],[0.26,15.4],[0.24,15.6],[0.48,19.3],[0.42,19.1],[0.6,20.3],[0.08,5.7],[0.36,17.1],[0.88,27.1],[0.88,27.7],[0.93,27.2],[0.92,28.9],[0.9,26.5],[0.85,27.1],[0.78,25.9],[0.84,22.8],[0.83,21.5],[0.83,23.4],[0.89,22.8],[0.88,23.8],[0.08,13.0],[0.14,13.0],[0.09,5.2],[0.12,5.3],[0.03,6.9],[0.02,7.1],[0.06,13.9],[0.08,13.6],[0.83,18.5],[0.87,19.0],[0.9,20.5],[0.15,11.4],[0.23,12.0],[0.07,6.5],[0.62,15.9],[0.37,8.7],[0.34,9.4],[0.46,15.0],[0.44,15.5],[0.03,7.3],[0.04,8.3],[0.04,5.7],[0.05,6.4],[0.1,4.6],[0.08,4.8],[0.07,5.9],[0.1,12.6],[0.11,11.8],[0.08,9.2],[0.12,8.9],[0.08,9.9],[0.1,10.5],[0.08,9.7],[0.06,9.5],[0.86,19.7],[0.91,18.7],[0.19,13.2],[0.39,14.9],[0.51,15.7],[0.45,15.4],[0.12,11.7],[0.14,12.2],[0.12,5.6],[0.18,11.7],[0.1,11.0],[0.59,21.2],[0.53,21.6],[0.81,29.4],[0.79,29.3],[0.85,23.7],[0.86,24.2],[0.75,23.5],[0.74,23.8],[0.92,29.8],[0.93,30.9],[0.94,32.4],[0.96,33.1],[0.87,29.6],[0.82,29.7],[0.82,26.6],[0.9,27.9],[0.85,23.1],[0.71,21.9],[0.78,16.5],[0.75,18.1],[0.15,8.3],[0.14,6.4],[0.45,15.9],[0.39,15.0],[0.32,14.7],[0.75,22.7],[0.73,22.6],[0.72,26.6],[0.72,27.2],[0.76,24.5],[0.84,25.5],[0.77,24.7],[0.73,26.4],[0.94,27.6],[0.93,28.0],[0.93,28.2],[0.94,28.4],[0.86,27.2],[0.88,28.3],[0.88,29.1],[0.82,30.6],[0.85,27.6],[0.84,29.2],[0.87,31.1],[0.78,24.7],[0.71,20.6],[0.62,21.2],[0.08,12.0],[0.07,12.0],[0.1,5.1],[0.07,4.9],[0.3,12.3],[0.87,23.9],[0.1,11.3],[0.1,11.4],[0.03,9.7],[0.04,9.8],[0.14,5.1],[0.12,4.6],[0.13,5.5],[0.15,4.3],[0.08,6.2],[0.05,7.4],[0.42,16.8],[0.45,15.0],[0.64,18.8],[0.58,20.0],[0.19,12.1],[0.25,12.3],[0.39,12.7],[0.4,13.5],[0.29,11.6],[0.25,11.2],[0.21,15.8],[0.17,14.5],[0.12,11.5],[0.14,12.3],[0.09,9.7],[0.11,9.5],[0.18,10.0],[0.17,13.0],[0.55,18.7],[0.61,20.5],[0.58,21.2],[0.47,17.8],[0.5,17.1],[0.88,24.3],[0.89,25.8],[0.83,22.7],[0.86,24.2],[0.7,18.8],[0.63,18.7],[0.69,20.2],[0.73,20.3],[0.54,21.4],[0.55,21.6],[0.61,22.3],[0.67,22.7],[0.83,20.5],[0.82,22.4],[0.65,22.5],[0.68,23.1],[0.66,17.6],[0.63,17.8],[0.48,11.3],[0.44,10.8],[0.81,21.4],[0.8,23.0],[0.15,5.3],[0.16,4.4],[0.09,9.6],[0.06,9.0],[0.05,5.5],[0.06,5.7],[0.54,18.6],[0.51,19.0],[0.57,19.5],[0.61,19.5],[0.17,3.1],[0.09,2.6],[0.06,3.8],[0.12,3.4],[0.36,13.8],[0.41,13.7],[0.13,6.7],[0.04,6.7],[0.28,10.7],[0.53,22.0],[0.61,17.3],[0.59,18.0],[0.39,16.7],[0.34,17.2],[0.18,11.1],[0.17,11.7],[0.76,24.4],[0.76,25.6],[0.74,24.9],[0.85,26.5],[0.8,25.3],[0.82,25.5],[0.78,22.5],[0.82,23.5],[0.78,23.7],[0.77,23.9],[0.79,23.2],[0.59,15.5],[0.54,15.5],[0.13,7.9],[0.14,7.9],[0.47,13.7],[0.44,14.1],[0.64,15.5],[0.73,15.1],[0.33,17.8],[0.4,17.3],[0.38,16.0],[0.52,13.6],[0.17,7.6],[0.69,19.3],[0.73,20.3],[0.64,19.4],[0.65,19.7],[0.79,22.4],[0.71,22.4],[0.83,21.4],[0.83,22.6],[0.78,20.8],[0.82,20.1],[0.62,18.9],[0.57,19.2],[0.51,15.0],[0.36,16.8],[0.61,17.9],[0.63,18.7],[0.36,18.1],[0.41,18.7],[0.2,16.2],[0.24,17.7],[0.41,18.0],[0.39,19.2],[0.61,18.7],[0.43,17.9],[0.36,16.4],[0.39,16.2],[0.38,14.1],[0.39,14.7],[0.33,17.9],[0.3,17.2],[0.62,17.0],[0.67,17.8],[0.75,22.8],[0.79,23.7],[0.8,23.4],[0.82,24.2],[0.76,23.6],[0.65,24.0],[0.65,20.5],[0.63,20.2],[0.67,22.8],[0.62,23.5],[0.39,17.4],[0.48,18.9],[0.48,20.0],[0.38,20.8],[0.47,18.6],[0.48,18.6],[0.35,16.8],[0.31,16.6],[0.33,16.3],[0.36,15.9],[0.64,21.0],[0.74,22.6],[0.78,22.6],[0.8,23.9],[0.78,25.0],[0.78,26.2],[0.85,24.8],[0.83,25.3],[0.82,26.7],[0.85,24.5],[0.81,21.9],[0.81,21.6],[0.76,21.0],[0.77,21.4],[0.52,19.1],[0.66,19.4],[0.29,18.2],[0.22,19.1],[0.54,18.0],[0.62,17.8],[0.75,22.2],[0.7,22.8],[0.66,19.5],[0.7,21.1],[0.62,19.5],[0.63,20.6],[0.76,22.6],[0.86,23.7],[0.83,23.8],[0.79,23.8],[0.66,20.4],[0.65,20.2],[0.54,20.1],[0.59,21.4],[0.81,23.8],[0.78,24.7],[0.66,19.7],[0.62,20.3],[0.64,19.6],[0.62,20.4],[0.28,15.2],[0.37,16.2],[0.72,22.5],[0.71,22.6],[0.83,26.3],[0.82,26.8],[0.81,24.5],[0.8,24.5],[0.85,20.8],[0.78,21.2],[0.68,19.4],[0.69,20.0],[0.85,20.9],[0.81,22.5],[0.82,24.8],[0.8,23.5],[0.75,19.5],[0.76,22.8],[0.81,24.9],[0.86,24.8],[0.88,22.7],[0.79,23.8],[0.72,22.7],[0.75,23.9],[0.54,18.3],[0.8,23.2],[0.84,23.1],[0.77,22.4],[0.8,21.9],[0.82,23.7],[0.7,21.4],[0.65,21.2],[0.65,17.9],[0.62,18.3],[0.81,21.3],[0.84,21.6],[0.84,26.2],[0.84,27.4],[0.86,30.4],[0.86,30.6],[0.79,20.0],[0.75,20.3],[0.67,17.9],[0.69,17.7],[0.5,20.9],[0.5,20.4],[0.75,18.2],[0.7,18.9],[0.64,22.2],[0.61,22.1],[0.76,23.0],[0.78,23.1],[0.41,16.0],[0.44,17.1],[0.47,15.1],[0.44,15.9],[0.44,18.5],[0.48,18.8],[0.68,18.6],[0.67,18.7],[0.68,22.2],[0.6,21.0],[0.51,18.8],[0.5,19.6],[0.62,20.6],[0.41,20.1],[0.62,19.7],[0.62,21.1],[0.53,19.4],[0.41,18.8],[0.45,17.7],[0.59,19.7],[0.8,26.3],[0.77,26.3],[0.8,23.2],[0.85,23.9],[0.85,22.2],[0.84,22.4],[0.83,21.9],[0.86,22.6],[0.26,10.4],[0.35,10.8],[0.16,10.5],[0.2,11.9],[0.46,18.0],[0.46,18.6],[0.37,14.2],[0.37,13.7],[0.37,16.7],[0.46,17.5],[0.74,21.2],[0.76,22.7],[0.62,21.1],[0.66,21.2],[0.69,18.8],[0.71,19.2],[0.52,18.6],[0.59,19.5],[0.42,14.8],[0.55,15.6],[0.73,20.3],[0.62,19.8],[0.59,17.7],[0.49,18.3],[0.78,21.3],[0.8,21.6],[0.66,20.4],[0.67,20.8],[0.76,19.7],[0.81,21.6],[0.87,22.9],[0.86,21.8],[0.76,20.4],[0.71,20.4],[0.76,19.6],[0.69,19.7],[0.71,21.6],[0.71,22.6],[0.65,20.2],[0.63,17.8],[0.68,21.3],[0.74,21.2],[0.49,18.0],[0.56,18.7],[0.82,23.4],[0.82,23.4],[0.64,21.9],[0.69,22.1],[0.04,8.0],[0.03,8.4],[0.08,5.4],[0.09,5.7],[0.39,15.3],[0.48,15.3],[0.23,13.3],[0.31,13.4],[0.69,19.7],[0.73,18.9],[0.72,19.9],[0.58,17.8],[0.57,17.6],[0.76,15.8],[0.78,16.3],[0.77,17.6],[0.56,17.7],[0.4,12.6],[0.38,12.4],[0.16,16.0],[0.13,16.0],[0.08,13.1],[0.07,13.6],[0.35,14.9],[0.4,14.6],[0.47,14.3],[0.51,14.4],[0.36,15.8],[0.1,11.2],[0.23,8.7],[0.33,10.1],[0.11,6.8],[0.15,7.3],[0.19,9.9],[0.23,9.9],[0.14,3.0],[0.15,3.0],[0.16,2.8],[0.34,9.7],[0.09,10.6],[0.07,11.4],[0.27,13.2],[0.41,13.4],[0.45,17.7],[0.3,16.7],[0.3,12.4],[0.31,12.3],[0.2,13.1],[0.18,13.1],[0.1,4.4],[0.09,3.3],[0.65,20.1],[0.8,20.8],[0.82,22.1],[0.85,23.1],[0.83,27.0],[0.88,27.6],[0.75,23.0],[0.8,23.0],[0.81,23.4],[0.72,23.4],[0.79,23.9],[0.66,24.5],[0.67,25.9],[0.65,21.7],[0.64,22.6],[0.87,26.0],[0.79,26.5],[0.88,25.7],[0.87,26.0],[0.83,23.4],[0.86,23.3],[0.76,21.7],[0.15,8.7],[0.31,14.5],[0.23,12.9],[0.76,16.9],[0.74,17.0],[0.53,16.6],[0.53,17.2],[0.57,17.9],[0.54,18.8],[0.54,19.4],[0.18,17.1],[0.29,15.8],[0.26,15.6],[0.64,20.6],[0.64,21.1],[0.24,13.9],[0.16,14.7],[0.12,8.6],[0.06,6.9],[0.73,25.3],[0.77,26.9],[0.42,17.7],[0.42,19.0],[0.69,16.3],[0.68,15.8],[0.31,14.2],[0.51,15.3],[0.79,20.9],[0.75,21.6],[0.8,24.6],[0.8,25.5],[0.26,10.4],[0.17,10.1],[0.29,10.8],[0.25,11.2],[0.79,19.5],[0.82,19.4],[0.8,21.4],[0.75,21.3],[0.77,22.5],[0.75,21.7],[0.54,19.3],[0.52,19.5],[0.87,28.3],[0.9,27.6],[0.9,26.0],[0.9,26.7],[0.81,21.5],[0.71,20.0],[0.74,22.5],[0.77,22.9],[0.83,24.0],[0.8,24.7],[0.79,25.4],[0.83,23.2],[0.84,24.1],[0.75,21.1],[0.84,25.6],[0.19,6.3],[0.15,5.4],[0.54,20.4],[0.42,20.7],[0.77,21.3],[0.78,21.7],[0.05,10.6],[0.05,11.5],[0.17,16.7],[0.3,18.3],[0.25,8.7],[0.13,7.6],[0.68,13.9],[0.47,17.6],[0.48,17.6],[0.23,14.0],[0.29,14.1],[0.58,12.5],[0.15,6.3],[0.19,5.7],[0.33,3.6],[0.37,1.6],[0.19,7.5],[0.11,7.1],[0.11,6.6],[0.11,6.3],[0.16,11.1],[0.08,11.2],[0.6,13.2],[0.52,12.3],[0.18,13.6],[0.23,13.0],[0.53,14.7],[0.45,12.5],[0.45,14.4],[0.49,14.9],[0.62,15.5],[0.61,15.1],[0.22,12.0],[0.3,12.7],[0.03,6.7],[0.18,9.2],[0.9,28.8],[0.91,28.5],[0.85,29.6],[0.86,30.2],[0.85,27.6],[0.85,30.1],[0.81,28.4],[0.57,20.1],[0.49,19.9],[0.52,16.1],[0.43,17.6],[0.13,13.6],[0.13,14.5],[0.05,3.7],[0.06,4.0],[0.1,2.8],[0.1,2.2],[0.1,11.5],[0.11,11.9],[0.7,20.2],[0.72,20.9],[0.57,15.5],[0.57,16.6],[0.83,24.3],[0.83,24.1],[0.85,22.7],[0.86,24.0],[0.67,19.0],[0.67,19.7],[0.55,19.5],[0.61,20.6],[0.77,22.9],[0.77,23.8],[0.68,20.3],[0.75,20.5],[0.89,26.2],[0.86,25.7],[0.68,24.9],[0.72,26.0],[0.79,25.2],[0.8,25.9],[0.72,24.8],[0.78,24.7],[0.76,23.7],[0.75,25.1],[0.76,21.0],[0.76,24.1],[0.64,21.7],[0.64,22.2],[0.74,23.7],[0.73,24.2],[0.95,27.7],[0.94,28.6],[0.84,25.9],[0.92,27.4],[0.96,27.8],[0.96,29.0],[0.88,28.5],[0.89,28.6],[0.85,24.4],[0.86,25.7],[0.82,24.7],[0.82,25.6],[0.09,8.6],[0.07,8.9],[0.3,10.7],[0.17,10.2],[0.21,15.3],[0.18,15.4],[0.79,20.2],[0.76,20.6],[0.6,19.0],[0.59,19.5],[0.6,19.0],[0.62,19.6],[0.65,18.4],[0.68,19.1],[0.81,24.8],[0.83,26.2],[0.9,27.2],[0.88,28.0],[0.74,22.2],[0.74,22.1],[0.74,17.8],[0.72,18.7],[0.83,26.4],[0.83,27.2],[0.88,26.7],[0.9,27.5],[0.84,23.9],[0.68,22.4],[0.7,19.3],[0.67,19.4],[0.77,25.5],[0.8,26.1],[0.8,26.1],[0.84,26.8],[0.88,29.2],[0.86,27.2],[0.88,28.8],[0.88,26.9],[0.89,27.5],[0.87,26.0],[0.85,27.1],[0.61,21.5],[0.66,21.7],[0.71,21.5],[0.74,22.1],[0.5,20.5],[0.51,24.5],[0.24,10.8],[0.22,9.8],[0.13,11.5],[0.07,12.2],[0.4,9.7],[0.36,10.0],[0.33,11.0],[0.7,20.1],[0.82,20.9],[0.82,21.3],[0.82,21.2],[0.43,18.7],[0.44,18.7],[0.66,19.3],[0.69,19.9],[0.8,25.0],[0.77,25.7],[0.75,20.7],[0.68,20.7],[0.87,24.8],[0.85,24.7],[0.72,21.6],[0.56,21.3],[0.48,17.1],[0.37,19.2],[0.36,18.9],[0.43,17.8],[0.52,18.4],[0.8,24.6],[0.84,24.9],[0.83,26.7],[0.76,23.2],[0.74,23.6],[0.69,22.7],[0.72,23.9],[0.33,18.5],[0.32,18.6],[0.15,14.2],[0.28,8.1],[0.23,9.2],[0.04,5.6],[0.03,4.9],[0.41,19.8],[0.43,19.3],[0.04,10.1],[0.06,9.7],[0.1,8.9],[0.21,15.8],[0.23,9.4],[0.27,15.6],[0.31,16.1],[0.68,19.1],[0.72,18.5],[0.33,16.0],[0.31,16.0],[0.85,19.2],[0.66,23.4],[0.66,24.4],[0.54,20.1],[0.5,20.0],[0.71,22.5],[0.62,23.3],[0.54,20.8],[0.6,20.6],[0.59,20.5],[0.79,23.2],[0.8,23.3],[0.77,22.9],[0.69,21.4],[0.72,22.8],[0.88,24.3],[0.83,23.4],[0.73,21.7],[0.88,24.5],[0.84,25.6],[0.79,21.9],[0.79,22.8],[0.57,17.1],[0.57,16.4],[0.25,11.4],[0.17,10.3],[0.78,22.5],[0.73,23.2],[0.77,20.9],[0.78,22.3],[0.83,22.2],[0.85,22.6],[0.73,17.2],[0.77,17.7],[0.71,21.4],[0.74,22.0],[0.74,21.9],[0.78,20.9],[0.81,21.2],[0.6,19.1],[0.57,19.4],[0.86,23.1],[0.82,23.2],[0.85,21.6],[0.83,23.9],[0.87,25.2],[0.89,25.0],[0.75,21.7],[0.72,22.1],[0.85,22.8],[0.84,23.5],[0.86,21.7],[0.82,22.7],[0.85,23.1],[0.56,19.5],[0.61,17.3],[0.59,18.9],[0.61,19.0],[0.23,12.5],[0.28,13.5],[0.51,19.1],[0.61,16.5],[0.71,18.9],[0.59,19.1],[0.68,19.8],[0.26,15.6],[0.33,16.6],[0.75,22.8],[0.76,23.0],[0.63,18.5],[0.61,19.7],[0.54,20.1],[0.66,17.0],[0.65,16.4],[0.84,22.9],[0.82,24.3],[0.85,23.9],[0.81,24.5],[0.88,23.6],[0.89,25.7],[0.84,23.9],[0.83,25.4],[0.82,22.6],[0.86,23.0],[0.88,24.4],[0.88,24.9],[0.7,22.2],[0.76,22.4],[0.65,18.0],[0.38,15.0],[0.43,17.2],[0.51,17.8],[0.39,17.6],[0.43,17.9],[0.48,21.4],[0.44,21.9],[0.67,21.3],[0.61,19.8],[0.77,24.5],[0.77,26.3],[0.74,23.5],[0.71,24.8],[0.69,23.1],[0.58,22.7],[0.65,21.5],[0.66,22.6],[0.52,20.0],[0.56,18.2],[0.48,19.9],[0.6,20.2],[0.41,19.0],[0.48,18.5],[0.31,16.3],[0.37,16.1],[0.51,14.6],[0.64,8.0],[0.7,18.8],[0.8,21.2],[0.73,22.8],[0.67,22.5],[0.81,20.4],[0.77,20.4],[0.66,20.5],[0.61,20.9],[0.53,18.4],[0.54,19.0],[0.48,19.9],[0.73,21.2],[0.5,17.8],[0.61,20.4],[0.74,21.2],[0.74,21.9],[0.84,21.5],[0.83,22.0],[0.6,19.7],[0.59,15.1],[0.83,22.8],[0.81,24.2],[0.81,23.8],[0.69,20.6],[0.69,21.5],[0.79,20.5],[0.74,20.1],[0.66,20.6],[0.87,25.1],[0.75,23.9],[0.71,23.8],[0.92,31.0],[0.83,23.4],[0.55,17.8],[0.51,17.7],[0.27,13.7],[0.55,16.5],[0.53,15.1],[0.06,6.7],[0.07,7.2],[0.87,18.1],[0.65,21.4],[0.8,22.4],[0.68,23.4],[0.46,20.0],[0.65,20.4],[0.47,17.5],[0.31,18.2],[0.31,19.1],[0.21,13.3],[0.65,20.4],[0.14,15.9],[0.16,13.5],[0.12,7.4],[0.17,6.1],[0.06,7.5],[0.05,6.9],[0.08,11.3],[0.14,12.7],[0.68,20.2],[0.49,18.6],[0.7,20.7],[0.71,21.2],[0.73,23.7],[0.77,24.2],[0.69,23.9],[0.72,24.6],[0.58,20.8],[0.68,21.5],[0.72,23.2],[0.76,20.8],[0.33,18.3],[0.42,20.1],[0.34,17.9],[0.48,19.5],[0.47,16.5],[0.56,17.1],[0.35,15.3],[0.46,15.9],[0.6,20.3],[0.75,19.5],[0.53,19.3],[0.45,17.1],[0.5,20.4],[0.51,20.7],[0.49,20.7],[0.58,22.2],[0.63,20.4],[0.23,15.0],[0.47,17.4],[0.44,18.4],[0.45,16.3],[0.59,17.3],[0.42,17.2],[0.42,17.5],[0.14,14.7],[0.2,15.2],[0.28,14.1],[0.46,18.3],[0.47,20.6],[0.38,18.5],[0.45,15.8],[0.39,16.6],[0.55,16.9],[0.41,16.1],[0.28,14.7],[0.27,15.1],[0.16,14.3],[0.36,16.8],[0.44,17.0],[0.59,18.7],[0.66,20.5],[0.72,22.7],[0.69,21.1],[0.71,22.1],[0.68,23.1],[0.6,22.3],[0.66,20.6],[0.35,16.1],[0.59,18.3],[0.74,20.2],[0.75,19.0],[0.78,20.7],[0.5,15.3],[0.47,14.8],[0.07,8.7],[0.07,9.0],[0.39,16.4],[0.24,15.2],[0.36,15.7],[0.67,21.2],[0.73,21.5],[0.73,26.6],[0.72,21.5],[0.68,24.8],[0.85,24.3],[0.73,23.5],[0.66,24.2],[0.67,23.2],[0.69,24.0],[0.74,20.7],[0.66,20.9],[0.49,18.2],[0.82,24.2],[0.47,9.3],[0.66,17.9],[0.73,19.4],[0.78,22.6],[0.64,20.3],[0.7,21.0],[0.72,22.0],[0.73,21.7],[0.89,23.6],[0.85,22.9],[0.82,24.3],[0.66,20.3],[0.91,25.0],[0.91,25.0],[0.7,22.7],[0.73,23.4],[0.86,28.0],[0.86,28.2],[0.84,27.3],[0.84,28.0],[0.8,26.2],[0.79,23.6],[0.54,21.7],[0.62,21.9],[0.44,16.5],[0.4,17.2],[0.58,18.8],[0.21,14.2],[0.15,12.9],[0.07,9.4],[0.21,9.3],[0.13,9.5],[0.17,5.6],[0.11,7.0],[0.44,14.2],[0.55,11.9],[0.47,18.3],[0.57,18.9],[0.56,18.3],[0.36,14.3],[0.32,14.3],[0.35,11.8],[0.21,11.7],[0.06,4.8],[0.07,3.8],[0.33,8.0],[0.08,5.3],[0.07,4.3],[0.06,3.6],[0.39,13.5],[0.35,13.6],[0.42,11.2],[0.33,11.7],[0.66,17.9],[0.62,18.6],[0.82,21.1],[0.8,23.5],[0.91,29.0],[0.9,29.7],[0.88,26.5],[0.87,22.7],[0.85,23.0],[0.83,20.7],[0.73,20.8],[0.7,18.3],[0.07,9.0],[0.12,4.0],[0.12,3.7],[0.07,6.3],[0.06,6.1],[0.08,4.3],[0.17,4.5],[0.36,7.4],[0.06,9.2],[0.12,11.6],[0.19,7.5],[0.75,24.9],[0.8,25.1],[0.62,19.4],[0.61,18.1],[0.36,15.2],[0.18,12.5],[0.44,15.9],[0.05,4.0],[0.72,21.3],[0.7,21.9],[0.55,17.2],[0.57,18.3],[0.79,22.8],[0.66,19.9],[0.76,23.7],[0.63,20.3],[0.33,13.8],[0.32,16.0],[0.07,3.3],[0.06,4.0],[0.05,3.6],[0.05,4.2],[0.3,9.6],[0.43,15.8],[0.2,8.0],[0.42,20.0],[0.47,20.0],[0.79,23.6],[0.83,23.7],[0.7,22.9],[0.58,19.3],[0.38,17.9],[0.54,16.3],[0.4,19.2],[0.51,17.6],[0.6,17.5],[0.37,11.6],[0.39,10.7],[0.39,10.5],[0.78,19.0],[0.83,21.6],[0.81,21.4],[0.78,18.7],[0.17,5.6],[0.12,5.0],[0.25,9.0],[0.19,10.3],[0.04,7.0],[0.06,11.3],[0.52,17.9],[0.58,18.0],[0.43,16.3],[0.3,17.0],[0.38,16.5],[0.05,8.7],[0.06,6.1],[0.42,22.0],[0.51,13.2],[0.31,10.6],[0.21,9.6],[0.75,17.5],[0.74,17.6],[0.73,15.7],[0.38,11.8],[0.24,14.3],[0.1,12.8],[0.16,11.3],[0.07,9.5],[0.63,21.5],[0.66,22.5],[0.57,16.5],[0.64,17.7],[0.26,15.2],[0.42,17.8],[0.05,9.2],[0.47,16.3],[0.06,6.6],[0.02,5.0],[0.02,4.1],[0.25,13.7],[0.36,16.7],[0.11,13.8],[0.13,7.1],[0.05,3.2],[0.02,12.4],[0.53,18.5],[0.7,20.7],[0.69,21.5],[0.69,17.9],[0.57,15.3],[0.15,10.4],[0.49,13.8],[0.24,12.1],[0.69,16.1],[0.14,6.8],[0.12,5.6],[0.43,9.7],[0.43,10.0],[0.2,8.4],[0.04,5.6],[0.06,3.2],[0.08,3.5],[0.14,3.1],[0.5,14.4],[0.18,14.2],[0.18,16.2],[0.9,26.6],[0.76,25.7],[0.83,27.8],[0.82,28.5],[0.78,24.9],[0.81,24.3],[0.86,24.5],[0.74,24.7],[0.71,21.5],[0.78,23.1],[0.76,20.5],[0.89,26.0],[0.85,28.5],[0.87,27.8],[0.81,26.5],[0.89,27.0],[0.87,27.9],[0.77,21.1],[0.73,21.7],[0.47,15.3],[0.57,16.6],[0.58,19.2],[0.43,17.4],[0.68,18.0],[0.4,17.2],[0.75,20.4],[0.73,22.3],[0.76,21.7],[0.43,17.3],[0.65,16.9],[0.5,16.8],[0.34,12.5],[0.2,12.6],[0.23,10.3],[0.11,7.4],[0.25,14.6],[0.3,15.2],[0.15,7.7],[0.26,13.7],[0.04,6.4],[0.09,2.8],[0.1,8.7],[0.21,12.3],[0.05,7.1],[0.33,17.2],[0.11,7.9],[0.24,9.9],[0.3,13.5],[0.47,16.5],[0.7,21.5],[0.82,22.1],[0.82,22.0],[0.72,23.5],[0.77,23.0],[0.81,17.5],[0.73,16.7],[0.52,15.6],[0.4,18.6],[0.65,21.2],[0.8,25.3],[0.67,25.6],[0.67,20.5],[0.71,23.2],[0.77,22.9],[0.73,21.6],[0.76,22.8],[0.38,16.6],[0.3,15.7],[0.28,15.9],[0.52,14.5],[0.12,13.5],[0.63,17.8],[0.5,17.4],[0.41,18.7],[0.41,17.3],[0.6,19.4],[0.46,18.0],[0.28,16.0],[0.07,11.8],[0.23,14.4],[0.26,14.9],[0.35,15.5],[0.49,17.9],[0.15,13.3],[0.18,11.8],[0.13,8.0],[0.27,14.2],[0.18,10.6],[0.3,11.0],[0.3,10.0],[0.55,20.8],[0.71,21.7],[0.72,23.3],[0.76,22.2],[0.82,23.7],[0.59,18.9],[0.79,22.2],[0.53,19.7],[0.71,22.7],[0.76,21.6],[0.73,25.7],[0.77,23.0],[0.7,21.4],[0.61,21.1],[0.71,23.1],[0.84,22.7],[0.81,22.5],[0.77,23.9],[0.78,26.2],[0.76,23.5],[0.89,24.9],[0.74,24.0],[0.74,23.0],[0.68,20.8],[0.66,21.4],[0.75,22.7],[0.68,24.5],[0.38,19.5],[0.66,22.4],[0.42,19.4],[0.7,21.1],[0.5,17.2],[0.36,19.4],[0.74,20.2],[0.68,22.3],[0.43,18.9],[0.75,23.0],[0.59,20.5],[0.51,20.2],[0.64,18.1],[0.76,22.6],[0.65,20.9],[0.63,22.3],[0.67,17.4],[0.32,19.1],[0.44,17.5],[0.6,17.6],[0.3,14.2],[0.4,17.5],[0.44,15.1],[0.79,22.2],[0.53,17.4],[0.55,20.3],[0.48,17.8],[0.65,21.1],[0.68,21.2],[0.76,23.6],[0.84,22.9],[0.7,21.5],[0.63,21.2],[0.43,19.5],[0.43,17.6],[0.39,15.9],[0.47,17.6],[0.38,16.1],[0.69,20.3],[0.53,21.0],[0.81,21.2],[0.69,21.0],[0.78,20.8],[0.83,21.5],[0.82,21.3],[0.85,23.1],[0.87,24.4],[0.82,24.9],[0.82,24.5],[0.74,24.4],[0.75,22.7],[0.82,24.1],[0.7,20.8],[0.6,21.9],[0.69,18.3],[0.67,20.0],[0.73,20.7],[0.81,24.9],[0.84,26.1],[0.86,24.3],[0.69,21.7],[0.7,22.2],[0.65,20.7],[0.73,22.2],[0.76,20.5],[0.57,19.1],[0.55,18.5],[0.77,20.2],[0.77,22.4],[0.37,16.2],[0.34,18.3],[0.37,15.7],[0.56,18.1],[0.52,19.8],[0.72,19.3],[0.82,23.1],[0.79,21.9],[0.69,22.8],[0.8,23.5],[0.77,23.3],[0.85,26.7],[0.82,26.0],[0.85,27.6],[0.81,24.8],[0.69,19.5],[0.59,21.9],[0.76,23.5],[0.77,22.6],[0.84,23.3],[0.62,20.1],[0.59,14.5],[0.77,25.3],[0.51,16.6],[0.36,18.4],[0.73,19.3],[0.77,24.8],[0.76,20.4],[0.74,21.6],[0.68,18.6],[0.56,19.8],[0.61,18.7],[0.61,20.0],[0.58,20.0],[0.75,22.4],[0.74,21.8],[0.69,23.2],[0.7,20.5],[0.77,22.5],[0.79,23.3],[0.68,22.0],[0.74,21.3],[0.44,18.0],[0.48,16.5],[0.28,15.7],[0.14,11.8],[0.22,15.9],[0.18,13.7],[0.44,18.3],[0.58,21.0],[0.74,23.0],[0.84,26.0],[0.82,23.4],[0.84,24.5],[0.8,24.3],[0.81,23.5],[0.85,26.4],[0.83,25.0],[0.79,23.4],[0.5,20.6],[0.74,19.5],[0.11,5.8],[0.14,15.7],[0.67,19.4],[0.76,23.3],[0.82,22.4],[0.5,20.7],[0.36,16.1],[0.27,15.8],[0.06,9.3],[0.55,17.7],[0.57,19.1],[0.64,21.6],[0.44,19.0],[0.27,16.9],[0.34,13.1],[0.28,12.4],[0.57,19.6],[0.78,23.5],[0.5,20.8],[0.64,18.4],[0.51,19.4],[0.73,22.2],[0.67,22.2],[0.51,21.8],[0.57,23.9],[0.68,22.7],[0.71,19.8],[0.72,20.2],[0.48,21.3],[0.72,21.5],[0.45,19.1],[0.34,17.0],[0.28,19.1],[0.52,18.6],[0.44,20.0],[0.54,19.0],[0.51,19.6],[0.65,17.0],[0.28,14.4],[0.3,13.8],[0.14,15.9],[0.19,13.3],[0.12,15.3],[0.3,18.4],[0.35,18.2],[0.23,18.1],[0.08,12.8],[0.49,16.1],[0.27,18.2],[0.19,14.1],[0.55,18.1],[0.23,11.3],[0.47,13.2],[0.12,6.7],[0.25,12.3],[0.28,13.4],[0.09,12.1],[0.55,18.5],[0.49,20.8],[0.49,18.9],[0.36,16.9],[0.68,21.6],[0.62,20.2],[0.74,21.3],[0.64,19.3],[0.62,16.6],[0.8,21.6],[0.68,23.7],[0.79,21.2],[0.7,22.3],[0.79,21.0],[0.63,21.3],[0.65,18.8],[0.48,20.7],[0.59,20.5],[0.66,20.0],[0.4,17.8],[0.63,18.4],[0.47,19.3],[0.34,12.0],[0.2,11.7],[0.05,10.6],[0.22,10.2],[0.32,15.6],[0.46,17.6],[0.56,18.9],[0.66,22.2],[0.61,20.1],[0.55,18.7],[0.34,17.0],[0.33,17.5],[0.42,17.3],[0.36,19.0],[0.55,19.0],[0.71,21.5],[0.62,18.9],[0.35,15.5],[0.09,7.7],[0.05,5.9],[0.08,3.9],[0.03,5.1],[0.09,3.2],[0.18,14.0],[0.44,13.4],[0.4,18.3],[0.34,15.7],[0.36,15.3],[0.37,14.9],[0.29,17.3],[0.55,19.2],[0.65,18.3],[0.68,19.4],[0.56,19.7],[0.55,19.9],[0.71,19.6],[0.76,24.4],[0.76,23.4],[0.71,21.2],[0.6,21.2],[0.65,21.5],[0.53,19.8],[0.69,21.3],[0.77,23.2],[0.79,24.1],[0.84,26.2],[0.85,26.2],[0.65,23.8],[0.86,24.3],[0.83,22.2],[0.56,18.4],[0.26,19.2],[0.17,15.9],[0.45,17.7],[0.6,20.1],[0.57,19.1],[0.7,19.8],[0.39,17.5],[0.36,13.6],[0.29,13.4],[0.53,20.3],[0.31,16.5],[0.64,20.8],[0.61,20.4],[0.83,20.6],[0.81,21.0],[0.26,11.0],[0.06,7.2],[0.04,7.4],[0.13,6.2],[0.25,12.2],[0.81,24.5],[0.81,24.8],[0.84,25.4],[0.85,23.7],[0.82,27.4],[0.87,29.5],[0.81,27.7],[0.8,27.9],[0.79,25.2],[0.77,21.4],[0.53,17.1],[0.4,18.8],[0.41,18.8],[0.57,19.6],[0.43,15.2],[0.31,16.5],[0.87,25.0],[0.85,27.0],[0.87,24.1],[0.77,22.9],[0.66,21.5],[0.71,18.2],[0.69,19.4],[0.63,20.9],[0.44,21.0],[0.77,19.4],[0.07,14.2],[0.32,16.1],[0.07,11.5],[0.07,12.3],[0.12,12.8],[0.08,10.8],[0.15,5.3],[0.49,12.6],[0.3,14.2],[0.49,15.6],[0.49,14.4],[0.3,16.4],[0.45,16.5],[0.22,14.9],[0.34,14.4],[0.51,20.2],[0.36,19.2],[0.66,20.5],[0.33,15.2],[0.7,20.0],[0.73,20.1],[0.08,10.2],[0.07,10.0],[0.5,9.2],[0.49,11.5],[0.12,3.7],[0.46,14.7],[0.05,10.3],[0.04,11.4],[0.11,5.8],[0.09,7.5],[0.1,9.7],[0.06,9.6],[0.4,13.2],[0.03,10.1],[0.26,6.2],[0.12,7.6],[0.23,14.6],[0.23,15.5],[0.62,21.3],[0.58,21.4],[0.48,21.1],[0.85,25.4],[0.85,27.2],[0.8,23.9],[0.62,21.0],[0.6,20.7],[0.76,22.5],[0.75,22.0],[0.35,14.8],[0.37,10.4],[0.08,9.1],[0.35,16.5],[0.78,21.8],[0.66,19.9],[0.74,19.6],[0.77,22.9],[0.77,23.2],[0.73,23.6],[0.77,24.5],[0.44,12.9],[0.62,25.2],[0.89,24.5],[0.82,26.1],[0.83,25.5],[0.66,20.7],[0.54,20.1],[0.03,8.0],[0.13,4.7],[0.08,5.3],[0.1,4.7],[0.28,8.1],[0.24,9.1],[0.26,12.4],[0.3,13.1],[0.4,16.8],[0.31,17.0],[0.28,16.6],[0.89,18.0],[0.66,21.6],[0.89,23.6],[0.88,23.0],[0.88,22.2],[0.8,20.6],[0.78,20.7],[0.52,18.5],[0.63,17.5],[0.06,4.9],[0.05,12.6],[0.76,18.2],[0.04,8.4],[0.29,16.3],[0.32,16.2],[0.12,13.7],[0.1,14.1],[0.05,5.8],[0.06,6.0],[0.09,7.6],[0.14,8.2],[0.18,1.5],[0.23,1.6],[0.37,2.5],[0.28,3.2],[0.34,11.8],[0.42,12.6],[0.1,12.0],[0.12,11.4],[0.4,12.2],[0.78,17.7],[0.38,12.5],[0.44,11.7],[0.41,12.2],[0.38,11.4],[0.09,6.8],[0.29,11.4],[0.07,7.7],[0.86,29.4],[0.95,29.8],[0.97,29.8],[0.92,27.1],[0.9,28.3],[0.76,25.9],[0.72,26.6],[0.75,25.3],[0.75,21.5],[0.67,23.2],[0.78,24.1],[0.8,24.6],[0.87,31.4],[0.88,30.8],[0.88,29.9],[0.88,29.7],[0.85,28.4],[0.81,26.3],[0.6,19.9],[0.02,6.2],[0.04,7.9],[0.7,19.8],[0.69,20.1],[0.39,16.1],[0.52,20.7],[0.51,21.4],[0.25,10.0],[0.25,8.3],[0.27,18.1],[0.28,18.2],[0.08,13.1],[0.11,13.1],[0.77,23.9],[0.81,24.9],[0.74,23.2],[0.75,23.1],[0.61,20.6],[0.69,20.5],[0.67,18.7],[0.74,19.3],[0.81,28.8],[0.7,22.2],[0.17,12.7],[0.11,12.7],[0.07,7.2],[0.14,7.9],[0.53,13.4],[0.66,12.7],[0.53,15.4],[0.12,15.2],[0.11,14.0],[0.28,14.6],[0.16,12.4],[0.15,14.4],[0.08,10.8],[0.05,10.1],[0.9,21.3],[0.9,22.9],[0.87,20.3],[0.56,17.1],[0.59,17.0],[0.58,16.8],[0.83,18.3],[0.86,18.3],[0.74,21.4],[0.79,22.7],[0.69,22.0],[0.71,22.9],[0.77,23.6],[0.81,22.5],[0.68,19.3],[0.68,18.9],[0.78,19.3],[0.75,18.8],[0.89,18.8],[0.88,18.3],[0.67,17.0],[0.11,13.8],[0.11,10.7],[0.06,10.3],[0.06,4.1],[0.09,5.8],[0.11,6.8],[0.07,10.9],[0.09,10.5],[0.16,13.5],[0.15,13.9],[0.39,15.1],[0.35,14.6],[0.69,21.6],[0.62,20.8],[0.49,16.2],[0.47,15.4],[0.15,12.0],[0.16,12.4],[0.08,7.1],[0.08,7.3],[0.41,18.3],[0.38,18.6],[0.55,18.2],[0.59,18.2],[0.46,19.8],[0.49,19.7],[0.52,16.9],[0.54,17.0],[0.72,20.2],[0.74,20.8],[0.52,18.0],[0.53,17.9],[0.82,25.0],[0.85,24.9],[0.78,24.7],[0.81,25.3],[0.61,20.0],[0.59,19.7],[0.39,18.3],[0.38,17.6],[0.28,14.2],[0.23,13.4],[0.13,6.9],[0.13,6.5],[0.68,17.1],[0.67,17.0],[0.56,13.3],[0.58,13.2],[0.72,23.5],[0.81,22.8],[0.83,24.4],[0.89,24.6],[0.89,24.4],[0.74,23.5],[0.71,23.2],[0.67,19.7],[0.71,19.5],[0.48,17.3],[0.51,17.4],[0.63,21.2],[0.8,24.9],[0.81,24.4],[0.77,24.1],[0.78,24.2],[0.86,29.4],[0.85,26.4],[0.87,25.5],[0.86,25.0],[0.86,25.2],[0.81,23.4],[0.79,23.8],[0.89,25.4],[0.88,25.7],[0.7,21.8],[0.45,18.1],[0.39,17.8],[0.4,17.2],[0.38,17.0],[0.72,18.1],[0.7,18.3],[0.72,20.2],[0.81,23.5],[0.87,23.6],[0.66,19.7],[0.66,20.0],[0.87,23.6],[0.88,23.7],[0.87,23.6],[0.88,23.1],[0.76,22.0],[0.72,21.8],[0.71,18.0],[0.79,19.7],[0.48,17.9],[0.57,17.8],[0.38,16.7],[0.3,16.2],[0.33,14.3],[0.33,14.4],[0.38,10.9],[0.15,10.8],[0.31,18.3],[0.31,18.5],[0.21,14.3],[0.23,14.0],[0.31,13.4],[0.31,13.5],[0.09,10.7],[0.1,12.0],[0.58,20.1],[0.33,16.0],[0.24,14.1],[0.25,15.2],[0.63,18.8],[0.61,18.8],[0.28,10.7],[0.27,11.0],[0.83,26.0],[0.78,21.3],[0.84,23.3],[0.82,22.7],[0.6,19.9],[0.58,19.3],[0.79,20.7],[0.81,20.9],[0.63,15.3],[0.63,20.2],[0.68,19.9],[0.72,19.8],[0.73,19.8],[0.44,22.0],[0.51,20.9],[0.73,22.3],[0.74,22.6],[0.79,26.1],[0.86,25.2],[0.79,23.9],[0.84,22.4],[0.77,22.4],[0.77,21.8],[0.8,22.3],[0.81,21.9],[0.81,24.3],[0.81,24.3],[0.67,23.8],[0.62,21.3],[0.35,16.1],[0.46,14.7],[0.23,11.8],[0.26,11.5],[0.68,22.7],[0.68,21.5],[0.65,20.8],[0.72,25.6],[0.4,18.2],[0.62,23.0],[0.69,22.7],[0.69,22.7],[0.75,24.0],[0.75,23.9],[0.68,20.1],[0.77,23.2],[0.82,23.2],[0.74,16.7],[0.74,16.9],[0.43,12.8],[0.38,13.1],[0.09,5.8],[0.87,27.9],[0.86,29.2],[0.77,27.4],[0.8,26.6],[0.43,20.2],[0.42,20.3],[0.61,15.2],[0.62,14.9],[0.44,19.0],[0.45,17.1],[0.48,17.6],[0.52,17.3],[0.54,21.0],[0.54,20.9],[0.8,18.5],[0.75,18.5],[0.72,22.8],[0.66,21.6],[0.68,22.3],[0.67,21.9],[0.68,22.6],[0.65,22.8],[0.77,22.6],[0.78,22.5],[0.8,27.9],[0.86,32.8],[0.67,19.1],[0.32,9.3],[0.48,20.0],[0.63,18.7],[0.63,17.6],[0.16,16.2],[0.16,16.3],[0.08,7.2],[0.65,19.9],[0.75,22.8],[0.77,24.1],[0.83,23.5],[0.71,21.5],[0.73,21.5],[0.78,23.4],[0.8,23.5],[0.8,21.8],[0.83,21.6],[0.74,22.3],[0.72,19.5],[0.87,26.6],[0.86,26.1],[0.72,22.5],[0.72,22.8],[0.82,24.6],[0.82,23.2],[0.8,21.0],[0.96,26.7],[0.95,26.0],[0.94,24.3],[0.87,24.7],[0.47,16.3],[0.46,16.3],[0.36,15.0],[0.43,17.5],[0.21,17.1],[0.33,13.2],[0.3,7.4],[0.55,20.4],[0.55,20.8],[0.44,18.2],[0.52,17.7],[0.42,18.0],[0.29,16.5],[0.41,17.7],[0.42,15.6],[0.31,13.4],[0.76,23.7],[0.67,24.0],[0.85,25.0],[0.78,23.9],[0.78,24.2],[0.75,23.2],[0.74,23.0],[0.93,32.6],[0.92,32.0],[0.92,28.4],[0.91,28.9],[0.83,20.7],[0.82,20.6],[0.64,17.7],[0.59,18.7],[0.06,8.3],[0.29,17.1],[0.46,17.1],[0.31,18.1],[0.55,16.1],[0.47,16.3],[0.85,22.6],[0.85,21.7],[0.54,19.9],[0.53,18.8],[0.14,13.1],[0.04,5.4],[0.12,7.7],[0.08,16.6],[0.52,18.5],[0.61,19.6],[0.66,20.2],[0.66,19.6],[0.3,15.9],[0.17,12.1],[0.27,16.6],[0.66,19.5],[0.37,15.3],[0.39,16.3],[0.56,23.2],[0.7,25.0],[0.66,22.1],[0.86,24.5],[0.85,25.2],[0.86,25.5],[0.43,20.6],[0.5,20.2],[0.43,14.9],[0.69,16.9],[0.25,13.6],[0.63,17.5],[0.44,15.1],[0.27,15.7],[0.21,15.8],[0.12,8.7],[0.12,8.4],[0.66,20.5],[0.51,17.3],[0.41,19.5],[0.22,16.5],[0.95,27.7],[0.95,25.4],[0.82,23.5],[0.74,22.6],[0.71,25.1],[0.95,27.2],[0.96,25.7],[0.83,26.5],[0.78,25.6],[0.78,25.3],[0.89,27.4],[0.89,26.2],[0.87,24.1],[0.82,22.2],[0.84,26.4],[0.88,28.4],[0.89,29.4],[0.84,26.9],[0.88,25.2],[0.84,26.3],[0.85,28.3],[0.86,28.1],[0.77,24.5],[0.81,22.7],[0.77,23.8],[0.76,22.5],[0.46,21.9],[0.83,26.5],[0.83,26.1],[0.88,27.7],[0.82,24.7],[0.85,23.9],[0.84,22.4],[0.76,20.4],[0.61,16.3],[0.49,12.4],[0.49,12.7],[0.07,4.0],[0.1,4.3],[0.49,22.7],[0.78,17.8],[0.6,18.7],[0.61,17.7],[0.49,18.3],[0.79,24.1],[0.79,25.7],[0.8,23.5],[0.53,21.3],[0.61,21.0],[0.69,22.5],[0.83,23.8],[0.72,22.9],[0.84,22.3],[0.87,28.5],[0.86,27.5],[0.81,27.4],[0.85,26.4],[0.88,29.6],[0.88,28.6],[0.88,29.2],[0.87,25.5],[0.86,30.7],[0.79,26.0],[0.88,27.4],[0.83,26.1],[0.67,21.6],[0.68,19.9],[0.86,25.8],[0.88,27.0],[0.85,24.9],[0.87,28.0],[0.81,28.2],[0.84,22.8],[0.9,27.2],[0.63,21.8]],"n":3229,"screened":{"showers":71,"clear_air":89},"r":0.85,"ci":[0.84,0.87],"n_read":3389},"radar_mech":{"n":200,"slope_low":0.3,"slope_high":0.7,"doppler":[[3.52,1.5],[6.08,2.0],[2.75,3.5],[5.92,2.0],[5.42,2.0],[1.28,0.0],[5.17,1.0],[5.77,4.5],[6.41,2.5],[4.22,0.5],[2.37,2.0],[3.07,0.5],[2.29,0.5],[1.82,0.5],[4.98,0.5],[5.57,1.5],[5.16,1.5],[7.72,1.0],[3.87,1.5],[4.83,1.5],[4.38,1.5],[7.09,1.0],[6.82,3.0],[6.29,2.5],[2.8,0.5],[5.42,1.5],[5.33,2.0],[5.93,1.5],[4.77,2.5],[6.6,3.0],[5.22,1.0],[6.47,2.5],[7.49,3.5],[4.66,1.0],[4.24,-1.5],[6.29,2.0],[4.9,1.5],[0.71,0.0],[4.71,2.5],[9.26,2.5],[8.17,2.5],[3.17,1.5],[0.04,0.0],[6.89,2.0],[5.11,1.5],[5.48,1.5],[5.34,1.0],[6.24,2.0],[4.21,3.0],[6.67,3.0],[4.52,2.5],[1.41,1.0],[6.31,4.0],[6.04,1.5],[3.77,1.0],[5.64,1.0],[0.03,-1.0],[7.46,3.0],[7.34,2.0],[3.94,2.0],[3.74,2.0],[6.99,3.5],[1.07,1.0],[6.37,1.0],[3.26,0.5],[5.72,2.5],[5.38,1.5],[4.48,2.5],[3.55,1.0],[7.09,2.0],[5.18,1.5],[6.6,2.0],[5.04,1.5],[3.71,1.0],[6.66,2.5],[2.56,-0.5],[2.34,0.0],[7.0,2.0],[4.7,2.5],[5.8,3.5],[4.65,1.5],[5.15,1.5],[6.54,2.0],[5.85,1.5],[0.35,0.5],[4.76,3.0],[6.34,1.5],[2.39,1.0],[1.51,0.5],[-3.68,-0.5],[5.79,1.5],[6.38,4.0],[9.27,3.0],[7.06,2.0],[5.12,2.5],[3.78,1.0],[7.19,2.5],[5.61,1.5],[6.1,2.0],[5.89,1.5],[5.67,1.0],[3.85,2.5],[6.26,6.0],[2.1,1.5],[5.83,4.5],[3.81,2.5],[6.54,2.0],[-2.04,0.5],[7.0,2.0],[6.13,1.0],[2.51,0.0],[6.38,2.0],[5.55,2.0],[4.04,0.5],[6.03,2.0],[3.34,1.0],[5.3,3.0],[4.84,0.5],[5.3,1.0],[6.49,2.0],[6.83,2.0],[3.34,0.5],[3.71,0.5],[5.3,1.0],[1.49,0.5],[4.87,1.0],[-1.51,-1.5],[7.13,2.5],[3.96,4.5],[3.42,1.0],[3.49,1.5],[5.85,1.5],[6.54,1.0],[6.92,2.0],[4.17,1.0],[6.02,1.5],[6.77,2.5],[7.22,2.0],[7.85,2.0],[5.83,1.5],[4.42,3.0],[5.55,2.0],[2.69,-3.0],[6.28,7.0],[5.77,1.5],[3.26,2.0],[6.89,2.0],[4.72,2.0],[5.22,1.5],[6.82,1.5],[7.22,2.0],[4.16,1.5],[4.51,1.5],[5.9,3.0],[3.95,1.5],[5.63,3.0],[6.88,1.5],[2.67,0.5],[5.8,2.0],[6.85,2.5],[4.77,2.5],[6.86,2.0],[2.7,0.5],[6.0,1.5],[7.11,2.0],[6.75,1.5],[-4.35,0.0],[4.57,2.5],[3.9,0.5],[4.82,1.5],[3.45,1.5],[4.11,1.5],[6.54,2.5],[4.51,3.5],[7.13,2.0],[3.32,0.5],[3.58,2.0],[5.55,1.5],[3.0,1.0],[0.84,1.0],[2.95,2.0],[2.26,0.5],[5.47,1.0],[4.24,0.5],[7.62,2.0],[3.62,0.5],[4.67,2.5],[4.26,1.5],[6.74,1.5],[4.75,2.0],[6.49,1.5],[8.34,2.0],[5.68,2.5],[7.91,3.5],[5.91,1.5],[6.98,1.5],[2.84,2.0],[6.66,2.0],[-2.46,-1.0],[4.0,1.5]],"rho":[[20.2,0.832],[23.1,0.752],[15.8,0.838],[25.1,0.678],[19.7,0.832],[6.2,0.975],[21.2,0.768],[19.4,0.908],[24.7,0.678],[23.1,0.745],[10.6,0.885],[17.2,0.818],[16.9,0.898],[11.3,0.762],[15.8,0.932],[27.4,0.608],[23.5,0.812],[21.5,0.872],[14.6,0.925],[19.8,0.772],[15.3,0.972],[27.3,0.662],[20.3,0.758],[23.2,0.668],[18.3,0.772],[13.8,0.925],[19.4,0.852],[18.2,0.862],[19.9,0.747],[17.2,0.592],[20.4,0.678],[18.7,0.565],[25.2,0.778],[27.4,0.675],[8.6,0.922],[23.9,0.668],[20.1,0.848],[11.1,0.948],[17.6,0.942],[26.0,0.572],[28.2,0.628],[14.7,0.942],[16.3,0.908],[21.6,0.542],[19.1,0.845],[16.3,0.848],[21.9,0.745],[22.7,0.635],[20.7,0.702],[23.3,0.692],[20.2,0.835],[3.6,0.925],[18.4,0.848],[23.3,0.698],[12.1,0.925],[12.5,0.898],[15.1,0.655],[22.9,0.745],[28.7,0.728],[17.3,0.875],[15.6,0.902],[20.8,0.628],[7.0,0.908],[26.1,0.635],[10.1,0.832],[22.0,0.785],[15.1,0.872],[21.2,0.818],[19.0,0.508],[26.5,0.732],[18.6,0.882],[24.7,0.668],[18.6,0.912],[19.4,0.815],[22.4,0.738],[11.5,0.865],[15.3,0.655],[26.6,0.665],[17.1,0.895],[20.0,0.855],[18.2,0.892],[19.0,0.962],[17.6,0.772],[24.4,0.615],[10.3,0.665],[13.5,0.972],[26.0,0.682],[12.5,0.752],[15.0,0.762],[8.7,0.965],[15.7,0.872],[24.2,0.705],[30.1,0.588],[22.9,0.745],[18.9,0.712],[22.8,0.412],[27.7,0.712],[19.6,0.862],[19.8,0.765],[22.7,0.728],[12.9,0.87],[21.6,0.612],[24.5,0.788],[4.8,0.952],[18.5,0.918],[17.0,0.902],[20.5,0.842],[8.5,0.832],[23.0,0.748],[19.0,0.842],[22.9,0.598],[20.7,0.762],[18.0,0.788],[8.4,0.888],[20.8,0.832],[17.1,0.762],[17.4,0.948],[11.3,0.975],[17.4,0.845],[20.6,0.695],[26.7,0.628],[14.9,0.842],[11.9,0.645],[17.0,0.905],[6.8,0.865],[17.5,0.925],[9.9,0.965],[28.3,0.642],[11.9,0.968],[11.8,0.945],[20.5,0.698],[24.8,0.708],[23.8,0.785],[21.0,0.682],[23.4,0.718],[20.0,0.792],[24.3,0.678],[23.7,0.728],[25.5,0.695],[19.6,0.785],[20.1,0.708],[18.9,0.892],[5.3,0.968],[19.5,0.905],[21.9,0.792],[7.8,0.995],[19.9,0.678],[16.1,0.885],[22.9,0.465],[26.3,0.662],[24.9,0.642],[18.9,0.608],[17.4,0.738],[24.2,0.715],[19.4,0.868],[20.2,0.765],[26.5,0.595],[13.7,0.838],[20.8,0.795],[26.4,0.692],[17.6,0.852],[25.3,0.725],[21.3,0.645],[20.7,0.685],[21.6,0.712],[28.6,0.662],[9.2,0.955],[16.2,0.905],[14.2,0.875],[24.2,0.698],[13.7,0.968],[22.5,0.655],[23.8,0.758],[20.9,0.708],[28.8,0.625],[8.0,0.898],[13.8,0.785],[20.2,0.782],[18.6,0.848],[9.7,0.905],[10.9,0.982],[19.1,0.522],[19.1,0.838],[11.5,0.945],[28.1,0.618],[19.4,0.685],[17.0,0.892],[16.9,0.898],[24.2,0.722],[18.3,0.912],[19.7,0.672],[23.0,0.658],[20.1,0.772],[15.9,0.918],[17.4,0.765],[25.4,0.642],[17.6,0.895],[22.4,0.705],[13.2,0.685],[17.9,0.798]]},"stations":{"points":[[5.64,22.3],[2.83,15.8],[4.66,20.1],[0.64,10.5],[2.69,8.2],[3.14,15.2],[4.21,17.5],[3.51,17.7],[4.99,20.9],[7.13,26.5],[7.05,24.9],[6.62,25.7],[5.87,26.3],[5.41,23.5],[2.91,16.3],[2.76,14.7],[2.09,7.8],[2.28,5.7],[-1.25,16.9],[0.44,16.1],[1.2,9.7],[2.09,9.0],[1.55,6.9],[5.01,19.7],[5.13,20.4],[3.87,17.2],[3.79,16.8],[4.39,16.3],[4.0,19.5],[4.47,20.6],[4.64,20.7],[5.47,21.7],[6.15,25.0],[8.27,28.5],[7.05,25.5],[8.03,27.3],[4.35,18.6],[6.1,24.3],[-0.24,6.7],[-0.24,4.7],[6.35,24.9],[8.6,26.4],[8.61,27.8],[8.24,28.0],[5.51,24.0],[2.36,6.2],[5.17,22.7],[5.29,24.5],[5.76,22.2],[4.97,17.5],[3.44,18.6],[4.68,17.9],[6.85,25.8],[8.65,27.4],[6.5,20.8],[4.04,20.4],[4.82,20.5],[3.84,13.5],[0.82,4.8],[2.94,14.9],[3.08,16.2],[4.79,21.5],[3.85,13.7],[3.8,12.1],[3.48,12.8],[2.55,11.0],[3.4,17.7],[5.8,24.1],[4.93,22.0],[0.65,5.9],[0.82,5.4],[-0.61,3.7],[3.07,17.7],[4.85,21.9],[4.5,19.9],[5.52,22.9],[5.24,23.2],[5.3,20.9],[6.35,24.2],[6.68,23.3],[6.5,24.2],[6.5,25.6],[6.44,24.9],[6.08,24.8],[0.96,10.8],[3.0,14.2],[3.01,14.5],[3.68,16.8],[3.42,18.2],[3.69,18.2],[1.37,12.6],[0.91,11.6],[2.84,8.9],[5.54,21.1],[4.4,21.9],[5.58,21.2],[5.54,21.7],[5.05,17.9],[6.11,22.2],[6.41,25.2],[7.16,24.4],[4.92,18.3],[4.79,18.6],[4.85,19.6],[4.28,18.6],[2.87,13.5],[2.2,10.9],[2.61,13.5],[2.67,14.3],[2.56,14.7],[2.33,14.5],[1.54,11.2],[5.13,21.8],[5.76,20.4],[5.66,20.4],[4.74,21.2],[4.62,22.6],[3.0,17.1],[2.05,16.9],[4.03,21.8],[4.86,21.7],[5.81,22.6],[6.01,22.6],[6.3,24.9],[5.92,23.8],[4.26,21.8],[6.62,23.0],[5.89,23.9],[6.95,27.3],[6.15,24.4],[5.88,24.4],[5.02,22.3],[5.86,23.6],[5.81,23.6],[5.64,22.8],[5.76,24.4],[7.16,25.5],[8.03,26.8],[7.88,27.7],[7.12,26.0],[6.24,26.3],[6.99,27.6],[6.41,23.9],[6.17,21.8],[6.2,22.5],[3.62,15.5],[5.24,20.4],[4.98,19.5],[3.83,17.5],[4.32,17.9],[5.85,22.8],[3.84,17.8],[6.69,24.9],[5.71,22.1],[4.32,18.3],[4.17,19.7],[3.86,18.9],[2.36,13.5],[1.82,8.0],[2.37,8.0],[8.28,28.5],[5.64,23.8],[4.28,16.3],[3.63,17.3],[4.65,20.7],[3.08,15.7],[2.53,11.5],[2.53,11.0],[3.87,17.7],[6.42,23.0],[5.15,20.9],[4.74,22.2],[5.04,20.7],[2.89,18.7],[5.59,24.5],[2.82,14.4],[2.35,13.8],[4.97,19.5],[4.65,21.1],[6.97,24.0],[5.73,23.7],[7.41,26.3],[7.68,25.8],[8.83,27.4],[8.08,26.6],[7.84,27.2],[6.07,22.4],[7.81,27.7],[6.56,22.4],[5.43,23.9],[4.16,20.0],[3.34,17.5],[3.01,11.3],[5.84,23.1],[5.94,22.2],[5.89,24.8],[2.39,14.1],[2.39,15.6],[3.04,15.3],[2.52,15.6],[-0.15,5.9],[0.75,4.7],[1.27,5.5],[3.92,18.5],[4.66,20.8],[6.38,23.2],[6.13,23.6],[3.97,18.2],[3.03,16.1],[2.48,16.8],[3.31,11.6],[1.81,5.4],[4.21,18.3],[4.21,19.2],[3.03,15.8],[4.48,18.9],[3.58,13.9],[5.15,21.9],[4.48,18.7],[4.68,18.6],[3.34,13.4],[3.68,17.6],[4.64,17.7],[4.11,18.9],[3.62,18.9],[2.07,16.9],[1.39,7.2],[-4.0,13.2],[6.87,24.8],[7.35,26.6],[7.25,26.8],[8.1,23.5],[5.08,21.3],[4.46,20.6],[5.26,19.7],[3.71,19.2],[4.67,22.8],[6.16,25.3],[5.51,22.4],[4.14,21.3],[4.14,21.3],[4.6,23.1],[4.85,21.9],[2.14,11.4],[-0.14,10.5],[-0.14,10.4],[0.57,10.5],[0.07,9.1],[-0.53,8.8],[-1.68,8.7],[2.64,12.9],[1.24,13.2],[0.71,7.2],[0.24,5.5],[3.69,19.3],[2.81,20.7],[3.64,21.0],[3.14,18.4],[1.45,10.0],[3.16,20.4],[3.65,21.5],[2.71,16.5],[2.23,15.8],[1.9,9.9],[3.58,18.6],[3.26,18.6],[0.82,8.1],[0.46,8.3],[3.35,16.4],[2.18,13.3],[3.39,20.2],[2.44,14.5],[1.59,15.1],[5.15,26.0],[5.99,24.6],[3.66,23.0],[4.36,19.0],[2.37,11.6],[0.17,8.1],[1.49,3.5],[1.21,10.6],[3.19,12.0],[3.29,12.2],[1.66,14.9],[1.68,14.3],[5.28,22.7],[3.95,21.3],[2.84,18.3],[1.8,14.4],[1.31,15.3],[3.12,19.0],[3.01,19.8],[2.6,20.0],[3.37,15.0],[3.19,15.9],[7.6,27.1],[7.18,28.4],[5.33,26.4],[4.21,19.5],[2.31,15.4],[5.88,21.2],[7.45,28.0],[3.89,19.7],[4.67,22.9],[3.65,20.7],[3.58,20.2],[5.77,23.3],[4.67,19.6],[6.07,23.9],[5.7,22.5],[5.07,22.4],[3.93,20.8],[6.51,24.6],[3.86,22.7],[3.61,20.4],[3.64,20.8],[3.4,18.1],[4.29,23.9],[5.22,22.3],[4.52,22.5],[4.58,23.2],[6.38,23.0],[7.89,28.8],[5.13,23.7],[4.03,22.0],[4.82,23.9],[4.49,21.9],[4.5,23.0],[4.09,24.0],[2.62,20.3],[1.7,12.9],[1.41,12.5],[3.22,19.0],[2.65,19.4],[2.54,14.4],[4.3,19.4],[3.73,18.0],[2.15,15.1],[1.87,14.4],[2.31,14.8],[2.52,17.6],[2.98,19.5],[3.06,16.6],[2.72,16.3],[2.87,19.2],[3.02,18.3],[2.64,18.8],[2.87,19.1],[3.22,18.3],[4.84,21.0],[4.86,21.9],[4.27,22.0],[3.77,16.5],[3.58,20.3],[3.09,19.5],[3.38,21.2],[3.7,20.6],[3.72,19.5],[2.14,13.9],[2.36,14.9],[4.21,18.6],[4.21,19.4],[6.62,25.9],[7.61,27.9],[5.52,23.8],[5.2,23.4],[4.2,20.2],[4.62,21.5],[6.73,25.4],[5.01,24.1],[4.65,21.9],[5.86,24.8],[6.71,23.3],[5.35,25.0],[4.87,23.8],[5.23,19.7],[4.71,20.2],[3.66,21.9],[3.65,22.2],[4.63,19.2],[4.55,19.5],[5.31,23.6],[4.51,21.2],[1.28,15.8],[1.65,14.8],[3.74,19.9],[2.92,20.4],[-0.41,7.9],[3.3,19.5],[4.04,18.8],[3.35,20.4],[5.73,22.6],[6.79,26.7],[5.69,22.5],[4.1,19.9],[3.32,20.3],[3.34,20.6],[1.57,17.4],[3.05,19.2],[2.8,19.5],[1.54,15.3],[3.6,16.0],[3.2,18.2],[3.16,18.3],[4.25,23.5],[3.45,21.9],[1.99,13.9],[3.73,20.6],[2.11,14.0],[1.29,14.9],[4.07,21.4],[1.7,13.7],[2.27,17.9],[1.8,14.2],[2.68,17.7],[2.86,18.3],[2.57,19.4],[1.89,15.8],[1.49,12.6],[1.34,15.2],[0.9,14.7],[1.85,12.4],[-0.51,3.4],[-0.17,7.8],[0.17,8.9],[3.41,17.8],[2.42,16.0],[0.57,10.6],[0.65,6.4],[2.25,10.2],[5.38,24.5],[5.44,24.1],[4.39,20.9],[4.84,25.4],[3.69,22.4],[2.25,14.5],[2.56,14.7],[3.92,18.7],[2.7,17.8],[2.84,17.8],[3.01,18.5],[5.61,24.4],[3.51,22.1],[6.03,24.1],[4.44,22.9],[2.7,17.9],[2.23,17.1],[4.46,20.3],[3.78,18.6],[3.55,19.4],[4.85,22.9],[5.4,24.0],[5.29,24.0],[7.95,28.5],[8.32,27.0],[3.15,21.8],[3.77,16.9],[3.13,17.1],[1.6,11.8],[0.66,11.5],[1.3,10.6],[1.45,15.6],[3.28,19.3],[3.02,19.1],[2.02,20.3],[1.72,5.7],[3.91,17.1],[7.65,27.2],[8.36,26.5],[8.35,27.1],[6.33,25.9],[6.2,21.5],[4.83,22.8],[4.83,23.8],[0.51,5.2],[-6.1,18.5],[-6.46,20.5],[0.06,4.4],[-0.16,2.8],[-0.64,3.1],[0.79,2.8],[3.72,20.3],[3.12,19.0],[2.31,19.3],[1.48,14.7],[1.66,11.4],[0.6,8.7],[2.42,15.5],[0.62,10.4],[1.95,10.1],[0.73,11.7],[3.03,15.0],[3.11,15.7],[1.02,10.7],[2.25,16.4],[1.01,10.5],[1.01,10.6],[1.26,4.6],[1.22,4.8],[1.95,12.6],[2.05,9.2],[1.34,8.9],[1.64,10.5],[1.67,9.7],[0.59,9.5],[4.11,19.7],[2.52,18.7],[4.38,13.2],[6.24,14.9],[3.79,15.4],[-0.44,5.6],[1.31,11.7],[6.35,29.4],[4.6,23.7],[5.55,23.5],[4.79,23.8],[8.77,29.8],[9.72,30.9],[11.67,32.4],[8.72,29.6],[4.35,21.9],[2.52,18.1],[2.25,6.4],[1.68,12.6],[4.22,22.7],[4.22,22.6],[5.77,24.5],[6.77,24.7],[7.1,27.6],[7.33,28.4],[8.66,31.1],[6.99,24.7],[-0.57,12.0],[-0.11,5.1],[-0.75,4.9],[-2.55,12.9],[-1.28,12.3],[-7.21,23.9],[-1.69,11.2],[-0.38,6.0],[-0.42,7.6],[-1.62,11.3],[-2.49,9.8],[-1.1,5.1],[-0.23,4.6],[0.92,5.5],[2.27,15.0],[2.87,20.0],[2.43,12.1],[2.83,12.3],[1.62,15.8],[1.99,14.5],[3.93,20.5],[2.73,17.8],[1.45,17.8],[5.54,25.8],[3.6,22.7],[4.45,24.2],[4.01,20.2],[4.01,20.3],[5.77,21.4],[4.27,22.4],[6.16,23.1],[1.95,17.6],[2.13,17.8],[3.71,23.0],[0.42,4.4],[0.72,5.5],[0.3,5.7],[3.65,18.6],[3.4,19.5],[-0.79,2.6],[-0.06,3.8],[-0.12,13.8],[0.25,13.7],[2.14,10.7],[1.82,16.7],[5.08,24.4],[6.73,24.9],[4.47,23.5],[4.47,23.9],[4.63,23.7],[0.02,7.9],[3.1,13.7],[2.87,15.5],[2.37,13.6],[3.92,15.5],[3.3,19.3],[4.43,19.4],[4.84,20.8],[3.42,18.9],[2.4,15.0],[4.21,17.9],[3.69,18.1],[2.91,17.7],[2.53,19.2],[3.36,17.9],[1.31,16.2],[2.74,17.8],[4.49,23.7],[4.18,24.2],[4.65,24.0],[3.72,23.5],[1.84,16.8],[1.57,16.6],[4.11,21.0],[4.38,22.6],[5.26,22.6],[6.64,26.7],[6.06,24.5],[4.02,21.9],[4.02,21.6],[3.58,19.4],[3.16,18.2],[2.51,18.0],[3.94,22.8],[4.61,20.6],[5.18,22.6],[5.75,23.7],[5.29,23.8],[3.97,20.4],[3.09,19.7],[5.71,22.6],[8.46,26.3],[7.95,26.8],[6.5,24.5],[3.61,19.4],[3.18,20.0],[4.86,20.9],[5.11,23.5],[4.35,19.5],[6.21,24.8],[4.03,23.8],[5.28,22.7],[4.93,23.2],[3.61,22.4],[4.62,21.6],[6.97,26.2],[10.61,30.4],[3.56,20.0],[3.64,20.3],[3.48,17.7],[3.48,18.2],[3.76,23.1],[3.89,19.6],[4.59,20.6],[4.28,20.1],[4.14,19.7],[3.44,21.1],[2.39,19.4],[3.12,18.8],[3.35,17.7],[4.64,22.4],[2.48,10.5],[2.38,14.2],[2.46,13.7],[2.87,16.7],[2.98,17.5],[5.11,21.2],[5.11,22.7],[2.95,21.2],[3.41,18.8],[3.73,19.2],[3.41,19.5],[1.68,15.6],[3.07,17.7],[4.31,21.6],[4.01,22.9],[4.01,21.8],[4.17,21.6],[5.27,20.2],[3.25,18.0],[3.25,18.7],[5.88,23.4],[4.36,21.9],[0.44,8.0],[2.77,15.3],[2.62,15.3],[3.5,18.9],[2.83,19.9],[2.37,17.8],[2.84,16.3],[3.59,17.6],[3.05,17.7],[0.81,12.6],[2.19,16.0],[1.59,14.3],[1.99,15.8],[1.38,11.2],[-0.37,8.7],[-0.37,10.1],[-0.61,9.9],[-0.29,3.0],[1.87,10.6],[1.66,11.4],[2.66,13.2],[3.72,16.7],[1.5,12.3],[1.02,13.1],[1.45,4.4],[5.51,20.1],[5.1,20.8],[8.29,27.0],[4.81,23.0],[4.95,23.0],[4.03,23.4],[3.5,23.9],[5.32,24.5],[3.85,21.7],[6.68,26.5],[7.63,26.6],[5.72,25.7],[5.24,23.4],[4.75,21.7],[3.44,16.9],[2.83,16.6],[2.84,17.2],[3.3,17.9],[2.69,19.4],[5.19,20.6],[5.19,21.1],[0.6,8.6],[5.22,19.0],[2.53,15.8],[4.44,20.9],[5.83,24.6],[2.03,10.4],[2.31,10.1],[3.72,19.5],[2.98,21.4],[5.37,22.5],[3.03,19.5],[8.09,27.6],[2.54,20.0],[5.32,24.0],[6.35,24.7],[6.35,25.4],[5.62,24.1],[5.33,25.6],[2.61,17.4],[1.52,11.5],[2.02,15.0],[1.94,15.1],[0.42,5.4],[4.92,21.6],[3.91,21.8],[3.55,11.7],[3.47,12.2],[4.09,24.3],[4.66,20.4],[4.01,21.3],[3.66,21.7],[0.4,10.6],[-1.84,16.7],[-1.1,7.6],[-3.92,13.5],[-3.92,13.9],[-2.47,17.6],[-1.09,14.1],[-4.15,20.8],[-1.57,2.3],[-1.42,3.2],[0.08,3.6],[-0.98,7.5],[-0.19,6.6],[0.26,6.3],[0.06,11.1],[-1.0,13.0],[-2.0,12.5],[-2.09,12.0],[-2.34,12.7],[8.57,30.2],[4.04,20.1],[3.43,19.9],[1.49,3.7],[-1.67,11.9],[4.42,20.2],[4.45,16.6],[5.49,22.7],[2.87,19.5],[4.64,20.3],[6.96,25.7],[6.41,25.2],[6.97,25.9],[5.22,24.8],[5.71,23.7],[5.13,21.0],[5.13,24.1],[5.9,23.7],[8.97,27.8],[8.63,29.0],[7.74,28.5],[7.74,28.6],[5.98,25.7],[4.36,24.7],[5.54,19.8],[3.27,15.4],[4.9,20.2],[4.56,20.6],[4.11,19.0],[3.78,19.6],[7.12,19.1],[7.91,24.8],[7.69,26.2],[6.74,27.2],[5.93,28.0],[7.58,22.1],[6.59,27.2],[6.84,26.7],[5.48,25.5],[8.25,27.5],[6.6,26.0],[6.6,27.1],[4.3,21.5],[6.42,24.5],[4.21,20.2],[2.9,9.8],[0.36,12.2],[1.29,11.0],[5.45,20.9],[6.97,25.0],[5.82,24.7],[3.37,21.6],[2.48,21.3],[3.86,21.3],[3.21,19.2],[3.85,17.8],[6.35,26.7],[4.45,23.6],[5.7,23.9],[-0.89,8.1],[0.7,5.6],[2.89,19.8],[2.93,19.3],[0.06,10.1],[4.11,16.1],[2.34,19.1],[3.3,20.1],[3.3,20.0],[3.92,20.5],[4.54,23.3],[5.41,21.4],[5.76,24.5],[5.6,25.6],[4.56,22.8],[2.67,17.1],[2.33,16.4],[4.17,20.9],[3.74,17.7],[4.94,21.4],[5.13,22.0],[4.77,21.9],[3.06,19.1],[5.06,23.2],[5.16,23.9],[6.14,25.0],[5.24,22.1],[4.93,23.5],[5.34,22.7],[3.62,19.0],[3.93,18.9],[3.52,15.6],[5.79,23.0],[3.06,18.5],[2.82,16.4],[6.91,22.9],[6.77,24.3],[5.47,24.5],[4.82,23.6],[4.79,22.6],[5.47,23.0],[4.62,22.2],[4.62,22.4],[2.46,17.2],[1.89,17.8],[3.36,17.9],[4.8,21.4],[4.63,21.9],[3.34,19.8],[5.1,24.5],[5.61,26.3],[4.88,23.1],[4.55,20.0],[3.57,18.2],[2.8,19.0],[2.15,16.3],[2.26,16.1],[1.53,14.6],[4.62,20.5],[3.5,19.9],[4.39,21.5],[3.36,19.7],[5.33,22.8],[3.23,20.5],[5.36,23.8],[7.84,32.2],[5.66,30.8],[-0.12,6.7],[-0.4,7.2],[3.94,21.4],[4.55,22.4],[4.42,20.0],[2.64,17.8],[3.55,20.4],[0.52,7.5],[2.11,12.7],[2.57,23.7],[5.38,20.8],[2.84,23.2],[4.74,20.8],[3.58,18.3],[4.22,19.5],[3.49,20.4],[4.41,20.7],[3.89,20.4],[1.64,15.0],[3.25,18.4],[2.7,16.3],[2.66,17.2],[2.66,17.5],[2.29,15.2],[3.06,18.3],[3.61,18.5],[2.06,16.9],[1.94,16.1],[1.88,14.3],[2.53,16.8],[4.87,21.1],[4.87,22.1],[5.09,23.1],[2.97,16.1],[3.18,18.3],[3.43,20.2],[4.12,19.0],[4.12,20.7],[1.65,8.7],[1.74,9.0],[2.8,15.2],[1.81,15.7],[4.28,14.9],[6.88,26.6],[5.04,24.8],[5.61,24.3],[5.28,24.2],[4.91,24.0],[2.91,18.2],[3.63,24.2],[2.65,9.3],[2.69,17.9],[5.42,22.6],[5.05,20.3],[5.94,23.6],[3.94,22.9],[4.42,20.3],[7.64,25.0],[4.98,22.7],[7.82,27.3],[7.66,26.2],[4.55,23.6],[2.8,17.2],[2.65,18.8],[0.97,9.3],[1.16,9.5],[0.97,5.6],[2.15,14.2],[3.45,18.3],[2.42,18.9],[1.38,11.8],[1.38,11.7],[0.49,4.8],[0.49,3.8],[0.44,5.3],[0.34,3.6],[2.15,11.2],[2.15,11.7],[6.36,23.5],[9.68,29.7],[7.77,26.6],[7.77,26.5],[5.52,22.7],[5.1,20.7],[2.14,18.3],[0.29,4.0],[0.29,3.7],[-0.02,6.3],[1.18,11.6],[3.15,19.4],[1.81,15.2],[0.81,15.9],[0.36,4.0],[4.45,21.3],[4.46,21.9],[3.56,17.2],[4.5,22.8],[3.41,19.9],[2.53,13.8],[1.89,16.0],[0.71,3.3],[0.45,4.0],[0.26,3.6],[-0.41,11.0],[5.45,23.6],[5.07,22.9],[1.04,16.3],[2.68,17.5],[-1.39,11.6],[4.58,21.6],[4.55,17.9],[-0.03,10.4],[4.27,16.5],[1.06,8.7],[-1.35,9.6],[1.55,11.8],[1.89,12.8],[0.69,9.5],[2.86,17.7],[0.52,15.2],[1.74,9.2],[3.52,16.3],[0.17,3.2],[3.31,21.5],[3.87,15.3],[0.91,12.1],[2.19,9.7],[1.93,8.4],[-0.54,5.6],[0.89,3.2],[2.93,14.4],[2.61,16.2],[6.75,26.6],[7.42,25.7],[8.01,27.8],[5.97,21.5],[5.22,20.5],[5.29,26.0],[5.28,26.0],[6.86,26.5],[7.46,27.0],[5.66,27.9],[3.73,21.7],[2.76,16.6],[2.54,17.2],[4.01,22.3],[2.38,17.3],[2.62,16.9],[1.52,12.6],[1.51,10.3],[0.88,7.4],[2.52,14.6],[-0.06,2.8],[1.82,7.1],[3.64,17.2],[1.3,7.9],[4.73,22.1],[3.55,15.6],[3.09,18.6],[4.98,20.5],[5.75,23.2],[5.86,22.9],[4.5,22.8],[1.66,15.9],[4.3,17.8],[3.11,17.3],[4.21,19.4],[2.53,18.0],[0.72,11.8],[2.88,14.4],[2.62,17.9],[0.89,13.3],[1.23,11.8],[0.77,8.0],[1.41,14.2],[1.74,10.6],[0.72,11.0],[0.72,10.0],[4.05,21.7],[4.49,22.2],[3.28,19.7],[5.23,25.7],[5.23,21.4],[4.57,21.1],[6.25,23.1],[4.72,22.7],[5.22,22.5],[4.27,23.5],[5.03,23.0],[4.53,20.8],[4.7,22.7],[4.15,22.4],[3.54,19.4],[3.84,20.2],[3.62,22.3],[3.18,18.9],[5.28,23.0],[4.9,22.6],[4.71,22.3],[2.95,17.6],[1.76,14.2],[1.88,17.8],[6.13,23.6],[4.51,21.5],[3.39,22.0],[3.52,21.2],[3.3,19.5],[2.49,15.9],[2.37,17.6],[2.17,16.1],[3.07,21.0],[3.7,21.2],[3.16,21.0],[4.49,20.8],[4.31,21.5],[4.57,21.3],[4.63,24.4],[5.36,24.5],[3.94,24.4],[4.74,24.9],[5.89,26.1],[5.69,24.3],[4.86,21.7],[3.17,20.7],[4.22,22.2],[4.49,20.5],[3.39,19.1],[3.79,18.5],[4.29,20.2],[3.68,22.4],[1.57,15.7],[2.68,18.1],[5.36,22.8],[4.83,23.5],[4.95,23.3],[5.45,26.0],[3.97,19.5],[3.94,23.3],[3.06,14.5],[1.66,16.6],[2.84,18.4],[5.5,24.8],[4.91,21.6],[2.67,18.7],[4.2,22.4],[4.27,21.8],[3.66,22.0],[2.82,18.0],[2.6,15.7],[1.87,11.8],[2.45,15.9],[2.1,13.7],[4.31,18.3],[6.88,26.0],[8.14,26.4],[5.32,25.0],[0.5,5.8],[3.33,22.4],[2.77,15.8],[3.8,21.6],[2.37,16.9],[3.11,13.1],[2.79,19.6],[2.03,18.4],[3.12,19.4],[4.55,22.2],[5.52,22.2],[4.39,22.7],[4.09,19.8],[4.11,20.2],[3.17,21.3],[2.22,19.1],[3.57,20.0],[3.96,19.6],[3.45,17.0],[2.17,14.4],[2.1,13.8],[2.41,15.9],[1.94,18.4],[3.38,18.2],[2.13,18.1],[2.59,18.2],[3.49,20.8],[3.8,21.6],[3.44,19.3],[2.87,16.6],[4.66,21.6],[5.3,23.7],[3.9,22.3],[3.83,21.0],[3.64,21.3],[3.46,18.8],[2.62,20.7],[4.86,20.5],[3.08,17.8],[3.02,18.4],[0.76,11.7],[-0.82,10.6],[3.1,17.6],[2.05,17.0],[2.83,19.0],[3.18,19.0],[2.88,18.9],[0.31,7.7],[0.09,6.3],[0.82,14.0],[2.73,15.7],[0.98,15.3],[2.06,17.3],[3.26,19.4],[3.76,19.7],[3.38,19.6],[4.7,24.4],[3.44,21.2],[4.81,19.8],[5.74,23.2],[2.63,19.2],[3.35,17.7],[3.54,19.8],[3.92,20.4],[0.12,7.2],[0.59,7.4],[-0.1,6.2],[6.65,24.8],[6.49,27.4],[6.19,27.9],[3.92,21.4],[2.78,18.8],[3.11,19.6],[5.14,25.0],[5.31,24.1],[3.46,22.9],[3.46,21.5],[4.66,21.0],[2.65,12.8],[2.3,15.6],[2.98,16.4],[2.98,16.5],[4.54,14.9],[3.07,19.2],[3.96,20.5],[4.16,20.1],[0.9,10.2],[-1.3,9.2],[-1.02,7.1],[-0.77,14.7],[0.86,9.7],[-0.33,9.6],[-0.42,13.2],[4.33,21.3],[4.12,21.1],[5.67,25.4],[5.84,23.9],[4.3,20.7],[4.05,22.5],[2.65,16.5],[5.55,21.8],[4.43,19.9],[4.94,19.6],[5.02,23.2],[4.73,23.6],[3.41,12.9],[6.76,26.1],[6.76,25.5],[4.24,20.7],[0.89,5.3],[-0.37,9.1],[-0.67,16.6],[4.01,21.6],[6.32,23.6],[4.5,22.2],[2.76,20.7],[3.53,17.5],[1.79,18.2],[2.42,16.3],[2.42,16.2],[2.35,13.7],[1.81,14.1],[0.71,6.0],[0.68,7.6],[0.6,1.5],[0.24,2.5],[2.46,11.8],[2.46,12.6],[0.78,12.0],[-4.9,17.7],[2.96,12.2],[0.97,11.4],[2.69,7.7],[7.76,31.1],[7.55,29.8],[10.68,27.1],[6.46,25.9],[6.04,25.3],[7.08,24.1],[7.39,24.6],[9.2,31.4],[9.2,30.8],[7.25,29.7],[6.86,28.4],[3.84,19.8],[3.66,18.1],[3.66,18.2],[1.82,13.1],[6.64,24.9],[5.53,23.2],[3.17,20.6],[3.55,19.3],[4.62,22.2],[3.26,12.7],[1.74,7.2],[1.32,7.9],[0.07,7.3],[0.07,8.6],[1.7,23.7],[-2.1,25.9],[-1.76,13.4],[-1.76,12.7],[1.24,7.4],[-0.06,5.8],[4.0,15.5],[3.63,15.2],[1.91,14.0],[1.8,13.3],[0.57,10.1],[4.69,22.9],[4.43,20.3],[3.7,17.0],[7.17,21.4],[7.17,22.7],[5.03,23.6],[3.55,19.3],[3.66,18.9],[3.64,19.3],[3.64,18.8],[3.51,18.8],[3.32,18.3],[3.88,10.3],[0.62,4.1],[0.83,10.9],[0.26,10.5],[3.84,13.5],[3.84,13.9],[2.05,15.1],[1.42,14.6],[-0.77,7.1],[-0.48,7.3],[3.66,18.2],[3.02,19.7],[1.81,16.9],[2.44,17.0],[3.22,20.8],[5.59,24.9],[4.67,24.7],[4.31,25.3],[2.64,19.7],[3.54,18.3],[1.67,14.2],[2.06,13.2],[4.47,23.5],[3.0,19.7],[3.0,19.5],[3.29,17.3],[2.66,17.4],[4.65,20.2],[4.88,20.4],[6.49,26.4],[4.53,23.4],[4.7,23.8],[5.94,25.4],[5.94,25.7],[4.08,20.2],[6.33,23.5],[5.93,23.6],[3.13,19.7],[6.74,23.7],[3.82,21.8],[2.79,17.8],[4.21,16.7],[1.03,10.8],[3.51,18.5],[1.66,13.4],[1.66,13.5],[3.39,20.1],[3.38,18.8],[3.38,18.8],[1.6,11.0],[5.02,23.0],[4.23,21.3],[5.23,23.3],[3.7,19.3],[3.45,20.9],[4.33,19.8],[4.33,19.8],[4.61,22.0],[4.61,20.9],[4.73,22.3],[4.74,22.6],[3.63,22.4],[5.46,22.4],[4.96,24.3],[4.28,21.3],[2.44,16.1],[2.44,14.7],[3.85,21.5],[4.23,20.8],[3.78,18.2],[5.31,23.9],[5.05,20.1],[5.23,23.2],[5.23,23.2],[1.3,16.7],[1.3,16.9],[1.7,13.1],[2.37,18.6],[7.94,27.9],[7.94,29.2],[6.6,26.6],[3.61,17.6],[3.61,17.3],[4.57,21.0],[4.57,20.9],[3.26,22.8],[5.4,22.3],[4.91,22.6],[4.91,22.8],[6.43,27.9],[12.95,32.8],[3.75,20.0],[3.73,17.6],[5.17,22.8],[4.78,19.5],[5.78,26.6],[4.92,24.6],[6.71,26.7],[6.78,26.0],[5.39,24.3],[5.39,24.7],[2.89,15.0],[-0.29,13.2],[0.65,7.4],[3.99,20.4],[3.25,17.7],[2.73,15.6],[2.43,13.4],[2.33,19.9],[4.92,16.4],[8.23,25.5],[5.42,23.9],[5.66,23.0],[13.38,32.0],[2.47,8.3],[4.26,17.1],[4.07,16.3],[5.33,21.7],[2.2,16.6],[4.23,19.5],[3.09,15.3],[5.36,25.0],[5.73,23.8],[6.19,24.5],[6.97,25.2],[6.77,25.5],[3.77,20.6],[3.77,20.2],[3.19,13.6],[3.59,17.5],[4.58,15.1],[3.24,15.8],[2.42,8.7],[2.78,16.5],[8.23,25.4],[7.44,23.5],[6.66,22.6],[8.07,27.4],[5.09,24.1],[7.39,26.9],[7.57,26.3],[9.22,28.3],[5.14,24.5],[7.91,27.7],[5.7,23.9],[5.19,16.3],[-0.09,4.0],[4.63,17.8],[5.24,18.7],[5.63,25.7],[5.63,23.5],[4.41,21.3],[5.76,22.9],[5.0,22.3],[7.88,27.5],[7.84,27.4],[7.84,26.4],[9.02,29.6],[8.59,29.2],[6.64,25.5],[6.89,26.1],[5.26,21.6],[5.45,19.9],[7.33,27.0],[7.73,28.0],[7.84,28.2]],"n":3416,"r":0.84,"ci":[0.81,0.86]},"sar":{"n_scenes":318,"n_full":214,"compare":{"n":115,"all":{"n":115,"r":0.94,"bias":-1.4,"rmse":2.3},"gap_le_3h":{"n":73,"r":0.96,"bias":-1.2,"rmse":1.9},"by_ascat_speed":{"0-15":{"n":18,"r":0.86,"bias":-1.7,"rmse":2.7},"15-20":{"n":35,"r":0.67,"bias":-1.6,"rmse":2.7},"20-25":{"n":51,"r":0.65,"bias":-1.2,"rmse":2.0},"25-60":{"n":11,"r":0.8,"bias":-0.9,"rmse":1.3}},"p90":{"bias":-0.1,"r":0.94}},"points":[[17.7,13.8,2.9],[9.0,9.0,2.9],[22.0,20.7,3.5],[15.5,13.6,2.6],[22.4,23.9,2.6],[16.4,15.1,2.7],[20.0,20.7,2.7],[21.0,19.9,2.8],[20.4,19.4,2.8],[19.4,18.0,2.8],[21.4,20.9,2.8],[22.2,20.1,2.9],[19.4,18.8,2.9],[16.7,13.4,2.9],[19.7,18.8,2.9],[22.4,21.4,3.4],[20.5,17.4,2.6],[25.0,24.8,2.6],[23.2,24.3,2.6],[15.6,14.7,2.7],[23.3,23.8,2.6],[22.2,22.2,2.8],[22.8,22.6,2.7],[22.8,21.9,2.8],[22.2,20.2,2.8],[20.0,18.6,2.9],[19.9,15.7,3.7],[25.1,25.1,3.0],[17.9,12.4,3.2],[11.3,9.0,2.5],[12.4,7.0,3.3],[14.4,13.2,2.5],[14.6,11.5,2.6],[22.0,23.8,2.6],[17.8,14.5,3.5],[20.8,19.3,2.7],[24.9,21.6,3.6],[22.6,20.8,2.8],[21.2,21.5,3.6],[24.4,25.2,3.8],[24.1,22.6,2.8],[18.3,14.6,3.7],[19.5,19.8,3.8],[20.1,18.3,2.9],[22.0,20.2,3.8],[19.5,19.5,3.0],[21.8,19.1,3.5],[19.6,18.0,2.2],[12.1,9.4,3.0],[21.3,16.5,3.6],[21.6,20.5,3.5],[20.5,16.9,2.2],[17.6,15.5,2.7],[19.0,16.6,3.1],[5.9,6.7,3.6],[3.2,5.1,3.5],[19.4,19.1,2.3],[21.2,19.3,3.7],[21.3,19.3,2.8],[19.2,14.8,3.2],[19.8,21.2,3.0],[20.3,16.4,3.6],[12.2,8.8,2.5],[27.4,25.5,3.8],[21.4,22.4,2.8],[21.0,20.5,3.0],[19.2,18.9,3.9],[20.0,18.3,2.1],[10.1,9.3,3.1],[14.6,9.3,3.0],[22.9,20.0,2.2],[16.8,13.8,3.1],[22.2,24.9,3.5],[5.8,5.6,2.3],[11.4,8.2,3.2],[28.4,29.2,2.4],[22.2,20.9,3.4],[14.6,11.4,2.6],[23.6,22.9,3.0],[5.8,6.4,2.2],[19.8,16.6,3.0],[17.1,15.9,2.2],[22.8,19.8,3.6],[24.9,23.7,3.1],[26.4,25.9,2.8],[18.1,13.7,2.3],[19.7,20.1,3.7],[14.4,11.4,3.6],[26.0,25.0,2.9],[22.3,22.6,3.0],[25.2,23.9,3.0],[17.6,18.1,2.1],[5.8,7.0,3.5],[27.9,27.0,3.0],[22.6,21.5,2.2],[19.1,25.5,3.6],[22.8,19.0,3.6],[21.5,21.5,3.1],[19.5,19.2,2.8],[16.3,12.7,2.3],[7.4,6.7,3.6],[24.0,20.1,3.5],[20.9,21.6,2.9],[18.7,16.8,2.8],[16.1,13.9,3.7],[15.9,13.6,3.6],[23.2,23.5,3.0],[16.9,16.9,2.8],[20.5,17.2,2.0],[25.1,23.9,3.7],[27.4,26.3,3.0],[26.4,23.5,2.9],[22.7,20.6,2.9],[20.4,19.4,2.1],[18.3,18.7,3.7]],"first":"2022-09-23T16:16Z","last":"2026-11-29T04:30Z","gfs":{"n":115,"r":0.91,"bias":-2.1,"rmse":3.0}},"cygnss":{"stats":{"n":108,"r":0.81,"bias":-4.0,"rmse":5.3},"points":[[23.2,16.2],[18.2,12.8],[18.2,13.5],[8.9,10.1],[22.9,20.3],[23.9,15.6],[15.3,13.6],[23.8,18.6],[15.7,15.8],[26.3,18.5],[23.1,16.8],[20.1,15.1],[21.8,17.1],[10.3,8.9],[14.0,10.0],[15.8,10.6],[20.3,11.0],[20.3,16.5],[17.0,15.1],[19.2,15.2],[28.4,19.5],[20.3,17.1],[18.3,15.1],[15.4,13.0],[17.9,13.9],[17.7,14.1],[7.8,8.5],[21.5,17.6],[19.8,14.7],[7.7,9.0],[14.7,14.4],[13.2,18.8],[26.6,12.7],[20.5,15.1],[7.6,9.1],[21.4,17.6],[15.9,13.3],[20.1,12.0],[21.4,17.4],[23.0,15.5],[21.6,15.5],[14.3,10.8],[3.0,3.8],[23.4,18.3],[25.7,18.5],[12.9,11.1],[15.3,11.5],[11.7,13.6],[18.3,14.9],[24.8,14.3],[15.3,15.3],[21.5,17.3],[21.7,15.7],[11.4,9.4],[23.9,14.4],[22.2,14.9],[20.4,16.5],[19.0,16.9],[19.7,15.5],[15.1,14.7],[20.7,14.4],[14.2,12.1],[20.0,16.2],[17.0,15.7],[16.5,15.4],[3.2,3.0],[17.9,15.0],[8.4,8.1],[27.9,17.6],[27.9,11.5],[21.2,17.1],[16.6,13.2],[14.5,12.7],[22.7,16.8],[21.1,18.6],[21.1,15.1],[20.8,15.4],[22.7,15.2],[15.1,12.3],[17.6,14.0],[17.7,11.4],[18.4,14.3],[13.3,14.0],[20.8,12.1],[11.0,8.6],[7.4,4.2],[23.7,17.7],[14.9,10.5],[10.2,10.0],[21.8,16.8],[13.7,16.2],[12.6,12.7],[31.4,21.2],[16.1,14.3],[7.4,11.6],[24.4,18.2],[20.9,16.7],[21.3,17.2],[25.6,18.3],[14.2,12.8],[15.6,13.0],[28.4,20.4],[12.1,9.3],[15.3,13.5],[25.1,19.9],[26.4,18.5],[23.8,15.9],[23.8,18.2]],"bins":978},"goes_channel":{"n":239,"tracked":157,"all":{"n":157,"r":0.29,"bias":-4.2,"rmse":7.7},"kept":{"n":70,"r":0.88,"bias":-0.0,"rmse":2.4},"high":{"n":40,"r":0.04,"bias":-8.9,"rmse":11.5},"points":[[17.4,16.8,1],[26.1,6.7,0],[12.2,4.0,0],[12.7,6.0,1],[23.1,9.8,0],[16.7,1.0,0],[19.0,21.6,1],[16.6,2.0,0],[20.7,4.5,0],[16.3,14.0,0],[16.3,1.8,0],[6.8,6.2,1],[17.9,18.3,1],[17.6,10.5,0],[21.6,1.8,0],[13.7,14.0,1],[15.8,1.7,0],[20.1,4.6,0],[8.5,10.7,1],[20.6,21.4,1],[18.2,16.7,1],[20.4,12.7,0],[12.7,13.0,1],[14.0,12.9,1],[8.0,4.9,1],[16.0,15.3,1],[8.2,7.8,1],[14.1,14.2,1],[12.1,10.0,1],[17.1,4.1,0],[5.2,7.0,1],[9.3,8.4,1],[17.6,16.4,1],[24.6,3.5,0],[13.8,3.9,0],[15.4,15.4,1],[14.6,16.6,1],[24.6,6.9,0],[12.7,4.0,0],[18.7,16.6,0],[18.2,18.0,0],[11.0,6.7,0],[4.6,11.2,1],[27.4,1.3,0],[18.5,22.7,1],[6.7,8.6,1],[8.9,10.2,1],[15.8,16.5,1],[13.8,13.9,1],[16.1,13.8,0],[14.6,7.9,0],[18.9,20.5,1],[17.5,17.6,0],[15.8,11.8,0],[14.8,14.0,1],[13.2,13.4,1],[21.0,15.8,0],[16.0,12.4,1],[8.9,9.2,1],[20.1,19.1,0],[21.1,19.8,1],[3.6,4.6,1],[16.5,17.2,1],[19.9,8.4,0],[15.4,11.5,0],[18.2,17.1,1],[14.7,13.5,1],[17.8,17.4,1],[16.7,13.5,0],[20.9,19.7,1],[19.9,21.8,1],[19.4,11.4,0],[20.2,13.6,0],[22.1,5.1,0],[17.5,19.9,1],[12.4,2.3,0],[23.4,15.2,1],[15.8,15.5,1],[21.1,14.8,0],[17.9,16.0,1],[21.1,8.1,0],[24.4,17.6,0],[18.8,18.4,0],[16.3,13.8,0],[19.5,16.2,0],[21.9,1.7,0],[14.3,17.8,1],[19.9,19.2,0],[16.1,14.7,0],[9.4,8.7,0],[8.8,9.7,1],[14.4,15.3,1],[25.2,12.9,0],[21.6,20.9,0],[18.2,20.4,1],[11.6,4.4,0],[16.5,5.1,0],[11.8,9.9,1],[15.9,15.5,1],[16.6,8.9,0],[18.6,19.3,0],[19.9,18.4,0],[13.9,14.8,1],[26.4,4.8,0],[14.5,7.4,0],[5.7,9.5,1],[23.1,24.9,1],[15.6,13.8,1],[22.2,17.1,0],[19.6,20.3,1],[18.8,15.7,0],[14.1,9.4,0],[19.6,20.0,0],[16.1,21.3,1],[21.9,24.7,1],[22.4,11.7,0],[13.3,5.7,0],[14.2,3.7,0],[12.3,11.5,1],[6.6,7.4,1],[22.6,17.7,0],[20.4,22.1,0],[13.9,15.6,1],[20.1,19.5,1],[13.6,10.1,1],[12.9,12.3,1],[13.7,20.4,0],[18.0,12.9,0],[17.7,11.2,0],[8.2,3.8,0],[5.3,6.9,1],[10.2,6.6,1],[8.7,11.1,0],[20.5,19.8,0],[15.4,15.2,0],[15.1,9.7,0],[18.9,16.8,0],[18.4,20.2,0],[14.3,3.1,0],[11.4,7.8,1],[18.9,21.0,1],[14.7,11.5,1],[13.2,4.6,0],[16.8,18.0,0],[10.8,11.4,1],[19.4,10.1,0],[22.0,23.7,0],[12.1,8.9,0],[18.2,14.0,1],[19.2,19.9,0],[24.7,10.1,0],[18.1,0.9,0],[18.4,15.0,0],[18.9,3.8,0],[20.8,4.4,0],[21.1,15.4,0],[22.3,1.9,0]],"n_kept":70,"dir_diff":19.0,"kept_channel":{"n":70,"r":0.77,"bias":-3.1,"rmse":5.0},"kept_new":{"n":58,"r":0.87,"bias":0.1,"rmse":2.4},"n_new":199,"n_kept_new":58},"goes_buoy":{"n":204,"tracked":122,"all":{"n":122,"r":0.23,"bias":-3.5,"rmse":8.0},"kept":{"n":47,"r":0.87,"bias":0.4,"rmse":2.4},"high":{"n":45,"r":-0.14,"bias":-7.6,"rmse":11.4},"points":[[15.1,18.1,1],[3.2,4.4,0],[14.6,5.3,0],[7.0,7.8,0],[21.7,5.2,0],[18.9,20.7,0],[25.1,29.7,0],[7.0,4.7,1],[13.4,21.0,0],[9.9,8.8,0],[24.0,14.2,0],[10.2,4.0,0],[15.7,23.8,0],[12.0,14.1,1],[23.9,25.6,1],[17.0,17.0,1],[26.0,1.0,0],[11.7,11.2,1],[17.7,21.8,1],[16.9,3.6,0],[20.5,20.7,0],[22.6,12.1,0],[24.1,2.1,0],[17.3,11.7,0],[2.2,12.3,0],[17.0,18.4,0],[17.4,14.4,1],[19.6,11.9,0],[26.4,5.3,0],[21.4,8.0,0],[6.1,4.5,1],[13.7,15.0,1],[15.5,9.1,0],[11.0,27.1,0],[11.7,18.6,0],[16.3,14.6,1],[16.3,17.4,0],[18.2,16.9,0],[14.3,16.1,1],[15.7,8.5,0],[6.5,11.7,1],[19.2,15.2,0],[11.2,12.0,1],[15.3,10.4,0],[16.7,4.4,0],[20.8,2.6,0],[15.4,1.2,0],[10.7,10.8,1],[14.3,4.9,0],[19.0,18.8,0],[20.8,19.4,1],[14.9,11.9,1],[23.4,6.8,0],[17.8,18.4,0],[12.0,4.7,1],[20.9,18.9,0],[19.6,18.0,1],[12.8,12.3,0],[22.8,7.0,0],[21.7,2.5,0],[6.1,12.8,0],[14.5,17.5,1],[10.4,3.8,0],[23.6,19.1,0],[22.6,4.5,0],[15.5,15.5,1],[19.5,12.2,0],[19.3,18.9,1],[11.1,12.1,1],[17.1,20.9,1],[17.3,16.2,1],[24.2,19.2,0],[16.8,19.8,1],[10.1,7.0,0],[18.9,1.4,0],[20.4,18.3,0],[18.7,9.5,0],[9.8,9.8,0],[3.8,5.3,1],[11.0,2.6,0],[12.5,0.9,0],[9.0,4.0,0],[20.7,17.2,0],[14.8,14.7,1],[13.0,11.9,1],[12.2,12.8,0],[12.3,11.4,1],[15.5,15.8,0],[8.1,8.3,0],[18.9,14.6,1],[2.9,4.3,1],[12.9,13.5,1],[11.0,12.7,0],[22.7,5.2,0],[16.5,19.8,0],[12.4,13.8,1],[18.2,21.2,1],[17.7,19.7,1],[20.5,16.8,0],[17.8,13.2,0],[17.5,9.1,0],[11.4,12.2,1],[22.7,7.6,0],[14.4,12.3,1],[9.5,12.5,1],[9.2,9.0,1],[7.1,8.2,1],[14.1,9.1,0],[17.3,14.3,1],[12.2,13.8,1],[17.9,19.8,1],[23.4,9.6,0],[14.8,14.9,1],[17.9,22.6,1],[8.9,5.3,0],[13.4,13.5,1],[17.9,18.7,0],[14.5,4.4,0],[18.1,1.9,0],[11.9,4.0,0],[12.3,9.9,0],[18.0,4.9,0]],"n_kept":47,"dir_diff":4.0},"coverage":{"ASCAT":[0,0,0,0,0,0,0,0,2,870,826,0,0,0,0,0,0,0,0,0,127,1014,616,0],"Kohala radar":[288,288,288,288,288,288,288,288,288,288,288,288,288,288,288,288,288,288,288,288,288,288,288,288],"Island stations":[288,288,288,288,288,288,288,288,288,288,288,288,288,288,288,288,288,288,288,288,288,288,288,288],"Buoys 51000/51002":[144,144,144,144,144,144,144,144,144,144,144,144,144,144,144,144,144,144,144,144,144,144,144,144],"GFS analysis":[0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0],"SAR (Sentinel-1)":[0,0,0,0,0,0,156,0,0,0,0,0,0,0,0,0,0,0,162,0,0,0,0,0],"CYGNSS":[46,40,38,48,35,47,44,37,37,46,39,38,39,43,37,39,40,41,37,36,43,40,49,39],"GOES clouds (daylight)":[0,0,0,0,0,0,0,12,12,12,12,12,12,12,12,12,12,12,0,0,0,0,0,0]}};</script>
+<script>/* methods.html: charts drawn from the page's own data (const M, from methods.py). */
+(function () {
+'use strict';
+const NS = 'http://www.w3.org/2000/svg', $ = s => document.querySelector(s), tip = $('#dv-tip');
+function dark() {
+  const t = document.documentElement.getAttribute('data-theme');
+  return t ? t === 'dark' : window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
+}
+let C = {};
+function colors() {
+  const d = dark();
+  C = {ink: d ? '#d3dae2' : '#24303c', ink2: d ? '#9aa7b4' : '#5b6773', grid: d ? '#2a333e' : '#e4e9ef',
+       accent: d ? '#7cb7ff' : '#1f5f99', warm: d ? '#eb6263' : '#c8402f', halo: d ? '#161c24' : '#ffffff',
+       band: d ? '#2f4f73' : '#c6ddf6', mute: d ? '#5d6b79' : '#aab4bf', ok: d ? '#6cc28a' : '#2f7d4a'};
+}
+function el(tag, at, p) { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (p) p.appendChild(e); return e; }
+function svg(box, w, h) { box.innerHTML = ''; const s = el('svg', {viewBox: `0 0 ${w} ${h}`}); box.appendChild(s); return s; }
+function txt(p, x, y, s, at) { const t = el('text', Object.assign({x, y, 'font-size': 12, fill: C.ink2}, at || {}), p); t.textContent = s; return t; }
+function showTip(ev, html) {
+  tip.innerHTML = html; tip.style.display = 'block';
+  const w = tip.offsetWidth, x = Math.min(ev.pageX + 14, window.scrollX + document.documentElement.clientWidth - w - 8);
+  tip.style.left = x + 'px'; tip.style.top = (ev.pageY + 14) + 'px';
+}
+function hideTip() { tip.style.display = 'none'; }
+const f1 = v => v == null ? '–' : (+v).toFixed(1);
+
+// A scatter of one method against a reference, with the equal line, stats in the corner and a nearest-dot tooltip.
+// pts: [[x, y, group?]]; o: {xl, yl, lo, hi, title, groups: {0: [label, colour], 1: [...]}, eq, extra: [[slope, label]]}
+function scatter(id, pts, o) {
+  const box = document.getElementById(id); if (!box) return;
+  if (!pts || !pts.length) { box.innerHTML = '<p class="dv-note">' + (o.empty || 'No data yet.') + '</p>'; return; }
+  const W = 430, H = 330, m = {l: 44, r: 12, t: 26, b: 40}, s = svg(box, W, H);
+  const lo = o.lo != null ? o.lo : 0, hi = o.hi != null ? o.hi : 35, ylo = o.ylo != null ? o.ylo : lo, yhi = o.yhi != null ? o.yhi : hi;
+  const X = v => m.l + (W - m.l - m.r) * (v - lo) / (hi - lo), Y = v => H - m.b - (H - m.t - m.b) * (v - ylo) / (yhi - ylo);
+  const step = o.step || 5;
+  for (let k = Math.ceil(ylo / step) * step; k <= yhi; k += step) { el('line', {x1: m.l, x2: W - m.r, y1: Y(k), y2: Y(k), stroke: C.grid}, s);
+    txt(s, m.l - 5, Y(k) + 4, +k.toFixed(2), {'text-anchor': 'end', 'font-size': 10.5}); }
+  for (let k = Math.ceil(lo / step) * step; k <= hi; k += step) txt(s, X(k), H - m.b + 14, +k.toFixed(2), {'text-anchor': 'middle', 'font-size': 10.5});
+  txt(s, (W + m.l - m.r) / 2, H - 6, o.xl, {'text-anchor': 'middle', 'font-size': 11});
+  txt(s, m.l, m.t - 10, o.yl, {'font-size': 11});
+  if (o.title) txt(s, W - m.r, m.t - 10, o.title, {'text-anchor': 'end', 'font-size': 11.5, fill: C.ink, 'font-weight': 600});
+  if (o.eq !== false) el('line', {x1: X(Math.max(lo, ylo)), y1: Y(Math.max(lo, ylo)), x2: X(Math.min(hi, yhi)), y2: Y(Math.min(hi, yhi)),
+    stroke: C.ink2, 'stroke-dasharray': '4 4', 'stroke-width': 1.2}, s);
+  (o.extra || []).forEach(([k, lab]) => {
+    const x2 = Math.min(hi, yhi / k);
+    el('line', {x1: X(0), y1: Y(0), x2: X(x2), y2: Y(k * x2), stroke: C.warm, 'stroke-width': 1.5}, s);
+    el('rect', {x: m.l + 6, y: m.t + 2, width: 250, height: 36, fill: C.halo, opacity: 0.85}, s);
+    el('line', {x1: m.l + 10, x2: m.l + 28, y1: m.t + 12, y2: m.t + 12, stroke: C.warm, 'stroke-width': 2}, s);
+    txt(s, m.l + 34, m.t + 16, lab, {'font-size': 11, fill: C.ink});
+    el('line', {x1: m.l + 10, x2: m.l + 28, y1: m.t + 30, y2: m.t + 30, stroke: C.ink2, 'stroke-dasharray': '4 4'}, s);
+    txt(s, m.l + 34, m.t + 34, 'moving with the wind', {'font-size': 11, fill: C.ink});
+  });
+  const G = o.groups || {0: [null, C.accent]}, op = pts.length > 600 ? 0.35 : 0.7, r = pts.length > 600 ? 2 : 3.2;
+  pts.forEach(p => { const g = G[p[2] || 0] || G[0];
+    el('circle', {cx: X(Math.min(hi, Math.max(lo, p[0]))), cy: Y(Math.min(yhi, Math.max(ylo, p[1]))), r, fill: g[1], opacity: op}, s); });
+  const leg = Object.values(G).filter(g => g[0]);
+  leg.forEach((g, i) => { el('circle', {cx: m.l + 10, cy: m.t + 10 + i * 16, r: 4, fill: g[1]}, s); txt(s, m.l + 18, m.t + 14 + i * 16, g[0], {'font-size': 11, fill: C.ink}); });
+  if (o.stats) txt(s, W - m.r - 4, H - m.b - 8, o.stats, {'text-anchor': 'end', 'font-size': 11, fill: C.ink});
+  const hit = el('rect', {x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: 'transparent'}, s);
+  hit.addEventListener('mousemove', e => {
+    const pt = s.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const q = pt.matrixTransform(s.getScreenCTM().inverse());
+    let best = null, bd = 1e9; pts.forEach(p => { const d = (X(p[0]) - q.x) ** 2 + (Y(p[1]) - q.y) ** 2; if (d < bd) { bd = d; best = p; } });
+    if (best && bd < 400) showTip(e, `${o.xl}: <b>${f1(best[0])}</b><br>${o.yl}: <b>${f1(best[1])}</b>` + (o.tip ? o.tip(best) : '')); else hideTip();
+  });
+  hit.addEventListener('mouseleave', hideTip);
+}
+const st = s => s ? `r ${s.r.toFixed(2)} · bias ${s.bias >= 0 ? '+' : ''}${s.bias.toFixed(1)} kt · ±${s.rmse.toFixed(1)} kt · n ${s.n}` : '';
+
+function coverage() {
+  const box = $('#coverage'), cv = M.coverage; if (!box || !cv) return;
+  const rows = Object.keys(cv), W = 860, rh = 24, m = {l: 170, r: 10, t: 22, b: 26}, H = m.t + m.b + rows.length * rh, s = svg(box, W, H);
+  const cw = (W - m.l - m.r) / 24;
+  for (let h = 0; h < 24; h += 3) txt(s, m.l + h * cw + cw / 2, m.t - 7, (h % 12 || 12) + (h < 12 ? 'a' : 'p'), {'text-anchor': 'middle', 'font-size': 10.5});
+  txt(s, m.l + 12 * cw, H - 6, 'Hour of the day, HST', {'text-anchor': 'middle', 'font-size': 11});
+  rows.forEach((k, i) => {
+    const v = cv[k], mx = Math.max(...v) || 1, y = m.t + i * rh;
+    txt(s, m.l - 8, y + rh / 2 + 4, k, {'text-anchor': 'end', 'font-size': 11.5, fill: C.ink});
+    v.forEach((n, h) => {
+      const c = el('rect', {x: m.l + h * cw + 1, y: y + 3, width: cw - 2, height: rh - 6, rx: 3,
+        fill: n ? C.accent : C.grid, opacity: n ? 0.25 + 0.75 * Math.sqrt(n / mx) : 1}, s);
+      c.addEventListener('mousemove', e => showTip(e, `<b>${k}</b>, ${h}:00–${h + 1}:00 HST<br>` + (n ? (k.match(/radar|stations|Buoys|GOES/) ? 'covered' : n + ' observations') : 'never')));
+      c.addEventListener('mouseleave', hideTip);
+    });
+  });
+}
+
+function radar() {
+  const R = M.radar; if (!R || !R.bins) return;
+  scatter('radar-chart', (R.points || []).map(p => [p[0] * 100, p[1]]), {xl: 'Channel with returns (%)', yl: 'ASCAT typical (kt)', lo: 0, hi: 100, ylo: 0, yhi: 35,
+    step: 10, eq: false, title: 'Radar share', stats: `r ${R.r != null ? R.r.toFixed(2) : '–'} · n ${R.n || 0}`});
+  const s = $('#radar-chart svg'); if (!s) return;
+  const W = 430, H = 330, m = {l: 44, r: 12, t: 26, b: 40}, X = v => m.l + (W - m.l - m.r) * v, Y = k => H - m.b - (H - m.t - m.b) * k / 35;
+  const B = R.bins.map(b => Object.assign({x: b.lo + 0.05}, b));
+  el('polyline', {points: B.map(b => X(b.x) + ',' + Y(b.p50)).join(' '), fill: 'none', stroke: C.warm, 'stroke-width': 2.2}, s);
+}
+
+function doppler() {
+  const D = M.radar_mech; if (!D) return;
+  scatter('doppler-chart', D.doppler.map(([e, v]) => [e, v]), {xl: 'Wind along the beam, from ASCAT (m/s)', yl: 'Returns’ Doppler speed (m/s)',
+    lo: -2, hi: 10, ylo: -2, yhi: 10, step: 2, title: 'What the returns move like', eq: true,
+    extra: [[D.slope_low, `lowest scan: ${Math.round(D.slope_low * 100)}% of the wind`]],
+    stats: `${D.n} passes`});
+}
+
+function scores() {
+  const box = $('#scores-chart'), S = M.scores; if (!box || !S) return;
+  const rows = [['high', 'The Pacific High alone (GFS)'], ['buoys', 'Buoys'], ['stations', 'Island stations'], ['radar', 'Kohala radar'],
+    ['gradient', 'GFS gradient'], ['buoys_radar', 'Buoys + radar'], ['gradient_stations', 'GFS gradient + stations'],
+    ['gradient_radar', 'GFS gradient + radar'], ['observed', 'Stations + buoys + radar']].filter(([k]) => S[k] && S[k].r2 != null);
+  const W = 860, rh = 26, m = {l: 230, r: 60, t: 8, b: 24}, H = m.t + m.b + rows.length * rh, s = svg(box, W, H);
+  const X = v => m.l + (W - m.l - m.r) * v;
+  [0, .25, .5, .75, 1].forEach(v => { el('line', {x1: X(v), x2: X(v), y1: m.t, y2: H - m.b, stroke: C.grid}, s);
+    txt(s, X(v), H - 6, Math.round(v * 100) + '%', {'text-anchor': 'middle', 'font-size': 10.5}); });
+  rows.forEach(([k, lab], i) => {
+    const y = m.t + i * rh, v = S[k].r2, meas = !/high|gradient/.test(k);
+    txt(s, m.l - 8, y + rh / 2 + 4, lab, {'text-anchor': 'end', 'font-size': 12, fill: C.ink});
+    const b = el('rect', {x: X(0), y: y + 5, width: X(v) - X(0), height: rh - 10, rx: 4, fill: meas ? C.accent : C.mute}, s);
+    txt(s, X(v) + 6, y + rh / 2 + 4, Math.round(v * 100) + '%', {'font-size': 12, fill: C.ink});
+    b.addEventListener('mousemove', e => showTip(e, `<b>${lab}</b><br>held-out R² ${Math.round(v * 100)}%, typical miss ${f1(S[k].rmse)} kt, ${S[k].n} passes`));
+    b.addEventListener('mouseleave', hideTip);
+  });
+}
+
+// Month by month: ASCAT minus the buoy. Bars: average difference (bias); dots: typical difference (RMS); band: drift limit.
+function driftChart() {
+  const box = $('#ascat-drift'), ab = M.ascat_buoy; if (!box || !ab || !ab.monthly || !ab.monthly.length) return;
+  const mo = ab.monthly, lim = (ab.drift && ab.drift.limits) || [1, 2];
+  const W = 860, H = 220, m = {l: 44, r: 12, t: 26, b: 34}, s = svg(box, W, H);
+  const mi = k => +k.slice(0, 4) * 12 + +k.slice(5, 7) - 1, m0 = mi(mo[0][0]), span = mi(mo[mo.length - 1][0]) - m0 + 1;
+  const lo = -3, hi = 3, bw = (W - m.l - m.r) / span;
+  const X = k => m.l + bw * (mi(k) - m0) + bw / 2, Y = v => m.t + (H - m.t - m.b) * (hi - Math.max(lo, Math.min(hi, v))) / (hi - lo);
+  el('rect', {x: m.l, y: Y(lim[0]), width: W - m.l - m.r, height: Y(-lim[0]) - Y(lim[0]), fill: C.band, opacity: 0.35}, s);
+  [-3, -2, -1, 0, 1, 2, 3].forEach(k => { el('line', {x1: m.l, x2: W - m.r, y1: Y(k), y2: Y(k), stroke: k ? C.grid : C.ink2}, s);
+    txt(s, m.l - 5, Y(k) + 4, (k > 0 ? '+' : '') + k, {'text-anchor': 'end', 'font-size': 10.5}); });
+  txt(s, m.l, m.t - 10, 'ASCAT minus buoy (kt)', {'font-size': 11});
+  el('circle', {cx: W - 250, cy: m.t - 14, r: 4, fill: C.warm}, s); txt(s, W - 242, m.t - 10, 'typical difference', {'font-size': 11, fill: C.ink});
+  el('rect', {x: W - 130, y: m.t - 19, width: 10, height: 10, rx: 2, fill: C.accent}, s); txt(s, W - 116, m.t - 10, 'average (bias)', {'font-size': 11, fill: C.ink});
+  for (let y = Math.ceil(m0 / 12); y * 12 <= m0 + span - 1; y++) {
+    const x = m.l + bw * (y * 12 - m0);
+    el('line', {x1: x, x2: x, y1: m.t, y2: H - m.b, stroke: C.grid}, s);
+    txt(s, x + 3, H - m.b + 15, y, {'font-size': 10.5});
+  }
+  mo.forEach(([k, b, r, n]) => {
+    const i = k;
+    const w = Math.max(2, Math.min(14, bw - 2));
+    el('rect', {x: X(i) - w / 2, y: Math.min(Y(0), Y(b)), width: w, height: Math.max(1, Math.abs(Y(b) - Y(0))), rx: 2, fill: C.accent}, s);
+    el('circle', {cx: X(i), cy: Y(r), r: 3, fill: C.warm, stroke: C.halo, 'stroke-width': 1}, s);
+    const hit = el('rect', {x: X(i) - bw / 2, y: m.t, width: bw, height: H - m.t - m.b, fill: 'transparent'}, s);
+    hit.addEventListener('mousemove', e => showTip(e, `<b>${k}</b>: ${n} passes<br>average ${b >= 0 ? '+' : ''}${b.toFixed(1)} kt, typical ${r.toFixed(1)} kt`));
+    hit.addEventListener('mouseleave', hideTip);
+  });
+}
+
+function drawAll() {
+  colors();
+  const ab = M.ascat_buoy;
+  scatter('ascat-buoy', ab && ab.points, {xl: 'Buoy 51000 at 10 m (kt)', yl: 'ASCAT within 25 km (kt)', lo: 0, hi: 30, title: 'ASCAT vs the buoy', stats: st(ab && ab.stats)});
+  driftChart();
+  coverage();
+  const sr = M.sar;
+  scatter('sar-chart', sr && sr.points, {xl: 'ASCAT typical, nearest pass (kt)', yl: 'SAR typical (kt)', lo: 0, hi: 35, title: 'SAR vs ASCAT',
+    stats: st(sr && sr.compare && sr.compare.all), tip: p => `<br>${Math.abs(p[2]).toFixed(1)} h apart`});
+  radar(); doppler();
+  const sn = M.stations;
+  scatter('stations-chart', sn && sn.points, {xl: 'Pressure fall toward the exit (hPa per 100 nm)', yl: 'ASCAT typical (kt)', lo: -2, hi: 10, ylo: 0, yhi: 35,
+    step: 2, eq: false, title: 'Island stations', stats: sn ? `r ${sn.r != null ? sn.r.toFixed(2) : '–'} · n ${sn.n}` : ''});
+  const grp = {0: ['high cloud or untidy', C.mute], 1: ['kept: low cloud, windows agree', C.accent]};
+  const gc = M.goes_channel, gb = M.goes_buoy;
+  scatter('goes-channel', gc && gc.points, {xl: 'ASCAT upwind of the channel (kt)', yl: 'Cloud motion (kt)', lo: 0, hi: 35, title: 'Clouds upwind',
+    groups: grp, stats: 'kept: ' + st(gc && gc.kept), empty: 'The channel test is running.'});
+  scatter('goes-buoy', gb && gb.points, {xl: 'Buoy 51000 at 10 m (kt)', yl: 'Cloud motion (kt)', lo: 0, hi: 35, title: 'Clouds at buoy 51000',
+    groups: grp, stats: 'kept: ' + st(gb && gb.kept), empty: 'The buoy test is running.'});
+  const cy = M.cygnss;
+  scatter('cyg-chart', cy && cy.points, {xl: 'ASCAT typical (kt)', yl: 'CYGNSS (kt)', lo: 0, hi: 35, title: 'CYGNSS vs ASCAT', stats: st(cy && cy.stats)});
+  scores();
+}
+drawAll();
+window.addEventListener('themechange', drawAll);
+})();
+</script>
+</body></html>
