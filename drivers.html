@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What drives the channel: Alenuihāhā Channel</title>
+<script>
+(function(){try{var p=JSON.parse(localStorage.getItem('prefs')||'{}')||{};
+if(p.theme==='dark'||p.theme==='light')document.documentElement.setAttribute('data-theme',p.theme);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.outlook{border:1px solid #d5dae1;border-radius:10px;padding:12px 16px;margin:6px 0 18px;background:#f8fafc}
+.outlook h2{margin:0;border:none;padding:0;font-size:1.3em}
+.ol-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.ol-dim{color:#667;font-size:13px}
+.ol-heads{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+.ol-head{font-size:13px;font-weight:600;border-radius:4px;padding:3px 9px}
+.ol-warn{background:#fde2e0;color:#8f1d15}.ol-adv{background:#fff2d6;color:#7a4f00}.ol-stmt{background:#e8eef7;color:#26405e}
+.ol-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:10px}
+.ol-card{background:#fff;border:1px solid #e1e5ea;border-radius:8px;padding:8px 12px}
+.ol-card h3{margin:0 0 6px;font-size:14px}
+.ol-card h3 a{text-decoration:none}
+.ol-list{list-style:none;margin:0;padding:0;font-size:14px}
+.ol-list li{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;padding:3px 0;border-bottom:1px solid #eef0f3}
+.ol-list li:last-child{border-bottom:none}
+.ol-list span{flex:1 1 150px;color:#445}
+.ol-list em{font-style:normal;color:#667;font-size:12.5px}
+.ol-v{font-size:12.5px;border-radius:10px;padding:1px 8px}
+.ol-links{margin:10px 0 0;font-size:13.5px}
+.ol-cross{margin:8px 0 2px;font-size:14.5px}
+html[data-theme="dark"] .outlook{background:#1a212b;border-color:#2c3643}
+html[data-theme="dark"] .ol-card{background:#161c24;border-color:#2c3643}
+html[data-theme="dark"] .ol-list li{border-bottom-color:#2c3643}
+html[data-theme="dark"] .ol-list span{color:#c7d0da}
+html[data-theme="dark"] .ol-dim,html[data-theme="dark"] .ol-list em{color:#9aa7b4}
+html[data-theme="dark"] .ol-warn{background:#3a1d20;color:#ffb4b4}
+html[data-theme="dark"] .ol-adv{background:#3b2f14;color:#ffd98a}
+html[data-theme="dark"] .ol-stmt{background:#1b2a3c;color:#b7cde6}
+@media (prefers-color-scheme: dark){
+html:not([data-theme="light"]) .outlook{background:#1a212b;border-color:#2c3643}
+html:not([data-theme="light"]) .ol-card{background:#161c24;border-color:#2c3643}
+html:not([data-theme="light"]) .ol-list li{border-bottom-color:#2c3643}
+html:not([data-theme="light"]) .ol-list span{color:#c7d0da}
+html:not([data-theme="light"]) .ol-dim,html:not([data-theme="light"]) .ol-list em{color:#9aa7b4}
+html:not([data-theme="light"]) .ol-warn{background:#3a1d20;color:#ffb4b4}
+html:not([data-theme="light"]) .ol-adv{background:#3b2f14;color:#ffd98a}
+html:not([data-theme="light"]) .ol-stmt{background:#1b2a3c;color:#b7cde6}
+}
+</style>
+<style>
+.bl-chart{margin:6px 0 8px;overflow-x:auto;-webkit-overflow-scrolling:touch}.bl-chart .rv{max-width:none}.bl-chart p{margin:2px 0 0;font-size:12px}
+.bl{margin:10px 0 4px}
+.bl-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.bl-head h3{margin:0;font-size:15px}
+.bl-sum{margin:4px 0 8px;font-size:14.5px;font-weight:600}
+.bl-strip{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+.bl-day{flex:0 0 auto}
+.bl-date{font-size:12px;font-weight:600;color:#445;margin:0 0 3px 2px;white-space:nowrap}
+.bl-cells{display:flex;gap:3px}
+.bl-cell{display:flex;flex-direction:column;align-items:center;min-width:64px;padding:4px 4px 3px;border-radius:6px;line-height:1.25}
+.bl-cell b{font-size:15.5px;white-space:nowrap}
+.bl-part{font-size:11.5px;font-weight:600;white-space:nowrap}
+.bl-where{font-size:11px;opacity:.85;white-space:nowrap}
+.bl-sea{font-size:10.5px;font-weight:600;white-space:nowrap;border:1px solid currentColor;border-radius:3px;padding:0 3px;margin:1px 0;opacity:.9}
+.bl-sea-l{border-width:2px;opacity:1}
+.bl-mid{font-size:11px;opacity:.85;white-space:nowrap}
+.bl-typ{font-size:11px;white-space:nowrap;border-top:1px solid currentColor;margin-top:1px;padding-top:1px;opacity:.9}
+.bl-nws{font-size:11.5px;white-space:nowrap}
+.bl-sure{font-size:9px;letter-spacing:1px;opacity:.8}
+.bl-thin{outline:1.5px dashed #8a8f96;outline-offset:-2px;opacity:.82}
+.bl-legend{margin:6px 0 0;font-size:12px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.bl-key{border-radius:4px;padding:1px 6px}
+.lv-light{background:#e3f4e8;color:#1d5b31}.lv-moderate{background:#dcecfb;color:#1d4a73}
+.lv-fresh{background:#fbf3bd;color:#5e5200}.lv-sca{background:#ffcf99;color:#7a3500}
+.lv-strong{background:#ffb8b0;color:#7d1410}.lv-gale{background:#e2c4f0;color:#4b1466}
+.lv-none{background:#eef1f5;color:#556}
+html[data-theme="dark"] .bl-date{color:#c7d0da}
+html[data-theme="dark"] .lv-light{background:#183626;color:#a9e2bb}html[data-theme="dark"] .lv-moderate{background:#172c45;color:#a9cdf2}
+html[data-theme="dark"] .lv-fresh{background:#33361a;color:#e9e39a}html[data-theme="dark"] .lv-sca{background:#5a2a06;color:#ffb877}
+html[data-theme="dark"] .lv-strong{background:#4a1c19;color:#ffaaa2}html[data-theme="dark"] .lv-gale{background:#35193f;color:#e0b8f2}
+html[data-theme="dark"] .lv-none{background:#232b36;color:#9aa7b4}
+@media (prefers-color-scheme: dark){
+html:not([data-theme="light"]) .bl-date{color:#c7d0da}
+html:not([data-theme="light"]) .lv-light{background:#183626;color:#a9e2bb}html:not([data-theme="light"]) .lv-moderate{background:#172c45;color:#a9cdf2}
+html:not([data-theme="light"]) .lv-fresh{background:#33361a;color:#e9e39a}html:not([data-theme="light"]) .lv-sca{background:#5a2a06;color:#ffb877}
+html:not([data-theme="light"]) .lv-strong{background:#4a1c19;color:#ffaaa2}html:not([data-theme="light"]) .lv-gale{background:#35193f;color:#e0b8f2}
+html:not([data-theme="light"]) .lv-none{background:#232b36;color:#9aa7b4}
+}
+</style>
+<style>
+.rc td.rc-in{background:#e3f4e6}.rc td.rc-hi{background:#fbe3e1}.rc td.rc-lo{background:#e2ecfa}
+html[data-theme="dark"] .rc td.rc-in{background:#1f3a26}html[data-theme="dark"] .rc td.rc-hi{background:#45242a}
+html[data-theme="dark"] .rc td.rc-lo{background:#1f2f4a}
+.rc-svg{width:100%;max-width:620px;height:auto;font:11px system-ui,sans-serif}
+.rc-grid{stroke:#ddd;stroke-width:1}.rc-ax{fill:#667}
+.rc-nws{fill:#cfd6df}.rc-mod{stroke:#d9822b;stroke-width:2.5}.rc-p90{stroke:#333;stroke-width:1.5}
+.rc-dot-in{fill:#2a8a43}.rc-dot-hi{fill:#c8372d}.rc-dot-lo{fill:#2f6db5}.rc-dot{fill:#333}
+html[data-theme="dark"] .rc-grid{stroke:#333}html[data-theme="dark"] .rc-nws{fill:#3a4452}
+html[data-theme="dark"] .rc-p90{stroke:#ccc}html[data-theme="dark"] .rc-mod{stroke:#f0a04b}
+</style>
+<style>
+.rv{max-width:100%;height:auto;font:11px system-ui,sans-serif;display:block}
+.rv-grid{stroke:#e3e6ea;stroke-width:1}.rv-ax,.rv-grp{fill:#667}.rv-grp{font-weight:600}.rv-name{fill:#333}
+.rv-sep{stroke:#c9ced6;stroke-width:1}.rv-thr{stroke:#c8372d;stroke-width:1;stroke-dasharray:4 3;opacity:.55}
+.rv-nws{fill:#cfd6df}.rv-mod{stroke:#d9822b;stroke-width:3}.rv-modbar{fill:#f2c18e}.rv-an{fill:#9fd6cf}
+.rv-midline{stroke:#333;stroke-width:2}.rv-hit{fill:transparent}.rv-typ{stroke:#333;stroke-width:2}
+.rv-in{fill:#2a8a43}.rv-hi{fill:#c8372d}.rv-lo{fill:#2f6db5}.rv-dot{fill:#333}
+html[data-theme="dark"] .rv-grid{stroke:#2c3440}html[data-theme="dark"] .rv-name{fill:#ccd}
+html[data-theme="dark"] .rv-nws{fill:#3a4452}html[data-theme="dark"] .rv-mod{stroke:#f0a04b}
+html[data-theme="dark"] .rv-modbar{fill:#7a5326}html[data-theme="dark"] .rv-an{fill:#2b625c}
+html[data-theme="dark"] .rv-midline{stroke:#ddd}html[data-theme="dark"] .rv-typ{stroke:#ddd}html[data-theme="dark"] .rv-sep{stroke:#3a4452}
+</style>
+<style>
+.ai{margin:14px 0 4px;padding:12px 14px;border:1px dashed var(--border,#c8ccd2);border-radius:10px}
+.ai h3{margin:0 0 4px;font-size:16px}
+.ai-badge{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:2px 7px;
+  border-radius:9px;background:#efe3ff;color:#5b2a9a;vertical-align:middle;margin-left:6px}
+html[data-theme="dark"] .ai-badge{background:#3a2a55;color:#e2d2ff}
+html[data-theme="dark"] .ai{border-color:#3a4656}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) .ai-badge{background:#3a2a55;color:#e2d2ff}
+  html:not([data-theme="light"]) .ai{border-color:#3a4656}}
+.ai-note{font-size:12.5px;opacity:.75;margin:4px 0}
+.ai-head{font-weight:600;font-size:15px}
+.ai p{margin:6px 0;line-height:1.45}
+.ai ul{margin:4px 0;padding-left:20px}
+.ai-lesson summary{cursor:pointer;font-weight:600;margin-top:6px}
+.ai-refs{font-size:12.5px}
+</style>
+<style>
+.an-big{font-size:16px}
+.an-chart{max-width:640px;margin:6px 0 10px}.an-chart p{margin:2px 0 0;font-size:12px}
+.an-t{border-collapse:collapse;font-size:13px}.an-t td,.an-t th{padding:3px 8px;border-bottom:1px solid #ddd;text-align:right}
+.an-t td:first-child,.an-t th:first-child{text-align:left}
+.an-t tr.an-today td{background:#fff6dc;font-weight:600;border-bottom:2px solid #c9a227}
+html[data-theme="dark"] .an-t tr.an-today td{background:#3a3218}
+</style>
+<style>
+.run-line{margin:-18px 0 8px;color:#445;font-size:14px}
+.run-warn{color:#a3261b}
+.jumpbar{position:sticky;top:0;z-index:40;display:flex;flex-wrap:wrap;gap:4px;
+  background:#fff;border-bottom:1px solid #e1e5ea;padding:6px 70px 6px 0;margin:0 0 10px}
+.jumpbar a{font-size:13.5px;padding:4px 10px;border-radius:14px;text-decoration:none;background:#eef2f7;color:#1d3557;white-space:nowrap}
+.jumpbar a:hover{background:#dde6f2}
+details.about,details.toc{border:1px solid #e1e5ea;border-radius:8px;padding:8px 12px;margin:10px 0}
+details.about>summary,details.toc>summary,details.ss-more>summary,details.zone-more>summary{cursor:pointer;font-weight:600}
+details.toc>ul{margin:8px 0 0}
+details.zone-more>summary{font-weight:500;color:#2b6cb0}
+.ascat-wrap img{max-width:min(820px,100%) !important}
+.tw,.table-wrap{overflow-x:auto;max-width:100%}          /* wide tables scroll in their box, not the page */
+html[data-theme="dark"] .jumpbar{background:#161c24;border-bottom-color:#2c3643}
+html[data-theme="dark"] .jumpbar a{background:#1c2430;color:#b7cde6}
+html[data-theme="dark"] .run-line{color:#b4bec9}
+html[data-theme="dark"] .run-warn{color:#ff8a80}
+html[data-theme="dark"] details.about,html[data-theme="dark"] details.toc{border-color:#2c3643}
+html[data-theme="dark"] details.zone-more>summary{color:#7cb7ff}
+@media (prefers-color-scheme: dark){
+html:not([data-theme="light"]) .jumpbar{background:#161c24;border-bottom-color:#2c3643}
+html:not([data-theme="light"]) .jumpbar a{background:#1c2430;color:#b7cde6}
+html:not([data-theme="light"]) .run-line{color:#b4bec9}
+html:not([data-theme="light"]) .run-warn{color:#ff8a80}
+html:not([data-theme="light"]) details.about,html:not([data-theme="light"]) details.toc{border-color:#2c3643}
+html:not([data-theme="light"]) details.zone-more>summary{color:#7cb7ff}
+}
+@media (max-width:700px){.run-line{margin-top:-10px}
+/* phones: one row that scrolls sideways, so the pinned bar stays one line tall; the chip cut off at the edge
+   says there is more, and the spacer lets the last link scroll clear of the theme button */
+.jumpbar{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;gap:4px;padding:6px 0}
+.jumpbar::-webkit-scrollbar{display:none}
+.jumpbar::after{content:"";flex:0 0 64px}
+.jumpbar a{font-size:13px;padding:5px 10px;flex:0 0 auto}}
+</style>
+<style>
+.theme-toggle{position:fixed;top:10px;right:12px;z-index:50;font:inherit;font-size:13px;padding:5px 12px;
+  border:1px solid #c3cad3;border-radius:16px;background:#fff;color:#222;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+@media print{.theme-toggle{display:none}}
+
+html[data-theme="dark"]{color-scheme:dark;
+  --ch-grid:#2a333e;--ch-axis:#9aa7b4;--ch-ink:#d3dae2;--ch-ink2:#b4bec9;--ch-day:#465261;--ch-band:#8fa3b8;
+  --ch-med:#c3ccd6;--ch-now:#7cb7ff;--ch-cursor:#e6edf3;--ch-halo:#161c24;--ch-nws:#f2f5f8;--ch-band-op:.38}
+html[data-theme="dark"] body{background:#0f141a;color:#d8dee6}
+html[data-theme="dark"] .container{background:#161c24;box-shadow:0 2px 12px rgba(0,0,0,.5)}
+html[data-theme="dark"] h1,html[data-theme="dark"] h2,html[data-theme="dark"] h3,html[data-theme="dark"] h4{color:#e6edf3}
+html[data-theme="dark"] h5{color:#b4bec9}
+html[data-theme="dark"] h1{border-bottom-color:#2b6ea8}
+html[data-theme="dark"] h2{border-left-color:#2b6ea8}
+html[data-theme="dark"] a{color:#7cb7ff}
+html[data-theme="dark"] a:visited{color:#b39ddb}
+html[data-theme="dark"] img{filter:brightness(.88);border-radius:6px}
+html[data-theme="dark"] img.dk{filter:invert(.93) hue-rotate(180deg) brightness(1.05) contrast(.95);border-radius:6px}
+html[data-theme="dark"] hr{border-color:#2c3643}
+html[data-theme="dark"] table{background:transparent;color:inherit}
+html[data-theme="dark"] th,html[data-theme="dark"] td{border-color:#2c3643}
+html[data-theme="dark"] th,html[data-theme="dark"] .source-summary .ss-table th,html[data-theme="dark"] .opc-matrix thead th,html[data-theme="dark"] .opc-matrix tr:first-child th{background-color:#23507a;color:#eef3f8}
+html[data-theme="dark"] .table-container{background:#161c24;border-color:#2c3643}
+html[data-theme="dark"] pre,html[data-theme="dark"] code{background:#10161d;color:#d8dee6}
+html[data-theme="dark"] .report-description,html[data-theme="dark"] .toc,html[data-theme="dark"] .nav-controls{background:#1a212b;border-color:#2c3643;color:#d8dee6}
+html[data-theme="dark"] .collapsible{background-color:#23507a}
+html[data-theme="dark"] .collapsible:hover,html[data-theme="dark"] .collapsible.active{background-color:#2b6ea8}
+html[data-theme="dark"] .content,html[data-theme="dark"] .scrollable-container{background:#161c24;border-color:#2c3643;color:#d8dee6}
+html[data-theme="dark"] .error-message{background:#3a1d20;color:#ffb4b4;border-color:#5c2b30}
+html[data-theme="dark"] [style*="color:#444"],html[data-theme="dark"] [style*="color:#555"],html[data-theme="dark"] [style*="color: #444"],html[data-theme="dark"] [style*="color: #555"]{color:#aab4bf !important}
+html[data-theme="dark"] [style*="color:#b00"]{color:#ff8a80 !important}
+html[data-theme="dark"] [style*="background:#eef7ff"]{background:#16283d !important}
+html[data-theme="dark"] iframe{border-color:#2c3643 !important;background:#161c24 !important}
+html[data-theme="dark"] .refresh-note{color:#9aa7b4}
+html[data-theme="dark"] .refreshbtn,html[data-theme="dark"] .theme-toggle{background:#1c2430;border-color:#3a4656;color:#d8dee6}
+html[data-theme="dark"] .bulletin{background:#161c24;border-color:#2c3643}
+html[data-theme="dark"] .bulletin-head{background:#1c2430;border-bottom-color:#2c3643}
+html[data-theme="dark"] .bulletin-head .b-utc,html[data-theme="dark"] .bulletin .b-muted,html[data-theme="dark"] .source-summary .b-utc,html[data-theme="dark"] .source-summary .ss-note{color:#9aa7b4}
+html[data-theme="dark"] .b-segment{color:#e6edf3;border-top-color:#2c3643}
+html[data-theme="dark"] .b-section>.b-title{color:#c7d0da}
+html[data-theme="dark"] .bulletin details summary{color:#7cb7ff}
+html[data-theme="dark"] .bulletin details pre{background:#10161d;border-color:#2c3643}
+html[data-theme="dark"] .b-badge.current,html[data-theme="dark"] .ss-state.current,html[data-theme="dark"] .opc-matrix .opc-badge.fresh,html[data-theme="dark"] .mc-settled{background:#1d3a27;color:#9be3b0}
+html[data-theme="dark"] .b-badge.expired,html[data-theme="dark"] .b-badge.stale,html[data-theme="dark"] .b-badge.missing,html[data-theme="dark"] .ss-state.stale,html[data-theme="dark"] .ss-state.expired,html[data-theme="dark"] .ss-state.missing,html[data-theme="dark"] .opc-matrix .opc-badge.stale,html[data-theme="dark"] .mc-unsettled{background:#4a1f1f;color:#ffb4b4}
+html[data-theme="dark"] .b-badge.late,html[data-theme="dark"] .ss-state.late,html[data-theme="dark"] .ss-state.partial,html[data-theme="dark"] .opc-matrix .opc-badge.late,html[data-theme="dark"] .mc-some-change{background:#4a3a14;color:#ffd98a}
+html[data-theme="dark"] .b-badge.live,html[data-theme="dark"] .b-badge.unknown,html[data-theme="dark"] .ss-state.live,html[data-theme="dark"] .ss-state.unknown,html[data-theme="dark"] .ss-state.not_issued{background:#26303c;color:#c7d0da}
+html[data-theme="dark"] .b-headline.warning,html[data-theme="dark"] .source-summary .ss-alarm{background:#3a1d20;color:#ffb4b4}
+html[data-theme="dark"] .b-headline.watch{background:#3b2a14;color:#ffcf8a}
+html[data-theme="dark"] .b-headline.advisory{background:#35300f;color:#f3df84}
+html[data-theme="dark"] .b-headline.statement{background:#1b2a3c;color:#b7cde6}
+html[data-theme="dark"] .source-summary .ss-counts{color:#b4bec9}
+html[data-theme="dark"] .source-summary .ss-table tr.ss-group td{background:#1c2430;color:#e6edf3}
+html[data-theme="dark"] .opc-matrix th,html[data-theme="dark"] .opc-matrix td{border-color:#2c3643}
+html[data-theme="dark"] .opc-matrix .opc-row-head strong{color:#e6edf3}
+html[data-theme="dark"] .opc-matrix .opc-row-head small,html[data-theme="dark"] .opc-matrix .opc-utc,html[data-theme="dark"] .opc-matrix .opc-note{color:#9aa7b4}
+html[data-theme="dark"] .opc-matrix td.opc-cell.opc-empty{background:#1c2430;color:#9aa7b4}
+html[data-theme="dark"] .mc .mc-dim,html[data-theme="dark"] .chgeos .fitstats{color:#9aa7b4}
+html[data-theme="dark"] .mc-tab,html[data-theme="dark"] .mc-chip,html[data-theme="dark"] .mc-tile{background:#1c2430;border-color:#3a4656;color:#d8dee6}
+html[data-theme="dark"] .mc-tab[aria-pressed=true]{background:#4ea3e6;border-color:#4ea3e6;color:#0f141a}
+html[data-theme="dark"] .mc-chip[aria-pressed=true]{background:#22324a;border-color:#4ea3e6}
+html[data-theme="dark"] .mc-tile[aria-current=true]{border-color:#4ea3e6;box-shadow:0 0 0 2px #4ea3e633}
+html[data-theme="dark"] .mc-readout td,html[data-theme="dark"] .mc-sources td{border-bottom-color:#2c3643}
+html[data-theme="dark"] .mc-readout th,html[data-theme="dark"] .mc-sources th{background:#23507a}
+html[data-theme="dark"] .mc-slider,html[data-theme="dark"] .rf-slider{accent-color:#4ea3e6}
+html[data-theme="dark"] .ch-areas img{border-color:#2c3643}
+html[data-theme="dark"] .chgeos th,html[data-theme="dark"] .exp-table.phigh-compact thead th,html[data-theme="dark"] .phigh-summary th,html[data-theme="dark"] .buoy-summary thead th,html[data-theme="dark"] .twi-summary thead th{background:#1c2430;color:#e6edf3}
+html[data-theme="dark"] .chgeos th,html[data-theme="dark"] .chgeos td,html[data-theme="dark"] .phigh-summary th,html[data-theme="dark"] .phigh-summary td,html[data-theme="dark"] .buoy-summary th,html[data-theme="dark"] .buoy-summary td,html[data-theme="dark"] .twi-summary th,html[data-theme="dark"] .twi-summary td{border-color:#2c3643}
+html[data-theme="dark"] .phigh-summary .good{background:#1d3a27}
+html[data-theme="dark"] .phigh-summary .moderate{background:#3b2f14}
+html[data-theme="dark"] .phigh-summary .poor{background:#3a1d20}
+
+@media (prefers-color-scheme: dark){
+
+html:not([data-theme="light"]){color-scheme:dark;
+  --ch-grid:#2a333e;--ch-axis:#9aa7b4;--ch-ink:#d3dae2;--ch-ink2:#b4bec9;--ch-day:#465261;--ch-band:#8fa3b8;
+  --ch-med:#c3ccd6;--ch-now:#7cb7ff;--ch-cursor:#e6edf3;--ch-halo:#161c24;--ch-nws:#f2f5f8;--ch-band-op:.38}
+html:not([data-theme="light"]) body{background:#0f141a;color:#d8dee6}
+html:not([data-theme="light"]) .container{background:#161c24;box-shadow:0 2px 12px rgba(0,0,0,.5)}
+html:not([data-theme="light"]) h1,html:not([data-theme="light"]) h2,html:not([data-theme="light"]) h3,html:not([data-theme="light"]) h4{color:#e6edf3}
+html:not([data-theme="light"]) h5{color:#b4bec9}
+html:not([data-theme="light"]) h1{border-bottom-color:#2b6ea8}
+html:not([data-theme="light"]) h2{border-left-color:#2b6ea8}
+html:not([data-theme="light"]) a{color:#7cb7ff}
+html:not([data-theme="light"]) a:visited{color:#b39ddb}
+html:not([data-theme="light"]) img{filter:brightness(.88);border-radius:6px}
+html:not([data-theme="light"]) img.dk{filter:invert(.93) hue-rotate(180deg) brightness(1.05) contrast(.95);border-radius:6px}
+html:not([data-theme="light"]) hr{border-color:#2c3643}
+html:not([data-theme="light"]) table{background:transparent;color:inherit}
+html:not([data-theme="light"]) th,html:not([data-theme="light"]) td{border-color:#2c3643}
+html:not([data-theme="light"]) th,html:not([data-theme="light"]) .source-summary .ss-table th,html:not([data-theme="light"]) .opc-matrix thead th,html:not([data-theme="light"]) .opc-matrix tr:first-child th{background-color:#23507a;color:#eef3f8}
+html:not([data-theme="light"]) .table-container{background:#161c24;border-color:#2c3643}
+html:not([data-theme="light"]) pre,html:not([data-theme="light"]) code{background:#10161d;color:#d8dee6}
+html:not([data-theme="light"]) .report-description,html:not([data-theme="light"]) .toc,html:not([data-theme="light"]) .nav-controls{background:#1a212b;border-color:#2c3643;color:#d8dee6}
+html:not([data-theme="light"]) .collapsible{background-color:#23507a}
+html:not([data-theme="light"]) .collapsible:hover,html:not([data-theme="light"]) .collapsible.active{background-color:#2b6ea8}
+html:not([data-theme="light"]) .content,html:not([data-theme="light"]) .scrollable-container{background:#161c24;border-color:#2c3643;color:#d8dee6}
+html:not([data-theme="light"]) .error-message{background:#3a1d20;color:#ffb4b4;border-color:#5c2b30}
+html:not([data-theme="light"]) [style*="color:#444"],html:not([data-theme="light"]) [style*="color:#555"],html:not([data-theme="light"]) [style*="color: #444"],html:not([data-theme="light"]) [style*="color: #555"]{color:#aab4bf !important}
+html:not([data-theme="light"]) [style*="color:#b00"]{color:#ff8a80 !important}
+html:not([data-theme="light"]) [style*="background:#eef7ff"]{background:#16283d !important}
+html:not([data-theme="light"]) iframe{border-color:#2c3643 !important;background:#161c24 !important}
+html:not([data-theme="light"]) .refresh-note{color:#9aa7b4}
+html:not([data-theme="light"]) .refreshbtn,html:not([data-theme="light"]) .theme-toggle{background:#1c2430;border-color:#3a4656;color:#d8dee6}
+html:not([data-theme="light"]) .bulletin{background:#161c24;border-color:#2c3643}
+html:not([data-theme="light"]) .bulletin-head{background:#1c2430;border-bottom-color:#2c3643}
+html:not([data-theme="light"]) .bulletin-head .b-utc,html:not([data-theme="light"]) .bulletin .b-muted,html:not([data-theme="light"]) .source-summary .b-utc,html:not([data-theme="light"]) .source-summary .ss-note{color:#9aa7b4}
+html:not([data-theme="light"]) .b-segment{color:#e6edf3;border-top-color:#2c3643}
+html:not([data-theme="light"]) .b-section>.b-title{color:#c7d0da}
+html:not([data-theme="light"]) .bulletin details summary{color:#7cb7ff}
+html:not([data-theme="light"]) .bulletin details pre{background:#10161d;border-color:#2c3643}
+html:not([data-theme="light"]) .b-badge.current,html:not([data-theme="light"]) .ss-state.current,html:not([data-theme="light"]) .opc-matrix .opc-badge.fresh,html:not([data-theme="light"]) .mc-settled{background:#1d3a27;color:#9be3b0}
+html:not([data-theme="light"]) .b-badge.expired,html:not([data-theme="light"]) .b-badge.stale,html:not([data-theme="light"]) .b-badge.missing,html:not([data-theme="light"]) .ss-state.stale,html:not([data-theme="light"]) .ss-state.expired,html:not([data-theme="light"]) .ss-state.missing,html:not([data-theme="light"]) .opc-matrix .opc-badge.stale,html:not([data-theme="light"]) .mc-unsettled{background:#4a1f1f;color:#ffb4b4}
+html:not([data-theme="light"]) .b-badge.late,html:not([data-theme="light"]) .ss-state.late,html:not([data-theme="light"]) .ss-state.partial,html:not([data-theme="light"]) .opc-matrix .opc-badge.late,html:not([data-theme="light"]) .mc-some-change{background:#4a3a14;color:#ffd98a}
+html:not([data-theme="light"]) .b-badge.live,html:not([data-theme="light"]) .b-badge.unknown,html:not([data-theme="light"]) .ss-state.live,html:not([data-theme="light"]) .ss-state.unknown,html:not([data-theme="light"]) .ss-state.not_issued{background:#26303c;color:#c7d0da}
+html:not([data-theme="light"]) .b-headline.warning,html:not([data-theme="light"]) .source-summary .ss-alarm{background:#3a1d20;color:#ffb4b4}
+html:not([data-theme="light"]) .b-headline.watch{background:#3b2a14;color:#ffcf8a}
+html:not([data-theme="light"]) .b-headline.advisory{background:#35300f;color:#f3df84}
+html:not([data-theme="light"]) .b-headline.statement{background:#1b2a3c;color:#b7cde6}
+html:not([data-theme="light"]) .source-summary .ss-counts{color:#b4bec9}
+html:not([data-theme="light"]) .source-summary .ss-table tr.ss-group td{background:#1c2430;color:#e6edf3}
+html:not([data-theme="light"]) .opc-matrix th,html:not([data-theme="light"]) .opc-matrix td{border-color:#2c3643}
+html:not([data-theme="light"]) .opc-matrix .opc-row-head strong{color:#e6edf3}
+html:not([data-theme="light"]) .opc-matrix .opc-row-head small,html:not([data-theme="light"]) .opc-matrix .opc-utc,html:not([data-theme="light"]) .opc-matrix .opc-note{color:#9aa7b4}
+html:not([data-theme="light"]) .opc-matrix td.opc-cell.opc-empty{background:#1c2430;color:#9aa7b4}
+html:not([data-theme="light"]) .mc .mc-dim,html:not([data-theme="light"]) .chgeos .fitstats{color:#9aa7b4}
+html:not([data-theme="light"]) .mc-tab,html:not([data-theme="light"]) .mc-chip,html:not([data-theme="light"]) .mc-tile{background:#1c2430;border-color:#3a4656;color:#d8dee6}
+html:not([data-theme="light"]) .mc-tab[aria-pressed=true]{background:#4ea3e6;border-color:#4ea3e6;color:#0f141a}
+html:not([data-theme="light"]) .mc-chip[aria-pressed=true]{background:#22324a;border-color:#4ea3e6}
+html:not([data-theme="light"]) .mc-tile[aria-current=true]{border-color:#4ea3e6;box-shadow:0 0 0 2px #4ea3e633}
+html:not([data-theme="light"]) .mc-readout td,html:not([data-theme="light"]) .mc-sources td{border-bottom-color:#2c3643}
+html:not([data-theme="light"]) .mc-readout th,html:not([data-theme="light"]) .mc-sources th{background:#23507a}
+html:not([data-theme="light"]) .mc-slider,html:not([data-theme="light"]) .rf-slider{accent-color:#4ea3e6}
+html:not([data-theme="light"]) .ch-areas img{border-color:#2c3643}
+html:not([data-theme="light"]) .chgeos th,html:not([data-theme="light"]) .exp-table.phigh-compact thead th,html:not([data-theme="light"]) .phigh-summary th,html:not([data-theme="light"]) .buoy-summary thead th,html:not([data-theme="light"]) .twi-summary thead th{background:#1c2430;color:#e6edf3}
+html:not([data-theme="light"]) .chgeos th,html:not([data-theme="light"]) .chgeos td,html:not([data-theme="light"]) .phigh-summary th,html:not([data-theme="light"]) .phigh-summary td,html:not([data-theme="light"]) .buoy-summary th,html:not([data-theme="light"]) .buoy-summary td,html:not([data-theme="light"]) .twi-summary th,html:not([data-theme="light"]) .twi-summary td{border-color:#2c3643}
+html:not([data-theme="light"]) .phigh-summary .good{background:#1d3a27}
+html:not([data-theme="light"]) .phigh-summary .moderate{background:#3b2f14}
+html:not([data-theme="light"]) .phigh-summary .poor{background:#3a1d20}
+
+}</style>
+<style>
+.dv-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0 6px}
+.dv-tile{border:1px solid #d5dde6;border-radius:8px;padding:10px 12px;background:#fbfcfe}
+.dv-tile b{display:block;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}
+.dv-tile span{font-size:13px;color:#555}
+.dv-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.dv-row .lab{font-size:13px;color:#555;margin-right:4px}
+.dv-btn{font:inherit;font-size:13px;padding:3px 10px;border:1px solid #b9c6d3;border-radius:14px;background:#fff;cursor:pointer;color:inherit}
+.dv-btn[aria-pressed=true]{background:#1f5f99;border-color:#1f5f99;color:#fff}
+.dv-chart{position:relative;width:100%;overflow:visible}
+.dv-chart svg{display:block;width:100%;height:auto;overflow:visible}
+.dv-tip{position:absolute;pointer-events:none;background:#fff;border:1px solid #c9d3de;border-radius:6px;padding:6px 8px;
+  font-size:12.5px;line-height:1.35;box-shadow:0 2px 8px rgba(0,0,0,.12);z-index:5;max-width:260px;display:none;color:#222}
+.dv-small{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.dv-small h4{margin:4px 0 0;font-size:14px}
+.dv-note{font-size:13px;color:#555}
+.dv-phys{margin:6px 0;padding:6px 8px;border-left:3px solid #d5dde6}.dv-phys.lean{border-left-color:#2a6fdb}
+.dv-sim{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:900px){.dv-sim{grid-template-columns:1fr}}
+.dv-ctl{border:1px solid #d5dde6;border-radius:8px;padding:8px 10px;margin:0 0 10px}
+.dv-ctl legend{font-weight:600;font-size:14px;padding:0 4px}
+.dv-dial{display:grid;grid-template-columns:22px 150px 1fr 74px;gap:6px;align-items:center;font-size:13px;margin:3px 0}
+.dv-dial input[type=range]{width:100%}
+.dv-dial output{font-variant-numeric:tabular-nums;text-align:right}
+.dv-dial.off label,.dv-dial.off output{opacity:.55}
+.dv-big{font-size:40px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.dv-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 6px}.dv-pair .dv-big{font-size:34px}
+.dv-out{border:1px solid #d5dde6;border-radius:8px;padding:10px 12px;margin-bottom:10px}
+.dv-tbl{border-collapse:collapse;font-size:13px;width:100%}
+.dv-tbl th,.dv-tbl td{padding:3px 6px;border-bottom:1px solid #e3e8ee;text-align:right;white-space:nowrap}
+.dv-tbl th:first-child,.dv-tbl td:first-child{text-align:left;white-space:normal}
+.dv-tbl tr.click{cursor:pointer}
+.dv-tbl tr.click:hover td{background:#eef5fc}
+.dv-warn{color:#a04000}
+.dv-handle{cursor:grab;touch-action:none}
+.dv-scroll{overflow-x:auto}
+.dv-evid td{white-space:normal;text-align:left;vertical-align:top;font-size:13.5px;line-height:1.4}
+.dv-evid td:first-child{min-width:150px}.dv-evid td:nth-child(2){min-width:320px}
+.dv-evid th{text-align:left}
+.dv-evid tr.dv-scale th{background:#eef3f8;color:#24303c;font-size:14px;padding:6px}
+.dv-v{display:inline-block;padding:1px 7px;border-radius:10px;font-size:12px;white-space:nowrap;border:1px solid}
+.dv-v-clear{border-color:#2f7d4a;color:#2f7d4a}
+.dv-v-few-passes{border-color:#9a6a00;color:#9a6a00}
+.dv-v-not-found{border-color:#888;color:#666}
+.dv-handle:active{cursor:grabbing}
+
+html[data-theme="dark"] .dv-tile,html[data-theme="dark"] .dv-ctl,html[data-theme="dark"] .dv-out{background:#1a212b;border-color:#2c3643}
+html[data-theme="dark"] .dv-tile span,html[data-theme="dark"] .dv-note,html[data-theme="dark"] .dv-row .lab{color:#aab4bf}
+html[data-theme="dark"] .dv-btn{background:#1c2430;border-color:#3a4656}
+html[data-theme="dark"] .dv-btn[aria-pressed=true]{background:#4ea3e6;border-color:#4ea3e6;color:#0f141a}
+html[data-theme="dark"] .dv-tip{background:#1c2430;border-color:#3a4656;color:#d8dee6}
+html[data-theme="dark"] .dv-tbl th,html[data-theme="dark"] .dv-tbl td{border-color:#2c3643}
+html[data-theme="dark"] .dv-tbl tr.click:hover td{background:#22324a}
+html[data-theme="dark"] .dv-warn{color:#ffb070}
+html[data-theme="dark"] .dv-evid tr.dv-scale th{background:#1f2a36;color:#d8dee6}
+html[data-theme="dark"] .dv-v-clear{border-color:#6cc28a;color:#6cc28a}
+html[data-theme="dark"] .dv-v-few-passes{border-color:#e0b050;color:#e0b050}
+html[data-theme="dark"] .dv-v-not-found{border-color:#8a96a3;color:#aab4bf}
+
+@media (prefers-color-scheme: dark){
+
+html:not([data-theme="light"]) .dv-tile,html:not([data-theme="light"]) .dv-ctl,html:not([data-theme="light"]) .dv-out{background:#1a212b;border-color:#2c3643}
+html:not([data-theme="light"]) .dv-tile span,html:not([data-theme="light"]) .dv-note,html:not([data-theme="light"]) .dv-row .lab{color:#aab4bf}
+html:not([data-theme="light"]) .dv-btn{background:#1c2430;border-color:#3a4656}
+html:not([data-theme="light"]) .dv-btn[aria-pressed=true]{background:#4ea3e6;border-color:#4ea3e6;color:#0f141a}
+html:not([data-theme="light"]) .dv-tip{background:#1c2430;border-color:#3a4656;color:#d8dee6}
+html:not([data-theme="light"]) .dv-tbl th,html:not([data-theme="light"]) .dv-tbl td{border-color:#2c3643}
+html:not([data-theme="light"]) .dv-tbl tr.click:hover td{background:#22324a}
+html:not([data-theme="light"]) .dv-warn{color:#ffb070}
+html:not([data-theme="light"]) .dv-evid tr.dv-scale th{background:#1f2a36;color:#d8dee6}
+html:not([data-theme="light"]) .dv-v-clear{border-color:#6cc28a;color:#6cc28a}
+html:not([data-theme="light"]) .dv-v-few-passes{border-color:#e0b050;color:#e0b050}
+html:not([data-theme="light"]) .dv-v-not-found{border-color:#8a96a3;color:#aab4bf}
+
+}</style>
+</head>
+<body data-page="{&quot;generated&quot;: &quot;Sat 26 Dec 2026 06:30 HST&quot;}">
+<button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch between light and dark">Dark</button>
+<div class="container">
+<h1 id="top">What drives the channel</h1>
+<p class="run-line">Built with the briefing of <b>Sat 26 Dec 2026 06:30 HST</b> · from 3,466 ASCAT passes over the
+channel, 2021–2026 · <span class="run-warn">exploration, not a forecast: the NWS forecast is the official one</span></p>
+<nav class="jumpbar" aria-label="Sections"><a href="report.html">← Briefing</a><a href="#short">Short version</a><a href="#evidence">Evidence</a><a href="#lid">The lid</a>
+<a href="#drivers">Drivers</a><a href="#high">The High</a><a href="#curves">Curves</a><a href="#sens">Sensitivity</a><a href="#direction">Direction</a>
+<a href="#timing">Timing</a><a href="#misses">Misses</a><a href="#measured">Measured</a><a href="#sim">Simulator</a><a href="#method">Method</a>
+<a href="gallery.html">Case gallery</a><a href="methods.html">Measuring the wind</a><a href="guide.html#drivers-page">Guide</a></nav>
+
+<h2 id="short">The short version</h2>
+<p>Each satellite pass measures the wind across the channel. Set each one beside the setup at that moment and
+ask what moved with it. The scores below are for years each fit never saw.</p>
+<div class="dv-tiles"><div class="dv-tile"><b>80%</b><span>of the channel&#x27;s ups and downs follow the pressure gradient over the islands (GFS analysis)</span></div><div class="dv-tile"><b>70%</b><span>follow the two buoys: the pressure difference and the upstream wind</span></div><div class="dv-tile"><b>29%</b><span>follow the Pacific High alone: where it is, how strong, how big</span></div><div class="dv-tile"><b>88%</b><span>with NBM&#x27;s forecast a day ahead (its low bias removed) plus the buoys</span></div></div>
+<div class="dv-chart" id="chain-chart" aria-label="How the High, the gradient, the buoys and the channel connect"></div>
+<p><b>The High sets the odds; the gradient over the islands decides.</b> The High's strength and position account
+for about 24% of the buoy pressure difference. The pressure gradient right over the islands
+accounts for 90% of it, because it also includes everything else in the way: troughs, fronts,
+lows, and how the ridge is stretched. The channel follows that gradient, then adds its own funnelling: with trades
+lined up with the gap the channel's typical wind runs about 1.44× the upstream buoy's, and its
+windiest part about 1.60× (see <a href="#direction">direction</a>). Evening passes run about
++0.8 kt windier than morning ones with the same buoys (+0.5 kt in Nov–Feb,
++1.0 kt in May–Sep).</p>
+
+<h2 id="evidence">The evidence, scale by scale</h2>
+<p>What the archive of 3,466 passes says about each driver, from the Pacific down to the channel. Every
+number is recomputed from the archive each build. The range after each number is its 5–95% range when whole days are
+drawn again at random (so the two satellites' passes of one morning count once); <b>Clear</b> means that range is well
+away from no effect. "Agrees with" names published work that found the same; where the archive disagrees with what
+theory expects, it says so.</p>
+<div class="dv-scroll"><table class="dv-tbl dv-evid"><thead><tr><th>Driver</th><th>What the archive shows</th><th>How sure</th>
+<th>Agrees with</th><th>See it</th></tr></thead><tbody><tr class="dv-scale"><th colspan="5">Synoptic: the Pacific and the gradient it sets up</th></tr><tr><td><b>The Pacific High</b></td><td>Where the High is and how strong explains 29% of the channel's ups and downs on years the fit never saw; the pressure gradient right over the islands explains 80%. The High sets the odds days ahead; the gradient it leaves over the islands decides the day.</td><td><span class="dv-v dv-v-clear">Clear</span></td><td></td><td><a href="#high">The High</a>, <a href="#short">chain</a></td></tr><tr><td><b>The pressure difference across the islands (51000 minus 51002)</b></td><td>Each extra mb adds about 2.2 kt to the channel's typical wind in trades (2.1–2.3 kt). The windiest part reaches 25 kt on 7% of passes at 2–3 mb, 29% at 3–4, 63% at 4–5, 84% at 5–6 and 97% above 6 mb.</td><td><span class="dv-v dv-v-clear" title="the 5–95% range is well away from no effect">Clear</span></td><td>Overland &amp; Walter 1981, Chelton et al. 2000</td><td><a href="#curves">Curves</a></td></tr><tr><td><b>Fronts, troughs and Kona lows that reverse the gradient</b></td><td>With higher pressure to the south (249 passes) the channel's typical wind is 9.3 kt (8.7–10.1 kt), against 19.5 kt over all passes and 24.4 kt with 4 mb or more.</td><td><span class="dv-v dv-v-clear" title="the 5–95% range is well away from no effect">Clear</span></td><td>Morrison &amp; Businger 2001</td><td><a href="gallery.html#kona">Gallery: Kona</a>, <a href="gallery.html#calm">calm</a></td></tr><tr class="dv-scale"><th colspan="5">Mesoscale: the islands bend and squeeze the flow</th></tr><tr><td><b>Funnelling through the gap</b></td><td>In trades lined up with the gap the channel's typical wind is 1.44× the upstream buoy's (1.43–1.46), and its windiest part 1.60× (1.58–1.62).</td><td><span class="dv-v dv-v-clear" title="the 5–95% range is well away from no effect">Clear</span></td><td>Gaberšek &amp; Durran 2004, Hitzl et al. 2014, Chelton et al. 2000</td><td><a href="#direction">Direction</a></td></tr><tr><td><b>Wind direction against the mountains</b></td><td>Turned to the north, the gain falls to 1.16× (1.07–1.27), with part of the channel in Haleakalā's lee (33 passes); to east-south-east or south-east, 1.05× (0.98–1.12) in the Big Island's shadow. Southerlies come up the channel at 0.64× the buoy's wind (0.55–0.70).</td><td><span class="dv-v dv-v-few-passes" title="the range is away from no effect, but on under 100 passes">Clear, few passes</span></td><td>Smith &amp; Grubišić 1993</td><td><a href="#direction">Direction</a>, <a href="gallery.html#ese">gallery</a></td></tr><tr><td><b>The gradient right over the islands, where the buoys can't see it</b></td><td>When the GFS gradient over the islands is more than 4 kt weaker than the buoys imply (a front, trough or shear line between them; 560 passes), the channel runs 1.6 kt below the buoy fit (1.2–2.0 kt).</td><td><span class="dv-v dv-v-clear" title="the 5–95% range is well away from no effect">Clear</span></td><td></td><td><a href="#misses">Misses</a>, <a href="gallery.html#buoys_over">gallery</a></td></tr><tr><td><b>The trade-wind inversion as a lid</b></td><td>Under a low base (below 1,700 m at Hilo) the gain is +0.06× against a high base (above 2,500 m) (0.01–0.12). Real, in the direction theory expects, but small: in steady trades a low lid adds about 5% to the gap's speed-up, a strong winter lid about 1–1.5 kt over a weak one, and the 1 km SAR maps show a stronger, wider jet under a low lid. Raw, low winter lids go with light channels, because they come with fronts and slack trades.</td><td><span class="dv-v dv-v-clear" title="the 5–95% range is well away from no effect">Clear</span></td><td><i>Expected by</i> Cao et al. 2007, Gaberšek &amp; Durran 2004</td><td><a href="#lid">The lid</a>, <a href="gallery.html#lid_low">gallery</a></td></tr><tr><td><b>Winds aloft (850 mb at Hilo)</b></td><td>Strong 850 mb trades (over 15 kt along the axis) against weak ones (under 5): -0.05× in the gain (−0.11 to 0.06). Once the surface wind is known, the wind aloft adds nothing here.</td><td><span class="dv-v dv-v-not-found" title="the range includes no effect">Not found</span></td><td></td><td><a href="#drivers">Drivers</a></td></tr><tr class="dv-scale"><th colspan="5">Local: the time of day and the channel's own structure</th></tr><tr><td><b>Time of day</b></td><td>Evening passes run +0.8 kt above morning ones with the same buoys (0.7–1.0 kt): +0.5 kt in Nov–Feb, +1.0 kt in May–Sep. The satellite passes about 9 to 10:45 am and 8:30 to 10:20 pm, so it never sees the afternoon, which forecasters know as the windiest part of the day in the channel.</td><td><span class="dv-v dv-v-clear" title="the 5–95% range is well away from no effect">Clear</span></td><td></td><td><a href="#sens">Sensitivity</a></td></tr><tr><td><b>Not one wind but a field</b></td><td>The windiest part (90th percentile) typically runs 2.4 kt above the typical wind; on 7% of passes (6–8%) the channel is split, with 10 kt or more between its lightest and windiest tenths.</td><td><span class="dv-v dv-v-clear" title="the 5–95% range is well away from no effect">Clear</span></td><td>Smith &amp; Grubišić 1993</td><td><a href="gallery.html#split">Gallery: split channel</a>, <a href="verify.html">Verify</a></td></tr><tr class="dv-scale"><th colspan="5">Measured around the channel at the pass</th></tr><tr><td><b>The island stations' pressure (Kahului, Hilo, Kona, Kawaihae)</b></td><td>The pressure drop along the channel from a plane fitted to the four stations goes with the channel's wind at r = 0.84 (0.82–0.86) (3,427 passes); in the simulator it explains 79% on years it never saw, close to the GFS gradient's 80%.</td><td><span class="dv-v dv-v-clear" title="the 5–95% range is well away from no effect">Clear</span></td><td>Overland &amp; Walter 1981</td><td><a href="#measured">Measured</a></td></tr><tr><td><b>The Kohala radar's returns over the channel</b></td><td>The share of the channel's gates with a return goes with the channel's wind at r = 0.85 (0.84–0.87) (3,240 passes). It adds to the buoys: what the buoy fit misses goes with the share at r = 0.56 (0.53–0.59).</td><td><span class="dv-v dv-v-clear" title="the 5–95% range is well away from no effect">Clear</span></td><td></td><td><a href="#measured">Measured</a>, <a href="gallery.html">gallery</a></td></tr></tbody></table></div>
+<p class="dv-note"><b>What's left over.</b> With the gradient over the islands, the simulator's typical miss on years it
+never saw is about 2.6 kt. The likely sources: where wakes and shear lines sit on the day,
+showers and their outflows, which part of the channel the swath covered, and the afternoon peak the satellite misses.</p>
+<details class="dv-note"><summary>References</summary><ul><li>Overland, J. E., and B. A. Walter, 1981: Gap winds in the Strait of Juan de Fuca. <i>Monthly Weather Review</i>.</li><li>Chelton, D. B., M. H. Freilich, and S. K. Esbensen, 2000: Satellite observations of the wind jets off the Pacific coast of Central America. <i>Monthly Weather Review</i>.</li><li>Gaberšek, S., and D. R. Durran, 2004: Gap flows through idealized topography. <i>Journal of the Atmospheric Sciences</i>.</li><li>Hitzl, D. E., Y.-L. Chen, and H. V. Nguyen, 2014: Numerical simulations and observations of airflow through the ʻAlenuihāhā Channel, Hawaii. <i>Monthly Weather Review</i>.</li><li>Smith, R. B., and V. Grubišić, 1993: Aerial observations of Hawaii's wake. <i>Journal of the Atmospheric Sciences</i>.</li><li>Cao, G., T. W. Giambelluca, D. E. Stevens, and T. A. Schroeder, 2007: Inversion variability in the Hawaiian trade wind regime. <i>Journal of Climate</i>.</li><li>Morrison, I., and S. Businger, 2001: Synoptic structure and evolution of a kona low. <i>Weather and Forecasting</i>.</li><li>Wilks, D. S., 2011: <i>Statistical Methods in the Atmospheric Sciences</i>, 3rd ed. Academic Press (block resampling for days that are not independent).</li></ul></details>
+
+<h2 id="lid">The lid: how the trade-wind inversion shapes the gap</h2>
+<p>The inversion is a lid on the trade-wind layer. A lower or stronger lid makes the layer thinner and stiffer, so it
+is squeezed harder through the gap between Haleakalā and Mauna Kea and leaves faster and wider. Both mountains stand
+above every lid we see, so the trades are blocked nearly every day whatever its height; the lid only tunes a gap flow
+that happens anyway, which is why its effect is small next to the trades themselves.</p>
+<p>In winter the systems that move the lid move the trades too. Ahead of a front the High weakens and slides south and
+the trades slacken and turn, so the layer is stirred less and stays shallow. Behind a cold front the cool air arrives
+as a shallow layer with its own low inversion. On those days the low lid comes with light, turned trades and a light
+channel. Only on steady trade days does a low, strong lid mean a sharper jet. The full study is in the
+<a href="guide.html#met-inversion">guide's inversion section</a>; today's lid in one model run is on
+<a href="channel3d.html">the channel in 3D</a>.</p>
+<style>
+.ld{border:1px solid var(--ch-grid,#d5dae1);border-radius:10px;padding:12px 14px;margin:14px 0}
+.ld svg{display:block;width:100%;height:auto}
+.ld .ax{fill:var(--ch-axis,#666);font-size:11px}
+.ld .ink{fill:currentColor;font-size:11px}
+.ld-row{display:flex;align-items:center;gap:10px;margin:5px 0;font-size:13px}
+.ld-row label{min-width:120px;opacity:.8}
+.ld-row input[type=range]{flex:1}
+.ld-row output{min-width:64px;text-align:right;font-variant-numeric:tabular-nums}
+.ld-btns{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.ld-btns button{font:inherit;font-size:13px;padding:3px 10px;border:1px solid #b9c6d3;border-radius:14px;background:transparent;
+ color:inherit;cursor:pointer}
+.ld-btns button[aria-pressed=true]{background:#1f5f99;border-color:#1f5f99;color:#fff}
+.ld-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:8px 0}
+.ld-card{border:1px solid var(--ch-grid,#e3e8ef);border-radius:8px;padding:6px 9px}
+.ld-card .k{font-size:12px;opacity:.75}
+.ld-card .v{font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+.ld-card .s{font-size:11.5px;opacity:.75}
+.ld-tag{display:inline-block;font-size:10.5px;padding:0 6px;border-radius:8px;margin-left:4px;vertical-align:1px;
+ border:1px solid currentColor;opacity:.75}
+.ld-note{font-size:12.5px;opacity:.85;margin:6px 0 0}
+</style><div class="ld" id="ld">
+<p style="margin:0 0 6px"><b>Try it: the lid and the gap.</b> The numbers are measured from the archive; the lid's
+shape and the Froude number are a sketch of the theory. Each readout says which.</p>
+<svg viewBox="0 0 640 705" role="img" aria-label="Top: the real terrain across the gap, seen looking up the channel
+ into the trades, with the lid at the chosen height. Middle: a sketch along the channel of the layer squeezing through.
+ Bottom: a north-up map with the jet leaving the gap to the south-west">
+<text class="ax" x="8" y="14">Looking up the channel into the trades (north-east): real terrain, heights ×10</text>
+<rect id="ld-wlayer" x="0" width="640" fill="#2a7ab0" opacity=".16"/>
+<line id="ld-wlid" x1="0" x2="640" stroke="#c9733a" stroke-width="2.5"/>
+<path d="M640 188 L640.0 89.5 L636.4 94.0 L632.9 98.1 L629.3 100.9 L625.8 105.1 L622.2 107.8 L618.7 109.8 L615.1 112.4 L611.6 114.6 L608.0 109.8 L604.4 103.1 L600.9 99.1 L597.3 94.8 L593.8 87.7 L590.2 78.4 L586.7 71.5 L583.1 67.5 L579.6 62.8 L576.0 58.1 L572.4 53.9 L568.9 45.8 L565.3 47.2 L561.8 52.2 L558.2 58.2 L554.7 62.6 L551.1 66.5 L547.6 69.9 L544.0 81.5 L540.4 92.8 L536.9 106.5 L533.3 114.3 L529.8 120.8 L526.2 126.1 L522.7 130.4 L519.1 134.5 L515.6 138.3 L512.0 140.8 L508.4 143.7 L504.9 144.5 L501.3 147.1 L497.8 146.4 L494.2 149.6 L490.7 150.9 L487.1 152.9 L483.6 154.8 L480.0 156.0 L476.4 156.9 L472.9 157.7 L469.3 157.6 L465.8 156.8 L462.2 153.1 L458.7 149.1 L455.1 149.0 L451.6 147.1 L448.0 142.1 L444.4 138.6 L440.9 136.5 L437.3 133.0 L433.8 134.0 L430.2 136.1 L426.7 139.9 L423.1 141.2 L419.6 144.5 L416.0 145.9 L412.4 147.8 L408.9 151.7 L405.3 155.5 L401.8 154.5 L398.2 159.2 L394.7 161.4 L391.1 163.1 L387.6 163.9 L384.0 166.8 L380.4 168.5 L376.9 169.4 L373.3 171.8 L369.8 173.8 L366.2 176.7 L362.7 179.1 L359.1 181.2 L355.6 182.5 L352.0 185.0 L348.4 187.1 L344.9 188.0 L341.3 188.0 L337.8 188.0 L334.2 188.0 L330.7 188.0 L327.1 188.0 L323.6 188.0 L320.0 188.0 L316.4 188.0 L312.9 188.0 L309.3 188.0 L305.8 188.0 L302.2 188.0 L298.7 188.0 L295.1 188.0 L291.6 188.0 L288.0 188.0 L284.4 188.0 L280.9 188.0 L277.3 188.0 L273.8 188.0 L270.2 188.0 L266.7 188.0 L263.1 188.0 L259.6 188.0 L256.0 188.0 L252.4 188.0 L248.9 188.0 L245.3 188.0 L241.8 188.0 L238.2 188.0 L234.7 188.0 L231.1 188.0 L227.6 188.0 L224.0 188.0 L220.4 188.0 L216.9 188.0 L213.3 188.0 L209.8 188.0 L206.2 188.0 L202.7 188.0 L199.1 188.0 L195.6 188.0 L192.0 188.0 L188.4 188.0 L184.9 188.0 L181.3 187.9 L177.8 183.5 L174.2 177.6 L170.7 170.3 L167.1 161.5 L163.6 151.8 L160.0 141.8 L156.4 132.9 L152.9 125.6 L149.3 115.3 L145.8 111.4 L142.2 102.4 L138.7 99.0 L135.1 92.8 L131.6 87.3 L128.0 86.5 L124.4 90.0 L120.9 94.4 L117.3 103.2 L113.8 110.9 L110.2 116.7 L106.7 120.2 L103.1 126.8 L99.6 132.9 L96.0 139.2 L92.4 144.4 L88.9 149.3 L85.3 153.6 L81.8 157.2 L78.2 160.7 L74.7 163.2 L71.1 166.9 L67.6 169.2 L64.0 171.0 L60.4 173.1 L56.9 175.4 L53.3 171.4 L49.8 165.4 L46.2 161.1 L42.7 156.1 L39.1 150.2 L35.6 146.2 L32.0 147.2 L28.4 144.1 L24.9 149.8 L21.3 149.0 L17.8 143.4 L14.2 129.8 L10.7 132.5 L7.1 138.5 L3.6 142.4 L0.0 148.4 L0 188 Z" fill="#8a8f96" opacity=".35"/>
+<path d="M640 188 L640.0 90.3 L636.4 95.1 L632.9 99.2 L629.3 102.4 L625.8 105.7 L622.2 108.4 L618.7 110.1 L615.1 112.9 L611.6 114.6 L608.0 111.2 L604.4 106.1 L600.9 101.3 L597.3 97.4 L593.8 90.1 L590.2 80.2 L586.7 71.5 L583.1 67.5 L579.6 63.6 L576.0 58.1 L572.4 53.9 L568.9 45.8 L565.3 47.2 L561.8 52.2 L558.2 58.2 L554.7 62.8 L551.1 66.5 L547.6 73.8 L544.0 84.4 L540.4 94.7 L536.9 109.1 L533.3 118.9 L529.8 124.5 L526.2 128.4 L522.7 132.9 L519.1 136.9 L515.6 140.0 L512.0 142.3 L508.4 144.0 L504.9 145.7 L501.3 147.6 L497.8 146.4 L494.2 149.6 L490.7 151.2 L487.1 153.5 L483.6 155.2 L480.0 156.4 L476.4 156.9 L472.9 157.7 L469.3 157.6 L465.8 156.8 L462.2 153.1 L458.7 149.1 L455.1 149.0 L451.6 147.1 L448.0 142.1 L444.4 138.6 L440.9 136.5 L437.3 133.0 L433.8 134.0 L430.2 136.1 L426.7 139.9 L423.1 141.2 L419.6 144.5 L416.0 145.9 L412.4 147.8 L408.9 151.7 L405.3 155.5 L401.8 154.5 L398.2 159.2 L394.7 161.4 L391.1 163.1 L387.6 163.9 L384.0 166.8 L380.4 168.5 L376.9 169.4 L373.3 171.8 L369.8 173.8 L366.2 176.7 L362.7 179.1 L359.1 181.2 L355.6 182.5 L352.0 185.0 L348.4 187.1 L344.9 188.0 L341.3 188.0 L337.8 188.0 L334.2 188.0 L330.7 188.0 L327.1 188.0 L323.6 188.0 L320.0 188.0 L316.4 188.0 L312.9 188.0 L309.3 188.0 L305.8 188.0 L302.2 188.0 L298.7 188.0 L295.1 188.0 L291.6 188.0 L288.0 188.0 L284.4 188.0 L280.9 188.0 L277.3 188.0 L273.8 188.0 L270.2 188.0 L266.7 188.0 L263.1 188.0 L259.6 188.0 L256.0 188.0 L252.4 188.0 L248.9 188.0 L245.3 188.0 L241.8 188.0 L238.2 188.0 L234.7 188.0 L231.1 188.0 L227.6 188.0 L224.0 188.0 L220.4 188.0 L216.9 188.0 L213.3 188.0 L209.8 188.0 L206.2 188.0 L202.7 188.0 L199.1 188.0 L195.6 188.0 L192.0 188.0 L188.4 188.0 L184.9 188.0 L181.3 187.9 L177.8 183.5 L174.2 177.6 L170.7 170.3 L167.1 161.5 L163.6 151.8 L160.0 141.8 L156.4 132.9 L152.9 125.6 L149.3 115.3 L145.8 111.7 L142.2 115.5 L138.7 106.1 L135.1 102.8 L131.6 114.7 L128.0 125.2 L124.4 132.5 L120.9 139.4 L117.3 143.4 L113.8 147.1 L110.2 154.1 L106.7 157.8 L103.1 165.6 L99.6 158.7 L96.0 160.2 L92.4 162.9 L88.9 165.2 L85.3 166.8 L81.8 168.5 L78.2 171.0 L74.7 173.8 L71.1 175.2 L67.6 177.3 L64.0 179.1 L60.4 182.1 L56.9 183.2 L53.3 184.7 L49.8 185.6 L46.2 187.7 L42.7 188.0 L39.1 188.0 L35.6 188.0 L32.0 188.0 L28.4 188.0 L24.9 188.0 L21.3 188.0 L17.8 188.0 L14.2 188.0 L10.7 188.0 L7.1 188.0 L3.6 188.0 L0.0 188.0 L0 188 Z" fill="#6d737b" opacity=".75"/>
+<rect x="0" y="188" width="640" height="5" fill="#2a7ab0" opacity=".45"/>
+<text class="ax" x="129" y="82" text-anchor="middle">Haleakalā 3,055 m</text>
+<text class="ax" x="435" y="124" text-anchor="middle">Kohala 1,670 m</text>
+<text class="ax" x="563" y="38" text-anchor="middle">Mauna Kea 4,205 m</text>
+<text class="ax" x="8" y="204">Maui</text><text class="ax" x="632" y="204" text-anchor="end">Big Island</text>
+<path d="M185 196 L185 202 L345 202 L345 196" fill="none" stroke="currentColor" stroke-width="1"/>
+<text class="ax" x="265" y="215" text-anchor="middle">the channel, 25 nm of open water</text>
+<text class="ax" id="ld-wlab" x="6" text-anchor="start">lid</text>
+<text class="ax" id="ld-wtxt" x="8" y="32"></text>
+<text class="ax" id="ld-wtxt2" x="8" y="47"></text>
+<g transform="translate(0,232)">
+<text class="ax" x="8" y="14">Along the channel (sketch): the trades come from the east, on the right, and squeeze through</text>
+<rect x="0" y="170" width="640" height="6" fill="#2a7ab0" opacity=".35"/>
+<g transform="translate(640,0) scale(-1,1)">
+<path id="ld-layer" fill="#2a7ab0" opacity=".14"/>
+<path id="ld-lid" fill="none" stroke="#c9733a" stroke-width="2.5"/>
+<g id="ld-parts"></g>
+</g>
+<text class="ax" id="ld-lidlab" x="632" y="60" text-anchor="end">lid</text>
+<text class="ax" x="310" y="190" text-anchor="middle">the narrowest crossing</text>
+</g>
+<text class="ax" x="8" y="444">Map, north up: the jet leaving</text>
+<text class="ax" x="8" y="459">the gap (Sentinel-1 SAR, by</text>
+<text class="ax" x="8" y="474">thirds of the lid's height)</text>
+<g transform="translate(208,442)">
+<rect x="0" y="0" width="224" height="250" fill="#2a7ab0" opacity=".06"/>
+<path d="M42 121 L39 127 L42 129 L40 133 L29 132 L14 134 L10 130 L16 123 L28 116 L33 115 L37 115 L42 121Z M150 82 L149 90 L146 97 L141 98 L137 104 L132 104 L121 109 L107 109 L87 119 L78 116 L67 117 L61 112 L61 110 L58 107 L60 106 L60 102 L58 88 L57 84 L57 80 L56 77 L52 74 L48 74 L46 75 L45 78 L42 78 L37 75 L32 74 L28 71 L25 71 L13 56 L12 51 L11 49 L13 39 L16 31 L19 30 L20 28 L21 27 L22 26 L26 26 L30 24 L33 27 L41 31 L41 33 L44 34 L44 39 L47 42 L52 51 L56 51 L58 48 L72 47 L79 43 L82 41 L91 42 L95 43 L96 44 L99 43 L102 45 L103 48 L108 53 L114 58 L114 60 L117 60 L118 59 L121 61 L123 65 L130 66 L146 73 L150 82Z M5 5 L0 10 L0 0 L8 0 L5 5Z M171 250 L175 245 L178 245 L181 235 L179 231 L176 228 L169 218 L166 209 L166 194 L170 187 L172 185 L179 185 L197 189 L203 199 L215 205 L218 209 L224 212 L224 250 L171 250Z" fill="#8a8f96" opacity=".45"/>
+<path id="ld-jet" fill="#c9733a" opacity=".6"/>
+<text class="ax" x="70" y="40">Maui</text>
+<text class="ax" x="128" y="236">Big Island (Kohala)</text>
+<text class="ax" x="14" y="160">Kahoʻolawe</text>
+<path d="M12 30 L12 10 M8 16 L12 9 L16 16" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<text class="ax" x="9" y="42">N</text>
+<path d="M188 24 L223 24" stroke="currentColor" stroke-width="1.2"/>
+<text class="ax" x="188" y="18">10 nm</text>
+</g>
+<g transform="translate(470,480)">
+<path d="M70 0 L20 22 M28 13 L20 22 L31 24" fill="none" stroke="#1f5f99" stroke-width="2"/>
+<path d="M70 30 L20 52 M28 43 L20 52 L31 54" fill="none" stroke="#1f5f99" stroke-width="2"/>
+<text class="ax" x="0" y="80">trades from the</text>
+<text class="ax" x="0" y="95">east-north-east</text>
+</g>
+<text class="ax" x="470" y="610">orange: where the wind</text>
+<text class="ax" x="470" y="625">runs above 1.1× the</text>
+<text class="ax" x="470" y="640">channel's typical</text>
+</svg>
+<div class="ld-btns" role="group" aria-label="Situation">
+<button id="ld-b1" aria-pressed="true">Steady trades</button><button id="ld-b2" aria-pressed="false">Winter front nearby</button>
+</div>
+<div id="ld-ctl">
+<div class="ld-row"><label for="ld-u">Upwind trades (51000)</label><input id="ld-u" type="range" min="12" max="25" step="1" value="17"><output id="ld-uo"></output></div>
+<div class="ld-row"><label for="ld-h">Lid base (Hilo)</label><input id="ld-h" type="range" min="1400" max="3300" step="100" value="2300"><output id="ld-ho"></output></div>
+<div class="ld-row"><label for="ld-s">Lid strength, Δθ</label><input id="ld-s" type="range" min="3" max="10" step="0.5" value="6.5"><output id="ld-so"></output></div>
+<div class="ld-row"><label for="ld-w">Winter (Nov–Feb)</label><input id="ld-w" type="checkbox" checked><span style="opacity:.75;font-size:12px">the strength effect was measured in winter only</span></div>
+</div>
+<div class="ld-out">
+<div class="ld-card"><div class="k">Channel typical wind <span class="ld-tag">measured</span></div><div class="v" id="ld-cw"></div><div class="s" id="ld-cws"></div></div>
+<div class="ld-card"><div class="k">Speed-up over the buoy <span class="ld-tag">measured</span></div><div class="v" id="ld-sp"></div><div class="s" id="ld-sps"></div></div>
+<div class="ld-card"><div class="k">Jet core, 5 nm downstream <span class="ld-tag">measured, SAR</span></div><div class="v" id="ld-jc"></div><div class="s" id="ld-jcs"></div></div>
+<div class="ld-card"><div class="k">Layer Froude number <span class="ld-tag">theory</span></div><div class="v" id="ld-fr"></div><div class="s">U/√(g′h): higher means a harder squeeze</div></div>
+</div>
+<p class="ld-note" id="ld-msg"></p>
+</div>
+<script>
+(function(){var F={"base":[1400,1500,1600,1700,1800,1900,2000,2100,2200,2300,2400,2500,2600,2700,2800,2900,3000,3100,3200,3300],"est":[1.468,1.463,1.458,1.453,1.449,1.444,1.439,1.435,1.43,1.425,1.42,1.416,1.411,1.406,1.401,1.397,1.392,1.387,1.383,1.378],"lo":[1.444,1.442,1.439,1.436,1.433,1.43,1.427,1.423,1.419,1.414,1.409,1.404,1.398,1.391,1.384,1.377,1.369,1.362,1.355,1.347],"hi":[1.493,1.485,1.478,1.472,1.465,1.457,1.451,1.445,1.44,1.435,1.431,1.428,1.424,1.421,1.419,1.416,1.413,1.411,1.408,1.406],"miss":3.4,"kt_per_K":0.26,"kt_per_K_lo":0.17,"kt_per_K_hi":0.36,"dth_mid":6.4,"sar":[[1925,1.21,5.5],[2376,1.13,1.8],[99999,1.16,3.5]],"front":{"n":145,"base":1393,"dth":6.0,"buoy":10.6,"channel":11.7,"trades":0.1},"trades":{"n":257,"base":2305,"dth":5.6,"buoy":16.9,"channel":23.8}},PR={"y0":-110,"near":[2867,2726,2605,2512,2413,2336,2285,2203,2152,2253,2402,2543,2657,2871,3162,3416,3536,3650,3810,3935,4171,4129,3983,3806,3674,3565,3351,3038,2736,2313,2028,1863,1748,1617,1500,1409,1341,1292,1241,1184,1220,1125,1078,1012,963,928,913,890,891,915,1024,1142,1145,1199,1347,1448,1511,1612,1583,1521,1412,1372,1275,1234,1180,1066,953,983,846,780,729,706,621,572,545,475,418,331,261,199,162,88,26,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,132,305,519,776,1063,1355,1617,1830,2132,2237,2126,2401,2500,2150,1842,1628,1426,1309,1200,994,885,656,860,816,735,668,623,571,499,417,374,314,261,172,140,96,69,9,0,0,0,0,0,0,0,0,0,0,0,0,0]},$=function(i){return document.getElementById(i)};
+var U=$('ld-u'),Hh=$('ld-h'),S=$('ld-s'),W=$('ld-w'),front=false,P=[],g=$('ld-parts'),sea=170,kmpx=34,M={sp:1.43,u:17,h:2300};
+for(var i=0;i<34;i++){var c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r','2.2');
+c.setAttribute('fill','#1f5f99');g.appendChild(c);P.push({x:Math.random()*640,f:Math.random(),el:c});}
+function interp(xs,ys,x){if(x<=xs[0])return ys[0];for(var k=1;k<xs.length;k++)if(x<=xs[k])return ys[k-1]+(ys[k]-ys[k-1])*(x-xs[k-1])/(xs[k]-xs[k-1]);return ys[ys.length-1];}
+function sar(h){for(var k=0;k<F.sar.length;k++)if(h<=F.sar[k][0])return F.sar[k];return F.sar[2];}
+function lidY(x){var base=sea-M.h/1000*kmpx,t=Math.exp(-Math.pow((x-330)/70,2)),dn=x>330?Math.max(t,.55*Math.exp(-(x-330)/260)):t;
+return base+(M.h/1000*kmpx)*M.sag*dn;}
+function spd(x){var t=Math.exp(-Math.pow((x-330)/70,2)),a=x>330?Math.max(t,.8*Math.exp(-(x-330)/330)):t;return 1+(M.sp-1)*a;}
+function draw(){
+ var u,h,dth,sp,lo,hi,cw,txt;
+ if(front){u=F.front.buoy;h=F.front.base;dth=F.front.dth;}else{u=+U.value;h=+Hh.value;dth=+S.value;}
+ sp=interp(F.base,F.est,h);lo=interp(F.base,F.lo,h);hi=interp(F.base,F.hi,h);
+ var add=(!front&&W.checked)?F.kt_per_K*(dth-F.dth_mid):0;
+ cw=front?F.front.channel:u*sp+add;
+ var gp=9.81*dth/300,fr=(u*0.5144)/Math.sqrt(gp*h);
+ M={u:u,h:h,sp:front?Math.max(F.front.channel/F.front.buoy,1.02):sp,sag:Math.min(.55*fr,.6)};
+ var d='M0 '+lidY(0).toFixed(1);for(var x=16;x<=640;x+=16)d+=' L'+x+' '+lidY(x).toFixed(1);
+ $('ld-lid').setAttribute('d',d);$('ld-layer').setAttribute('d',d+' L640 '+sea+' L0 '+sea+' Z');
+ $('ld-lidlab').setAttribute('y',(lidY(0)-6).toFixed(1));
+ var s=sar(h),cx=160,cy=131,ux=-.914,uy=.407,nx=.407,ny=.914,h0=4,h1=front?5:3+s[2]*2.4,ln=front?45:70+(s[1]-1.1)*300;
+ var pt=function(a,b){return (cx+ux*a+nx*b).toFixed(1)+' '+(cy+uy*a+ny*b).toFixed(1)};
+ $('ld-jet').setAttribute('d','M'+pt(-6,h0)+' L'+pt(ln,h1)+' L'+pt(ln+12,0)+' L'+pt(ln,-h1)+' L'+pt(-6,-h0)+' Z');
+ var wy=188-h*150/4400,area=0,ko=h<1642;for(var k=0;k<PR.near.length;k++){var yk=PR.y0+k;if(yk>=-55&&yk<=35)area+=Math.max(h-PR.near[k],0)/1000;}
+ $('ld-wlayer').setAttribute('y',wy.toFixed(1));$('ld-wlayer').setAttribute('height',(188-wy).toFixed(1));
+ $('ld-wlid').setAttribute('y1',wy.toFixed(1));$('ld-wlid').setAttribute('y2',wy.toFixed(1));$('ld-wlab').setAttribute('y',(wy-6).toFixed(1));
+ $('ld-wtxt').textContent='open gap under the lid: '+Math.round(area)+' km² (terrain)';
+ $('ld-wtxt2').textContent=ko?'lid below Kohala’s top: no air over Kohala':'lid above Kohala: some air can cross it';
+ $('ld-uo').textContent=U.value+' kt';$('ld-ho').textContent=(+Hh.value).toLocaleString()+' m';$('ld-so').textContent=S.value+' K';
+ $('ld-cw').textContent=Math.round(cw)+' kt';
+ $('ld-cws').textContent=front?'the median of '+F.front.n+' winter passes under a lid below 1,600 m; buoy '+F.front.buoy+' kt':
+  '± about '+F.miss+' kt on a single pass'+(Math.abs(add)>=0.05?'; lid strength '+(add>0?'+':'')+add.toFixed(1)+' kt (range '+(F.kt_per_K_lo*(dth-F.dth_mid)).toFixed(1)+' to '+(F.kt_per_K_hi*(dth-F.dth_mid)).toFixed(1)+')':'');
+ $('ld-sp').textContent=front?'×'+(F.front.channel/F.front.buoy).toFixed(2):'×'+sp.toFixed(2);
+ $('ld-sps').textContent=front?'clean trades on only '+Math.round(F.front.trades*100)+'% of these passes':'90% range ×'+lo.toFixed(2)+' to ×'+hi.toFixed(2)+' (clean trades, 1,133 passes)';
+ $('ld-jc').textContent=front?'n/a':'×'+s[1].toFixed(2)+' typical';
+ $('ld-jcs').textContent=front?'SAR thirds are for trade scenes':'jet '+s[2]+' nm wide above 1.1× typical; three steps only (about 60 scenes each)';
+ $('ld-fr').textContent=fr.toFixed(2);
+ $('ld-ctl').style.opacity=front?.45:1;[U,Hh,S,W].forEach(function(e){e.disabled=front});
+ $('ld-msg').textContent=front?'Around a winter front the High weakens and slides south, the trades slacken and turn (south-east to north on 70% of these passes), and the lid sits low: ahead of the front because weak winds mix the layer less, behind it because the cold air arrives as a shallow layer under a new High. The lower lid alone would add a little speed in the gap, but the slack trades take away far more. On these days the buoy read '+F.front.buoy+' kt and the channel '+F.front.channel+' kt, against '+F.trades.buoy+' and '+F.trades.channel+' kt on winter clean-trade days (lid '+F.trades.base.toLocaleString()+' m). That is why, raw, low winter lids go with light channels.':
+  'Move the lid from top to bottom: the channel changes by about 1 kt and the jet sharpens, while a single pass can still miss by about '+F.miss+' kt. The lid is real but small next to the trades themselves; Haleakalā and Mauna Kea block the trades whatever its height.';
+}
+$('ld-b1').onclick=function(){front=false;$('ld-b1').setAttribute('aria-pressed','true');$('ld-b2').setAttribute('aria-pressed','false');draw();};
+$('ld-b2').onclick=function(){front=true;$('ld-b2').setAttribute('aria-pressed','true');$('ld-b1').setAttribute('aria-pressed','false');draw();};
+[U,Hh,S,W].forEach(function(e){e.oninput=draw;e.onchange=draw;});draw();
+var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tick(){P.forEach(function(p){p.x+=(still?0:1.3)*spd(p.x)*(M.u/17);if(p.x>640)p.x=0;var top=lidY(p.x),
+ y=top+(sea-top)*(.12+.76*p.f);p.el.setAttribute('cx',p.x.toFixed(1));p.el.setAttribute('cy',y.toFixed(1));});
+ if(!still)requestAnimationFrame(tick);}
+tick();})();
+</script>
+
+<h2 id="drivers">Which drivers matter</h2>
+<p>Each driver's share of what the fit explains: its average gain over every order of adding the drivers (Shapley
+shares), so drivers that move together share the credit.</p>
+<div class="dv-row" id="share-ctl"></div>
+<div class="dv-chart" id="share-chart"></div>
+<p class="dv-note" id="share-note"></p>
+
+<h2 id="high">Where the High sits</h2>
+<p>Where the Pacific High's centre was (the GFS analysis nearest each pass), coloured by the channel's measured wind:
+averaged over 2.5° squares (six passes or more), or every pass on its own. Today's High and the GFS's for the next two
+days are marked in red. With every pass shown, click a dot to put that pass in the simulator.</p>
+<div class="dv-row" id="map-ctl"></div>
+<div class="dv-chart" id="high-map"></div>
+
+<h2 id="curves">The channel against each driver</h2>
+<p>The channel's measured wind with each driver: the line is the median, the band 10th to 90th percentile; today's
+value is marked where it is known. Passes are grouped by tenths of each driver, with the most extreme 2% at each end
+as groups of their own; each point sits at its group's median, and hovering shows the group's range. The full span
+is under each chart.</p>
+<div class="dv-row" id="curve-ctl"></div>
+<div class="dv-small" id="curves-grid"></div>
+
+<h2 id="sens">Sensitivity: how much each driver moves the channel</h2>
+<p>The change in the channel's wind when one driver goes from its 10th to its 90th percentile and the others are held,
+from the combined fit. The whisker is the 5–95% range when the fit is redone on years drawn at random, so a whisker
+crossing zero means the data can't tell the sign.</p>
+<div class="dv-row" id="tor-ctl"></div>
+<div class="dv-chart" id="tornado"></div>
+<p class="dv-note"><b>Read with care.</b> This is a straight-line fit, and gap flow isn't straight-line. Two bars
+mislead: alignment looks like it does almost nothing because the upstream wind is already entered as its part along
+the axis, so turning the wind is counted there (the <a href="#direction">direction</a> chart shows the real effect);
+and the evening bar is inflated because the 850 mb wind comes from the 12Z sounding for morning passes and the 00Z
+one for evening passes. With the buoys alone, evening passes run about +0.8 kt windier.</p>
+
+<h2 id="direction">Direction: how the gap turns and speeds the wind</h2>
+<p>The channel's typical wind divided by the upstream wind at buoy 51000, by the direction the buoy's wind came from:
+the line is the median, the band the middle half of passes. Trades from about east-north-east, lined up with the gap,
+come through at about 1.44×. Turn them north and the gain shrinks, with part of the channel in
+Haleakalā's lee; turn them east-south-east or south-east and the Big Island's shadow takes most of it. Meanwhile the channel's own
+direction stays near the axis from north-north-east through east-south-east: the gap steers the flow. Southerlies
+blow up the channel at a little over half the buoy's speed. 2,772 passes; hover for each sector's
+numbers.</p>
+<div class="dv-chart" id="dir-chart" aria-label="Channel wind over upstream wind by upstream direction"></div>
+
+<h2 id="timing">Timing: how far ahead do they tell you?</h2>
+<p>How much of the channel's wind the buoys explain when read hours before the pass, and the same for the
+analysed gradient over the islands.</p>
+<div class="dv-chart" id="lags"></div>
+
+<h2 id="misses">Where the buoys mislead</h2>
+<p>The buoy fit (pressure difference with its curve, upstream wind, alignment, time of day) misses by 3.4 kt on a typical pass. Its average miss by situation, measured minus fitted (+ means the channel blew harder than the buoys said):</p><div class="table-container"><table class="dv-tbl"><thead><tr><th>Situation</th><th>Passes</th><th>Average miss (kt)</th><th>Typical miss (kt)</th></tr></thead><tbody><tr><td>Trades over 45° off the axis</td><td>808</td><td>-0.6</td><td>4.5</td></tr><tr><td>Upstream wind under 8 kt</td><td>386</td><td>-0.9</td><td>3.6</td></tr><tr><td>Upstream wind over 20 kt</td><td>181</td><td>-0.3</td><td>5.0</td></tr><tr><td>Inversion base under 1,500 m</td><td>206</td><td>+0.7</td><td>3.9</td></tr><tr><td>Inversion base over 2,500 m</td><td>577</td><td>+0.3</td><td>3.0</td></tr><tr><td>850 mb wind against the trades</td><td>275</td><td>-1.1</td><td>5.4</td></tr><tr><td>850 mb wind with the trades over 12 kt</td><td>290</td><td>+1.1</td><td>3.0</td></tr><tr><td>High west of 165°W</td><td>712</td><td>+0.2</td><td>3.3</td></tr><tr><td>High east of 140°W</td><td>956</td><td>-0.5</td><td>3.6</td></tr><tr><td>Gradient over the islands over 4 kt weaker than the buoys suggest</td><td>560</td><td>-1.6</td><td>4.4</td></tr><tr><td>Gradient over the islands over 4 kt stronger than the buoys suggest</td><td>576</td><td>+1.3</td><td>3.5</td></tr><tr><td>Nov–Feb</td><td>1138</td><td>-0.3</td><td>4.0</td></tr><tr><td>May–Sep</td><td>1463</td><td>+0.6</td><td>2.7</td></tr><tr><td>Front mentioned</td><td>1879</td><td>-0.2</td><td>3.6</td></tr><tr><td>Kona low mentioned</td><td>68</td><td>-1.2</td><td>4.3</td></tr><tr><td>Upper trough mentioned</td><td>1564</td><td>+0.0</td><td>3.1</td></tr><tr><td>Instability mentioned</td><td>1440</td><td>-0.6</td><td>3.8</td></tr><tr><td>Gale wording</td><td>815</td><td>+0.2</td><td>3.9</td></tr><tr><td>Strong inversion mentioned</td><td>462</td><td>+0.9</td><td>3.1</td></tr><tr><td>Weak inversion mentioned</td><td>276</td><td>+0.4</td><td>2.8</td></tr></tbody></table></div><details><summary>The twelve biggest misses</summary><div class="table-container"><table class="dv-tbl"><thead><tr><th>Pass (UTC)</th><th>Measured (kt)</th><th>Buoy fit (kt)</th><th>dP (mb)</th><th>Upstream (kt)</th><th style="text-align:left">The discussion before it mentioned</th></tr></thead><tbody><tr><td>2023-03-08 20:23Z</td><td>23.9</td><td>7.0</td><td>-7.2</td><td>21.9</td><td style='text-align:left'>Front mentioned</td></tr><tr><td>2026-03-14 20:24Z</td><td>25.9</td><td>9.8</td><td>-3.8</td><td>27.6</td><td style='text-align:left'>Instability mentioned, Gale wording</td></tr><tr><td>2026-02-22 20:01Z</td><td>6.2</td><td>20.4</td><td>-1.4</td><td>22.3</td><td style='text-align:left'>Front mentioned, Instability mentioned, Gale wording</td></tr><tr><td>2022-12-06 07:58Z</td><td>5.7</td><td>19.9</td><td>2.8</td><td>19.8</td><td style='text-align:left'>Front mentioned, Instability mentioned, Gale wording</td></tr><tr><td>2022-12-20 19:46Z</td><td>20.6</td><td>6.5</td><td>-7.1</td><td>21.7</td><td style='text-align:left'>Front mentioned, Gale wording</td></tr><tr><td>2022-12-20 20:37Z</td><td>20.5</td><td>6.5</td><td>-7.0</td><td>22.7</td><td style='text-align:left'>Front mentioned, Gale wording</td></tr><tr><td>2026-08-17 07:25Z</td><td>9.3</td><td>22.5</td><td>4.3</td><td>14.7</td><td style='text-align:left'>Gale wording</td></tr><tr><td>2023-04-25 20:30Z</td><td>3.4</td><td>16.5</td><td>0.3</td><td>14.9</td><td style='text-align:left'>Front mentioned, Instability mentioned</td></tr><tr><td>2026-03-13 20:09Z</td><td>23.7</td><td>10.7</td><td>-0.0</td><td>18.9</td><td style='text-align:left'>Instability mentioned, Gale wording</td></tr><tr><td>2023-02-18 07:28Z</td><td>12.6</td><td>25.5</td><td>5.4</td><td>23.7</td><td style='text-align:left'>Upper trough mentioned, Instability mentioned, Gale wording</td></tr><tr><td>2026-02-22 20:37Z</td><td>7.9</td><td>20.8</td><td>-1.8</td><td>22.4</td><td style='text-align:left'>Front mentioned, Instability mentioned, Gale wording</td></tr><tr><td>2023-04-25 19:38Z</td><td>3.8</td><td>16.5</td><td>0.4</td><td>14.4</td><td style='text-align:left'>Front mentioned, Instability mentioned</td></tr></tbody></table></div></details>
+
+<h2 id="measured">Measured around the channel: the island stations and the Kohala radar</h2>
+<p>The buoys sit far from the channel: 51000 north-east of Maui upstream, 51002 well south-west of the Big Island. Two
+other sets of measurements sit right at it. Both are read at the time of each satellite pass, the same as the buoys; the
+page doesn't use them between passes.</p>
+<p><b>The island stations' pressure.</b> Kahului airport on Maui, Hilo and Kona airports on the Big Island, and the
+Kawaihae tide gauge on the Kohala coast all report sea-level pressure every hour. A plane fitted to the four gives the
+pressure gradient right at the channel from measurements alone, as the pressure drop toward the channel's exit (hPa per
+100 nm, typically about 3.7). The live gradient on the briefing page is the same kind of fit through a different set of
+stations (Kahului, Hāmoa, ʻIole, Kawaihae, Kona, Lānaʻi, each with its recent offset removed), so its values are not
+comparable with this 3.7. <i>Why it works:</i> the wind through a gap is driven by the pressure
+difference along it (the gap-wind balance, Overland &amp; Walter 1981), and these four bracket the channel more tightly
+than the buoys can. <i>The catch:</i> part of what they see is the channel's own doing. The fast air through the gap and
+round Kohala lowers the pressure in the lee at Kawaihae and Kona, so the stations measure the state of the flow as well
+as its cause. Read them as a measurement, not a forecast.</p>
+<p><b>The Kohala radar (PHKM).</b> The NWS radar sits at 1,200 m on Kohala and looks straight down the channel. Its
+lowest scan is aimed to cross the channel 1.3 to 1.8 km up. On a clear day there is no rain to see, but the radar
+still gets faint returns over the channel (about −12 to −2 dBZ), and the harder the trades blow, the more of the
+channel shows them: from about a tenth of it in light wind to nearly all of it in strong trades. That share is what
+the page uses. <i>What the returns are</i> is less certain than the relation. We checked 200 passes, and the answer is most likely the sea surface itself:</p>
+<ul><li><b>They move like the sea, not the air.</b> Along the beam, the lowest scan's returns move at about 30% of the
+channel's wind (typically 1.5 m/s against 5 m/s), which is how a wind-driven sea surface moves. The next scans up,
+which cross the channel at much the same height, move at about 70% of it, like air.</li>
+<li><b>They look like sea clutter.</b> Their correlation coefficient falls as the wind rises (about 0.92 in light wind,
+0.68 in strong trades), which sea clutter does and clear-air turbulence does not; and their differential reflectivity
+sits near −1 dB at every wind, so they are not insects (insects read strongly positive).</li>
+<li><b>They spread outward as the wind rises.</b> In light wind only the near half of the channel shows returns; in
+strong trades the far half fills too, as a rougher sea sends back enough to see farther out.</li></ul>
+<p>How the beam, aimed above the sea, reaches it is not settled: the edge of the beam and the trade-wind air bending
+it down both can. Whatever the route, the reading does depend weakly on the inversion's height: on about 3,000 passes (2,080 with a Hilo base) the radar-alone estimate ran 1 to 1.5 kt high with the base under 1,500 m and about 0.6 kt low with it above 2,500 m or absent; with the buoys added the high reading goes and part of the low one stays (0.2 to 0.4 kt). A rougher sea in stronger wind is the
+relation published sea-clutter work uses for surface wind (Isozaki &amp; Kakehashi 1982; Forget et al. 2016). Some
+returns, mostly in light wind, may be clear air. The archive shows the relation clearly; the mechanism is our best
+reading. It holds whatever the radar was doing: r = 0.67 in scan pattern 212 (54 passes), 0.86 in scan pattern 215 (2749 passes), 0.90 in scan pattern 35 (436 passes); by year, r = 0.79–0.90. <i>The catch:</i> two things make the share read high. Rain fills the channel
+with returns: on the 71 passes whose returns averaged above 0 dBZ the channel ran 4–10 kt lighter
+than the share said. And in its clear-air scan patterns (31 and 32, used in quiet weather) the radar's long pulse sees
+more: 89 passes, 4–14 kt high. Both are left out here, decided after looking at these same passes.
+Its own Doppler winds from its higher scans (a VAD profile) agree with Hilo's sounding but add nothing
+beyond the buoys. Every way of measuring the channel compared, with the SAR winds and the
+buoy check of ASCAT itself: <a href="methods.html">measuring the wind</a>.</p>
+<div class="dv-chart" id="radar-chart" aria-label="Channel wind against the radar's return share"></div>
+<p class="dv-note">Each faint dot is a pass (3,240 with a usable radar reading within 20 minutes; the
+showery and clear-air-mode ones are left out, and a few hours of radar are missing); the line is the median channel wind in each tenth of the share, the
+band the middle half.</p>
+<p>Scored like everything else on this page: each year predicted by the simulator from the other years. The rows
+marked "same passes" are on just the passes the radar read, so the radar's gain is like for like.</p>
+<div class="table-container"><table class="dv-tbl"><thead><tr><th style="text-align:left">What the simulator matches on</th>
+<th>Explains (held-out R²)</th><th>Typical miss (kt)</th><th>Passes</th></tr></thead><tbody>
+<tr><td style='text-align:left'>GFS gradient over the islands</td><td>80%</td><td>2.6</td><td>3346</td></tr>
+<tr><td style='text-align:left'>Island stations' gradient</td><td>79%</td><td>2.7</td><td>3427</td></tr>
+<tr><td style='text-align:left'>GFS gradient + island stations</td><td>86%</td><td>2.2</td><td>3307</td></tr>
+<tr><td style='text-align:left'>Buoys (same passes as the radar)</td><td>71%</td><td>3.1</td><td>3240</td></tr>
+<tr><td style='text-align:left'>Radar return share alone</td><td>71%</td><td>3.1</td><td>3240</td></tr>
+<tr><td style='text-align:left'>Buoys + radar</td><td>83%</td><td>2.4</td><td>3240</td></tr>
+<tr><td style='text-align:left'>GFS gradient (same passes as the radar)</td><td>80%</td><td>2.6</td><td>3131</td></tr>
+<tr><td style='text-align:left'>GFS gradient + radar</td><td>86%</td><td>2.1</td><td>3131</td></tr>
+<tr><td style='text-align:left'>Everything measured: stations, buoys, radar</td><td>88%</td><td>2.0</td><td>3204</td></tr>
+</tbody></table></div>
+<p class="dv-note">Time of day is in every row. All four sources are measured at the pass, so these rows describe the
+channel at that moment; the forecast side of the page (the High, the gradient ahead, the timing chart) is unchanged.</p>
+
+<h2 id="sim">Simulator</h2>
+<p><b>How hard does it blow in a setup like this?</b> Answers from past satellite passes. To see why it blows where it
+does, watch the air move round the islands in the <a href="flow_lab.html">flow lab</a>.</p>
+<p>Set up a Pacific High on the map: drag its centre, drag the end handle to make it bigger or turn it, and the side
+handle to make it fatter or thinner. Then choose what else you know. The simulator finds the past passes whose setup was
+closest to what you set, weights them by how close they are, and shows what the channel did on those passes: the
+range, the satellite's wind map of the channel, and the average pressure pattern. It has no physics of its own, so
+it can only show what has already happened in setups like the one you set. Beside it, a <b>physics check</b>: the air
+speeding up along the gap under the island stations' pressure drop, slowed by drag, with two constants fitted on the
+same passes. Within the range of past cases the simulator is the better of the two; beyond it, where the simulator runs
+out of matches and runs light, the physics holds up (<a href="https://github.com/fp-sea/alenuihaha_wx/blob/main/research/gap_model.md">the study</a>).</p>
+<div class="dv-row" id="sim-presets"></div>
+<div class="dv-sim">
+ <div>
+  <div class="dv-chart" id="sim-map"></div>
+  <p class="dv-note" id="sim-map-note"></p>
+  <div class="dv-chart" id="sim-chan"></div>
+ </div>
+ <div>
+  <div class="dv-out" id="sim-out" aria-live="polite"></div>
+  <div id="sim-dials"></div>
+ </div>
+</div>
+<h3>What moves the answer from here</h3>
+<p class="dv-note">Each dial in use nudged one step either way, everything else held: the change in the
+simulator's median.</p>
+<div class="dv-chart" id="sim-sens"></div>
+<h3>The closest past passes</h3>
+<div id="sim-cases"></div>
+
+<h2 id="method">Method and limits</h2>
+<p><b>The measurement.</b> The channel's wind on this page is the typical wind, the median of the ASCAT-B and -C 12.5 km
+cells over the channel on each pass; the simulator also gives the 90th percentile of the cells, the windiest part of the
+channel that the NWS range describes, and the chance it reaches 25 and 30 kt (see the
+<a href="guide.html#start-stats">guide on which number is which</a>). The 90th percentile runs about 2.5 kt above the
+median and moves with it, so the drivers are the same for both (3,466 passes, about 9 to 10:45 am and 8:30 to 10:20 pm HST). The setup at each pass: buoys 51000 (upstream)
+and 51002 (south) within the hour; the Hilo sounding before the pass; the GFS sea-level pressure analysis nearest the
+pass (3,346 of the passes so far), from which the High is described by the area inside its 1020 mb
+isobar (centre, central pressure, size, stretch and tilt), and the gradient over the islands is a plane fitted to the
+pressure over 17–25°N, 152–162°W, turned into a geostrophic wind and split along and across the channel axis (66°).</p>
+<p><b>Gusts.</b> ASCAT measures the average wind, not gusts. They come from buoys: NDBC 51005 was moored mid-channel
+(20.40°N 156.10°W, about 9 nm downwind of the narrowest crossing, in the main flow) from 1985 to 1988, and its peak
+few-second gust in each 8 minutes ran a median 1.22 times the wind, 3% above the open-sea buoys of those years and up to
+5% above them in the gustiest hours. Today's open-sea buoys (51000 and 51002, 2021–2025, winds of 10 kt and more) run a
+median 1.25, so the channel's factor is taken as theirs times that ratio: a median 1.28 (1.16 to 1.49 from the 2.5th to
+the 97.5th percentile), with little change from 10 to 30 kt. Every matching pass's windiest part is combined with that
+whole spread, so the gusts' range and chances carry both the uncertainty in the wind and the gustiness itself (a Monte
+Carlo, done exactly). Near the coasts gusts run higher: offshore trades at Kawaihae, coming down off Kohala, gust about
+1.6 times the wind. One buoy for two and a half years, of an older design, is thin evidence; read the gusts as
+mid-channel.</p>
+<p><b>The scores.</b> Every R² on this page is "held out": each year is predicted by a fit to the other years. The
+simulator is scored the same way: with the High alone it gets 29%; with the gradient over the islands
+80%; with the buoys 70%; and the measured channel wind fell inside its 10–90% range on
+84% of passes for the gradient (80% would be exact; the gradient's matching widths were tuned on
+held-out years to get there). When it matches on where the High is, it leaves out the 380 passes
+whose High sat on the edge of the search box (its real centre was outside it, or there was none).</p>
+<p><b>How many cases, really.</b> MetOp-B and -C often pass within an hour of each other, and those pairs agree
+closely, so the 3,466 passes are about 2,248 independent overpasses on
+1,998 days. An evening pass and the next morning's are only 12 hours apart and much alike, so the
+separate cases are nearer 1,270 evening-and-morning pairs, and neighbouring days are alike too. Treat small differences between groups (under about
+1 kt on fewer than about 100 passes) as noise. The simulator's "passes it leans on" counts both passes of a pair.</p>
+<p><b>Is the gradient score fair?</b> The GFS analysis nearest each pass is from about 2 hours before it, but GFS
+takes in satellite winds, so the analysis could carry some of the very measurement it is scored against. Two checks
+say it carries little: the analysis 6 hours earlier, already in hand when the satellite passes, scores
+78% in the simulator against 80% for the one
+nearest the pass, a gap that is mostly just six hours of real change; and read 12 hours ahead, the gradient loses about as much
+as the buoys do over the same 12 hours.</p>
+<p><b>What it can't do.</b> These are associations measured at pass times, not a model of the physics. A setup that
+hasn't happened since 2021 has no past passes to match, and the simulator says so: watch the number of passes it
+leans on. NBM's scores are rebuilt from its stored error against the pass mean rather than the median, so they are
+slightly flattering. The analysis is redone as new passes come in.</p>
+<div class="table-container"><table class="dv-tbl"><thead><tr><th rowspan="2">What is known</th><th colspan="2">Gradient over the islands</th><th colspan="2">Buoy pressure difference</th><th colspan="2">Upstream wind along the channel</th><th colspan="2">Channel wind (ASCAT)</th></tr><tr><th>All year</th><th>Nov–Feb</th><th>All year</th><th>Nov–Feb</th><th>All year</th><th>Nov–Feb</th><th>All year</th><th>Nov–Feb</th></tr></thead><tbody><tr><td>High: centre and strength</td><td>26%</td><td>32%</td><td>24%</td><td>28%</td><td>31%</td><td>36%</td><td>23%</td><td>28%</td></tr><tr><td>High: centre, strength, size, stretch and tilt</td><td>33%</td><td>40%</td><td>28%</td><td>34%</td><td>36%</td><td>42%</td><td>27%</td><td>33%</td></tr><tr><td>A lone High on a flat background: its gradient over the islands</td><td>38%</td><td>45%</td><td>37%</td><td>46%</td><td>39%</td><td>49%</td><td>37%</td><td>48%</td></tr><tr><td>Real pressure gradient over the islands (GFS)</td><td></td><td></td><td>90%</td><td>95%</td><td>78%</td><td>82%</td><td>63%</td><td>57%</td></tr><tr><td>Real gradient + the High</td><td></td><td></td><td>89%</td><td>95%</td><td>78%</td><td>82%</td><td>66%</td><td>61%</td></tr><tr><td>Real gradient, the analysis 6 h earlier (in hand at pass time)</td><td></td><td></td><td>83%</td><td>90%</td><td>78%</td><td>82%</td><td>62%</td><td>55%</td></tr><tr><td>Buoys: pressure difference, upstream wind, alignment</td><td></td><td></td><td></td><td></td><td></td><td></td><td>59%</td><td>57%</td></tr><tr><td>Buoys + time of day + the curve in the pressure difference</td><td></td><td></td><td></td><td></td><td></td><td></td><td>65%</td><td>67%</td></tr><tr><td>Buoys + gradient + High + inversion + winds aloft</td><td></td><td></td><td></td><td></td><td></td><td></td><td>76%</td><td>76%</td></tr><tr><td>NBM a day ahead, its bias removed</td><td></td><td></td><td></td><td></td><td></td><td></td><td>86%</td><td>90%</td></tr><tr><td>NBM + buoys + time of day</td><td></td><td></td><td></td><td></td><td></td><td></td><td>88%</td><td>91%</td></tr></tbody></table></div>
+<p class="dv-note">The table: share of each quantity explained (held-out R²) by what is known in each row.</p>
+<p class="mc-dim" style="margin-top:24px"><a href="report.html">← Back to the briefing</a> ·
+<a href="gallery.html">Case gallery</a> ·
+<a href="guide.html#drivers-page">About this page in the guide</a></p>
+</div>
+<div class="dv-tip" id="dv-tip"></div>
+<script>
+(function(){
+  var btn = document.getElementById('theme-toggle'), root = document.documentElement;
+  function prefs(){ try { return JSON.parse(localStorage.getItem('prefs') || '{}') || {}; } catch (e) { return {}; } }
+  function isDark(){
+    var t = root.getAttribute('data-theme');
+    if (t) return t === 'dark';
+    return !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+  }
+  function label(){ if (btn) btn.textContent = isDark() ? 'Light' : 'Dark'; }
+  function apply(theme){
+    if (theme === 'dark' || theme === 'light') root.setAttribute('data-theme', theme); else root.removeAttribute('data-theme');
+    label();
+    window.dispatchEvent(new Event('themechange'));
+  }
+  if (btn) btn.addEventListener('click', function(){
+    var next = isDark() ? 'light' : 'dark', p = prefs();
+    p.theme = next;
+    try { localStorage.setItem('prefs', JSON.stringify(p)); } catch (e) {}
+    apply(next);
+  });
+  // another page on the site changed it (e.g. the briefing around a framed map viewer)
+  window.addEventListener('storage', function(e){ if (e.key === 'prefs') apply(prefs().theme); });
+  if (window.matchMedia) {
+    var mq = matchMedia('(prefers-color-scheme: dark)');
+    var onChange = function(){ if (!root.getAttribute('data-theme')) apply(null); };
+    if (mq.addEventListener) mq.addEventListener('change', onChange); else if (mq.addListener) mq.addListener(onChange);
+  }
+  label();
+})();
+</script>
+<script>/* drivers.html: charts, the High map and the simulator, drawn from drivers_data.json (drivers.py). */
+(function () {
+'use strict';
+const $ = s => document.querySelector(s);
+const NS = 'http://www.w3.org/2000/svg';
+const KM = 111.2, AXIS = 66, BG = 1012, ISO = 1020;
+const tip = $('#dv-tip');
+let A = null, CELLS = null, T = null;
+const SEASON = {all: 'All year', winter: 'Nov–Feb', summer: 'May–Sep'};
+
+// ---------------------------------------------------------------- small helpers
+function css(n, f) { const v = getComputedStyle(document.documentElement).getPropertyValue(n).trim(); return v || f; }
+function dark() {
+  const t = document.documentElement.getAttribute('data-theme');
+  return t ? t === 'dark' : window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
+}
+let C = {};
+function colors() {
+  const d = dark();
+  C = {ink: d ? '#d3dae2' : '#24303c', ink2: d ? '#9aa7b4' : '#5b6773', grid: d ? '#2a333e' : '#e4e9ef',
+       axis: d ? '#6f7c89' : '#9aa5b1', accent: d ? '#7cb7ff' : '#1f5f99', warm: d ? '#eb6263' : '#c8402f',
+       halo: d ? '#161c24' : '#ffffff', land: d ? '#56636f' : '#8c99a6', band: d ? '#2f4f73' : '#c6ddf6',
+       iso: d ? '#5d6b79' : '#a9b4bf', user: d ? '#f2a600' : '#c26a00'};
+}
+const RAMP = ['#cce3fd', '#9dc8f7', '#6aabf1', '#338ced', '#2370cd', '#1757ac', '#0e3d7e'];
+function hex2rgb(h) { return [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); }
+function mix(a, b, f) { const x = hex2rgb(a), y = hex2rgb(b); return 'rgb(' + x.map((v, i) => Math.round(v + (y[i] - v) * f)).join(',') + ')'; }
+function speedColor(kt, lo, hi) {
+  lo = lo == null ? 8 : lo; hi = hi == null ? 34 : hi;
+  const r = dark() ? RAMP.slice().reverse() : RAMP;
+  const t = Math.max(0, Math.min(1, (kt - lo) / (hi - lo))), i = t * (r.length - 1), a = Math.floor(i);
+  return mix(r[a], r[Math.min(a + 1, r.length - 1)], i - a);
+}
+function el(tag, at, p) { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (p) p.appendChild(e); return e; }
+function svg(box, w, h) { box.innerHTML = ''; const s = el('svg', {viewBox: `0 0 ${w} ${h}`}); box.appendChild(s); return s; }
+function txt(p, x, y, s, at) { const t = el('text', Object.assign({x, y, 'font-size': 12, fill: C.ink2}, at || {}), p); t.textContent = s; return t; }
+function showTip(ev, html) {
+  tip.innerHTML = html; tip.style.display = 'block';
+  const w = tip.offsetWidth, x = Math.min(ev.pageX + 14, window.scrollX + document.documentElement.clientWidth - w - 8);
+  tip.style.left = x + 'px'; tip.style.top = (ev.pageY + 14) + 'px';
+}
+function hideTip() { tip.style.display = 'none'; }
+function seg(box, label, opts, cur, on) {
+  const wrap = document.createElement('span'); wrap.className = 'dv-row';
+  if (label) { const l = document.createElement('span'); l.className = 'lab'; l.textContent = label; wrap.appendChild(l); }
+  opts.forEach(([v, t]) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'dv-btn'; b.textContent = t;
+    b.setAttribute('aria-pressed', v === cur ? 'true' : 'false');
+    b.onclick = () => { wrap.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', 'true'); on(v); };
+    wrap.appendChild(b);
+  });
+  box.appendChild(wrap);
+}
+const fmt = (v, d) => v == null || isNaN(v) ? '–' : (+v).toFixed(d == null ? 1 : d);
+const pct = v => v == null ? '–' : Math.round(v * 100) + '%';
+function utcStr(t) {   // "YYYYMMDDHHMM" -> Date
+  return new Date(Date.UTC(+t.slice(0, 4), +t.slice(4, 6) - 1, +t.slice(6, 8), +t.slice(8, 10), +t.slice(10, 12)));
+}
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function hst(d) {
+  const h = new Date(d.getTime() - 10 * 3600e3);
+  return `${h.getUTCDate()} ${MON[h.getUTCMonth()]} ${h.getUTCFullYear()} ${String(h.getUTCHours()).padStart(2, '0')}:${String(h.getUTCMinutes()).padStart(2, '0')} HST`;
+}
+function wq(vals, w, qs) {   // weighted quantiles, skipping nulls
+  const idx = []; for (let i = 0; i < vals.length; i++) if (vals[i] != null && w[i] > 0) idx.push(i);
+  if (!idx.length) return qs.map(() => null);
+  idx.sort((a, b) => vals[a] - vals[b]);
+  let tot = 0; idx.forEach(i => tot += w[i]);
+  return qs.map(q => { let c = 0; for (const i of idx) { c += w[i]; if (c / tot >= q) return vals[i]; } return vals[idx[idx.length - 1]]; });
+}
+
+// ---------------------------------------------------------------- the chain diagram
+function drawChain() {
+  const box = $('#chain-chart'); if (!box) return;
+  const get = (p, k) => { const r = (A.chain || []).find(r => r.label.startsWith(p)); return r && r[k] ? r[k].r2 : null; };
+  const sc = A.sim_check || {};
+  const W = 860, H = 210, s = svg(box, W, H);
+  const nodes = [['The Pacific High', 'centre, strength, shape'], ['Gradient over the islands', 'GFS analysis'],
+                 ['The buoys', 'pressure difference, upstream wind'], ['The channel', 'ASCAT median wind']];
+  const bw = 170, gap = (W - 4 * bw) / 3, y = 30, bh = 56;
+  const defs = el('defs', {}, s), mk = el('marker', {id: 'dv-arr', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse'}, defs);
+  el('path', {d: 'M0,0L10,5L0,10z', fill: C.axis}, mk);
+  nodes.forEach(([a, b], i) => {
+    const x = i * (bw + gap);
+    el('rect', {x, y, width: bw, height: bh, rx: 8, fill: 'none', stroke: C.axis, 'stroke-width': 1.2}, s);
+    txt(s, x + bw / 2, y + 23, a, {'text-anchor': 'middle', 'font-size': 14, 'font-weight': 600, fill: C.ink});
+    txt(s, x + bw / 2, y + 41, b, {'text-anchor': 'middle', 'font-size': 11.5});
+  });
+  const arrow = (i, j, lab, lift) => {
+    const x1 = i * (bw + gap) + (lift ? bw / 2 : bw), x2 = j * (bw + gap) + (lift ? bw / 2 : 0);
+    if (!lift) {
+      el('line', {x1: x1 + 4, y1: y + bh / 2, x2: x2 - 4, y2: y + bh / 2, stroke: C.axis, 'stroke-width': 1.6, 'marker-end': 'url(#dv-arr)'}, s);
+      txt(s, (x1 + x2) / 2, y + bh / 2 - 8, lab, {'text-anchor': 'middle', 'font-size': 13, 'font-weight': 600, fill: C.ink});
+    } else {
+      const yy = y + bh + lift;
+      el('path', {d: `M${x1},${y + bh + 3} C${x1},${yy} ${x2},${yy} ${x2},${y + bh + 3}`, fill: 'none', stroke: C.axis, 'stroke-width': 1.3, 'stroke-dasharray': '4 3', 'marker-end': 'url(#dv-arr)'}, s);
+      txt(s, (x1 + x2) / 2, yy - 6 + lift * 0.0, lab, {'text-anchor': 'middle', 'font-size': 12.5, fill: C.ink});
+    }
+  };
+  arrow(0, 1, pct(get('High: centre and strength', 'g_along_all')));
+  arrow(1, 2, pct(get('Real pressure gradient', 'dp_all')));
+  arrow(2, 3, pct((sc.buoys || {}).r2));
+  arrow(1, 3, 'gradient → channel ' + pct((sc.gradient || {}).r2), 62);
+  arrow(0, 3, 'High → channel ' + pct((sc.high || {}).r2), 110);
+  txt(s, 0, 14, 'Share of each explained by the one before it (held-out R²); for the buoys, of their pressure difference', {'font-size': 12});
+}
+
+// ---------------------------------------------------------------- shares
+let shareSet = 'full', shareSeason = 'all';
+function drawShares() {
+  const sh = ((A.shares || {})[shareSet] || {})[shareSeason]; const box = $('#share-chart');
+  if (!sh) { box.textContent = 'Not enough passes.'; return; }
+  const rows = Object.entries(sh.share).sort((a, b) => b[1] - a[1]);
+  const W = 860, rh = 26, H = rows.length * rh + 30, lw = 330, s = svg(box, W, H);
+  const max = Math.max(0.3, rows[0][1]), xs = v => lw + (W - lw - 70) * v / max;
+  for (let g = 0; g <= max + 1e-9; g += 0.1) {
+    el('line', {x1: xs(g), x2: xs(g), y1: 4, y2: H - 22, stroke: C.grid}, s);
+    txt(s, xs(g), H - 6, Math.round(g * 100) + '%', {'text-anchor': 'middle', 'font-size': 11});
+  }
+  rows.forEach(([k, v], i) => {
+    const y = 8 + i * rh;
+    txt(s, lw - 8, y + 14, A.labels[k] || k, {'text-anchor': 'end', fill: C.ink});
+    const r = el('rect', {x: lw, y: y + 3, width: Math.max(2, xs(Math.max(0, v)) - lw), height: rh - 9, rx: 3, fill: C.accent}, s);
+    txt(s, xs(Math.max(0, v)) + 6, y + 14, Math.round(v * 1000) / 10 + '%', {fill: C.ink});
+    r.addEventListener('mousemove', e => showTip(e, `<b>${A.labels[k] || k}</b><br>${(v * 100).toFixed(1)}% of the channel's variance`));
+    r.addEventListener('mouseleave', hideTip);
+  });
+  const h = sh.heldout || {};
+  $('#share-note').textContent = `Together these explain ${pct(sh.r2)} of the channel's variance on the ${sh.n.toLocaleString()} passes they were fitted to, and ${pct(h.r2)} on years left out (a typical miss of ${fmt(h.rmse)} kt). ` +
+    (shareSet === 'high' ? 'Without the buoys or the gradient: what you could know from the weather map and the sounding alone.' : '');
+}
+
+// ---------------------------------------------------------------- the High map (projection shared with the simulator)
+const MAP = {lat0: 5, lat1: 55, lon0: 170, lon1: 240, W: 760};
+MAP.k = MAP.W / ((MAP.lon1 - MAP.lon0) * Math.cos(35 * Math.PI / 180));
+MAP.H = (MAP.lat1 - MAP.lat0) * MAP.k;
+const px = lonE => (lonE - MAP.lon0) * Math.cos(35 * Math.PI / 180) * MAP.k;
+const py = lat => (MAP.lat1 - lat) * MAP.k;
+const lonOf = x => MAP.lon0 + x / (Math.cos(35 * Math.PI / 180) * MAP.k);
+const latOf = y => MAP.lat1 - y / MAP.k;
+function baseMap(s) {
+  el('rect', {x: 0, y: 0, width: MAP.W, height: MAP.H, fill: 'none', stroke: C.grid}, s);
+  for (let la = 10; la <= 50; la += 10) { el('line', {x1: 0, x2: MAP.W, y1: py(la), y2: py(la), stroke: C.grid}, s); txt(s, 3, py(la) - 3, la + '°N', {'font-size': 10.5}); }
+  for (let lo = 180; lo <= 230; lo += 10) { el('line', {x1: px(lo), x2: px(lo), y1: 0, y2: MAP.H, stroke: C.grid}, s); txt(s, px(lo) + 3, MAP.H - 4, (360 - lo) + '°W', {'font-size': 10.5}); }
+  const d = (A.coast.pacific || []).map(l => 'M' + l.map(([x, y]) => px(x).toFixed(1) + ',' + py(y).toFixed(1)).join('L')).join('');
+  el('path', {d, fill: 'none', stroke: C.land, 'stroke-width': 1}, s);
+  el('circle', {cx: px(203.5), cy: py(20.7), r: 3, fill: C.ink}, s);
+}
+let mapSeason = 'all', mapMode = 'area';
+function inSeason(m, sn) { return sn === 'all' || (sn === 'winter' ? [11, 12, 1, 2].includes(m) : [5, 6, 7, 8, 9].includes(m)); }
+function drawHighMap() {
+  const s = svg($('#high-map'), MAP.W, MAP.H + 46); baseMap(s);
+  const c = A.sim.cols, n = A.sim.t.length, g = el('g', {}, s);
+  const order = [...Array(n).keys()].filter(i => c.hlat[i] != null && inSeason(c.month[i], mapSeason)).sort((a, b) => c.median[a] - c.median[b]);
+  if (mapMode === 'area') {
+    const cells = {}, D = 2.5;
+    order.forEach(i => { const key = Math.floor(c.hlat[i] / D) + ',' + Math.floor((360 - c.hlon[i]) / D); (cells[key] = cells[key] || []).push(c.median[i]); });
+    Object.entries(cells).forEach(([key, v]) => {
+      if (v.length < 6) return;
+      const [a, o] = key.split(',').map(Number), la = a * D, lo = o * D, srt = v.slice().sort((x, y) => x - y);
+      const med = srt[Math.floor(srt.length / 2)], q = p => srt[Math.min(srt.length - 1, Math.floor(p * srt.length))];
+      const r = el('rect', {x: px(lo) + 0.5, y: py(la + D) + 0.5, width: px(lo + D) - px(lo) - 1, height: py(la) - py(la + D) - 1, fill: speedColor(med, 12, 24), opacity: Math.min(1, 0.45 + v.length / 60)}, g);
+      r.addEventListener('mousemove', e => showTip(e, `<b>High centred ${la}–${la + D}°N, ${360 - lo - D}–${360 - lo}°W</b><br>Channel median ${med.toFixed(1)} kt<br>10–90%: ${q(0.1).toFixed(0)}–${q(0.9).toFixed(0)} kt<br>${v.length} passes`));
+      r.addEventListener('mouseleave', hideTip);
+    });
+  } else order.forEach(i => {
+    const dot = el('circle', {cx: px(360 - c.hlon[i]), cy: py(c.hlat[i]), r: 3.6, fill: speedColor(c.median[i]), stroke: C.halo, 'stroke-width': 0.6, style: 'cursor:pointer'}, g);
+    dot.addEventListener('mousemove', e => showTip(e, `<b>${hst(utcStr(A.sim.t[i]))}</b><br>High ${fmt(c.hp[i])} mb at ${fmt(c.hlat[i])}°N ${fmt(c.hlon[i])}°W<br>Channel ${fmt(c.median[i])} kt (ASCAT median)<br><i>click to load in the simulator</i>`));
+    dot.addEventListener('mouseleave', hideTip);
+    dot.addEventListener('click', () => { loadPass(i); document.getElementById('sim').scrollIntoView({behavior: 'smooth'}); });
+  });
+  todayTrack(s);
+  // legend
+  const ly = MAP.H + 18; txt(s, 0, ly + 4, mapMode === 'area' ? 'Median channel wind (kt):' : 'Channel wind (kt):', {fill: C.ink});
+  const ks = mapMode === 'area' ? [12, 14, 16, 18, 20, 22, 24] : [10, 14, 18, 22, 26, 30, 34];
+  ks.forEach((k, i) => { el('rect', {x: 170 + i * 46, y: ly - 8, width: 40, height: 12, rx: 2, fill: mapMode === 'area' ? speedColor(k, 12, 24) : speedColor(k)}, s); txt(s, 170 + i * 46 + 20, ly + 18, k, {'text-anchor': 'middle', 'font-size': 11}); });
+  txt(s, MAP.W, ly + 4, `${order.length.toLocaleString()} passes`, {'text-anchor': 'end'});
+}
+function todayTrack(s) {
+  const td = A.today || {}, tags = ['t-24h', 't0', 't+24h', 't+48h'].filter(t => td[t]);
+  if (!tags.length) return;
+  const pts = tags.map(t => [px(360 - td[t].hlon), py(td[t].hlat)]);
+  el('polyline', {points: pts.map(p => p.join(',')).join(' '), fill: 'none', stroke: C.warm, 'stroke-width': 2}, s);
+  tags.forEach((t, i) => {
+    const [x, y] = pts[i];
+    el('circle', {cx: x, cy: y, r: t === 't0' ? 7 : 5, fill: t === 't0' ? C.warm : C.halo, stroke: C.warm, 'stroke-width': 2}, s);
+    const lab = {'t-24h': 'yesterday', 't0': 'today', 't+24h': '+24 h', 't+48h': '+48 h'}[t];
+    txt(s, x + 9, y - 6, `${lab} ${Math.round(td[t].hp)}`, {fill: C.ink, 'font-size': 11.5, 'font-weight': t === 't0' ? 700 : 400, stroke: C.halo, 'stroke-width': 3, 'paint-order': 'stroke'});
+  });
+}
+
+// ---------------------------------------------------------------- curves
+let curveSeason = 'all';
+function todayVal(v) {
+  const td = A.today || {}, t0 = td.t0 || {}, b = td.buoys || {};
+  return ({dp: b.dp, u_along: b.u_along, off_axis: b.off_axis, g_along: t0.g_along, hp: t0.hp, hlat: t0.hlat, hlon: t0.hlon,
+           a_km: t0.a_km, base: b.base, w850_along: b.w850_along, tii: b.tii})[v];
+}
+function drawCurves() {
+  const grid = $('#curves-grid'); grid.innerHTML = '';
+  Object.entries(A.curves).forEach(([v, per]) => {
+    const bins = per[curveSeason] || []; if (bins.length < 3) return;
+    const d = document.createElement('div'); grid.appendChild(d);
+    const h4 = document.createElement('h4'); h4.textContent = A.labels[v] || v; d.appendChild(h4);
+    const box = document.createElement('div'); box.className = 'dv-chart'; d.appendChild(box);
+    const W = 300, H = 190, m = {l: 34, r: 10, t: 10, b: 30}, s = svg(box, W, H);
+    const xs0 = bins.map(b => b[0]), x0 = Math.min(...xs0), x1 = Math.max(...xs0);
+    const X = x => m.l + (W - m.l - m.r) * (x - x0) / ((x1 - x0) || 1), Y = y => H - m.b - (H - m.t - m.b) * (y - 0) / 40;
+    [0, 10, 20, 30, 40].forEach(k => { el('line', {x1: m.l, x2: W - m.r, y1: Y(k), y2: Y(k), stroke: C.grid}, s); txt(s, m.l - 4, Y(k) + 4, k, {'text-anchor': 'end', 'font-size': 10.5}); });
+    el('path', {d: 'M' + bins.map(b => X(b[0]) + ',' + Y(b[2])).join('L') + 'L' + bins.slice().reverse().map(b => X(b[0]) + ',' + Y(b[4])).join('L') + 'Z', fill: C.band, opacity: 0.8}, s);
+    el('polyline', {points: bins.map(b => X(b[0]) + ',' + Y(b[3])).join(' '), fill: 'none', stroke: C.accent, 'stroke-width': 2}, s);
+    const tv = todayVal(v);
+    if (tv != null && tv >= x0 && tv <= x1) { el('line', {x1: X(tv), x2: X(tv), y1: m.t, y2: H - m.b, stroke: C.warm, 'stroke-width': 1.5, 'stroke-dasharray': '4 3'}, s); txt(s, X(tv) + 3, m.t + 10, 'today', {fill: C.warm, 'font-size': 11}); }
+    const dg = Math.abs(x1 - x0) > 20 ? 0 : 1, lo = bins[0][5] != null ? bins[0][5] : x0, hi = bins[bins.length - 1][6] != null ? bins[bins.length - 1][6] : x1;
+    [x0, (x0 + x1) / 2, x1].forEach(x => txt(s, X(x), H - m.b + 14, fmt(x, dg), {'text-anchor': 'middle', 'font-size': 10.5}));
+    txt(s, m.l, H - 2, `passes span ${fmt(lo, dg)} to ${fmt(hi, dg)}`, {'font-size': 10, fill: C.ink2});
+    txt(s, W - m.r, H - 2, A.units[v] || '', {'text-anchor': 'end', 'font-size': 10.5});
+    const hit = el('rect', {x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: 'transparent'}, s);
+    const cross = el('line', {y1: m.t, y2: H - m.b, stroke: C.axis, visibility: 'hidden'}, s);
+    hit.addEventListener('mousemove', e => {
+      const pt = s.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const p = pt.matrixTransform(s.getScreenCTM().inverse());
+      let bi = 0; bins.forEach((b, i) => { if (Math.abs(X(b[0]) - p.x) < Math.abs(X(bins[bi][0]) - p.x)) bi = i; });
+      const b = bins[bi]; cross.setAttribute('x1', X(b[0])); cross.setAttribute('x2', X(b[0])); cross.setAttribute('visibility', 'visible');
+      showTip(e, `<b>${A.labels[v]}: ${fmt(b[0], 1)} ${A.units[v] || ''}</b>` + (b[5] != null ? ` (${fmt(b[5], 1)} to ${fmt(b[6], 1)})` : '') + `<br>Channel median ${b[3]} kt<br>10–90%: ${b[2]}–${b[4]} kt<br>${b[1]} passes`);
+    });
+    hit.addEventListener('mouseleave', () => { cross.setAttribute('visibility', 'hidden'); hideTip(); });
+  });
+}
+
+// ---------------------------------------------------------------- tornado
+let torSeason = 'all';
+function drawTornado() {
+  const t = (A.tornado || {})[torSeason], box = $('#tornado'); if (!t) { box.textContent = 'Not enough passes.'; return; }
+  const rows = t.rows.slice().sort((a, b) => Math.abs(b.kt) - Math.abs(a.kt));
+  const W = 860, rh = 28, lw = 330, H = rows.length * rh + 34, s = svg(box, W, H);
+  const lim = Math.max(4, ...rows.map(r => Math.max(Math.abs(r.ci[0]), Math.abs(r.ci[1]), Math.abs(r.kt)))) + 0.5;
+  const X = v => lw + (W - lw - 20) * (v + lim) / (2 * lim);
+  for (let k = -Math.floor(lim); k <= lim; k += 2) { el('line', {x1: X(k), x2: X(k), y1: 4, y2: H - 24, stroke: k === 0 ? C.axis : C.grid}, s); txt(s, X(k), H - 8, (k > 0 ? '+' : '') + k, {'text-anchor': 'middle', 'font-size': 11}); }
+  txt(s, W - 20, H - 8, 'kt', {'text-anchor': 'end', 'font-size': 11});
+  rows.forEach((r, i) => {
+    const y = 6 + i * rh;
+    txt(s, lw - 8, y + 15, A.labels[r.v] || r.v, {'text-anchor': 'end', fill: C.ink});
+    const x0 = X(Math.min(0, r.kt)), x1 = X(Math.max(0, r.kt));
+    const bar = el('rect', {x: x0, y: y + 4, width: Math.max(2, x1 - x0), height: rh - 12, rx: 3, fill: r.kt >= 0 ? C.accent : C.warm}, s);
+    el('line', {x1: X(r.ci[0]), x2: X(r.ci[1]), y1: y + rh / 2 - 2, y2: y + rh / 2 - 2, stroke: C.ink, 'stroke-width': 1.3}, s);
+    [r.ci[0], r.ci[1]].forEach(v => el('line', {x1: X(v), x2: X(v), y1: y + 7, y2: y + rh - 11, stroke: C.ink, 'stroke-width': 1.3}, s));
+    const sw = r.v === 'eve' ? 'morning → evening' : `${fmt(r.lo10, r.swing > 20 ? 0 : 1)} → ${fmt(r.hi90, r.swing > 20 ? 0 : 1)} ${A.units[r.v] || ''}`;
+    bar.addEventListener('mousemove', e => showTip(e, `<b>${A.labels[r.v]}</b><br>${sw}: ${r.kt > 0 ? '+' : ''}${r.kt} kt<br>range when refitted: ${r.ci[0]} to ${r.ci[1]} kt`));
+    bar.addEventListener('mouseleave', hideTip);
+  });
+}
+
+// ---------------------------------------------------------------- lags
+function drawLags() {
+  const L = A.lags || {}, box = $('#lags'); const W = 860, H = 260, m = {l: 44, r: 150, t: 12, b: 34}, s = svg(box, W, H);
+  const X = h => m.l + (W - m.l - m.r) * h / 48, Y = r => H - m.b - (H - m.t - m.b) * r;
+  [0, .2, .4, .6, .8].forEach(r => { el('line', {x1: m.l, x2: W - m.r, y1: Y(r), y2: Y(r), stroke: C.grid}, s); txt(s, m.l - 6, Y(r) + 4, pct(r), {'text-anchor': 'end', 'font-size': 11}); });
+  [0, 6, 12, 18, 24, 36, 48].forEach(h => txt(s, X(h), H - m.b + 16, h, {'text-anchor': 'middle', 'font-size': 11}));
+  txt(s, (W - m.r + m.l) / 2, H - 2, 'hours before the pass', {'text-anchor': 'middle', 'font-size': 11.5});
+  const series = [['buoy', 'r2', 'Buoys (dP + upstream wind)', C.accent], ['gradient', 'r2', 'Gradient over the islands', C.user]];
+  const ends = [];
+  series.forEach(([k, f, lab, col]) => {
+    const pts = (L[k] || []); if (!pts.length) return;
+    el('polyline', {points: pts.map(p => X(p.h) + ',' + Y(p[f])).join(' '), fill: 'none', stroke: col, 'stroke-width': 2}, s);
+    pts.forEach(p => { const c = el('circle', {cx: X(p.h), cy: Y(p[f]), r: 4.5, fill: col, stroke: C.halo, 'stroke-width': 2}, s);
+      c.addEventListener('mousemove', e => showTip(e, `<b>${lab}</b>, ${p.h} h before<br>explains ${pct(p[f])} of the channel's wind (${p.n.toLocaleString()} passes)`)); c.addEventListener('mouseleave', hideTip); });
+    const last = pts[pts.length - 1]; let ly = Y(last[f]) + 4;
+    ends.forEach(e => { if (Math.abs(e - ly) < 15) ly = e + (ly >= e ? 15 : -15); }); ends.push(ly);
+    txt(s, X(last.h) + 8, ly, lab, {fill: C.ink});
+  });
+}
+
+// ---------------------------------------------------------------- direction: how the gap turns and speeds the wind
+function drawDirection() {
+  const D = A.direction, box = $('#dir-chart'); if (!D || !D.rows.length) { box.textContent = 'Not enough passes.'; return; }
+  const W = 860, H = 300, m = {l: 46, r: 16, t: 26, b: 40}, s = svg(box, W, H);
+  const X = d => m.l + (W - m.l - m.r) * d / 360, top = 2, Y = r => H - m.b - (H - m.t - m.b) * Math.min(r, top) / top;
+  // the sectors a sailor knows: Haleakalā's lee for northerlies, the Big Island's shadow for east-south-east and south-east
+  [[340, 380, 'Maui\u2019s lee'], [100, 150, 'Big Island\u2019s shadow']].forEach(([a, b, lab]) => {
+    const seg2 = (x0, x1) => el('rect', {x: X(x0), y: m.t, width: X(x1) - X(x0), height: H - m.t - m.b, fill: C.grid, opacity: 0.7}, s);
+    if (b > 360) { seg2(a, 360); seg2(0, b - 360); } else seg2(a, b);
+    txt(s, X(a > 300 ? 350 : (a + b) / 2), m.t - 8, lab, {'text-anchor': 'middle', 'font-size': 11});
+  });
+  [0, 0.5, 1, 1.5, 2].forEach(r => { el('line', {x1: m.l, x2: W - m.r, y1: Y(r), y2: Y(r), stroke: r === 1 ? C.axis : C.grid}, s);
+    txt(s, m.l - 6, Y(r) + 4, r.toFixed(1) + '×', {'text-anchor': 'end', 'font-size': 11}); });
+  [0, 45, 90, 135, 180, 225, 270, 315, 360].forEach(d => txt(s, X(d), H - m.b + 16, ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW', 'N'][d / 45], {'text-anchor': 'middle', 'font-size': 11}));
+  txt(s, (W + m.l - m.r) / 2, H - 4, `Direction of the upstream wind at buoy 51000 (passes with it at ${D.min_u} kt or more)`, {'text-anchor': 'middle', 'font-size': 11.5});
+  el('line', {x1: X(66), x2: X(66), y1: m.t, y2: H - m.b, stroke: C.accent, 'stroke-dasharray': '4 3'}, s);
+  txt(s, X(66) + 4, Y(top) + 12, 'channel axis (66°)', {'font-size': 11, fill: C.accent});
+  const R = D.rows;
+  el('path', {d: 'M' + R.map(r => X(r.dir) + ',' + Y(r.q75)).join('L') + 'L' + R.slice().reverse().map(r => X(r.dir) + ',' + Y(r.q25)).join('L') + 'Z', fill: C.band, opacity: 0.8}, s);
+  el('polyline', {points: R.map(r => X(r.dir) + ',' + Y(r.med)).join(' '), fill: 'none', stroke: C.ink, 'stroke-width': 2}, s);
+  R.forEach(r => {
+    const c = el('circle', {cx: X(r.dir), cy: Y(r.med), r: 4.5, fill: C.ink, stroke: C.halo, 'stroke-width': 2}, s);
+    const hit = el('rect', {x: X(r.dir - 10), y: m.t, width: X(20) - X(0), height: H - m.t - m.b, fill: 'transparent'}, s);
+    const show = e => showTip(e, `<b>51000 from ${r.dir - 10}–${r.dir + 10}°</b> (${r.n} passes)<br>channel typical ÷ upstream wind: <b>${r.med.toFixed(2)}×</b> (middle half ${r.q25.toFixed(2)}–${r.q75.toFixed(2)})<br>channel windiest ÷ upstream: ${r.r90.toFixed(2)}×<br>the channel's own wind from ${r.chan_dir == null ? '–' : r.chan_dir + '°'}`);
+    hit.addEventListener('mousemove', show); hit.addEventListener('mouseleave', hideTip);
+    c.addEventListener('mousemove', show); c.addEventListener('mouseleave', hideTip);
+  });
+}
+
+function drawRadar() {
+  // the channel's measured wind against the Kohala radar's return share over the channel at the same time
+  const D = A.radar, box = $('#radar-chart'); if (!box) return;
+  if (!D || !D.bins || D.bins.length < 3) { box.textContent = 'Not enough passes with the radar yet.'; return; }
+  const W = 860, H = 320, m = {l: 46, r: 16, t: 14, b: 42}, s = svg(box, W, H), top = 35;
+  const X = v => m.l + (W - m.l - m.r) * v, Y = k => H - m.b - (H - m.t - m.b) * Math.min(k, top) / top;
+  [0, 5, 10, 15, 20, 25, 30, 35].forEach(k => { el('line', {x1: m.l, x2: W - m.r, y1: Y(k), y2: Y(k), stroke: C.grid}, s);
+    txt(s, m.l - 6, Y(k) + 4, k, {'text-anchor': 'end', 'font-size': 11}); });
+  [0, .2, .4, .6, .8, 1].forEach(v => txt(s, X(v), H - m.b + 16, Math.round(v * 100) + '%', {'text-anchor': 'middle', 'font-size': 11}));
+  txt(s, (W + m.l - m.r) / 2, H - 4, 'Share of the channel\u2019s radar gates with a return (Kohala, lowest scan, within 20 min of the pass)', {'text-anchor': 'middle', 'font-size': 11.5});
+  txt(s, m.l + 4, m.t + 4, 'Channel wind, ASCAT typical (kt)', {'font-size': 11});
+  (D.points || []).forEach(([v, k]) => el('circle', {cx: X(v), cy: Y(k), r: 1.6, fill: C.ink2, opacity: 0.22}, s));
+  const B = D.bins.map(b => Object.assign({x: b.lo + 0.05}, b));
+  el('path', {d: 'M' + B.map(b => X(b.x) + ',' + Y(b.p75)).join('L') + 'L' + B.slice().reverse().map(b => X(b.x) + ',' + Y(b.p25)).join('L') + 'Z', fill: C.band, opacity: 0.75}, s);
+  el('polyline', {points: B.map(b => X(b.x) + ',' + Y(b.p50)).join(' '), fill: 'none', stroke: C.accent, 'stroke-width': 2}, s);
+  B.forEach(b => {
+    const c = el('circle', {cx: X(b.x), cy: Y(b.p50), r: 4.5, fill: C.accent, stroke: C.halo, 'stroke-width': 2}, s);
+    const hit = el('rect', {x: X(b.lo), y: m.t, width: X(0.1) - X(0), height: H - m.t - m.b, fill: 'transparent'}, s);
+    const show = e => showTip(e, `<b>Returns on ${Math.round(b.lo * 100)}–${Math.round(b.lo * 100) + 10}% of the channel</b> (${b.n} passes)<br>channel typical wind: <b>${b.p50} kt</b> (middle half ${b.p25}–${b.p75})`);
+    [hit, c].forEach(z => { z.addEventListener('mousemove', show); z.addEventListener('mouseleave', hideTip); });
+  });
+}
+
+// ---------------------------------------------------------------- the simulator
+const DIALS = [
+  ['The Pacific High (drag it on the map)', [
+    ['hp', 'Central pressure', 1016, 1046, 0.5, 'mb'], ['hlat', 'Latitude', 25, 50, 0.25, '°N'], ['hlon', 'Longitude', 125, 180, 0.25, '°W'],
+    ['a_km', 'Size (long half-axis)', 400, 5000, 50, 'km'], ['elong', 'Stretch (long ÷ short)', 1, 6, 0.1, '×'], ['theta', 'Tilt', -90, 90, 1, '°']]],
+  ['Gradient over the islands', [
+    ['g_along', 'Along the channel', -6, 30, 0.5, 'kt'], ['g_cross', 'Across (+ from the north)', -20, 20, 0.5, 'kt']]],
+  ['Buoys', [
+    ['dp', 'Pressure difference', -4, 9, 0.1, 'mb'], ['u_along', 'Upstream wind along the axis', -5, 28, 0.5, 'kt'], ['off_axis', 'Angle off the axis', 0, 120, 1, '°']]],
+  ['Island stations', [
+    ['st_drop', 'Pressure drop per 100 nm along the channel', -2, 14, 0.1, 'hPa']]],
+  ['Inversion and winds aloft (Hilo)', [
+    ['base', 'Inversion base', 500, 4000, 50, 'm'], ['w850_along', '850 mb wind along the axis', -15, 25, 0.5, 'kt'], ['w700_along', '700 mb wind along the axis', -20, 30, 0.5, 'kt']]],
+  ['When', [['eve', 'Evening pass (0 = morning)', 0, 1, 1, ''], ['month', 'Time of year (month)', 1, 12, 1, '']]],
+];
+const S = {vals: {}, use: {}, excl: null, label: '', measured: null};
+let W8 = null, widths = null;
+function typical() {
+  const c = A.sim.cols; DIALS.forEach(([, ds]) => ds.forEach(([k]) => {
+    const v = (c[k] || []).filter(x => x != null).sort((a, b) => a - b); S.vals[k] = v.length ? v[Math.floor(v.length / 2)] : 0; }));
+  S.vals.eve = 0; S.vals.month = new Date().getMonth() + 1;
+}
+function setUse(keys) { Object.keys(S.use).forEach(k => S.use[k] = false); DIALS.forEach(([, ds]) => ds.forEach(([k]) => S.use[k] = keys.includes(k))); }
+const HIGH_KEYS = ['hp', 'hlat', 'hlon', 'a_km', 'elong', 'theta', 'eve'];
+const MEAS_KEYS = ['g_along', 'g_cross', 'dp', 'u_along', 'off_axis'];
+const HIGH_ONLY = HIGH_KEYS.filter(k => k !== 'eve');
+function setMode(m, quiet) {             // what to match on; the aloft, time-of-day and month dials are left as they are
+  HIGH_ONLY.forEach(k => S.use[k] = m !== 'measured');
+  MEAS_KEYS.forEach(k => S.use[k] = m !== 'high');
+  S.mode = m; modeButtons(); if (!quiet) update();
+}
+// a setup that has been altered no longer lights its button, and says so; pressing the button again goes back to it
+function unlit() { document.querySelectorAll('#sim-presets [aria-pressed]').forEach(b => b.setAttribute('aria-pressed', 'false')); }
+function edited() {
+  if (S.label && !/^Your setup|, changed$/.test(S.label)) S.label += ', changed';
+  unlit();
+}
+function modeButtons() {
+  document.querySelectorAll('#sim-mode button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === S.mode ? 'true' : 'false'));
+}
+function kernel(vals, use, excl) {
+  const c = A.sim.cols, n = A.sim.t.length, w = new Float64Array(n), keys = Object.keys(use).filter(k => use[k]);
+  const onHigh = keys.includes('hlat') || keys.includes('hlon');   // a High pinned to the map's edge has no real position
+  for (let i = 0; i < n; i++) {
+    if (excl != null && Math.abs(T[i] - excl) < 36 * 3600e3) { w[i] = 0; continue; }
+    if (onHigh && c.edge && c.edge[i]) { w[i] = 0; continue; }
+    let z = 0;
+    for (const k of keys) {
+      const v = c[k][i]; if (v == null) { z += 0.25; continue; }
+      let d = v - vals[k];
+      if (k === 'theta') d = ((d + 90) % 180 + 180) % 180 - 90;
+      if (k === 'month') d = ((d + 6) % 12 + 12) % 12 - 6;
+      z += (d / widths[k]) ** 2;
+    }
+    w[i] = Math.exp(-0.5 * z);
+  }
+  return w;
+}
+// The channel's gust factor (peak few-second gust over the 8-minute mean): NDBC 51005, a buoy moored mid-channel at
+// 20.40N 156.10W in 1985-88, ran 3% above the open-sea buoys of those years (more in the gustiest hours); that ratio,
+// quantile by quantile, applied to today's open-sea buoys 51000/51002 (2021-25, winds 10 kt and more): the 2.5th to
+// 97.5th percentiles in 20 steps (research/gust/). ASCAT has no gusts, so each matching pass's windiest part is
+// combined with every step: a Monte Carlo over the passes and the gusts, done exactly.
+const GUST_F = [1.160, 1.197, 1.214, 1.227, 1.238, 1.247, 1.256, 1.264, 1.273, 1.281, 1.290, 1.298, 1.308, 1.318, 1.330, 1.343, 1.360, 1.382, 1.416, 1.494];
+function gusts(w) {
+  const c = A.sim.cols, v = [], ww = [];
+  for (let i = 0; i < w.length; i++) {
+    if (!(w[i] > 1e-9) || c.p90[i] == null) continue;
+    for (const f of GUST_F) { v.push(c.p90[i] * f); ww.push(w[i]); }
+  }
+  if (!v.length) return {};
+  const [g10, g50, g90] = wq(v, ww, [0.1, 0.5, 0.9]);
+  const over = k => { let a = 0, b = 0; for (let i = 0; i < v.length; i++) { b += ww[i]; if (v[i] >= k) a += ww[i]; } return b ? a / b : null; };
+  return {g10, g50, g90, g30: over(30), g35: over(35)};
+}
+function predict(w) {
+  const c = A.sim.cols; let s = 0, s2 = 0; for (const x of w) { s += x; s2 += x * x; }
+  const [p10, p50, p90] = wq(c.median, w, [0.1, 0.5, 0.9]);
+  const [t10, t50, t90] = wq(c.p90, w, [0.1, 0.5, 0.9]);          // the channel's 90th percentile: the windiest part
+  const share = k => { let a = 0, b = 0; for (let i = 0; i < w.length; i++) if (w[i] && c.p90[i] != null) { b += w[i]; if (c.p90[i] >= k) a += w[i]; } return b ? a / b : null; };
+  return {p10, p50, p90, t10, t50, t90, c25: share(25), c30: share(30), ...gusts(w), neff: s2 > 0 ? s * s / s2 : 0};
+}
+// The physics check (research/gap_model.md; drivers.py gap_physics): the air speeds up along the gap's 60 km under the
+// island stations' pressure drop, slowed by drag growing with the square of its speed; two constants, fitted on ASCAT.
+function physics(uAlong, drop) {
+  const P = A.gap_phys; if (!P || uAlong == null || drop == null) return null;
+  const KT = 1.94384, uin = Math.max(uAlong, 0) / KT, G = P.a * drop * 100 / 185.2e3 / 1.2, e = Math.exp(-2 * P.k * P.L_m);
+  return Math.sqrt(Math.max(uin * uin * e + G / P.k * (1 - e), 0)) * KT;
+}
+let DROP_MAX = null;          // the strongest stations' drop on record, past which the simulator has nothing to match
+function physicsHtml(w, p, uM) {
+  const c = A.sim.cols, P = A.gap_phys; if (!P) return '';
+  const u = S.use.u_along ? S.vals.u_along : uM;
+  const dr = S.use.st_drop ? S.vals.st_drop : (c.st_drop ? wq(c.st_drop, w, [0.5])[0] : null);
+  const v = physics(u, dr);
+  if (v == null) return `<div class="dv-phys"><b>Physics check:</b> <span class="dv-note">needs the island stations' pressure drop and the upstream wind.</span></div>`;
+  if (DROP_MAX == null && c.st_drop) DROP_MAX = Math.max(...c.st_drop.filter(x => x != null));
+  const beyond = S.use.st_drop && DROP_MAX != null && S.vals.st_drop > DROP_MAX;
+  const lean = beyond || p.neff < 8;
+  const gap = p.p50 == null ? null : v - p.p50;
+  const src = `a stations' drop of ${S.use.st_drop ? '' : '≈'}${fmt(dr, 1)} hPa per 100 nm and ${S.use.u_along ? '' : '≈'}${fmt(u, 0)} kt upstream` +
+    (S.use.st_drop && S.use.u_along ? '' : ' (≈: what the matching passes had; tick the dials to set them)');
+  return `<div class="dv-phys${lean ? ' lean' : ''}"><b>Physics check:</b> typical <b>${fmt(v, 0)} kt</b>` +
+    (gap != null && Math.abs(gap) >= 2 ? ` (${gap > 0 ? '+' : '−'}${fmt(Math.abs(gap), 0)} kt against the simulator)` : '') +
+    ` <span class="dv-note">from ${src}: the air speeding up along the gap under the pressure drop, slowed by drag. ` +
+    (lean ? `<b>${beyond ? 'This drop is beyond any on record' : 'Few close past cases'}: lean on this.</b> On setups beyond the ones it was fitted to it missed by ${P.rmse_beyond} kt, the simulator by ${P.sim_rmse_beyond} kt (running light).`
+          : `Within the range of past cases the simulator is the better guide (it misses by 2.2 kt, this by ${fmt(P.rmse, 1)} kt); this one holds up past the record.`) + `</span></div>`;
+}
+function buildDials() {
+  const box = $('#sim-dials'); box.innerHTML = '';
+  const md = document.createElement('div'); md.className = 'dv-row'; md.id = 'sim-mode';
+  md.innerHTML = '<span class="lab">Match on:</span>' + [['high', 'The High'], ['measured', 'What is measured: gradient and buoys'], ['both', 'Both']]
+    .map(([m, t]) => `<button type="button" class="dv-btn" data-m="${m}">${t}</button>`).join('');
+  box.appendChild(md);
+  md.querySelectorAll('button').forEach(b => b.onclick = () => setMode(b.dataset.m));
+  const mn = document.createElement('p'); mn.className = 'dv-note';
+  mn.textContent = 'The High works through the gradient and the buoys, so matching on the High leaves those free (shown as ≈ what the matching passes had); matching on what is measured is the more accurate. Dragging the High switches to matching on the High.';
+  box.appendChild(mn);
+  DIALS.forEach(([title, ds]) => {
+    const fs = document.createElement('fieldset'); fs.className = 'dv-ctl'; const lg = document.createElement('legend'); lg.textContent = title; fs.appendChild(lg);
+    ds.forEach(([k, lab, lo, hi, st, u]) => {
+      const row = document.createElement('div'); row.className = 'dv-dial'; row.id = 'dial-' + k;
+      row.innerHTML = `<input type="checkbox" aria-label="Match on ${lab}"><label for="rng-${k}">${lab}</label><input type="range" id="rng-${k}" min="${lo}" max="${hi}" step="${st}"><output></output>`;
+      const cb = row.children[0], rg = row.children[2];
+      cb.onchange = () => { S.use[k] = cb.checked; S.mode = 'custom'; modeButtons(); update(); };
+      rg.oninput = () => { edited(); S.vals[k] = +rg.value; S.use[k] = true; S.mode = 'custom'; modeButtons(); update(); };
+      row.dataset.unit = u; fs.appendChild(row);
+    });
+    box.appendChild(fs);
+  });
+  const p = document.createElement('p'); p.className = 'dv-note';
+  p.textContent = 'Ticked dials are matched on; unticked ones are left free and their box shows what the matching passes had. Moving a slider ticks it.';
+  box.appendChild(p);
+}
+function syncDials(w) {
+  const c = A.sim.cols;
+  DIALS.forEach(([, ds]) => ds.forEach(([k, , , , st]) => {
+    const row = $('#dial-' + k); if (!row) return;
+    const cb = row.children[0], rg = row.children[2], out = row.children[3];
+    cb.checked = !!S.use[k]; row.classList.toggle('off', !S.use[k]);
+    const d = st < 1 ? (st < 0.5 ? 1 : 1) : 0;
+    if (S.use[k]) { rg.value = S.vals[k]; out.textContent = fmt(S.vals[k], d) + ' ' + row.dataset.unit; }
+    else { const [m] = wq(c[k], w, [0.5]); if (m != null) rg.value = m; out.textContent = m == null ? '–' : '≈' + fmt(m, d) + ' ' + row.dataset.unit; }
+  }));
+}
+function scoreFor(use) {
+  const keys = Object.keys(use).filter(k => use[k]).sort().join(',');
+  for (const [name, v] of Object.entries(A.sim_check || {})) if (v && v.keys && v.keys.slice().sort().join(',') === keys) return v;
+  return null;
+}
+let raf = 0;
+function update() { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; render(); }); }
+function render() {
+  W8 = kernel(S.vals, S.use, S.excl);
+  const p = predict(W8), c = A.sim.cols;
+  syncDials(W8);
+  const sc = scoreFor(S.use);
+  const few = p.neff < 8;
+  const [gA, gC, dpM, uM] = ['g_along', 'g_cross', 'dp', 'u_along'].map(k => wq(c[k], W8, [0.5])[0]);
+  const out = $('#sim-out');
+  out.innerHTML = `<div class="dv-note">${S.label || 'Your setup'}</div>
+    <div class="dv-pair"><div><div class="dv-big">${fmt(p.p50, 0)} kt</div><div><b>typical</b> (median across the channel), likely <b>${fmt(p.p10, 0)}–${fmt(p.p90, 0)} kt</b></div></div>
+    <div><div class="dv-big">${fmt(p.t50, 0)} kt</div><div><b>windiest</b> (90th percentile, what the NWS range describes), likely <b>${fmt(p.t10, 0)}–${fmt(p.t90, 0)} kt</b></div></div></div>
+    <div>Chance the windiest (90th percentile) reaches <b>25 kt</b> (Small Craft Advisory strength): <b>${p.c25 == null ? '–' : Math.round(100 * p.c25) + '%'}</b>; <b>30 kt</b>: <b>${p.c30 == null ? '–' : Math.round(100 * p.c30) + '%'}</b>. <span class="dv-note">“Likely”: 10th to 90th percentile of the matching passes.</span></div>
+    <div>Gusts in the windiest part: typically <b>${fmt(p.g50, 0)} kt</b>, likely <b>${fmt(p.g10, 0)}–${fmt(p.g90, 0)} kt</b>; chance of a gust to <b>30 kt</b>: <b>${p.g30 == null ? '–' : Math.round(100 * p.g30) + '%'}</b>, <b>35 kt</b>: <b>${p.g35 == null ? '–' : Math.round(100 * p.g35) + '%'}</b>. <span class="dv-note">The peak few-second gust in a few minutes: about 1.28 times the wind, from a buoy that sat mid-channel in the 1980s, scaled to today's buoys. Near the coasts and the lee's edge gusts run higher.</span></div>
+    ${physicsHtml(W8, p, uM)}
+    ${S.measured != null ? `<div>Measured on that pass: typical <b>${fmt(S.measured)} kt</b>, windiest <b>${fmt(S.measured90)} kt</b></div>` : ''}
+    <div class="dv-note">leaning on about ${Math.round(p.neff)} past passes${few ? ' — <span class="dv-warn">few close matches: treat as rough, or untick a dial</span>' : ''}.
+    ${sc ? `With exactly these dials the simulator got ${pct(sc.r2)} right on years it hadn't seen (typical miss ${sc.rmse} kt${sc.rmse_90 != null ? `; windiest ${pct(sc.r2_90)}, typical miss ${sc.rmse_90} kt` : ''}).` : ''}</div>
+    <div class="dv-note" style="margin-top:6px">On those passes: gradient over the islands ≈${fmt(gA, 0)} kt along the channel; buoys ≈${fmt(dpM)} mb and ≈${fmt(uM, 0)} kt upstream along the axis.</div>
+    <div class="dv-chart" id="sim-hist"></div>`;
+  drawHist(W8);
+  drawSimMap(W8, gA, gC);
+  drawChannel(W8);
+  drawSens();
+  drawCases(W8);
+}
+function drawHist(w) {
+  const c = A.sim.cols, bins = new Array(20).fill(0); let tot = 0;
+  for (let i = 0; i < w.length; i++) { if (!w[i]) continue; const b = Math.min(19, Math.max(0, Math.floor(c.median[i] / 2))); bins[b] += w[i]; tot += w[i]; }
+  const W = 360, H = 100, s = svg($('#sim-hist'), W, H), mx = Math.max(...bins) || 1, bw = (W - 10) / 20;
+  bins.forEach((v, i) => { if (v > 0) el('rect', {x: 5 + i * bw + 1, y: H - 18 - (H - 38) * v / mx, width: bw - 2, height: (H - 38) * v / mx, rx: 2, fill: speedColor(i * 2 + 1)}, s); });
+  [0, 10, 20, 30, 40].forEach(k => txt(s, 5 + k / 2 * bw, H - 4, k, {'text-anchor': 'middle', 'font-size': 10.5}));
+  txt(s, W - 4, 12, 'kt, weighted by closeness', {'text-anchor': 'end', 'font-size': 10.5});
+}
+// the idealised High's isobars: an elliptical bump of hp - 1012 mb on 1012 whose 1020 mb isobar has the dialled semi-axes
+function ellipse(levelMb) {
+  const v = S.vals, A0 = v.hp - BG; if (A0 <= levelMb - BG) return null;
+  const r0 = Math.sqrt(2 * Math.log(A0 / (ISO - BG))), r = Math.sqrt(2 * Math.log(A0 / (levelMb - BG))) / r0;
+  const a = v.a_km * r, b = v.a_km / v.elong * r, t = v.theta * Math.PI / 180, lonC = 360 - v.hlon, pts = [];
+  for (let k = 0; k <= 72; k++) {
+    const q = k / 72 * 2 * Math.PI, x = a * Math.cos(q), y = b * Math.sin(q);
+    const xr = x * Math.cos(t) - y * Math.sin(t), yr = x * Math.sin(t) + y * Math.cos(t);
+    const la = v.hlat + yr / KM, lo = lonC + xr / (KM * Math.cos(v.hlat * Math.PI / 180));
+    pts.push([px(lo), py(la)]);
+  }
+  return pts;
+}
+function handlePos(which) {
+  const v = S.vals, t = v.theta * Math.PI / 180, lonC = 360 - v.hlon;
+  const [x, y] = which === 'major' ? [v.a_km * Math.cos(t), v.a_km * Math.sin(t)] : [-v.a_km / v.elong * Math.sin(t), v.a_km / v.elong * Math.cos(t)];
+  return [px(lonC + x / (KM * Math.cos(v.hlat * Math.PI / 180))), py(v.hlat + y / KM)];
+}
+function composite(w) {
+  const F = A.fields; if (!F) return null;
+  const n = F.modes.length, wb = new Float64Array(n); let tot = 0;
+  for (let i = 0; i < w.length; i++) { const ww = F.w[i]; if (!ww || !w[i]) continue; tot += w[i]; for (let k = 0; k < n; k++) wb[k] += w[i] * ww[k]; }
+  if (!tot) return null;
+  return F.mean.map((m, j) => { let v = m; for (let k = 0; k < n; k++) v += wb[k] / tot * F.modes[k][j]; return v; });
+}
+function contours(field, s) {
+  const F = A.fields, la = F.lats, lo = F.lons, nj = lo.length, g = el('g', {}, s);
+  const at = (i, j) => field[i * nj + j];
+  for (let L = 996; L <= 1048; L += 4) {
+    let d = '', labelled = false;
+    for (let i = 0; i < la.length - 1; i++) for (let j = 0; j < nj - 1; j++) {
+      const q = [at(i, j), at(i, j + 1), at(i + 1, j + 1), at(i + 1, j)], P = [[la[i], lo[j]], [la[i], lo[j + 1]], [la[i + 1], lo[j + 1]], [la[i + 1], lo[j]]];
+      const cr = [];
+      for (let e = 0; e < 4; e++) { const a = q[e], b = q[(e + 1) % 4]; if ((a < L) !== (b < L)) { const f = (L - a) / (b - a), A1 = P[e], B1 = P[(e + 1) % 4]; cr.push([A1[0] + f * (B1[0] - A1[0]), A1[1] + f * (B1[1] - A1[1])]); } }
+      for (let k = 0; k + 1 < cr.length; k += 2) {
+        d += `M${px(cr[k][1]).toFixed(1)},${py(cr[k][0]).toFixed(1)}L${px(cr[k + 1][1]).toFixed(1)},${py(cr[k + 1][0]).toFixed(1)}`;
+        if (!labelled && j > 3 && j < nj - 4 && la[i] > 12 && la[i] < 50 && (i + j) % 7 === 0) { labelled = true; txt(g, px(cr[k][1]), py(cr[k][0]), L, {'font-size': 10, fill: C.iso, 'text-anchor': 'middle', stroke: C.halo, 'stroke-width': 3, 'paint-order': 'stroke'}); }
+      }
+    }
+    el('path', {d, fill: 'none', stroke: C.iso, 'stroke-width': L % 8 === 0 ? 1.1 : 0.7}, g).parentNode.insertBefore(g.lastChild, g.firstChild);
+  }
+}
+let drag = null;
+function drawSimMap(w, gA, gC) {
+  const box = $('#sim-map'), s = svg(box, MAP.W, MAP.H); baseMap(s);
+  const comp = composite(w); if (comp) contours(comp, s);
+  el('rect', {x: 0, y: 0, width: MAP.W, height: MAP.H}, el('clipPath', {id: 'dv-simclip'}, el('defs', {}, s)));   // a big High runs off the map
+  const hi = el('g', {'clip-path': 'url(#dv-simclip)'}, s);
+  [1036, 1028, 1020].forEach(L => { const p = ellipse(L); if (p) el('polyline', {points: p.map(q => q.map(v => v.toFixed(1)).join(',')).join(' '), fill: L === 1020 ? (dark() ? 'rgba(242,166,0,.08)' : 'rgba(194,106,0,.07)') : 'none', stroke: C.user, 'stroke-width': L === 1020 ? 2.2 : 1.2, 'stroke-dasharray': L === 1020 ? '' : '5 3'}, hi); });
+  const cx = px(360 - S.vals.hlon), cy = py(S.vals.hlat);
+  // the gradient over the islands as a wind arrow (dialled, or the matching passes')
+  const ga = S.use.g_along ? S.vals.g_along : gA, gc = S.use.g_cross ? S.vals.g_cross : gC;
+  if (ga != null && gc != null) {
+    const spd = Math.hypot(ga, gc), frm = AXIS + Math.atan2(-gc, ga) * 180 / Math.PI, to = (frm + 180) * Math.PI / 180;
+    const x0 = px(203.5), y0 = py(20.7), L = 10 + spd * 2.2, x1 = x0 + L * Math.sin(to), y1 = y0 - L * Math.cos(to);
+    el('line', {x1: x0 - (x1 - x0), y1: y0 - (y1 - y0), x2: x1, y2: y1, stroke: C.accent, 'stroke-width': 3, 'marker-end': 'url(#dv-arr2)'}, s);
+    const defs = el('defs', {}, s), mk = el('marker', {id: 'dv-arr2', viewBox: '0 0 10 10', refX: 6, refY: 5, markerWidth: 4, markerHeight: 4, orient: 'auto'}, defs);
+    el('path', {d: 'M0,0L10,5L0,10z', fill: C.accent}, mk);
+    txt(s, x0 + 14, y0 + 30, `gradient wind ${Math.round(spd)} kt from ${Math.round((frm + 360) % 360)}°`, {fill: C.ink, 'font-size': 11.5, stroke: C.halo, 'stroke-width': 3, 'paint-order': 'stroke'});
+  }
+  todayTrack(s);
+  // handles
+  const H1 = el('g', {class: 'dv-handle'}, s);
+  el('circle', {cx, cy, r: 14, fill: C.user, opacity: 0.9}, H1);
+  txt(H1, cx, cy + 5, 'H', {'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: '#fff'});
+  txt(s, cx, cy - 20, `${fmt(S.vals.hp, 0)} mb`, {'text-anchor': 'middle', fill: C.ink, 'font-weight': 600, stroke: C.halo, 'stroke-width': 3, 'paint-order': 'stroke'});
+  // each handle sits on whichever of its two ends is on the map, or at the map's edge when neither is
+  const inMap = ([x, y]) => x >= 10 && x <= MAP.W - 10 && y >= 10 && y <= MAP.H - 10;
+  const onMap = q => { const o = [2 * cx - q[0], 2 * cy - q[1]], e = inMap(q) || !inMap(o) ? q : o;
+    return [Math.max(10, Math.min(MAP.W - 10, e[0])), Math.max(10, Math.min(MAP.H - 10, e[1]))]; };
+  const [mx, my] = onMap(handlePos('major')), [nx, ny] = onMap(handlePos('minor'));
+  const H2 = el('circle', {cx: mx, cy: my, r: 8, fill: C.halo, stroke: C.user, 'stroke-width': 3, class: 'dv-handle'}, s);
+  const H3 = el('rect', {x: nx - 7, y: ny - 7, width: 14, height: 14, rx: 3, fill: C.halo, stroke: C.user, 'stroke-width': 3, class: 'dv-handle'}, s);
+  const start = (kind) => ev => { ev.preventDefault(); drag = {kind, s}; if (S.mode !== 'high') setMode('high', true); s.setPointerCapture && s.setPointerCapture(ev.pointerId); };
+  H1.addEventListener('pointerdown', start('centre')); H2.addEventListener('pointerdown', start('major')); H3.addEventListener('pointerdown', start('minor'));
+  s.addEventListener('pointermove', ev => {
+    if (!drag) return;
+    const pt = s.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY; const p = pt.matrixTransform(s.getScreenCTM().inverse());
+    const la = latOf(p.y), lo = lonOf(p.x), v = S.vals;
+    if (drag.kind === 'centre') { v.hlat = Math.max(25, Math.min(50, la)); v.hlon = Math.max(125, Math.min(180, 360 - lo)); }
+    else {
+      const x = (lo - (360 - v.hlon)) * KM * Math.cos(v.hlat * Math.PI / 180), y = (la - v.hlat) * KM, r = Math.hypot(x, y);
+      if (drag.kind === 'major') { v.a_km = Math.max(400, Math.min(5000, r)); let t = Math.atan2(y, x) * 180 / Math.PI; v.theta = ((t + 90) % 180 + 180) % 180 - 90; }
+      else { v.elong = Math.max(1, Math.min(6, v.a_km / Math.max(100, r))); }
+    }
+    unlit(); S.label = 'Your setup'; S.measured = null; S.excl = null; update();
+  });
+  const end = () => { drag = null; };
+  s.addEventListener('pointerup', end); s.addEventListener('pointerleave', end);
+  $('#sim-map-note').innerHTML = `Orange: your High (solid: its 1020 mb isobar; dashed: 1028 and 1036). Grey: the average pressure of the matching passes (every 4 mb). Blue arrow: the gradient wind over the islands. Red: today's High and the GFS's next two days. ` +
+    (A.fields ? `The grey pattern is rebuilt from ${A.fields.modes.length} patterns that hold ${pct(A.fields.explained)} of the variety in the past maps.` : '');
+}
+function drawChannel(w) {
+  const box = $('#sim-chan'); if (!CELLS) { box.innerHTML = '<p class="dv-note">Loading the satellite cells…</p>'; loadCells(); return; }
+  const g = A.sim.grid, nc = g.nlat * g.nlon, n = A.sim.t.length, sum = new Float64Array(nc), ws = new Float64Array(nc), u = new Float64Array(nc), v = new Float64Array(nc);
+  for (let i = 0; i < n; i++) { const wi = w[i]; if (wi < 1e-4) continue; for (let k = 0; k < nc; k++) { const sp = CELLS.spd[i * nc + k]; if (sp === 255) continue; sum[k] += wi * sp / 2; ws[k] += wi; const d = CELLS.dir[i * nc + k]; if (d !== 255) { const r = d * 2 * Math.PI / 180; u[k] += wi * Math.sin(r); v[k] += wi * Math.cos(r); } } }
+  const B = {lat0: 19.6, lat1: 21.05, lon0: -157.55, lon1: -155.35};          // the map: both coasts and the grid
+  const W = 560, cosl = Math.cos(20.3 * Math.PI / 180), k0 = W / ((B.lon1 - B.lon0) * cosl), Hm = (B.lat1 - B.lat0) * k0, H = Hm + 40;
+  const X = lo => (lo - B.lon0) * cosl * k0, Y = la => (B.lat1 - la) * k0;
+  const s = svg(box, W, H);
+  const cp = el('clipPath', {id: 'dv-chclip'}, el('defs', {}, s)); el('rect', {x: 0, y: 0, width: W, height: Hm}, cp);
+  el('rect', {x: 0, y: 0, width: W, height: Hm, fill: 'none', stroke: C.grid}, s);
+  for (let k = 0; k < nc; k++) {
+    if (ws[k] <= 0) continue;
+    const i = Math.floor(k / g.nlon), j = k % g.nlon, la = g.lat0 + i * g.dlat, lo = g.lon0 + j * g.dlon, kt = sum[k] / ws[k];
+    const r = el('rect', {x: X(lo - g.dlon / 2), y: Y(la + g.dlat / 2), width: g.dlon * cosl * k0 - 1, height: g.dlat * k0 - 1, fill: speedColor(kt)}, s);
+    r.addEventListener('mousemove', e => showTip(e, `${fmt(kt)} kt (weighted mean of the matching passes)`)); r.addEventListener('mouseleave', hideTip);
+    if (u[k] || v[k]) {
+      const to = Math.atan2(u[k], v[k]) + Math.PI, cx = X(lo), cy = Y(la), L = 9;
+      el('line', {x1: cx - L * Math.sin(to), y1: cy + L * Math.cos(to), x2: cx + L * Math.sin(to), y2: cy - L * Math.cos(to), stroke: kt > 22 ? '#fff' : '#123', 'stroke-width': 1.3, 'marker-end': 'url(#dv-arr3)'}, s);
+    }
+  }
+  const defs = el('defs', {}, s), mk = el('marker', {id: 'dv-arr3', viewBox: '0 0 10 10', refX: 5, refY: 5, markerWidth: 5, markerHeight: 5, orient: 'auto'}, defs);
+  el('path', {d: 'M0,0L10,5L0,10z', fill: dark() ? '#ddd' : '#123'}, mk);
+  const d = (A.coast.channel || []).map(l => 'M' + l.map(([x, y]) => X(x - 360).toFixed(1) + ',' + Y(y).toFixed(1)).join('L')).join('');
+  el('path', {d, fill: 'none', stroke: C.ink, 'stroke-width': 1.4, 'clip-path': 'url(#dv-chclip)'}, s);
+  txt(s, 4, H - 22, 'The channel on the matching passes: ASCAT wind, weighted by closeness (Maui top left, Hawaiʻi bottom right).', {'font-size': 11.5});
+  [10, 15, 20, 25, 30].forEach((k, i) => { el('rect', {x: 4 + i * 44, y: H - 14, width: 40, height: 10, rx: 2, fill: speedColor(k)}, s); txt(s, 4 + i * 44 + 20, H + 6, k + ' kt', {'text-anchor': 'middle', 'font-size': 10}); });
+}
+function loadCells() {
+  if (loadCells.busy) return; loadCells.busy = true;
+  fetch('drivers_cells.json').then(r => r.json()).then(j => {
+    const dec = b => { const s = atob(b), a = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a; };
+    CELLS = {spd: dec(j.spd), dir: dec(j.dir)}; drawChannel(W8);
+  }).catch(() => { $('#sim-chan').innerHTML = '<p class="dv-note">The satellite cells could not be loaded.</p>'; });
+}
+function drawSens() {
+  const keys = Object.keys(S.use).filter(k => S.use[k]); const base = predict(kernel(S.vals, S.use, S.excl)).p50;
+  const rows = keys.map(k => {
+    const st = k === 'eve' ? 1 : widths[k], up = Object.assign({}, S.vals), dn = Object.assign({}, S.vals);
+    if (k === 'eve') { up.eve = 1; dn.eve = 0; } else { up[k] += st; dn[k] -= st; }
+    return {k, st, up: predict(kernel(up, S.use, S.excl)).p50 - base, dn: predict(kernel(dn, S.use, S.excl)).p50 - base};
+  }).sort((a, b) => Math.max(Math.abs(b.up), Math.abs(b.dn)) - Math.max(Math.abs(a.up), Math.abs(a.dn)));
+  const W = 860, rh = 26, lw = 330, H = rows.length * rh + 30, s = svg($('#sim-sens'), W, H);
+  const lim = Math.max(3, ...rows.map(r => Math.max(Math.abs(r.up), Math.abs(r.dn)))) + 0.5, X = v => lw + (W - lw - 30) * (v + lim) / (2 * lim);
+  for (let k = -Math.floor(lim); k <= lim; k += 1) if (k % 2 === 0) { el('line', {x1: X(k), x2: X(k), y1: 4, y2: H - 22, stroke: k === 0 ? C.axis : C.grid}, s); txt(s, X(k), H - 6, (k > 0 ? '+' : '') + k + (k === 0 ? ' kt' : ''), {'text-anchor': 'middle', 'font-size': 11}); }
+  const lab = {};
+  DIALS.forEach(([, ds]) => ds.forEach(([k, l, , , , u]) => lab[k] = [l, u]));
+  rows.forEach((r, i) => {
+    const y = 6 + i * rh, [l, u] = lab[r.k];
+    txt(s, lw - 8, y + 14, r.k === 'eve' ? 'Morning → evening' : `${l} ±${fmt(r.st, r.st >= 10 ? 0 : 1)} ${u}`, {'text-anchor': 'end', fill: C.ink});
+    [[r.dn, C.warm, 'lower'], [r.up, C.accent, 'higher']].forEach(([v, col, w], j) => {
+      if (r.k === 'eve' && j === 0) return;
+      const x0 = X(Math.min(0, v)), x1 = X(Math.max(0, v));
+      const b = el('rect', {x: x0, y: y + 3 + j * 9, width: Math.max(2, x1 - x0), height: 8, rx: 2, fill: col}, s);
+      b.addEventListener('mousemove', e => showTip(e, `${r.k === 'eve' ? 'Evening' : l + ' ' + w + ' by ' + fmt(r.st, r.st >= 10 ? 0 : 1) + ' ' + u}: ${v >= 0 ? '+' : ''}${fmt(v)} kt`)); b.addEventListener('mouseleave', hideTip);
+    });
+  });
+  txt(s, W - 4, 14, 'blue: dial up · red: dial down', {'text-anchor': 'end', 'font-size': 11});
+}
+function drawCases(w) {
+  const c = A.sim.cols, idx = [...w.keys()].filter(i => w[i] > 0).sort((a, b) => w[b] - w[a]).slice(0, 10);
+  const top = w[idx[0]] || 1;
+  $('#sim-cases').innerHTML = '<div class="table-container"><table class="dv-tbl"><thead><tr><th>Pass</th><th>Weight</th><th>High</th><th>Gradient along (kt)</th><th>dP (mb)</th><th>Upstream along (kt)</th><th>Inversion base (m)</th><th>Channel (kt)</th></tr></thead><tbody>' +
+    idx.map(i => `<tr class="click" data-i="${i}"><td>${hst(utcStr(A.sim.t[i]))}</td><td>${Math.round(100 * w[i] / top)}%</td><td>${fmt(c.hp[i], 0)} mb ${fmt(c.hlat[i], 0)}°N ${fmt(c.hlon[i], 0)}°W</td><td>${fmt(c.g_along[i])}</td><td>${fmt(c.dp[i])}</td><td>${fmt(c.u_along[i])}</td><td>${fmt(c.base[i], 0)}</td><td><b>${fmt(c.median[i])}</b> (${fmt(c.p10[i], 0)}–${fmt(c.p90[i], 0)})</td></tr>`).join('') +
+    '</tbody></table></div><p class="dv-note">Click a pass to load its setup (it is then left out of the matching, with the day either side).</p>';
+  document.querySelectorAll('#sim-cases tr.click').forEach(tr => tr.onclick = () => { unlit(); loadPass(+tr.dataset.i); });
+}
+function loadPass(i) {
+  const c = A.sim.cols;
+  DIALS.forEach(([, ds]) => ds.forEach(([k]) => { if (c[k] && c[k][i] != null) S.vals[k] = c[k][i]; }));
+  const keys = ['eve'];
+  if (c.base[i] != null) keys.push('base'); if (c.w850_along[i] != null) keys.push('w850_along');
+  setUse(keys); setMode(c.g_along[i] != null ? 'measured' : 'high', true); S.excl = T[i]; S.measured = c.median[i]; S.measured90 = c.p90[i]; S.label = 'Past pass of ' + hst(utcStr(A.sim.t[i])) + ' (left out of the matching)';
+  update();
+}
+function loadToday(tag) {
+  const td = A.today || {}, h = td[tag]; if (!h) return;
+  typical();
+  ['hp', 'hlat', 'hlon', 'a_km', 'theta', 'g_along', 'g_cross'].forEach(k => { if (h[k] != null) S.vals[k] = h[k]; });
+  if (h.a_km && h.b_km) S.vals.elong = Math.min(6, h.a_km / h.b_km);
+  const keys = ['eve'];
+  const hh = (new Date().getUTCHours() + 14) % 24; S.vals.eve = tag === 't0' ? (hh >= 13 ? 1 : 0) : 0;
+  if (tag === 't0' && td.buoys) {
+    const b = td.buoys;
+    ['dp', 'u_along', 'off_axis', 'base', 'w850_along', 'w700_along', 'st_drop'].forEach(k => { if (b[k] != null) { S.vals[k] = b[k]; if (['base', 'w850_along'].includes(k)) keys.push(k); } });
+  }
+  setUse(keys);
+  if (tag === 't0' && td.buoys && h.g_along != null) setMode('measured', true);
+  else if (h.g_along != null) { setMode('measured', true); ['dp', 'u_along', 'off_axis'].forEach(k => S.use[k] = false); S.mode = 'custom'; modeButtons(); }
+  else setMode('high', true);
+  S.excl = null; S.measured = null;
+  S.label = {t0: "Today's setup", 't+24h': "GFS's High and gradient, +24 h", 't+48h': "GFS's High and gradient, +48 h", 't-24h': "Yesterday's setup"}[tag] + (h.valid ? ` (valid ${h.valid})` : '');
+  update();
+}
+function presets() {
+  const box = $('#sim-presets'); box.innerHTML = '';
+  const td = A.today || {}, opts = [];
+  if (td.t0) opts.push(['t0', 'Today']); if (td['t+24h']) opts.push(['t+24h', 'GFS +24 h']); if (td['t+48h']) opts.push(['t+48h', 'GFS +48 h']); if (td['t-24h']) opts.push(['t-24h', 'Yesterday']);
+  opts.push(['typical', 'A typical setup'], ['random', 'A random past pass']);
+  seg(box, 'Start from:', opts, td.t0 ? 't0' : 'typical', v => {
+    if (v === 'typical') { typical(); setUse(['eve']); setMode('high', true); S.excl = null; S.measured = null; S.label = 'A typical setup (the median of every dial)'; update(); }
+    else if (v === 'random') { const c = A.sim.cols, ok = [...Array(A.sim.t.length).keys()].filter(i => c.hlat[i] != null); loadPass(ok[Math.floor(Math.random() * ok.length)]); }
+    else loadToday(v);
+  });
+  const d = document.createElement('span'); d.className = 'dv-row';
+  d.innerHTML = '<label class="lab" for="sim-date">or the pass nearest</label><input type="date" id="sim-date"><button type="button" class="dv-btn" id="sim-go">Load</button>';
+  box.appendChild(d);
+  $('#sim-go').onclick = () => {
+    const v = $('#sim-date').value; if (!v) return; const t = Date.parse(v + 'T08:00:00Z') + 10 * 3600e3;
+    let best = 0; for (let i = 0; i < T.length; i++) if (Math.abs(T[i] - t) < Math.abs(T[best] - t)) best = i; unlit(); loadPass(best);
+  };
+}
+
+// ---------------------------------------------------------------- start
+function drawAll() {
+  colors(); drawChain(); drawShares(); drawHighMap(); drawCurves(); drawTornado(); drawDirection(); drawRadar(); drawLags(); if (W8) render();
+}
+fetch('drivers_data.json').then(r => r.json()).then(a => {
+  A = a; T = A.sim.t.map(t => utcStr(t).getTime());
+  widths = Object.assign({month: 1.5}, A.sim.keys);
+  colors();
+  seg($('#share-ctl'), 'Drivers:', [['now', 'Buoys and time of day'], ['full', 'Everything'], ['high', 'Without the buoys or the gradient']], shareSet, v => { shareSet = v; drawShares(); });
+  seg($('#share-ctl'), 'Season:', Object.entries(SEASON), shareSeason, v => { shareSeason = v; drawShares(); });
+  seg($('#map-ctl'), 'Show:', [['area', 'Average by area'], ['dots', 'Every pass']], mapMode, v => { mapMode = v; drawHighMap(); });
+  seg($('#map-ctl'), 'Season:', Object.entries(SEASON), mapSeason, v => { mapSeason = v; drawHighMap(); });
+  seg($('#curve-ctl'), 'Season:', Object.entries(SEASON), curveSeason, v => { curveSeason = v; drawCurves(); });
+  seg($('#tor-ctl'), 'Season:', Object.entries(SEASON), torSeason, v => { torSeason = v; drawTornado(); });
+  buildDials(); typical(); setUse(['eve']); setMode('high', true); presets();
+  if ((A.today || {}).t0) loadToday('t0'); else { S.label = 'A typical setup'; }
+  drawAll(); render();
+  window.addEventListener('themechange', drawAll);
+  if (window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener('change', drawAll);
+}).catch(e => { document.querySelectorAll('.dv-chart').forEach(b => b.textContent = 'The charts could not load (' + e + ').'); });
+})();
+</script>
+</body></html>

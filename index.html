@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alenuihāhā Channel weather</title>
+<meta name="description" content="Wind, seas and Pacific charts for the Alenuihāhā Channel, Hawaiʻi, built twice a day.">
+<script>if(location.hash.length>1&&!/^#fp-/.test(location.hash))location.replace('report.html'+location.hash)</script>
+<script>
+(function(){try{var p=JSON.parse(localStorage.getItem('prefs')||'{}')||{};
+if(p.theme==='dark'||p.theme==='light')document.documentElement.setAttribute('data-theme',p.theme);}catch(e){}})();
+</script><style>
+.tsc{margin:8px 0 16px}
+.tsc-host{width:100%;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.tsc-host svg{display:block;width:100%}
+.tsc-slider{width:100%;height:30px;margin:2px 0;accent-color:#1d3557}
+.tsc-readout{font-size:13.5px}
+.tsc-readout .tsc-when{font-weight:600;margin:0 0 4px}
+.tsc-readout table{border-collapse:collapse;width:100%;max-width:520px;min-width:0}
+.tsc-readout td{border:none;border-bottom:1px solid #e3e6ea;padding:3px 6px;text-align:left}
+.tsc-readout td.n{text-align:right;white-space:nowrap}
+.tsc-readout .p{color:#667;font-size:12.5px;font-weight:400}
+.tsc-readout tr.ph td{font-weight:600;padding-top:8px;border-bottom:none}
+.tsc-sw{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+html[data-theme="dark"] .tsc-readout td{border-bottom-color:#2c3643}
+html[data-theme="dark"] .tsc-readout .p{color:#9aa7b4}
+html[data-theme="dark"] .tsc-slider{accent-color:#4ea3e6}
+@media (prefers-color-scheme: dark){
+html:not([data-theme="light"]) .tsc-readout td{border-bottom-color:#2c3643}
+html:not([data-theme="light"]) .tsc-readout .p{color:#9aa7b4}
+html:not([data-theme="light"]) .tsc-slider{accent-color:#4ea3e6}
+}
+</style><style>
+.theme-toggle{position:fixed;top:10px;right:12px;z-index:50;font:inherit;font-size:13px;padding:5px 12px;
+  border:1px solid #c3cad3;border-radius:16px;background:#fff;color:#222;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+@media print{.theme-toggle{display:none}}
+*{box-sizing:border-box}:root{--ok:#e6f4ea;--oki:#1e6b34;--warn:#fff4e0;--warni:#8a5a00;--bad:#fde8e8;--badi:#9b1c1c;--bg:#f3f6f9;--pan:#fff;--ink:#1f2b38;--dim:#586879;--line:#dbe2ea;--link:#1b5f9e;--head:#14304d;
+--l0:#dff2e4;--l0i:#1c5a30;--l1:#dfeaf8;--l1i:#1d4373;--l2:#f6f0c0;--l2i:#574d00;--l3:#ffdcb5;--l3i:#743b00;--l4:#fbcfca;--l4i:#821a12;--l5:#ead2f6;--l5i:#581a78;--late:#8a5a00}
+html[data-theme=dark]{--ch-grid:#2a333e;--ch-axis:#9aa7b4;--ch-ink:#d3dae2;--ch-day:#465261;--ch-now:#7cb7ff;--ch-cursor:#e6edf3;--ch-halo:#0f141a;--ok:#1d3a27;--oki:#9be3b0;--warn:#4a3a14;--warni:#ffd98a;--bad:#4a1f1f;--badi:#ffb4b4;--bg:#0f141a;--pan:#161c24;--ink:#dde4ec;--dim:#9aa7b4;--line:#2c3643;--link:#7cb7ff;--head:#eef3f8;
+--l0:#1d3a27;--l0i:#a9e6bb;--l1:#1b2f4a;--l1i:#b5d3f7;--l2:#39390f;--l2i:#f0ea9c;--l3:#5a2f0c;--l3i:#ffd0a0;--l4:#5a1d1d;--l4i:#ffc0bc;--l5:#43185a;--l5i:#eac4ff;--late:#ffd98a;color-scheme:dark}@media(prefers-color-scheme:dark){html:not([data-theme=light]){--ch-grid:#2a333e;--ch-axis:#9aa7b4;--ch-ink:#d3dae2;--ch-day:#465261;--ch-now:#7cb7ff;--ch-cursor:#e6edf3;--ch-halo:#0f141a;--ok:#1d3a27;--oki:#9be3b0;--warn:#4a3a14;--warni:#ffd98a;--bad:#4a1f1f;--badi:#ffb4b4;--bg:#0f141a;--pan:#161c24;--ink:#dde4ec;--dim:#9aa7b4;--line:#2c3643;--link:#7cb7ff;--head:#eef3f8;
+--l0:#1d3a27;--l0i:#a9e6bb;--l1:#1b2f4a;--l1i:#b5d3f7;--l2:#39390f;--l2i:#f0ea9c;--l3:#5a2f0c;--l3i:#ffd0a0;--l4:#5a1d1d;--l4i:#ffc0bc;--l5:#43185a;--l5i:#eac4ff;--late:#ffd98a;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.w{max-width:1240px;margin:0 auto;padding:14px 20px 48px}a{color:var(--link)}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+header{padding-right:76px}.mark{font:700 13px ui-monospace,Menlo,monospace;letter-spacing:.05em;text-decoration:none;color:var(--dim)}
+h1{font-size:28px;line-height:1.15;margin:2px 0 2px;color:var(--head);text-wrap:balance}.built{margin:0;color:var(--dim);font-size:14px}
+.top{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}.top a{padding:7px 14px;border:1px solid var(--line);border-radius:6px;background:var(--pan);text-decoration:none;font-size:14px;font-weight:600}
+.top a.pri{background:#1b5f9e;border-color:#1b5f9e;color:#fff}
+.also{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 18px;margin:10px 0 0;font-size:14px}.also span{color:var(--dim)}.also a{padding:3px 0}
+html .theme-toggle{position:absolute}section{margin-top:26px}h2{font-size:19px;margin:0;color:var(--head)}.sh{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;margin-bottom:10px}.sh>a,.sh>span{font-size:13.5px}.sh span{color:var(--dim)}
+.al-line{margin:0 0 8px;padding:8px 12px;border-radius:6px;font-size:14.5px;background:var(--l3);color:var(--l3i)}.al-warn{background:var(--l4);color:var(--l4i)}.al-line .mc-dim{opacity:.85}.trop{margin:0 0 10px;font-size:14px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));border:1px solid var(--line);border-radius:8px;background:var(--pan);overflow:hidden}
+.fig{padding:10px 14px 11px;text-decoration:none;color:inherit;border-left:1px solid var(--line);display:block}.fig:first-child{border-left:0}
+.fl{display:block;font-size:13px;color:var(--dim)}.fv{display:block;font-size:31px;font-weight:700;line-height:1.15;color:var(--head);font-variant-numeric:tabular-nums}.fv i{font:600 15px inherit;font-style:normal;font-size:15px;margin-left:4px;color:var(--dim)}.fs{display:block;font-size:13px;color:var(--dim)}
+.say{margin:12px 0 10px;font-size:15.5px;max-width:none}
+.qt{border-collapse:separate;border-spacing:3px;width:calc(100% + 6px);margin:0 -3px;table-layout:fixed;font-variant-numeric:tabular-nums}.qt th{font-weight:600;font-size:13px;text-align:center;padding:2px}.qt th:first-child{width:70px;text-align:left;font-weight:400;color:var(--dim)}.qt thead span{font-weight:400;color:var(--dim)}
+.q{border-radius:5px;text-align:center;padding:5px 2px}.q b{display:block;font-size:17px;line-height:1.2}.q small{font-size:12px;white-space:nowrap}
+.q-none{background:transparent}.q-thin{outline:1.5px dashed currentColor;outline-offset:-3px}
+.lv-light{background:var(--l0);color:var(--l0i)}.lv-moderate{background:var(--l1);color:var(--l1i)}.lv-fresh{background:var(--l2);color:var(--l2i)}.lv-sca{background:var(--l3);color:var(--l3i)}.lv-strong{background:var(--l4);color:var(--l4i)}.lv-gale{background:var(--l5);color:var(--l5i)}
+.key{font-size:13px;color:var(--dim);margin:6px 0 0;max-width:none}.key i{font-style:normal;border-radius:4px;padding:1px 6px;margin-right:4px;white-space:nowrap}
+.opc-matrix{overflow-x:auto}.opc-matrix table{border-collapse:collapse;width:100%;table-layout:fixed;background:var(--pan)}.opc-matrix th,.opc-matrix td{padding:4px;border:1px solid var(--line);vertical-align:top;text-align:left}.opc-matrix th{background:#2b6cb0;color:#fff;text-align:center;font-size:14px}.opc-matrix th:first-child{width:112px}
+.opc-row-head strong{color:var(--head);font-size:14px}.opc-row-head small{display:block;color:var(--dim);font-size:12px;margin-top:4px}.opc-cell img{display:block;width:100%;height:auto;background:#fff;cursor:zoom-in}.opc-meta{font-size:12.5px;line-height:1.35;margin-top:4px}.opc-empty{color:var(--dim);font-size:12.5px}.state-stale img{opacity:.55}
+.opc-badge{display:inline-block;padding:1px 6px;border-radius:3px;font-size:12px;margin:2px 4px 0 0}.opc-badge.fresh{background:var(--ok);color:var(--oki)}.opc-badge.late{background:var(--warn);color:var(--warni)}.opc-badge.stale{background:var(--bad);color:var(--badi);font-weight:700}.opc-flag{color:var(--late)}
+.op-when{position:sticky;top:0;z-index:3;background:var(--bg);padding:6px 0;margin-bottom:4px}   /* stays in reach over stacked charts */
+.day{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 26px}.day h3 a{color:inherit}.day .tsc{margin:0 0 6px}#fp-radar tbody{grid-template-columns:1fr;max-width:300px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}.note{font-size:13px;color:var(--dim);margin:6px 0 0}
+.day .tsc-readout{font-size:12.5px}.day .tsc-readout table{max-width:none}.day .tsc-readout tbody{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}.day .tsc-readout tr{display:flex;justify-content:space-between}.day .tsc-readout .ph{display:none}.day .tsc-readout td{border:0;padding:1px 0}
+.cn-live-ctl{margin-top:10px}.cn-live-ctl button,.cn-live button{border:1px solid var(--link);color:var(--link);background:none;border-radius:6px;padding:8px 12px;cursor:pointer;font:inherit;font-size:14px;font-weight:600}.cn-live-ctl button:disabled{opacity:.6}.cn-live-ctl .cn-dim{display:block;margin-top:4px}.cn-dim{font-size:13px;color:var(--dim)}
+.cn-live{border-left:4px solid var(--link);background:var(--pan);padding:6px 10px;margin:8px 0;font-size:14px}.cn-live p{margin:4px 0}.cn-flag{display:inline-block;background:var(--warn);color:var(--warni);border-radius:6px;padding:1px 7px;font-size:13px}
+.two{display:grid;grid-template-columns:1.35fr 1fr;gap:26px}.chips{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:8px;background:var(--pan);overflow:hidden}.chip{padding:9px 14px;text-decoration:none;color:inherit}.chip:nth-child(even){border-left:1px solid var(--line)}.chip:nth-child(n+3){border-top:1px solid var(--line)}.chip b{font-size:20px;color:var(--head)}.tr{display:block;font-size:13px}
+.wcl{margin:0;padding-left:18px}.wcl li{margin:0 0 5px}
+.scroll{overflow-x:auto}.tt{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}.tt th,.tt td{padding:5px 6px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}.tt th:first-child{text-align:left;font-weight:400;color:var(--dim);position:sticky;left:0;background:var(--bg)}.tt b{font-size:16px;display:block}.tt small{color:var(--dim)}.far{opacity:.62}
+.dir{border-top:2px solid var(--line);padding-top:16px}.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 26px}.c3{grid-template-columns:repeat(3,1fr)}h3{margin:0 0 4px;font-size:14px;color:var(--head)}.g ul{list-style:none;margin:0;padding:0}.g li{padding:3px 0;font-size:14.5px}.g small{color:var(--dim);font-size:12.5px}.d li{padding:4px 0}.d small{display:block;font-size:13px}
+footer{margin-top:30px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--dim)}
+dialog{border:0;padding:0;background:#0b1016;color:#e6edf3;width:min(1240px,100vw);max-width:100vw;max-height:100dvh;border-radius:8px}dialog::backdrop{background:rgba(5,9,14,.82)}
+.lbt{display:flex;gap:10px;align-items:center;padding:8px 12px;flex-wrap:wrap}.lbt div{flex:1 1 180px}.lbt b{display:block}.lbt span{font-size:13px;color:#a9b6c3}.lbt button{font:600 14px inherit;font-family:inherit;min-width:44px;min-height:40px;padding:0 12px;border-radius:6px;border:1px solid #3a4656;background:#1c2430;color:#e6edf3;cursor:pointer}.lbt button:disabled{opacity:.35}
+.lbi{overflow:auto;max-height:calc(100dvh - 70px);background:#fff}.lbi img{display:block;width:100%;height:auto}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+@media(max-width:900px){.cols,.c3{grid-template-columns:1fr 1fr}.two,.day{grid-template-columns:1fr}}
+@media(max-width:640px){.w{padding:12px 14px 40px}h1{font-size:23px}.figs{grid-template-columns:1fr 1fr}.fig{padding:8px 11px 9px}.fig:nth-child(odd){border-left:0}.fig:nth-child(n+3){border-top:1px solid var(--line)}.fv{font-size:26px}
+.qt th:first-child{width:52px;font-size:12px}.qt thead span{display:block}.q{padding:5px 0}.q b{font-size:13px}.q small{font-size:11.5px}.nl{display:none}.theme-toggle{padding:9px 13px}
+.opc-matrix{margin:0 -14px;padding:0 14px 4px}.opc-matrix table{width:1290px}.opc-matrix th:first-child{width:90px}
+main{display:flex;flex-direction:column}main>section{min-width:0}#fp-channel,#fp-charts{order:-1}      /* on a phone the Pacific charts come before the 24 h graphs */
+.top a{padding:10px 13px}.also{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.also span{grid-column:1/-1}.also a{padding:9px 0}.g li{padding:6px 0}.lbi img{width:190%;max-width:none}}
+@media(max-width:420px){.cols:not(.keep){grid-template-columns:1fr}.c3{grid-template-columns:1fr}}
+@media print{.top,.also,dialog{display:none}}
+.lv-none{color:var(--dim)}
+html[data-theme=dark] .theme-toggle{background:#1c2430;border-color:#3a4656;color:#d8dee6}
+@media(prefers-color-scheme:dark){html:not([data-theme=light]) .theme-toggle{background:#1c2430;border-color:#3a4656;color:#d8dee6}}
+</style></head><body><button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch between light and dark">Dark</button><div class="w">
+<header><a class="mark" href="https://github.com/fp-sea">fp-sea</a><h1>Alenuihāhā Channel weather</h1>
+<p class="built">Built Sat 26 Dec 2026 06:30 HST (<span id="fp-age" data-t="2026-12-26T16:30:06Z">at this build</span>). Builds about 06:30 and 18:30 HST.</p></header>
+<nav class="top" aria-label="Main pages"><a class="pri" href="report.html">Full briefing</a><a href="longrange.html">10-day outlook</a><a href="channel3d.html">3D channel</a><a href="guide.html">Guide</a><a href="sea.html">Text for sea</a><a href="#fp-all">All pages</a></nav>
+<nav class="also" aria-label="Other fp-sea sites"><span>Other sites</span><a href="https://fp-sea.github.io/north-pacific-3d-live/" title="The North Pacific&#x27;s weather in 3D, with case studies including this channel&#x27;s">North Pacific 3D</a><a href="https://fp-sea.github.io/wind-volume-explorer-live/?region=hawaii" title="Model wind in 3D through the Alenuihāhā Channel">Wind Volume Explorer</a><a href="https://fp-sea.github.io/opc-sa-reconstruct-live/" title="Ocean Prediction Center-style surface analyses rebuilt from model data">OPC Reconstruction</a><a href="https://fp-sea.github.io/radar-explorer-live/?region=hawaii&amp;focus=20.25,-155.95,Alenuih%C4%81h%C4%81%20Channel" title="NEXRAD radar in 3D from Kohala (PHKM), centred on the Alenuihāhā Channel">Radar Volume Explorer</a></nav>
+<main><section id="fp-channel"><div class="sh"><h2>In the channel</h2><span></span></div>
+<p class="al-line al-adv"><b>Small Craft Advisory</b> · Alenuihāhā Channel, Big Island leeward waters, Maui County leeward waters, Maui County windward waters, Big Island windward waters · Sat 03:06 to Tue 06:00 HST · <span class="al-what">Northeast winds 25 knots or greater with seas 10 feet or higher.</span> <span class="mc-dim">(NWS, issued Sat 03:06)</span></p><div class="figs"><a class="fig" href="report.html#channel-now"><span class="fl">Estimate at Sat 06:24, typical</span><span class="fv">22<i>kt</i></span><span class="fs">Kohala radar and buoys, half the time within 21–23, down 2 in 3 h</span></a><a class="fig" href="report.html#outlook"><span class="fl">Next 24 h, windiest part</span><span class="fv">27<i>kt</i></span><span class="fs">Sun 01:00 · typical 23 · gusts 34, at times 40+</span></a><a class="fig" href="report.html#forecast-zones"><span class="fl">NWS today</span><span class="fv">20–25<i>kt</i></span><span class="fs">East Northeast</span></a><a class="fig" href="report.html#seas"><span class="fl">Seas now, mid-channel</span><span class="fv">6<i>ft</i></span><span class="fs">wind sea 5 ft at 8 s from E; swell 2 ft at 16 s from NNW</span></a></div><p class="key">The windiest part is a satellite-scale figure. On a crossing from Kohala or Kona to south Maui the strongest 4 nm has usually reached it, and on about one scene in five has run 3 kt or more over it; gusts are separate. <a href="guide.html#start-water">The numbers on the water</a></p><p class="say"><b>Strongest (peak hour in the models): Sun evening</b>, 30–32 kt at the channel exit (NWS 25–30). <b>Lightest daylight: Sat afternoon</b>, 24–26 kt at the channel exit (NWS 20–25).</p><table class="qt"><thead><tr><th><span class="sr">Time of day, HST</span></th><th scope="col">Sat <span>26</span></th><th scope="col">Sun <span>27</span></th><th scope="col">Mon <span>28</span></th><th scope="col">Tue <span>29</span></th><th scope="col">Wed <span>30</span></th><th scope="col">Thu <span>31</span></th></tr></thead><tbody><tr><th scope="row">Mid–6a</th><td class="q q-none"></td><td class="q lv-sca" title="Sat night (mid–6a Sun): models&#x27; windiest (90th pct) 24–27 kt with a median of 27, windiest at the channel exit, NWS 20–25"><b>24–27</b><small><span class="nl">NWS </span>20–25</small></td><td class="q lv-strong" title="Sun night (mid–6a Mon): models&#x27; windiest (90th pct) 28–33 kt with a median of 31, windiest at the channel exit, NWS 20–25"><b>28–33</b><small><span class="nl">NWS </span>20–25</small></td><td class="q lv-sca" title="Mon night (mid–6a Tue): models&#x27; windiest (90th pct) 24–27 kt with a median of 26, windiest at the channel exit, NWS 20–25"><b>24–27</b><small><span class="nl">NWS </span>20–25</small></td><td class="q lv-sca q-thin" title="Tue night (mid–6a Wed): models&#x27; windiest (90th pct) 27–30 kt with a median of 28, windiest at the channel exit, NWS 20–25"><b>27–30</b><small><span class="nl">NWS </span>20–25</small></td><td class="q lv-strong q-thin" title="Wed night (mid–6a Thu): models&#x27; windiest (90th pct) 30–31 kt with a median of 30, windiest at the channel exit, NWS 20–25"><b>30–31</b><small><span class="nl">NWS </span>20–25</small></td></tr><tr><th scope="row">6a–noon</th><td class="q lv-sca" title="Sat morning: models&#x27; windiest (90th pct) 24–28 kt with a median of 26, windiest at the channel exit, NWS 20–25"><b>24–28</b><small><span class="nl">NWS </span>20–25</small></td><td class="q lv-sca" title="Sun morning: models&#x27; windiest (90th pct) 24–29 kt with a median of 28, windiest at the channel exit, NWS 20–25"><b>24–29</b><small><span class="nl">NWS </span>20–25</small></td><td class="q lv-sca" title="Mon morning: models&#x27; windiest (90th pct) 26–29 kt with a median of 28, windiest at the channel exit, NWS 20–25"><b>26–29</b><small><span class="nl">NWS </span>20–25</small></td><td class="q lv-sca" title="Tue morning: models&#x27; windiest (90th pct) 23–26 kt with a median of 26, windiest at the channel exit, NWS 20–25"><b>23–26</b><small><span class="nl">NWS </span>20–25</small></td><td class="q lv-sca q-thin" title="Wed morning: models&#x27; windiest (90th pct) 28–29 kt with a median of 28, windiest at the channel exit, NWS 20–25"><b>28–29</b><small><span class="nl">NWS </span>20–25</small></td><td class="q q-none"></td></tr><tr><th scope="row">Noon–6p</th><td class="q lv-sca" title="Sat afternoon: models&#x27; windiest (90th pct) 24–26 kt with a median of 25, windiest at the channel exit, NWS 20–25"><b>24–26</b><small><span class="nl">NWS </span>20–25</small></td><td class="q lv-sca" title="Sun afternoon: models&#x27; windiest (90th pct) 28–31 kt with a median of 29, windiest at the channel exit, NWS 25–30"><b>28–31</b><small><span class="nl">NWS </span>25–30</small></td><td class="q lv-sca" title="Mon afternoon: models&#x27; windiest (90th pct) 25–27 kt with a median of 26, windiest at the channel exit, NWS 20–25"><b>25–27</b><small><span class="nl">NWS </span>20–25</small></td><td class="q lv-sca" title="Tue afternoon: models&#x27; windiest (90th pct) 24–27 kt with a median of 26, windiest at the channel exit, NWS 20–25"><b>24–27</b><small><span class="nl">NWS </span>20–25</small></td><td class="q lv-sca q-thin" title="Wed afternoon: models&#x27; windiest (90th pct) 29–30 kt with a median of 29, windiest at the channel exit, NWS 20–25"><b>29–30</b><small><span class="nl">NWS </span>20–25</small></td><td class="q q-none"></td></tr><tr><th scope="row">6p–mid</th><td class="q lv-sca" title="Sat evening: models&#x27; windiest (90th pct) 25–27 kt with a median of 26, windiest at the channel exit, NWS 20–25"><b>25–27</b><small><span class="nl">NWS </span>20–25</small></td><td class="q lv-strong" title="Sun evening: models&#x27; windiest (90th pct) 30–32 kt with a median of 32, windiest at the channel exit, NWS 25–30"><b>30–32</b><small><span class="nl">NWS </span>25–30</small></td><td class="q lv-sca" title="Mon evening: models&#x27; windiest (90th pct) 26–30 kt with a median of 27, windiest at the channel exit, NWS 20–25"><b>26–30</b><small><span class="nl">NWS </span>20–25</small></td><td class="q lv-sca q-thin" title="Tue evening: models&#x27; windiest (90th pct) 27–28 kt with a median of 28, windiest at the channel exit, NWS 20–25"><b>27–28</b><small><span class="nl">NWS </span>20–25</small></td><td class="q lv-strong q-thin" title="Wed evening: models&#x27; windiest (90th pct) 31–32 kt with a median of 31, windiest at the channel exit, NWS 20–25"><b>31–32</b><small><span class="nl">NWS </span>20–25</small></td><td class="q q-none"></td></tr></tbody></table><p class="key"><i class="lv-light">under 15</i><i class="lv-moderate">15–19</i><i class="lv-fresh">20–24</i><i class="lv-sca">25–29</i><i class="lv-strong">30–33</i><i class="lv-gale">34+</i> Large figures: the windiest part of the channel in knots, lowest to highest model. Small: the NWS range. Colour: the higher of the median of the models and the NWS low end. Dashed: the RRFS run has ended; the models left have run low in the channel, so lean on the NWS range. <a href="report.html#bottom-line">Agreement and typical wind</a></p></section>
+<section id="fp-day"><div class="sh"><h2>The last 24 hours</h2><span>as of this build; tap or slide a chart to read any hour</span></div><div class="day"><div><h3><a href="report.html#channel-now">Channel wind, Kohala radar and buoys</a></h3><div class="tsc" id="fp-radar" aria-label="Estimated channel wind, last 24 hours"><div class="tsc-host"></div><input type="range" class="tsc-slider" autocomplete="off" min="0" max="24" step="1" value="24" aria-label="Time"><div class="tsc-readout" aria-live="polite"></div><script type="application/json" class="tsc-data">{"times":["2026-12-25T06:00:00-10:00","2026-12-25T07:00:00-10:00","2026-12-25T08:00:00-10:00","2026-12-25T09:00:00-10:00","2026-12-25T10:00:00-10:00","2026-12-25T11:00:00-10:00","2026-12-25T12:00:00-10:00","2026-12-25T13:00:00-10:00","2026-12-25T14:00:00-10:00","2026-12-25T15:00:00-10:00","2026-12-25T16:00:00-10:00","2026-12-25T17:00:00-10:00","2026-12-25T18:00:00-10:00","2026-12-25T19:00:00-10:00","2026-12-25T20:00:00-10:00","2026-12-25T21:00:00-10:00","2026-12-25T22:00:00-10:00","2026-12-25T23:00:00-10:00","2026-12-26T00:00:00-10:00","2026-12-26T01:00:00-10:00","2026-12-26T02:00:00-10:00","2026-12-26T03:00:00-10:00","2026-12-26T04:00:00-10:00","2026-12-26T05:00:00-10:00","2026-12-26T06:00:00-10:00"],"panels":[{"title":"Typical wind across the channel","unit":"kt","decimals":0,"series":[{"name":"Estimate (shaded: right half the time)","color":"#3a86d4","values":[22.3,22.0,21.7,21.3,21.7,22.1,21.9,22.0,22.3,23.1,23.3,23.6,24.4,24.0,23.8,23.6,23.9,23.5,23.5,23.4,23.9,23.8,23.6,23.1,22.5],"lo":[21.1,20.8,20.5,20.1,20.5,21.0,20.7,20.8,21.1,21.9,22.1,22.4,23.1,22.8,22.6,22.4,22.7,22.3,22.3,22.3,22.7,22.6,22.4,21.9,21.3],"hi":[23.5,23.2,22.9,22.5,22.9,23.3,23.1,23.2,23.5,24.3,24.5,24.8,25.4,25.0,25.0,24.8,25.0,24.6,24.7,24.6,25.1,25.0,24.8,24.3,23.6]},{"name":"ASCAT measured","color":"#d1495b","points":true,"values":[null,null,null,24.9,null,null,null,null,null,null,null,null,null,null,null,25.3,null,null,null,null,null,null,null,null,null]},{"name":"Radar satellite measured","color":"#8e6bbf","points":true,"values":[23.4,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]}]}],"now":24}</script></div><p class="note"><span class="dot" style="background:#d1495b"></span>ASCAT measured &nbsp; <span class="dot" style="background:#8e6bbf"></span>Radar satellite measured</p><div class="cn-live-ctl"><button type="button" id="cn-live-go">Update from the latest radar scan</button><span class="cn-dim">reads about 3 MB of radar data in your browser; the buoys stay as of this build</span></div><div class="cn-live" id="cn-live" aria-live="polite" hidden></div><script type="application/json" id="cn-live-data">{"model":{"feats":["fv0.5","REF0.5","RHO0.5","ZDR0.5","SW0.5","VEL0.5","fr0.5","fv1.8","REF1.8","fr1.8","VEL1.8"],"fill":{"fv0.5":0.58295,"REF0.5":-6.74581,"RHO0.5":0.74472,"ZDR0.5":-1.08276,"SW0.5":1.71922,"VEL0.5":2.74176,"fr0.5":0.80221,"fv1.8":0.12307,"REF1.8":-8.32938,"fr1.8":0.1368,"VEL1.8":4.13138},"kinds":{"both":{"mu":[0.52644,0.34278,0.52851,-6.99517,0.74293,-0.99362,1.74143,2.80266,0.71195,0.14053,-8.0469,0.15375,4.47626,2.77695,10.73335,0.06233,10.48916,0.73826],"sd":[0.25621,0.24983,0.25258,2.85602,0.07545,1.09581,0.50836,1.1193,0.22173,0.09946,2.97483,0.10101,1.97662,1.82502,9.82025,0.24176,7.01069,0.453],"w":[18.73442,0.60146,0.01342,0.38952,0.93725,-0.7181,-0.18718,-0.13958,-0.04103,1.2164,0.00741,-0.47701,0.06955,0.38816,0.33302,1.21971,-0.01937,0.34965,0.70114],"spread":[[0,12,-2.47,1.81,-5.91,5.3],[12,16,-0.99,2.14,-4.46,5.23],[16,20,-1.01,1.49,-3.79,3.59],[20,24,-1.18,1.19,-3.49,3.51],[24,99,-1.25,0.98,-3.55,2.98]],"rmse":2.17},"radar":{"mu":[0.52503,0.34174,0.52711,-7.00103,0.74317,-0.98932,1.73925,2.79891,0.71037,0.14017,-8.04861,0.15338,4.47075],"sd":[0.25706,0.25003,0.25345,2.85548,0.07545,1.09886,0.50921,1.1199,0.22347,0.09951,2.98227,0.10106,1.97564],"w":[18.70998,0.60671,0.11856,0.41892,1.66118,-0.92868,-0.34054,-0.08291,0.05955,1.51847,0.09894,-0.83256,0.19277,0.70363],"spread":[[0,12,-2.73,2.28,-6.64,7.39],[12,16,-1.27,2.88,-6.15,7.44],[16,20,-1.36,2.05,-5.74,6.16],[20,24,-1.6,1.12,-5.05,4.55],[24,99,-2.11,1.78,-5.67,4.23]],"rmse":2.92}}},"core":[99,115,116,117,118,130,131,132,133,134,135,136,146,147,148,149,150,151,152,153,154,164,165,166,167,168,169,170,171,172,173,183,184,185,186,187,188,189,190,191,201,202,203,204,205,206,207,208,209,210,220,221,222,223,224,225,226,227,228,238,239,240,241,242,243,244,245,256,257,258,259,260,275,276],"na":20,"nc":18,"a0":-40.0,"c0":-45.0,"frame":{"lon0":-155.95749999999998,"lat0":20.457,"kx":104.29957671838142,"ky":110.574,"ux":-0.915306930880052,"uy":-0.40275702636073235,"cx":-0.40275702636073235,"cy":0.915306930880052},"box":[20.15,20.55,-156.25,-155.85],"site":[20.1253,-155.7778,1209.0],"showers_dbz":0.0,"clear_air":[31,32],"stale_rmse":[[0,2.17],[6,2.16],[12,2.25],[15,2.34],[18,2.5],[21,2.59],[24,2.6],[30,2.72]],"buoy_max_h":24,"buoy":{"dp":4.08,"u":11.7,"dir":52,"off_axis":14,"hour":"2026-12-26T15"},"below":"The figures and charts on this page are"}</script><script>/* The channel now, refreshed in the browser: reads the newest Kohala radar (PHKM) volume from the public NEXRAD bucket
+   and runs the build's level model (radar_now.py) on it, with the buoys as of the build (NDBC does not let pages read
+   its files). A port of phkm.channel, radar_now.box_sums/features and radar_now.level; checked to give the same numbers as
+   them on the same volumes
+   (radar_now.live_payload carries the model). The download stops once the 0.5 and 1.8 degree scans are read (about
+   80% of a 3.5 MB volume). */
+var RadarLive = (function () {
+  "use strict";
+  const BUCKET = "https://unidata-nexrad-level2.s3.amazonaws.com";
+  const R43 = 6371e3 * 4 / 3;
+
+  // ------------------------------------------------------------------------------------------------ bzip2
+  function bunzip(src) {
+    let pos = 0, buf = 0, cnt = 0;
+    const bits = n => {
+      while (cnt < n) { if (pos >= src.length) throw new Error("bz2: out of data"); buf = ((buf << 8) | src[pos++]) >>> 0; cnt += 8; }
+      cnt -= n; const v = (buf >>> cnt) & ((1 << n) - 1); buf &= (1 << cnt) - 1; return v;
+    };
+    if (bits(8) !== 0x42 || bits(8) !== 0x5a || bits(8) !== 0x68) throw new Error("bz2: not a stream");
+    const level = bits(8) - 0x30; if (level < 1 || level > 9) throw new Error("bz2: bad level");
+    const bsize = level * 100000, tt = new Uint32Array(bsize);
+    let out = new Uint8Array(bsize * 2), olen = 0;
+    const put = b => { if (olen >= out.length) { const o = new Uint8Array(out.length * 2); o.set(out); out = o; } out[olen++] = b; };
+    for (;;) {
+      const m1 = bits(24), m2 = bits(24);
+      if (m1 === 0x177245 && m2 === 0x385090) { bits(16); bits(16); break; }
+      if (m1 !== 0x314159 || m2 !== 0x265359) throw new Error("bz2: bad block");
+      bits(16); bits(16);                                     // block CRC
+      if (bits(1)) throw new Error("bz2: randomised block");
+      const orig = bits(24);
+      const used = bits(16), sym = [];
+      for (let i = 0; i < 16; i++) if (used & (0x8000 >> i)) { const v = bits(16); for (let j = 0; j < 16; j++) if (v & (0x8000 >> j)) sym.push(i * 16 + j); }
+      const nsym = sym.length + 2, ng = bits(3), nsel = bits(15);
+      if (ng < 2 || ng > 6 || !nsel) throw new Error("bz2: bad tables");
+      const mtfg = [0, 1, 2, 3, 4, 5].slice(0, ng), sel = new Uint8Array(nsel);
+      for (let i = 0; i < nsel; i++) { let j = 0; while (bits(1)) { if (++j >= ng) throw new Error("bz2: bad selector"); }
+        const v = mtfg[j]; mtfg.splice(j, 1); mtfg.unshift(v); sel[i] = v; }
+      const tabs = [];
+      for (let t = 0; t < ng; t++) {
+        const len = new Uint8Array(nsym); let c = bits(5);
+        for (let i = 0; i < nsym; i++) { for (;;) { if (c < 1 || c > 20) throw new Error("bz2: bad length"); if (!bits(1)) break; c += bits(1) ? -1 : 1; } len[i] = c; }
+        const count = new Int32Array(22), first = new Int32Array(22), idx = new Int32Array(22), perm = [];
+        let mn = 21;
+        for (let i = 0; i < nsym; i++) { count[len[i]]++; if (len[i] < mn) mn = len[i]; }
+        for (let l = 1, code = 0, k = 0; l <= 20; l++) { first[l] = code; idx[l] = k; code = (code + count[l]) << 1; k += count[l];
+          for (let i = 0; i < nsym; i++) if (len[i] === l) perm.push(i); }
+        tabs.push({ count, first, idx, perm, mn });
+      }
+      const mtf = new Uint8Array(256); for (let i = 0; i < 256; i++) mtf[i] = i;
+      const freq = new Int32Array(256);
+      let n = 0, run = 0, rb = 1, gi = -1, left = 0, tab = null;
+      const eob = nsym - 1;
+      for (;;) {
+        if (!left) { if (++gi >= nsel) throw new Error("bz2: out of selectors"); tab = tabs[sel[gi]]; left = 50; }
+        left--;
+        let l = tab.mn, code = bits(l);
+        while (code - tab.first[l] >= tab.count[l]) { if (++l > 20) throw new Error("bz2: bad code"); code = (code << 1) | bits(1); }
+        const s = tab.perm[tab.idx[l] + code - tab.first[l]];
+        if (s <= 1) { run += (s + 1) * rb; rb <<= 1; if (run > bsize) throw new Error("bz2: run too long"); continue; }
+        if (run) { const b = sym[mtf[0]]; if (n + run > bsize) throw new Error("bz2: block too long"); freq[b] += run; tt.fill(b, n, n + run); n += run; run = 0; rb = 1; }
+        if (s === eob) break;
+        const k = s - 1, v = mtf[k]; mtf.copyWithin(1, 0, k); mtf[0] = v;
+        const b = sym[v]; if (n >= bsize) throw new Error("bz2: block too long"); freq[b]++; tt[n++] = b;
+      }
+      if (orig >= n) throw new Error("bz2: bad pointer");
+      for (let i = 0, sum = 0; i < 256; i++) { const c = freq[i]; freq[i] = sum; sum += c; }
+      for (let i = 0; i < n; i++) { const b = tt[i] & 0xff; tt[freq[b]++] |= (i << 8); }
+      let p = tt[orig] >>> 8, last = -1, rep = 0;
+      for (let k = 0; k < n; k++) {
+        const v = tt[p], b = v & 0xff; p = v >>> 8;
+        if (rep === 4) { for (let r = 0; r < b; r++) put(last); rep = 0; continue; }
+        if (b === last) rep++; else { last = b; rep = 1; }
+        put(b);
+      }
+    }
+    return out.subarray(0, olen);
+  }
+
+  // ------------------------------------------------------------------------------------------------ Level II
+  // Feeds the decompressed records' messages to a reader that keeps the radials of the sweeps it wants.
+  function Volume() {
+    this.sweeps = []; this.vcp = null;
+  }
+  Volume.prototype.messages = function (d) {
+    const dv = new DataView(d.buffer, d.byteOffset, d.byteLength);
+    let off = 0;
+    while (off + 28 <= d.length) {
+      const size = dv.getUint16(off + 12), type = dv.getUint8(off + 15);
+      let len = 2432;
+      if (size) {
+        if (size === 65535) len = (dv.getUint16(off + 24) << 16 | dv.getUint16(off + 26)) + 12;
+        else if (type === 29 || type === 31) len = 12 + 2 * size;
+      }
+      if (size && type === 31 && off + len <= d.length) this.msg31(dv, off + 28);
+      off += len;
+    }
+  };
+  Volume.prototype.msg31 = function (dv, o) {
+    const az = dv.getFloat32(o + 12), status = dv.getUint8(o + 21) & 0x0f, eln = dv.getUint8(o + 22);
+    const el = dv.getFloat32(o + 24), nb = dv.getUint16(o + 30);
+    if (status === 0 || status === 3 || status === 5) this.sweeps.push([]);
+    while (this.sweeps.length < eln) this.sweeps.push([]);
+    const mom = {};
+    for (let i = 0; i < nb; i++) {
+      const ptr = dv.getUint32(o + 32 + 4 * i); if (!ptr) continue;
+      const b = o + ptr, t = String.fromCharCode(dv.getUint8(b), dv.getUint8(b + 1), dv.getUint8(b + 2), dv.getUint8(b + 3));
+      if (t === "RVOL") { if (this.vcp === null) this.vcp = dv.getUint16(b + 40); continue; }
+      if (t[0] !== "D") continue;
+      const name = t.slice(1).trim(), ng = dv.getUint16(b + 8), first = dv.getUint16(b + 10) / 1000, width = dv.getUint16(b + 12) / 1000;
+      const ws = dv.getUint8(b + 19), scale = dv.getFloat32(b + 20), offs = dv.getFloat32(b + 24), v = new Float32Array(ng);
+      for (let g = 0; g < ng; g++) {
+        const raw = ws === 16 ? dv.getUint16(b + 28 + 2 * g) : dv.getUint8(b + 28 + g);
+        v[g] = raw < 2 ? NaN : (raw - offs) / scale;
+      }
+      mom[name] = { first, width, v };
+    }
+    this.sweeps[this.sweeps.length - 1].push({ az, el, mom });
+  };
+
+  // Reads a volume from a URL, stopping once a sweep above 2.2 degrees starts (the 0.5 and 1.8 scans are done).
+  async function fetchVolume(url, signal, onBytes) {
+    const r = await fetch(url, { signal });
+    if (!r.ok) throw new Error("radar file: HTTP " + r.status);
+    const rd = r.body.getReader(), vol = new Volume();
+    let buf = new Uint8Array(0), off = 24, got = 0, used = 24, done = false;
+    const highStarted = () => vol.sweeps.some(s => s.length > 20 && median(s.map(x => x.el)) > 2.2);
+    while (!done) {
+      const { value, done: end } = await rd.read();
+      if (value) { const b = new Uint8Array(buf.length + value.length); b.set(buf); b.set(value, buf.length); buf = b; got += value.length; if (onBytes) onBytes(got); }
+      for (;;) {
+        if (buf.length < off + 4) break;
+        const n = Math.abs(new DataView(buf.buffer, off, 4).getInt32(0));
+        if (buf.length < off + 4 + n) break;
+        vol.messages(bunzip(buf.subarray(off + 4, off + 4 + n)));
+        buf = buf.slice(off + 4 + n); used += 4 + n; off = 0;
+        if (highStarted()) { done = true; break; }
+      }
+      if (end) break;
+    }
+    try { rd.cancel(); } catch (e) { /* already closed */ }
+    vol.bytes = got; vol.needed = used; vol.complete = done;
+    return vol;
+  }
+
+  function median(a) { const s = a.filter(Number.isFinite).sort((x, y) => x - y), n = s.length; return !n ? NaN : n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; }
+
+  // ------------------------------------------------------------------------------------------------ the reading
+  function gates(L, rng, az, el) {           // phkm._gates
+    const e = el * Math.PI / 180, a = az * Math.PI / 180, ce = Math.cos(e), se = Math.sin(e), cl = Math.cos(L.site[0] * Math.PI / 180);
+    const n = rng.length, lat = new Float64Array(n), lon = new Float64Array(n), h = new Float64Array(n);
+    for (let i = 0; i < n; i++) {
+      const r = rng[i], hh = Math.sqrt(r * r + R43 * R43 + 2 * r * R43 * se) - R43 + L.site[2];
+      const s = R43 * Math.asin(r * ce / (R43 + hh - L.site[2]));
+      lat[i] = L.site[0] + s * Math.cos(a) / 111.2e3; lon[i] = L.site[1] + s * Math.sin(a) / (111.2e3 * cl); h[i] = hh;
+    }
+    return { lat, lon, h };
+  }
+  const ranges = m => { const r = new Float64Array(m.v.length); for (let i = 0; i < r.length; i++) r[i] = (i * m.width + m.first) * 1000; return r; };
+
+  function interp(x, xp, fp) {                 // numpy.interp with NaN outside, as phkm.channel uses it
+    const out = new Float64Array(x.length), n = xp.length;
+    for (let i = 0; i < x.length; i++) {
+      const v = x[i];
+      if (v < xp[0] || v > xp[n - 1]) { out[i] = NaN; continue; }
+      let j = Math.min(n - 2, Math.max(0, Math.floor((v - xp[0]) / (xp[1] - xp[0]))));
+      while (j > 0 && xp[j] > v) j--; while (j < n - 2 && xp[j + 1] <= v) j++;
+      if (v === xp[n - 1]) { out[i] = fp[n - 1]; continue; }
+      const sl = (fp[j + 1] - fp[j]) / (xp[j + 1] - xp[j]);
+      let r = sl * (v - xp[j]) + fp[j];
+      if (Number.isNaN(r)) { r = sl * (v - xp[j + 1]) + fp[j + 1]; if (Number.isNaN(r) && fp[j] === fp[j + 1]) r = fp[j]; }
+      out[i] = r;
+    }
+    return out;
+  }
+
+  function channel(L, vol) {                   // phkm.channel
+    const B = L.box;
+    for (const sw of vol.sweeps) {
+      const rays = sw.filter(r => r.mom.VEL);
+      if (rays.length < 300) continue;
+      const hv = rays[0].mom.VEL, rng = ranges(hv), n = rng.length;
+      const el = rays.reduce((s, r) => s + r.el, 0) / rays.length;
+      let tot = 0, ok = 0; const zs = [], hs = [];
+      for (const r of rays) {
+        const g = gates(L, rng, r.az, el);
+        const v = r.mom.VEL.v;
+        let z = null;
+        if (r.mom.REF) z = interp(rng, ranges(r.mom.REF), r.mom.REF.v);
+        for (let i = 0; i < n; i++) {
+          if (!(g.lat[i] > B[0] && g.lat[i] < B[1] && g.lon[i] > B[2] && g.lon[i] < B[3])) continue;
+          tot++;
+          if (i < v.length && Number.isFinite(v[i])) { ok++; hs.push(g.h[i]); if (z) zs.push(z[i]); }
+        }
+      }
+      if (!tot) return null;
+      const zm = median(zs);
+      return { share: Math.round(ok / tot * 1000) / 1000, gates: tot, el: Math.round(el * 100) / 100,
+               z_med: Number.isFinite(zm) ? Math.round(zm * 10) / 10 : null, h_med: hs.length ? Math.trunc(median(hs)) : null, vcp: vol.vcp };
+    }
+    return null;
+  }
+
+  function features(L, vol) {                  // radar_now.box_sums + features, over the core boxes only
+    const F = L.frame, core = new Uint8Array(L.na * L.nc); L.core.forEach(k => { core[k] = 1; });
+    const acc = {}, seen = {};
+    for (const sw of vol.sweeps) {
+      if (sw.length < 300) continue;
+      const el = median(sw.map(r => r.el));
+      const g = [0.5, 1.8].reduce((a, b) => Math.abs(b - el) < Math.abs(a - el) ? b : a);
+      if (Math.abs(g - el) > 0.25) continue;
+      for (const m of ["REF", "VEL", "SW", "ZDR", "RHO"]) {
+        if (!sw[0].mom[m]) continue;
+        const key = g + "_" + m;
+        if (key in seen && seen[key] !== sw) continue;
+        seen[key] = sw;
+        const a = acc[key] || (acc[key] = [0, 0, 0]);
+        for (const r of sw) {
+          const mm = r.mom[m]; if (!mm) continue;
+          const rng = ranges(mm), q = gates(L, rng, r.az, r.el), v = mm.v;
+          for (let i = 0; i < rng.length; i++) {
+            const x = (q.lon[i] - F.lon0) * F.kx, y = (q.lat[i] - F.lat0) * F.ky;
+            const al = x * F.ux + y * F.uy, ac = x * F.cx + y * F.cy;
+            const bi = Math.floor((al - L.a0) / 5), bj = Math.floor((ac - L.c0) / 5);
+            if (bi < 0 || bi >= L.na || bj < 0 || bj >= L.nc || !core[bi * L.nc + bj]) continue;
+            a[0]++;
+            const val = v[i];
+            if (Number.isFinite(val)) { a[1]++; a[2] += m === "VEL" ? Math.abs(val) : val; }
+          }
+        }
+      }
+    }
+    const fe = {};
+    for (const e of ["0.5", "1.8"]) {
+      const g = (m, i) => acc[e + "_" + m] ? acc[e + "_" + m][i] : NaN;
+      const nt = g("VEL", 0); fe["fv" + e] = nt ? g("VEL", 1) / nt : NaN;
+      for (const m of ["REF", "RHO", "ZDR", "SW", "VEL"]) { const n = g(m, 1); fe[m + e] = n ? g(m, 2) / n : NaN; }
+      const ntr = g("REF", 0); fe["fr" + e] = ntr ? g("REF", 1) / ntr : NaN;
+    }
+    for (const k in fe) fe[k] = Number.isFinite(fe[k]) ? Math.round(fe[k] * 1e4) / 1e4 : null;
+    return fe;
+  }
+
+  function level(M, ch, f, buoy) {             // radar_now.level, radar + buoys or radar alone
+    const ok = v => v !== null && v !== undefined && Number.isFinite(v);
+    const kind = buoy && ok(buoy.dp) && ok(buoy.u) && ok(buoy.off_axis) ? "both" : "radar";
+    const s = ch.share, x = [s, s * s].concat(M.feats.map(k => ok(f[k]) ? f[k] : M.fill[k]));
+    if (kind === "both") { const dp = buoy.dp, ca = Math.cos(buoy.off_axis * Math.PI / 180);
+      x.push(dp, Math.max(dp, 0) ** 2, dp < 0 ? 1 : 0, buoy.u * ca, ca); }
+    const K = M.kinds[kind];
+    let p = K.w[0]; for (let i = 0; i < x.length; i++) p += K.w[i + 1] * (x[i] - K.mu[i]) / K.sd[i];
+    p = Math.max(0, p);
+    const sp = K.spread.find(([a, b]) => a <= p && p < b) || K.spread[K.spread.length - 1];
+    const r1 = v => Math.round(v * 10) / 10;
+    const o = { p50: r1(p), p25: r1(Math.max(0, p + sp[2])), p75: r1(p + sp[3]), src: kind, rmse: K.rmse };
+    if (sp.length >= 6) { o.lo95 = r1(Math.max(0, p + sp[4])); o.hi95 = r1(p + sp[5]); }   // the middle 95% of past misses
+    return o;
+  }
+
+  // ------------------------------------------------------------------------------------------------ newest volume
+  async function newestKeys(signal) {
+    const keys = [];
+    for (const back of [0, 1]) {
+      const d = new Date(Date.now() - back * 86400e3);
+      const tag = d.getUTCFullYear() + "/" + String(d.getUTCMonth() + 1).padStart(2, "0") + "/" + String(d.getUTCDate()).padStart(2, "0");
+      let token = null;
+      do {
+        let u = BUCKET + "/?list-type=2&prefix=" + tag + "/PHKM/";
+        if (token) u += "&continuation-token=" + encodeURIComponent(token);
+        const r = await fetch(u, { signal }); if (!r.ok) throw new Error("radar list: HTTP " + r.status);
+        const x = await r.text();
+        for (const m of x.matchAll(/<Key>([^<]+_V0\d)<\/Key>/g)) keys.push(m[1]);
+        const t = x.match(/<NextContinuationToken>([^<]+)<\/NextContinuationToken>/); token = t ? t[1] : null;
+      } while (token);
+      if (keys.length) break;
+    }
+    return keys.sort();
+  }
+  const keyTime = k => { const m = k.match(/PHKM(\d{4})(\d{2})(\d{2})_(\d{2})(\d{2})(\d{2})/); return m ? Date.UTC(+m[1], m[2] - 1, +m[3], +m[4], +m[5], +m[6]) : NaN; };
+
+  // The whole refresh: {status: "ok", ...level, t, key, bytes, reading} or {status: "showers"|"clear_air"|"stale"|"none", ...}
+  async function refresh(L, opts) {
+    opts = opts || {};
+    const keys = await newestKeys(opts.signal);
+    if (!keys.length) return { status: "none" };
+    let key = opts.key || keys[keys.length - 1], t = keyTime(key);
+    if (!opts.key && Date.now() - t > 45 * 60e3) return { status: "stale", t };
+    let vol = await fetchVolume(BUCKET + "/" + key, opts.signal, opts.onBytes);
+    if (!vol.complete && !opts.key && keys.length > 1) {    // the newest file is still being written: the one before
+      key = keys[keys.length - 2]; t = keyTime(key);
+      vol = await fetchVolume(BUCKET + "/" + key, opts.signal, opts.onBytes);
+    }
+    const ch = channel(L, vol);
+    if (!ch) return { status: "none", t, key, bytes: vol.bytes };
+    const base = { t, key, bytes: vol.bytes, reading: ch };
+    if (L.clear_air.includes(ch.vcp)) return { status: "clear_air", ...base };
+    if (ch.z_med !== null && ch.z_med > L.showers_dbz) return { status: "showers", ...base };
+    const f = features(L, vol);
+    return { status: "ok", ...base, f, ...level(L.model, ch, f, L.buoy) };
+  }
+
+  return { bunzip, fetchVolume, channel, features, level, refresh, keyTime };
+})();
+</script><script>
+(function(){
+const dEl=document.getElementById('cn-live-data');if(!dEl||typeof RadarLive==='undefined')return;
+const L=JSON.parse(dEl.textContent),$=id=>document.getElementById(id);
+const go=$('cn-live-go'),box=$('cn-live');if(!go||!box)return;
+const mark=live=>{const t=$('cn-build-tag'),b=$('cn-build');if(t)t.hidden=!live;if(b)b.classList.toggle('cn-was',!!live);};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const hst=ms=>{const d=new Date(ms-10*3600e3);return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getUTCDay()]+' '+String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0');};
+const ago=ms=>{const m=(Date.now()-ms)/60e3;return m<90?Math.max(1,Math.round(m))+' min ago':(m/60).toFixed(m<600?1:0)+' h ago';};
+const tested=ms=>{const d=new Date(ms-10*3600e3),h=d.getUTCHours()+d.getUTCMinutes()/60;return [[5.75,6.75],[8.4,11.25],[18,19],[20,22.85]].some(([a,b])=>a<=h&&h<b);};
+const staleRmse=h=>{const T=L.stale_rmse||[[0,L.model.kinds.both.rmse]];if(h<=T[0][0])return T[0][1];
+  for(let i=1;i<T.length;i++)if(h<=T[i][0]){const[a,x]=T[i-1],[b,y]=T[i];return x+(y-x)*(h-a)/(b-a);}return T[T.length-1][1];};
+const LABEL='Update from the latest radar scan';let ctl=null;
+function reset(){if(ctl)ctl.abort();ctl=null;box.hidden=true;box.innerHTML='';mark(false);go.disabled=false;go.textContent=LABEL;}
+function say(html,live){box.hidden=false;box.innerHTML=html+'<p><button type="button" class="cn-reset">'+(live?'Back to the build\'s estimate':'Close')+'</button></p>';
+  box.querySelector('.cn-reset').onclick=reset;mark(live);}
+const keep=' Still showing the build\'s estimate.';
+go.onclick=async()=>{if(ctl)ctl.abort();ctl=new AbortController();go.disabled=true;go.textContent='Reading the radar…';
+  try{const bt=L.buoy&&L.buoy.hour?Date.parse(L.buoy.hour+':00:00Z'):null,bh=bt?(Date.now()-bt)/3600e3:null,
+      maxH=L.buoy_max_h||24,useB=bh!==null&&bh<=maxH;
+    const r=await RadarLive.refresh({...L,buoy:useB?L.buoy:null},{signal:ctl.signal,onBytes:b=>{go.textContent='Reading the radar… '+(b/1e6).toFixed(1)+' MB';}});
+    const when=r.t?hst(r.t)+' HST ('+ago(r.t)+')':'';
+    if(r.status==='ok'){
+      const kr=L.model.kinds.radar.rmse,f1=v=>v.toFixed(1);
+      let how,alt='';
+      if(r.src==='both'){
+        const ra=RadarLive.level(L.model,r.reading,r.f,null),e=staleRmse(bh);
+        how='Only the radar is new. The buoys (51000 and 51002) are as of the build, '+hst(bt)+' HST ('+ago(bt)+'): a web page '
+          +'cannot read the buoy site, so the next build brings them up to date. With buoys this old the estimate typically '
+          +'misses by about '+f1(e)+' kt (RMSE; '+f1(L.stale_rmse[0][1])+' with fresh buoys, '+f1(kr)+' from the radar alone).';
+        alt='<p class="cn-dim">Radar alone, for comparison: about '+Math.round(ra.p50)+' kt (half the time within '+Math.round(ra.p25)+'–'
+          +Math.round(ra.p75)+'), less reliable ('+f1(kr)+' kt). '+(Math.abs(ra.p50-r.p50)>=4
+          ?'<b>The two differ by '+Math.round(Math.abs(ra.p50-r.p50))+' kt:</b> the setup may have changed since the build; trust the next build or satellite pass.'
+          :'The two agree within a few knots.')+'</p>';}
+      else how='Radar alone: '+(L.buoy?'the build\'s buoy readings are over '+maxH+' h old':'the build had no buoy readings')
+          +', so this misses by about '+f1(r.rmse)+' kt (RMSE) rather than '+f1(L.model.kinds.both.rmse)+'.';
+      say('<p><b>Updated in your browser</b> from the Kohala radar scan at '+when+'.</p>'
+        +'<p class="cn-big">About <b>'+Math.round(r.p50)+' kt</b> typical across the channel (half the time within '+Math.round(r.p25)+'–'+Math.round(r.p75)+' kt'
+          +(r.lo95!=null?'; 95% of the time within '+Math.round(r.lo95)+'–'+Math.round(r.hi95):'')+').</p>'
+        +'<p class="cn-dim">'+how+' '+(L.below||'The chart and map below are')+' still the build\'s.</p>'+alt
+        +(tested(r.t)?'':'<span class="cn-flag">This hour has never been checked against a satellite (they pass at about 06, 09–10:45, 18:30 and 20:30–22:20 HST).</span>'),true);}
+    else if(r.status==='stale')say('<p>No new radar scan in the last 45 minutes (the newest is from '+when+'), so there is nothing to update from.'+keep+'</p>');
+    else if(r.status==='showers')say('<p>The newest radar scan ('+when+') has showers over the channel. The radar reads high in rain, so it cannot update the estimate.'+keep+'</p>');
+    else if(r.status==='clear_air')say('<p>The radar is in its clear-air scan mode ('+when+'), which the estimate is not trained on.'+keep+'</p>');
+    else say('<p>The newest radar scan'+(when?' ('+when+')':'')+' had no usable channel data.'+keep+'</p>');
+  }catch(e){if(e.name==='AbortError')return;say('<p>Could not read the radar data ('+esc(e.message||e)+').'+keep+'</p>');}
+  finally{ctl=null;go.disabled=false;if(go.textContent!==LABEL)go.textContent='Update again';}};
+})();
+</script><p class="note"> Experimental; typically misses by about 2 kt. <a href="report.html#channel-now">Map, accuracy and method</a></p></div><div><h3><a href="report.html#exp-regional-gradient">Buoy pressure gradient</a></h3><div class="tsc" id="fp-buoy-pressure" aria-label="Buoy pressures and gradient, last 24 hours"><div class="tsc-host"></div><input type="range" class="tsc-slider" autocomplete="off" min="0" max="143" step="1" value="143" aria-label="Time"><div class="tsc-readout" aria-live="polite"></div><script type="application/json" class="tsc-data">{"times":["2026-12-25T06:00:00-10:00","2026-12-25T06:10:00-10:00","2026-12-25T06:20:00-10:00","2026-12-25T06:30:00-10:00","2026-12-25T06:40:00-10:00","2026-12-25T06:50:00-10:00","2026-12-25T07:00:00-10:00","2026-12-25T07:10:00-10:00","2026-12-25T07:20:00-10:00","2026-12-25T07:30:00-10:00","2026-12-25T07:40:00-10:00","2026-12-25T07:50:00-10:00","2026-12-25T08:00:00-10:00","2026-12-25T08:10:00-10:00","2026-12-25T08:20:00-10:00","2026-12-25T08:30:00-10:00","2026-12-25T08:40:00-10:00","2026-12-25T08:50:00-10:00","2026-12-25T09:00:00-10:00","2026-12-25T09:10:00-10:00","2026-12-25T09:20:00-10:00","2026-12-25T09:30:00-10:00","2026-12-25T09:40:00-10:00","2026-12-25T09:50:00-10:00","2026-12-25T10:00:00-10:00","2026-12-25T10:10:00-10:00","2026-12-25T10:20:00-10:00","2026-12-25T10:30:00-10:00","2026-12-25T10:40:00-10:00","2026-12-25T10:50:00-10:00","2026-12-25T11:00:00-10:00","2026-12-25T11:10:00-10:00","2026-12-25T11:20:00-10:00","2026-12-25T11:30:00-10:00","2026-12-25T11:40:00-10:00","2026-12-25T11:50:00-10:00","2026-12-25T12:00:00-10:00","2026-12-25T12:10:00-10:00","2026-12-25T12:20:00-10:00","2026-12-25T12:30:00-10:00","2026-12-25T12:40:00-10:00","2026-12-25T12:50:00-10:00","2026-12-25T13:00:00-10:00","2026-12-25T13:10:00-10:00","2026-12-25T13:30:00-10:00","2026-12-25T13:40:00-10:00","2026-12-25T13:50:00-10:00","2026-12-25T14:00:00-10:00","2026-12-25T14:10:00-10:00","2026-12-25T14:20:00-10:00","2026-12-25T14:30:00-10:00","2026-12-25T14:40:00-10:00","2026-12-25T14:50:00-10:00","2026-12-25T15:00:00-10:00","2026-12-25T15:10:00-10:00","2026-12-25T15:20:00-10:00","2026-12-25T15:30:00-10:00","2026-12-25T15:40:00-10:00","2026-12-25T15:50:00-10:00","2026-12-25T16:00:00-10:00","2026-12-25T16:10:00-10:00","2026-12-25T16:20:00-10:00","2026-12-25T16:30:00-10:00","2026-12-25T16:40:00-10:00","2026-12-25T16:50:00-10:00","2026-12-25T17:00:00-10:00","2026-12-25T17:10:00-10:00","2026-12-25T17:20:00-10:00","2026-12-25T17:30:00-10:00","2026-12-25T17:40:00-10:00","2026-12-25T17:50:00-10:00","2026-12-25T18:00:00-10:00","2026-12-25T18:10:00-10:00","2026-12-25T18:20:00-10:00","2026-12-25T18:30:00-10:00","2026-12-25T18:40:00-10:00","2026-12-25T18:50:00-10:00","2026-12-25T19:00:00-10:00","2026-12-25T19:10:00-10:00","2026-12-25T19:20:00-10:00","2026-12-25T19:30:00-10:00","2026-12-25T19:40:00-10:00","2026-12-25T19:50:00-10:00","2026-12-25T20:00:00-10:00","2026-12-25T20:10:00-10:00","2026-12-25T20:20:00-10:00","2026-12-25T20:30:00-10:00","2026-12-25T20:40:00-10:00","2026-12-25T20:50:00-10:00","2026-12-25T21:00:00-10:00","2026-12-25T21:10:00-10:00","2026-12-25T21:20:00-10:00","2026-12-25T21:30:00-10:00","2026-12-25T21:40:00-10:00","2026-12-25T21:50:00-10:00","2026-12-25T22:00:00-10:00","2026-12-25T22:10:00-10:00","2026-12-25T22:20:00-10:00","2026-12-25T22:30:00-10:00","2026-12-25T22:40:00-10:00","2026-12-25T22:50:00-10:00","2026-12-25T23:00:00-10:00","2026-12-25T23:10:00-10:00","2026-12-25T23:20:00-10:00","2026-12-25T23:30:00-10:00","2026-12-25T23:40:00-10:00","2026-12-25T23:50:00-10:00","2026-12-26T00:00:00-10:00","2026-12-26T00:10:00-10:00","2026-12-26T00:20:00-10:00","2026-12-26T00:30:00-10:00","2026-12-26T00:40:00-10:00","2026-12-26T00:50:00-10:00","2026-12-26T01:00:00-10:00","2026-12-26T01:10:00-10:00","2026-12-26T01:20:00-10:00","2026-12-26T01:30:00-10:00","2026-12-26T01:40:00-10:00","2026-12-26T01:50:00-10:00","2026-12-26T02:00:00-10:00","2026-12-26T02:10:00-10:00","2026-12-26T02:20:00-10:00","2026-12-26T02:30:00-10:00","2026-12-26T02:40:00-10:00","2026-12-26T02:50:00-10:00","2026-12-26T03:00:00-10:00","2026-12-26T03:10:00-10:00","2026-12-26T03:20:00-10:00","2026-12-26T03:30:00-10:00","2026-12-26T03:40:00-10:00","2026-12-26T03:50:00-10:00","2026-12-26T04:00:00-10:00","2026-12-26T04:10:00-10:00","2026-12-26T04:20:00-10:00","2026-12-26T04:30:00-10:00","2026-12-26T04:40:00-10:00","2026-12-26T04:50:00-10:00","2026-12-26T05:00:00-10:00","2026-12-26T05:10:00-10:00","2026-12-26T05:20:00-10:00","2026-12-26T05:30:00-10:00","2026-12-26T05:40:00-10:00","2026-12-26T05:50:00-10:00","2026-12-26T06:00:00-10:00"],"panels":[{"title":"Pressure difference, 51000 minus 51002","unit":"hPa","decimals":1,"zero":true,"series":[{"name":"Difference","color":"#6b7480","values":[3.8,3.7,3.7,3.8,3.6,3.6,3.8,3.8,3.7,3.9,3.9,3.9,3.7,3.6,3.7,3.6,3.7,3.6,3.6,3.7,3.8,3.7,3.8,3.8,3.7,null,3.8,4.0,null,3.9,4.0,4.0,4.0,3.9,3.9,3.8,3.8,3.8,3.8,3.9,3.9,3.9,4.0,3.9,3.8,3.7,3.7,3.7,3.8,3.9,3.9,4.1,4.2,4.1,4.1,4.1,4.0,4.1,4.1,4.0,4.0,4.1,4.0,4.0,4.0,4.1,4.0,4.0,4.2,4.3,4.3,4.4,4.5,4.7,4.7,4.8,4.9,4.9,4.8,4.7,4.7,4.7,4.6,4.6,4.5,4.6,4.5,4.5,4.4,4.4,4.4,4.5,4.4,4.4,4.6,4.4,4.1,4.2,4.2,4.0,4.0,4.0,3.8,3.7,3.7,3.7,3.5,3.5,3.7,3.6,3.5,3.6,3.6,3.6,3.6,3.6,3.6,3.5,3.7,3.7,3.5,3.7,3.7,4.0,4.0,4.1,4.1,4.1,4.1,4.0,3.9,4.0,3.9,4.0,4.2,4.1,4.1,4.0,4.0,3.9,4.1,4.2,4.3,4.4]}]},{"title":"Geostrophic wind from that gradient","unit":"kt","decimals":0,"series":[{"name":"Geostrophic wind","color":"#6b7480","values":[14.45,14.07,14.07,14.45,13.69,13.69,14.45,14.45,14.07,14.83,14.83,14.83,14.07,13.69,14.07,13.69,14.07,13.69,13.69,14.07,14.45,14.07,14.45,14.45,14.07,null,14.45,15.21,null,14.83,15.21,15.21,15.21,14.83,14.83,14.45,14.45,14.45,14.45,14.83,14.83,14.83,15.21,14.83,14.45,14.07,14.07,14.07,14.45,14.83,14.83,15.59,15.97,15.59,15.59,15.59,15.21,15.59,15.59,15.21,15.21,15.59,15.21,15.21,15.21,15.59,15.21,15.21,15.97,16.35,16.35,16.73,17.11,17.87,17.87,18.25,18.63,18.63,18.25,17.87,17.87,17.87,17.49,17.49,17.11,17.49,17.11,17.11,16.73,16.73,16.73,17.11,16.73,16.73,17.49,16.73,15.59,15.97,15.97,15.21,15.21,15.21,14.45,14.07,14.07,14.07,13.31,13.31,14.07,13.69,13.31,13.69,13.69,13.69,13.69,13.69,13.69,13.31,14.07,14.07,13.31,14.07,14.07,15.21,15.21,15.59,15.59,15.59,15.59,15.21,14.83,15.21,14.83,15.21,15.97,15.59,15.59,15.21,15.21,14.83,15.59,15.97,16.35,16.73]}]}],"now":143}</script></div><p class="note">51000 lies northeast of the islands, 51002 southwest: the bigger the difference, the harder the trades push.</p></div><div><h3><a href="report.html#exp-inflow">Buoy wind speed and direction</a></h3><div class="tsc" id="fp-buoy-wind" aria-label="Buoy winds and alignment, last 24 hours"><div class="tsc-host"></div><input type="range" class="tsc-slider" autocomplete="off" min="0" max="143" step="1" value="143" aria-label="Time"><div class="tsc-readout" aria-live="polite"></div><script type="application/json" class="tsc-data">{"times":["2026-12-25T06:00:00-10:00","2026-12-25T06:10:00-10:00","2026-12-25T06:20:00-10:00","2026-12-25T06:30:00-10:00","2026-12-25T06:40:00-10:00","2026-12-25T06:50:00-10:00","2026-12-25T07:00:00-10:00","2026-12-25T07:10:00-10:00","2026-12-25T07:20:00-10:00","2026-12-25T07:30:00-10:00","2026-12-25T07:40:00-10:00","2026-12-25T07:50:00-10:00","2026-12-25T08:00:00-10:00","2026-12-25T08:10:00-10:00","2026-12-25T08:20:00-10:00","2026-12-25T08:30:00-10:00","2026-12-25T08:40:00-10:00","2026-12-25T08:50:00-10:00","2026-12-25T09:00:00-10:00","2026-12-25T09:10:00-10:00","2026-12-25T09:20:00-10:00","2026-12-25T09:30:00-10:00","2026-12-25T09:40:00-10:00","2026-12-25T09:50:00-10:00","2026-12-25T10:00:00-10:00","2026-12-25T10:10:00-10:00","2026-12-25T10:20:00-10:00","2026-12-25T10:30:00-10:00","2026-12-25T10:40:00-10:00","2026-12-25T10:50:00-10:00","2026-12-25T11:00:00-10:00","2026-12-25T11:10:00-10:00","2026-12-25T11:20:00-10:00","2026-12-25T11:30:00-10:00","2026-12-25T11:40:00-10:00","2026-12-25T11:50:00-10:00","2026-12-25T12:00:00-10:00","2026-12-25T12:10:00-10:00","2026-12-25T12:20:00-10:00","2026-12-25T12:30:00-10:00","2026-12-25T12:40:00-10:00","2026-12-25T12:50:00-10:00","2026-12-25T13:00:00-10:00","2026-12-25T13:10:00-10:00","2026-12-25T13:30:00-10:00","2026-12-25T13:40:00-10:00","2026-12-25T13:50:00-10:00","2026-12-25T14:00:00-10:00","2026-12-25T14:10:00-10:00","2026-12-25T14:20:00-10:00","2026-12-25T14:30:00-10:00","2026-12-25T14:40:00-10:00","2026-12-25T14:50:00-10:00","2026-12-25T15:00:00-10:00","2026-12-25T15:10:00-10:00","2026-12-25T15:20:00-10:00","2026-12-25T15:30:00-10:00","2026-12-25T15:40:00-10:00","2026-12-25T15:50:00-10:00","2026-12-25T16:00:00-10:00","2026-12-25T16:10:00-10:00","2026-12-25T16:20:00-10:00","2026-12-25T16:30:00-10:00","2026-12-25T16:40:00-10:00","2026-12-25T16:50:00-10:00","2026-12-25T17:00:00-10:00","2026-12-25T17:10:00-10:00","2026-12-25T17:20:00-10:00","2026-12-25T17:30:00-10:00","2026-12-25T17:40:00-10:00","2026-12-25T17:50:00-10:00","2026-12-25T18:00:00-10:00","2026-12-25T18:10:00-10:00","2026-12-25T18:20:00-10:00","2026-12-25T18:30:00-10:00","2026-12-25T18:40:00-10:00","2026-12-25T18:50:00-10:00","2026-12-25T19:00:00-10:00","2026-12-25T19:10:00-10:00","2026-12-25T19:20:00-10:00","2026-12-25T19:30:00-10:00","2026-12-25T19:40:00-10:00","2026-12-25T19:50:00-10:00","2026-12-25T20:00:00-10:00","2026-12-25T20:10:00-10:00","2026-12-25T20:20:00-10:00","2026-12-25T20:30:00-10:00","2026-12-25T20:40:00-10:00","2026-12-25T20:50:00-10:00","2026-12-25T21:00:00-10:00","2026-12-25T21:10:00-10:00","2026-12-25T21:20:00-10:00","2026-12-25T21:30:00-10:00","2026-12-25T21:40:00-10:00","2026-12-25T21:50:00-10:00","2026-12-25T22:00:00-10:00","2026-12-25T22:10:00-10:00","2026-12-25T22:20:00-10:00","2026-12-25T22:30:00-10:00","2026-12-25T22:40:00-10:00","2026-12-25T22:50:00-10:00","2026-12-25T23:00:00-10:00","2026-12-25T23:10:00-10:00","2026-12-25T23:20:00-10:00","2026-12-25T23:30:00-10:00","2026-12-25T23:40:00-10:00","2026-12-25T23:50:00-10:00","2026-12-26T00:00:00-10:00","2026-12-26T00:10:00-10:00","2026-12-26T00:20:00-10:00","2026-12-26T00:30:00-10:00","2026-12-26T00:40:00-10:00","2026-12-26T00:50:00-10:00","2026-12-26T01:00:00-10:00","2026-12-26T01:10:00-10:00","2026-12-26T01:20:00-10:00","2026-12-26T01:30:00-10:00","2026-12-26T01:40:00-10:00","2026-12-26T01:50:00-10:00","2026-12-26T02:00:00-10:00","2026-12-26T02:10:00-10:00","2026-12-26T02:20:00-10:00","2026-12-26T02:30:00-10:00","2026-12-26T02:40:00-10:00","2026-12-26T02:50:00-10:00","2026-12-26T03:00:00-10:00","2026-12-26T03:10:00-10:00","2026-12-26T03:20:00-10:00","2026-12-26T03:30:00-10:00","2026-12-26T03:40:00-10:00","2026-12-26T03:50:00-10:00","2026-12-26T04:00:00-10:00","2026-12-26T04:10:00-10:00","2026-12-26T04:20:00-10:00","2026-12-26T04:30:00-10:00","2026-12-26T04:40:00-10:00","2026-12-26T04:50:00-10:00","2026-12-26T05:00:00-10:00","2026-12-26T05:10:00-10:00","2026-12-26T05:20:00-10:00","2026-12-26T05:30:00-10:00","2026-12-26T05:40:00-10:00","2026-12-26T05:50:00-10:00","2026-12-26T06:00:00-10:00"],"panels":[{"title":"Wind at the buoys","unit":"kt","decimals":0,"series":[{"name":"51000 (NE) wind","color":"#1f77b4","values":[5.83,7.78,7.78,7.78,7.78,7.78,7.78,7.78,7.78,5.83,5.83,7.78,7.78,7.78,7.78,5.83,7.78,5.83,7.78,7.78,7.78,7.78,7.78,7.78,7.78,null,7.78,7.78,null,9.72,9.72,9.72,9.72,9.72,9.72,9.72,11.66,11.66,11.66,9.72,9.72,9.72,9.72,9.72,9.72,9.72,9.72,9.72,9.72,9.72,9.72,9.72,9.72,9.72,9.72,7.78,9.72,9.72,9.72,9.72,9.72,9.72,9.72,9.72,9.72,9.72,9.72,9.72,9.72,9.72,9.72,9.72,9.72,9.72,9.72,11.66,11.66,11.66,13.61,11.66,11.66,11.66,11.66,13.61,13.61,17.49,15.55,15.55,13.61,13.61,13.61,15.55,17.49,19.44,15.55,15.55,17.49,19.44,17.49,17.49,19.44,19.44,17.49,17.49,17.49,17.49,17.49,17.49,17.49,17.49,15.55,15.55,17.49,15.55,15.55,15.55,15.55,15.55,15.55,13.61,13.61,13.61,13.61,13.61,13.61,13.61,13.61,13.61,13.61,13.61,13.61,13.61,13.61,13.61,13.61,13.61,13.61,11.66,11.66,11.66,11.66,11.66,11.66,11.66]},{"name":"51000 (NE) gust","color":"#1f77b4","values":[7.78,9.72,9.72,11.66,11.66,11.66,9.72,9.72,9.72,7.78,7.78,9.72,9.72,9.72,9.72,9.72,9.72,9.72,9.72,11.66,9.72,9.72,9.72,11.66,11.66,null,11.66,11.66,null,11.66,11.66,11.66,11.66,11.66,11.66,13.61,13.61,13.61,13.61,13.61,13.61,11.66,11.66,11.66,11.66,13.61,13.61,11.66,11.66,13.61,11.66,11.66,11.66,11.66,11.66,11.66,11.66,11.66,13.61,13.61,13.61,11.66,11.66,13.61,11.66,13.61,13.61,11.66,11.66,13.61,13.61,11.66,11.66,11.66,13.61,13.61,13.61,15.55,15.55,15.55,15.55,15.55,15.55,15.55,19.44,23.33,17.49,19.44,17.49,17.49,17.49,21.38,23.33,23.33,19.44,19.44,23.33,23.33,23.33,23.33,23.33,23.33,23.33,21.38,21.38,21.38,21.38,21.38,19.44,19.44,19.44,19.44,19.44,19.44,19.44,19.44,19.44,19.44,17.49,19.44,17.49,17.49,17.49,17.49,17.49,17.49,17.49,17.49,17.49,17.49,15.55,17.49,17.49,17.49,15.55,15.55,15.55,15.55,15.55,15.55,15.55,15.55,15.55,13.61],"dash":true},{"name":"51002 (SW) wind","color":"#e07b1f","values":[21.38,21.38,23.33,21.38,21.38,21.38,21.38,19.44,19.44,19.44,19.44,19.44,21.38,21.38,21.38,23.33,23.33,23.33,23.33,21.38,21.38,21.38,23.33,23.33,23.33,23.33,23.33,25.27,25.27,23.33,23.33,23.33,23.33,21.38,19.44,19.44,19.44,19.44,19.44,19.44,17.49,17.49,17.49,17.49,17.49,17.49,17.49,17.49,17.49,17.49,17.49,17.49,17.49,17.49,17.49,17.49,17.49,19.44,19.44,19.44,17.49,17.49,17.49,19.44,17.49,17.49,19.44,19.44,19.44,19.44,19.44,19.44,19.44,19.44,19.44,21.38,21.38,21.38,23.33,21.38,21.38,21.38,21.38,21.38,21.38,21.38,23.33,21.38,21.38,21.38,21.38,21.38,21.38,23.33,21.38,23.33,21.38,21.38,21.38,21.38,19.44,19.44,21.38,19.44,19.44,21.38,25.27,19.44,21.38,23.33,23.33,21.38,21.38,21.38,21.38,21.38,21.38,21.38,21.38,23.33,21.38,19.44,21.38,21.38,21.38,21.38,21.38,21.38,21.38,21.38,19.44,17.49,19.44,17.49,21.38,21.38,21.38,21.38,19.44,19.44,19.44,17.49,19.44,21.38]},{"name":"51002 (SW) gust","color":"#e07b1f","values":[25.27,25.27,29.16,27.21,25.27,25.27,25.27,25.27,23.33,25.27,23.33,25.27,25.27,25.27,27.21,27.21,29.16,27.21,27.21,25.27,25.27,27.21,27.21,27.21,27.21,27.21,27.21,29.16,29.16,29.16,29.16,29.16,27.21,25.27,23.33,23.33,23.33,25.27,23.33,23.33,23.33,21.38,21.38,19.44,21.38,23.33,21.38,21.38,21.38,21.38,19.44,19.44,21.38,21.38,23.33,21.38,23.33,23.33,21.38,23.33,21.38,21.38,21.38,23.33,21.38,21.38,23.33,23.33,23.33,23.33,23.33,23.33,23.33,23.33,25.27,25.27,25.27,27.21,27.21,25.27,25.27,23.33,27.21,25.27,25.27,27.21,27.21,27.21,25.27,25.27,27.21,25.27,25.27,25.27,27.21,27.21,25.27,25.27,25.27,25.27,23.33,25.27,25.27,23.33,25.27,29.16,33.05,23.33,27.21,27.21,25.27,27.21,25.27,27.21,27.21,25.27,25.27,27.21,27.21,27.21,25.27,25.27,25.27,25.27,25.27,25.27,27.21,25.27,25.27,25.27,27.21,21.38,23.33,21.38,25.27,25.27,25.27,27.21,23.33,27.21,23.33,23.33,25.27,25.27],"dash":true}]},{"title":"Wind direction off the channel axis","unit":"\u00b0","decimals":0,"refs":[[15,"15\u00b0"],[30,"30\u00b0"]],"zero":true,"series":[{"name":"51000 (NE) off axis","color":"#1f77b4","values":[26.0,36.0,36.0,46.0,46.0,46.0,46.0,46.0,46.0,36.0,36.0,46.0,46.0,46.0,56.0,36.0,46.0,46.0,46.0,46.0,46.0,46.0,46.0,36.0,46.0,null,46.0,46.0,null,56.0,46.0,46.0,46.0,46.0,46.0,56.0,56.0,46.0,56.0,46.0,46.0,56.0,46.0,46.0,36.0,46.0,36.0,36.0,26.0,26.0,46.0,36.0,26.0,36.0,36.0,26.0,36.0,36.0,36.0,36.0,36.0,36.0,26.0,26.0,26.0,26.0,36.0,26.0,36.0,26.0,26.0,26.0,26.0,26.0,36.0,26.0,36.0,36.0,36.0,36.0,36.0,26.0,26.0,36.0,36.0,46.0,36.0,46.0,46.0,36.0,36.0,26.0,16.0,16.0,16.0,26.0,16.0,26.0,36.0,16.0,16.0,16.0,6.0,16.0,16.0,16.0,16.0,16.0,16.0,16.0,16.0,16.0,16.0,6.0,6.0,6.0,16.0,16.0,6.0,6.0,6.0,6.0,16.0,16.0,6.0,6.0,16.0,16.0,16.0,26.0,26.0,16.0,16.0,16.0,16.0,16.0,16.0,6.0,16.0,16.0,16.0,16.0,16.0,16.0]},{"name":"51002 (SW) off axis","color":"#e07b1f","values":[4.0,4.0,4.0,4.0,6.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,14.0,4.0,14.0,14.0,14.0,14.0,14.0,14.0,14.0,14.0,14.0,14.0,14.0,4.0,14.0,14.0,14.0,14.0,14.0,14.0,14.0,14.0,14.0,14.0,14.0,14.0,14.0,14.0,14.0,14.0,14.0,14.0,14.0,14.0,24.0,24.0,14.0,4.0,4.0,4.0,6.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,6.0,6.0,6.0,4.0,6.0,4.0,4.0,6.0,6.0,6.0,6.0,6.0,6.0,6.0,6.0,4.0,4.0,6.0,6.0,6.0,6.0,6.0,6.0,6.0,6.0,6.0,6.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,14.0,4.0,14.0,14.0,14.0,4.0,4.0,14.0,14.0,14.0,14.0,14.0,14.0,14.0,4.0,14.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,4.0,14.0,14.0,14.0,14.0,14.0,4.0,4.0,4.0,4.0,4.0,4.0,14.0,4.0,4.0,4.0]}]}],"now":143}</script></div><p class="note">Latest: 51000 (NE): from 050°, 12 kt, gusts 14; 51002 (SW): from 070°, 21 kt, gusts 25. Direction is drawn as degrees off the channel axis: 0° is straight down it.</p></div></div></section>
+<section id="fp-charts"><div class="sh"><h2>The Pacific</h2><span>Ocean Prediction Center charts, valid times HST</span><a href="report.html#matrix">In the full briefing</a></div>
+<div class="opc-matrix" tabindex="0" role="group" aria-label="Pacific charts"><table>
+<tr><th></th><th>Latest</th><th>24 h</th><th>48 h</th><th>72 h</th><th>96 h</th></tr>
+<tr><td class="opc-row-head"><strong>Surface Analysis</strong><small>Forecasts from the 12Z Sat 26 Dec run</small></td>
+<td class="opc-cell state-fresh"><a class="mc" href="images/synoptic/surface_analysis_latest.gif" data-i="0"><img src="images/thumbs/surface_analysis_latest.webp" width="560" height="357" alt="Surface · Latest. Valid Sat 2 AM HST"></a><div class="opc-meta" data-vt="2026-12-26T12:00:00Z"><div>Valid Sat 26 Dec 02:00 HST <span class="opc-utc">(12Z)</span></div><div>Issued 14:37Z, <span data-utc="2026-12-26T14:37:00Z">2 h ago</span></div><span class="opc-badge fresh" data-due="2026-12-26T20:30:00Z" data-out="2026-12-26T22:00:00Z">Newest at this build</span><a class="opc-newer" href="https://ocean.weather.gov/Loops/index.php?category=pacific&amp;product=pacsfcf00&amp;days=10&amp;loop=0" target="_blank" hidden>See it at OPC</a></div></td>
+<td class="opc-cell state-fresh"><a class="mc" href="images/synoptic/surface_analysis_24h.gif" data-i="1"><img src="images/thumbs/surface_analysis_24h.webp" width="560" height="357" alt="Surface · 24 h. Valid Sat 2 PM HST · older run"></a><div class="opc-meta" data-vt="2026-12-27T00:00:00Z"><div>Valid Sat 26 Dec 14:00 HST <span class="opc-utc">(00Z)</span></div><div>Issued 07:05Z, <span data-utc="2026-12-26T07:05:00Z">9 h ago</span></div><span class="opc-badge fresh" data-due="2026-12-26T17:00:00Z" data-out="2026-12-26T20:00:00Z">Newest at this build</span><a class="opc-newer" href="https://ocean.weather.gov/Loops/index.php?category=pacific&amp;product=pacsfcf24&amp;days=10&amp;loop=0" target="_blank" hidden>See it at OPC</a><div class="opc-flag" data-valid="2026-12-27T00:00:00Z" hidden>Its valid time has passed.</div><div class="opc-flag">From the 00Z Sat 26 Dec run; the newer run's chart isn't posted yet.</div></div></td>
+<td class="opc-cell state-fresh"><a class="mc" href="images/synoptic/surface_analysis_48h.gif" data-i="2"><img src="images/thumbs/surface_analysis_48h.webp" width="560" height="357" alt="Surface · 48 h. Valid Sun 2 PM HST · older run"></a><div class="opc-meta" data-vt="2026-12-28T00:00:00Z"><div>Valid Sun 27 Dec 14:00 HST <span class="opc-utc">(00Z)</span></div><div>Issued 06:00Z, <span data-utc="2026-12-26T06:00:00Z">10 h ago</span></div><span class="opc-badge fresh" data-due="2026-12-26T17:30:00Z" data-out="2026-12-26T22:00:00Z">Newest at this build</span><a class="opc-newer" href="https://ocean.weather.gov/Loops/index.php?category=pacific&amp;product=pacsfcf48&amp;days=10&amp;loop=0" target="_blank" hidden>See it at OPC</a><div class="opc-flag" data-valid="2026-12-28T00:00:00Z" hidden>Its valid time has passed.</div><div class="opc-flag">From the 00Z Sat 26 Dec run; the newer run's chart isn't posted yet.</div></div></td>
+<td class="opc-cell state-fresh"><a class="mc" href="images/synoptic/surface_analysis_72h.gif" data-i="3"><img src="images/thumbs/surface_analysis_72h.webp" width="560" height="357" alt="Surface · 72 h. Valid Mon 2 AM HST"></a><div class="opc-meta" data-vt="2026-12-28T12:00:00Z"><div>Valid Mon 28 Dec 02:00 HST <span class="opc-utc">(12Z)</span></div><div>Issued 19:51Z, <span data-utc="2026-12-25T19:51:00Z">21 h ago</span></div><span class="opc-badge fresh" data-due="2026-12-26T17:30:00Z" data-out="2026-12-26T22:30:00Z">Newest at this build</span><a class="opc-newer" href="https://ocean.weather.gov/Loops/index.php?category=pacific&amp;product=pacsfcf72&amp;days=10&amp;loop=0" target="_blank" hidden>See it at OPC</a><div class="opc-flag" data-valid="2026-12-28T12:00:00Z" hidden>Its valid time has passed.</div><div class="opc-flag">From the 12Z Fri 25 Dec run: OPC draws this chart once a day.</div></div></td>
+<td class="opc-cell state-fresh"><a class="mc" href="images/synoptic/surface_analysis_96h.gif" data-i="4"><img src="images/thumbs/surface_analysis_96h.webp" width="560" height="357" alt="Surface · 96 h. Valid Wed 2 AM HST"></a><div class="opc-meta" data-vt="2026-12-30T12:00:00Z"><div>Valid Wed 30 Dec 02:00 HST <span class="opc-utc">(12Z)</span></div><div>Issued 15:29Z, <span data-utc="2026-12-26T15:29:00Z">1 h ago</span></div><span class="opc-badge fresh" data-due="2026-12-27T14:30:00Z" data-out="2026-12-27T19:00:00Z">Newest at this build</span><a class="opc-newer" href="https://ocean.weather.gov/Loops/index.php?category=pacific&amp;product=pacsfcf96&amp;days=10&amp;loop=0" target="_blank" hidden>See it at OPC</a><div class="opc-flag" data-valid="2026-12-30T12:00:00Z" hidden>Its valid time has passed.</div></div></td>
+</tr>
+<tr><td class="opc-row-head"><strong>500 mb</strong><small>Forecasts from the 00Z Sat 26 Dec run</small></td>
+<td class="opc-cell state-fresh"><a class="mc" href="images/synoptic/500mb_latest.gif" data-i="5"><img src="images/thumbs/500mb_latest.webp" width="560" height="357" alt="500 mb · Latest. Valid Sat 2 AM HST"></a><div class="opc-meta" data-vt="2026-12-26T12:00:00Z"><div>Valid Sat 26 Dec 02:00 HST <span class="opc-utc">(12Z)</span></div><div>Issued 14:15Z, <span data-utc="2026-12-26T14:15:00Z">2 h ago</span></div><span class="opc-badge fresh" data-due="2026-12-27T02:00:00Z" data-out="2026-12-27T02:30:00Z">Newest at this build</span><a class="opc-newer" href="https://ocean.weather.gov/Loops/index.php?category=pacific&amp;product=pac500f00&amp;days=10&amp;loop=0" target="_blank" hidden>See it at OPC</a></div></td>
+<td class="opc-cell state-fresh"><a class="mc" href="images/synoptic/500mb_24h.gif" data-i="6"><img src="images/thumbs/500mb_24h.webp" width="560" height="357" alt="500 mb · 24 h. Valid Sat 2 PM HST"></a><div class="opc-meta" data-vt="2026-12-27T00:00:00Z"><div>Valid Sat 26 Dec 14:00 HST <span class="opc-utc">(00Z)</span></div><div>Issued 05:28Z, <span data-utc="2026-12-26T05:28:00Z">11 h ago</span></div><span class="opc-badge fresh" data-due="2026-12-26T17:00:00Z" data-out="2026-12-26T18:00:00Z">Newest at this build</span><a class="opc-newer" href="https://ocean.weather.gov/Loops/index.php?category=pacific&amp;product=pac500f24&amp;days=10&amp;loop=0" target="_blank" hidden>See it at OPC</a><div class="opc-flag" data-valid="2026-12-27T00:00:00Z" hidden>Its valid time has passed.</div></div></td>
+<td class="opc-cell state-fresh"><a class="mc" href="images/synoptic/500mb_48h.gif" data-i="7"><img src="images/thumbs/500mb_48h.webp" width="560" height="357" alt="500 mb · 48 h. Valid Sun 2 PM HST"></a><div class="opc-meta" data-vt="2026-12-28T00:00:00Z"><div>Valid Sun 27 Dec 14:00 HST <span class="opc-utc">(00Z)</span></div><div>Issued 05:29Z, <span data-utc="2026-12-26T05:29:00Z">11 h ago</span></div><span class="opc-badge fresh" data-due="2026-12-26T17:00:00Z" data-out="2026-12-26T18:00:00Z">Newest at this build</span><a class="opc-newer" href="https://ocean.weather.gov/Loops/index.php?category=pacific&amp;product=pac500f48&amp;days=10&amp;loop=0" target="_blank" hidden>See it at OPC</a><div class="opc-flag" data-valid="2026-12-28T00:00:00Z" hidden>Its valid time has passed.</div></div></td>
+<td class="opc-cell state-fresh"><a class="mc" href="images/synoptic/500mb_72h.gif" data-i="8"><img src="images/thumbs/500mb_72h.webp" width="560" height="357" alt="500 mb · 72 h. Valid Mon 2 AM HST"></a><div class="opc-meta" data-vt="2026-12-28T12:00:00Z"><div>Valid Mon 28 Dec 02:00 HST <span class="opc-utc">(12Z)</span></div><div>Issued 17:30Z, <span data-utc="2026-12-25T17:30:00Z">23 h ago</span></div><span class="opc-badge fresh" data-due="2026-12-26T17:00:00Z" data-out="2026-12-26T18:00:00Z">Newest at this build</span><a class="opc-newer" href="https://ocean.weather.gov/Loops/index.php?category=pacific&amp;product=pac500f72&amp;days=10&amp;loop=0" target="_blank" hidden>See it at OPC</a><div class="opc-flag" data-valid="2026-12-28T12:00:00Z" hidden>Its valid time has passed.</div><div class="opc-flag">From the 12Z Fri 25 Dec run: OPC draws this chart once a day.</div></div></td>
+<td class="opc-cell state-fresh"><a class="mc" href="images/synoptic/500mb_96h.gif" data-i="9"><img src="images/thumbs/500mb_96h.webp" width="560" height="357" alt="500 mb · 96 h. Valid Tue 2 AM HST"></a><div class="opc-meta" data-vt="2026-12-29T12:00:00Z"><div>Valid Tue 29 Dec 02:00 HST <span class="opc-utc">(12Z)</span></div><div>Issued 17:30Z, <span data-utc="2026-12-25T17:30:00Z">23 h ago</span></div><span class="opc-badge fresh" data-due="2026-12-26T17:00:00Z" data-out="2026-12-26T18:00:00Z">Newest at this build</span><a class="opc-newer" href="https://ocean.weather.gov/Loops/index.php?category=pacific&amp;product=pac500f96&amp;days=10&amp;loop=0" target="_blank" hidden>See it at OPC</a><div class="opc-flag" data-valid="2026-12-29T12:00:00Z" hidden>Its valid time has passed.</div><div class="opc-flag">From the 12Z Fri 25 Dec run: OPC draws this chart once a day.</div></div></td>
+</tr>
+<tr><td class="opc-row-head"><strong>Wind / Wave</strong><small>Forecasts from the 00Z Sat 26 Dec run</small></td>
+<td class="opc-cell state-fresh"><a class="mc" href="images/synoptic/wind_wave_latest.gif" data-i="10"><img src="images/thumbs/wind_wave_latest.webp" width="560" height="357" alt="Wind and waves · Latest. Valid Sat 2 AM HST"></a><div class="opc-meta" data-vt="2026-12-26T12:00:00Z"><div>Valid Sat 26 Dec 02:00 HST <span class="opc-utc">(12Z)</span></div><div>Issued 13:17Z, <span data-utc="2026-12-26T13:17:02Z">3 h ago</span></div><span class="opc-badge fresh" data-due="2026-12-27T01:00:00Z" data-out="2026-12-27T03:30:00Z">Newest at this build</span><a class="opc-newer" href="https://ocean.weather.gov/Loops/index.php?category=pacific&amp;product=pacwwf00&amp;days=10&amp;loop=0" target="_blank" hidden>See it at OPC</a></div></td>
+<td class="opc-cell state-fresh"><a class="mc" href="images/synoptic/wind_wave_24h.gif" data-i="11"><img src="images/thumbs/wind_wave_24h.webp" width="560" height="357" alt="Wind and waves · 24 h. Valid Sat 2 PM HST"></a><div class="opc-meta" data-vt="2026-12-27T00:00:00Z"><div>Valid Sat 26 Dec 14:00 HST <span class="opc-utc">(00Z)</span></div><div>Issued 07:05Z, <span data-utc="2026-12-26T07:05:00Z">9 h ago</span></div><span class="opc-badge fresh" data-due="2026-12-26T16:30:00Z" data-out="2026-12-26T21:00:00Z">Newest at this build</span><a class="opc-newer" href="https://ocean.weather.gov/Loops/index.php?category=pacific&amp;product=pacwwf24&amp;days=10&amp;loop=0" target="_blank" hidden>See it at OPC</a><div class="opc-flag" data-valid="2026-12-27T00:00:00Z" hidden>Its valid time has passed.</div></div></td>
+<td class="opc-cell state-fresh"><a class="mc" href="images/synoptic/wind_wave_48h.gif" data-i="12"><img src="images/thumbs/wind_wave_48h.webp" width="560" height="357" alt="Wind and waves · 48 h. Valid Sun 2 PM HST"></a><div class="opc-meta" data-vt="2026-12-28T00:00:00Z"><div>Valid Sun 27 Dec 14:00 HST <span class="opc-utc">(00Z)</span></div><div>Issued 06:06Z, <span data-utc="2026-12-26T06:06:00Z">10 h ago</span></div><span class="opc-badge fresh" data-due="2026-12-26T17:30:00Z" data-out="2026-12-26T20:30:00Z">Newest at this build</span><a class="opc-newer" href="https://ocean.weather.gov/Loops/index.php?category=pacific&amp;product=pacwwf48&amp;days=10&amp;loop=0" target="_blank" hidden>See it at OPC</a><div class="opc-flag" data-valid="2026-12-28T00:00:00Z" hidden>Its valid time has passed.</div></div></td>
+<td class="opc-cell state-fresh"><a class="mc" href="images/synoptic/wind_wave_72h.gif" data-i="13"><img src="images/thumbs/wind_wave_72h.webp" width="560" height="357" alt="Wind and waves · 72 h. Valid Mon 2 AM HST"></a><div class="opc-meta" data-vt="2026-12-28T12:00:00Z"><div>Valid Mon 28 Dec 02:00 HST <span class="opc-utc">(12Z)</span></div><div>Issued 20:37Z, <span data-utc="2026-12-25T20:37:00Z">20 h ago</span></div><span class="opc-badge fresh" data-due="2026-12-26T18:00:00Z" data-out="2026-12-26T23:00:00Z">Newest at this build</span><a class="opc-newer" href="https://ocean.weather.gov/Loops/index.php?category=pacific&amp;product=pacwwf72&amp;days=10&amp;loop=0" target="_blank" hidden>See it at OPC</a><div class="opc-flag" data-valid="2026-12-28T12:00:00Z" hidden>Its valid time has passed.</div><div class="opc-flag">From the 12Z Fri 25 Dec run: OPC draws this chart once a day.</div></div></td>
+<td class="opc-cell state-fresh"><a class="mc" href="images/synoptic/wind_wave_96h.gif" data-i="14"><img src="images/thumbs/wind_wave_96h.webp" width="560" height="357" alt="Wind and waves · 96 h. Valid Tue 2 AM HST"></a><div class="opc-meta" data-vt="2026-12-29T12:00:00Z"><div>Valid Tue 29 Dec 02:00 HST <span class="opc-utc">(12Z)</span></div><div>Issued 17:27Z, <span data-utc="2026-12-25T17:27:00Z">23 h ago</span></div><span class="opc-badge fresh" data-due="2026-12-26T14:30:00Z" data-out="2026-12-26T19:30:00Z">Newest at this build</span><a class="opc-newer" href="https://ocean.weather.gov/Loops/index.php?category=pacific&amp;product=pacwwf96&amp;days=10&amp;loop=0" target="_blank" hidden>See it at OPC</a><div class="opc-flag" data-valid="2026-12-29T12:00:00Z" hidden>Its valid time has passed.</div><div class="opc-flag">From the 12Z Fri 25 Dec run: OPC draws this chart once a day.</div></div></td>
+</tr>
+<tr hidden><td class="opc-row-head"><strong>Honolulu surface</strong></td>
+<td class="opc-cell state-fresh"><a class="mc" href="images/synoptic/hfo_surface_latest.gif" data-i="15"><img src="images/synoptic/hfo_surface_latest.gif" loading="lazy" alt="Honolulu surface · Latest. Valid Sat 2 AM HST"></a><div class="opc-meta" data-vt="2026-12-26T12:00:00Z"><div>Valid Sat 26 Dec 02:00 HST <span class="opc-utc">(12Z)</span></div><div>Issued 14:55Z, <span data-utc="2026-12-26T14:55:00Z">2 h ago</span></div><span class="opc-badge fresh" data-due="2026-12-26T20:30:00Z" data-out="2026-12-26T22:00:00Z">Newest at this build</span><a class="opc-newer" href="https://www.weather.gov/hfo/marine" target="_blank" hidden>See it at NWS Honolulu</a></div></td>
+<td class="opc-cell state-fresh"><a class="mc" href="images/synoptic/hfo_surface_24h.gif" data-i="16"><img src="images/synoptic/hfo_surface_24h.gif" loading="lazy" alt="Honolulu surface · 24 h. Valid Sat 2 PM HST"></a><div class="opc-meta" data-vt="2026-12-27T00:00:00Z"><div>Valid Sat 26 Dec 14:00 HST <span class="opc-utc">(00Z)</span></div><div>Issued 05:21Z, <span data-utc="2026-12-26T05:21:00Z">11 h ago</span></div><span class="opc-badge fresh" data-due="2026-12-26T16:30:00Z" data-out="2026-12-26T18:30:00Z">Newest at this build</span><a class="opc-newer" href="https://www.weather.gov/hfo/marine" target="_blank" hidden>See it at NWS Honolulu</a><div class="opc-flag" data-valid="2026-12-27T00:00:00Z" hidden>Its valid time has passed.</div></div></td>
+<td class="opc-cell state-fresh"><a class="mc" href="images/synoptic/hfo_surface_48h.gif" data-i="17"><img src="images/synoptic/hfo_surface_48h.gif" loading="lazy" alt="Honolulu surface · 48 h. Valid Sun 2 PM HST"></a><div class="opc-meta" data-vt="2026-12-28T00:00:00Z"><div>Valid Sun 27 Dec 14:00 HST <span class="opc-utc">(00Z)</span></div><div>Issued 05:22Z, <span data-utc="2026-12-26T05:22:00Z">11 h ago</span></div><span class="opc-badge fresh" data-due="2026-12-26T16:30:00Z" data-out="2026-12-26T18:30:00Z">Newest at this build</span><a class="opc-newer" href="https://www.weather.gov/hfo/marine" target="_blank" hidden>See it at NWS Honolulu</a><div class="opc-flag" data-valid="2026-12-28T00:00:00Z" hidden>Its valid time has passed.</div></div></td>
+<td class="opc-cell state-fresh"><a class="mc" href="images/synoptic/hfo_surface_72h.gif" data-i="18"><img src="images/synoptic/hfo_surface_72h.gif" loading="lazy" alt="Honolulu surface · 72 h. Valid Mon 2 PM HST"></a><div class="opc-meta" data-vt="2026-12-29T00:00:00Z"><div>Valid Mon 28 Dec 14:00 HST <span class="opc-utc">(00Z)</span></div><div>Issued 05:22Z, <span data-utc="2026-12-26T05:22:00Z">11 h ago</span></div><span class="opc-badge fresh" data-due="2026-12-26T16:30:00Z" data-out="2026-12-26T18:30:00Z">Newest at this build</span><a class="opc-newer" href="https://www.weather.gov/hfo/marine" target="_blank" hidden>See it at NWS Honolulu</a><div class="opc-flag" data-valid="2026-12-29T00:00:00Z" hidden>Its valid time has passed.</div></div></td>
+<td class="opc-cell opc-empty">NWS Honolulu draws no 96 h chart.</td>
+</tr>
+<tr hidden><td class="opc-row-head"><strong>Honolulu wind / wave</strong></td>
+<td class="opc-cell state-fresh"><a class="mc" href="images/synoptic/hfo_wind_wave_latest.gif" data-i="19"><img src="images/synoptic/hfo_wind_wave_latest.gif" loading="lazy" alt="Honolulu wind / wave · Latest. Valid Fri 2 PM HST"></a><div class="opc-meta" data-vt="2026-12-26T00:00:00Z"><div>Valid Fri 25 Dec 14:00 HST <span class="opc-utc">(00Z)</span></div><div>Issued 02:54Z, <span data-utc="2026-12-26T02:54:00Z">14 h ago</span></div><span class="opc-badge fresh" data-due="2026-12-26T14:30:00Z" data-out="2026-12-26T18:00:00Z">Newest at this build</span><a class="opc-newer" href="https://www.weather.gov/hfo/marine" target="_blank" hidden>See it at NWS Honolulu</a></div></td>
+<td class="opc-cell state-fresh"><a class="mc" href="images/synoptic/hfo_wind_wave_24h.gif" data-i="20"><img src="images/synoptic/hfo_wind_wave_24h.gif" loading="lazy" alt="Honolulu wind / wave · 24 h. Valid Sat 2 PM HST"></a><div class="opc-meta" data-vt="2026-12-27T00:00:00Z"><div>Valid Sat 26 Dec 14:00 HST <span class="opc-utc">(00Z)</span></div><div>Issued 02:55Z, <span data-utc="2026-12-26T02:55:00Z">14 h ago</span></div><span class="opc-badge fresh" data-due="2026-12-26T14:30:00Z" data-out="2026-12-26T18:00:00Z">Newest at this build</span><a class="opc-newer" href="https://www.weather.gov/hfo/marine" target="_blank" hidden>See it at NWS Honolulu</a><div class="opc-flag" data-valid="2026-12-27T00:00:00Z" hidden>Its valid time has passed.</div></div></td>
+<td class="opc-cell state-fresh"><a class="mc" href="images/synoptic/hfo_wind_wave_48h.gif" data-i="21"><img src="images/synoptic/hfo_wind_wave_48h.gif" loading="lazy" alt="Honolulu wind / wave · 48 h. Valid Sun 2 PM HST"></a><div class="opc-meta" data-vt="2026-12-28T00:00:00Z"><div>Valid Sun 27 Dec 14:00 HST <span class="opc-utc">(00Z)</span></div><div>Issued 02:55Z, <span data-utc="2026-12-26T02:55:00Z">14 h ago</span></div><span class="opc-badge fresh" data-due="2026-12-26T14:30:00Z" data-out="2026-12-26T18:00:00Z">Newest at this build</span><a class="opc-newer" href="https://www.weather.gov/hfo/marine" target="_blank" hidden>See it at NWS Honolulu</a><div class="opc-flag" data-valid="2026-12-28T00:00:00Z" hidden>Its valid time has passed.</div></div></td>
+<td class="opc-cell state-fresh"><a class="mc" href="images/synoptic/hfo_wind_wave_72h.gif" data-i="22"><img src="images/synoptic/hfo_wind_wave_72h.gif" loading="lazy" alt="Honolulu wind / wave · 72 h. Valid Mon 2 PM HST"></a><div class="opc-meta" data-vt="2026-12-29T00:00:00Z"><div>Valid Mon 28 Dec 14:00 HST <span class="opc-utc">(00Z)</span></div><div>Issued 02:56Z, <span data-utc="2026-12-26T02:56:00Z">14 h ago</span></div><span class="opc-badge fresh" data-due="2026-12-26T14:30:00Z" data-out="2026-12-26T18:00:00Z">Newest at this build</span><a class="opc-newer" href="https://www.weather.gov/hfo/marine" target="_blank" hidden>See it at NWS Honolulu</a><div class="opc-flag" data-valid="2026-12-29T00:00:00Z" hidden>Its valid time has passed.</div></div></td>
+<td class="opc-cell opc-empty">NWS Honolulu draws no 96 h chart.</td>
+</tr>
+</table></div><script>
+(function () {
+  function ago(ms) {
+    var h = ms / 3600000;
+    if (h < 1) return "under 1 h ago";
+    if (h < 48) return Math.round(h) + " h ago";
+    return Math.round(h / 24) + " days ago";
+  }
+  function refresh() {
+    document.querySelectorAll(".opc-matrix [data-utc]").forEach(function (el) {
+      el.textContent = ago(Date.now() - Date.parse(el.getAttribute("data-utc")));
+    });
+    document.querySelectorAll(".opc-matrix [data-due]").forEach(function (el) {
+      var now = Date.now(), due = now >= Date.parse(el.dataset.due), out = now >= Date.parse(el.dataset.out);
+      el.textContent = out ? "Newer chart should be out" : due ? "Newer chart may be out" : "Newest issued";
+      el.className = "opc-badge " + (due ? "late" : "fresh");
+      el.parentNode.querySelector(".opc-newer").hidden = !due;
+    });
+    document.querySelectorAll(".opc-matrix [data-valid]").forEach(function (el) {
+      el.hidden = Date.now() < Date.parse(el.dataset.valid);
+    });
+  }
+  refresh();
+  setInterval(refresh, 60000);
+})();
+</script><style>
+.op-bar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:0 0 10px}.op-g{display:inline-flex;flex-wrap:wrap}
+.op-bar[hidden],.op-g[hidden],.opc-panes[hidden]{display:none}
+.op-bar button{font:600 14px/1.2 inherit;font-family:inherit;color:inherit;background:none;border:1px solid rgba(125,140,158,.55);padding:8px 13px;margin:0 0 0 -1px;cursor:pointer;min-height:38px}
+.op-g button:first-child{border-radius:6px 0 0 6px;margin-left:0}.op-g button:last-child{border-radius:0 6px 6px 0}
+.op-bar button[aria-pressed=true]{background:#1b5f9e;border-color:#1b5f9e;color:#fff}.op-g button[aria-pressed=true]+button[aria-pressed=true]{border-left-color:rgba(255,255,255,.55)}.op-bar button:disabled{opacity:.35;cursor:default}
+.op-bar .op-ar{border-radius:6px;min-width:46px;font-size:17px}.op-when{gap:8px;justify-content:center}
+.opc-matrix.opc-panes{display:grid;gap:14px;overflow:visible;margin-left:0;margin-right:0;padding:0}
+.opc-panes.op-n2:not(.op-stack){grid-template-columns:repeat(2,minmax(0,1fr))}.opc-panes.op-n3:not(.op-stack){grid-template-columns:repeat(3,minmax(0,1fr))}
+.op-pane{margin:0;min-width:0}.op-pane figcaption{font-size:15px;margin:0 0 4px}.op-pane img{display:block;width:100%;height:auto;background:#fff;cursor:zoom-in}
+.opc-panes.op-n1 .op-pane{width:100%;max-width:max(320px,calc((100vh - 190px)*var(--ar,1.57)));margin:0 auto}
+.opc-matrix.opc-panes .opc-meta{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;max-width:none;font-size:13px}.op-pane [hidden]{display:none}
+.op-mix{grid-column:1/-1;margin:0;font-size:14px}.op-none{padding:24px 14px;border:1px dashed rgba(125,140,158,.55);font-size:14px}
+@media(max-width:760px){.op-lay{display:none}.opc-panes.op-n2:not(.op-stack),.opc-panes.op-n3:not(.op-stack){grid-template-columns:minmax(0,1fr)}.op-bar button{padding:9px 10px;min-height:42px}
+.op-when{flex-wrap:nowrap;gap:5px}.op-when .op-g{flex:1 1 auto;flex-wrap:nowrap}.op-when .op-g button{flex:1 1 auto;padding:9px 3px;font-size:13px;white-space:nowrap}.op-bar .op-ar{min-width:40px;padding:9px 6px}}
+/* large charts side by side may use the whole window, past the page's column */
+@media(min-width:1280px){.opc-panes:not(.op-stack){width:min(calc(100vw - 56px),2000px);position:relative;left:50%;transform:translateX(-50%)}}
+@media print{.op-bar{display:none}}
+</style><script>// The Pacific charts one time at a time, larger: one to three chart types (some of them, hidden rows of the
+// table, are offered only here) beside or above each other, stepped through
+// the five times together. Everything is read from the chart table on the page (opc_matrix.render_table), which stays the
+// default view; without this script the table is all there is. The choice is remembered in the browser.
+(function () {
+  "use strict";
+  var table = document.querySelector(".opc-matrix table");
+  if (!table) return;
+  var box = table.parentNode, heads = [].slice.call(table.rows[0].cells, 1).map(function (c) { return c.textContent; });
+  var rows = [].slice.call(table.rows, 1).map(function (r) {
+    return { name: r.cells[0].querySelector("strong").textContent, cells: [].slice.call(r.cells, 1) };
+  });
+  var KEY = "opc-view", s = { view: "matrix", on: [0, 1], stack: false }, t = 0;
+  try { Object.assign(s, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { /* private mode */ }
+  s.on = (Array.isArray(s.on) ? s.on : []).filter(function (k) { return rows[k]; }).slice(-3);
+  if (!s.on.length) s.on = [0];
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) { /* private mode */ } }
+
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+  function group(label, names, click) {
+    var g = el("div", "op-g"); g.setAttribute("role", "group"); g.setAttribute("aria-label", label);
+    g.items = names.map(function (n, k) {
+      var b = el("button", "", n); b.type = "button"; b.addEventListener("click", function () { click(k); draw(); }); g.appendChild(b); return b;
+    });
+    return g;
+  }
+  function press(g, test) { g.items.forEach(function (b, k) { b.setAttribute("aria-pressed", String(!!test(k))); }); }
+
+  var view = group("Chart view", ["All charts", "Large charts"], function (k) { s.view = k ? "panes" : "matrix"; save(); });
+  var which = group("Chart types, one to three", rows.map(function (r) { return r.name; }), function (k) {
+    var i = s.on.indexOf(k);
+    if (i < 0) s.on.push(k); else if (s.on.length > 1) s.on.splice(i, 1);
+    if (s.on.length > 3) s.on.shift();                     // a fourth takes the place of the one picked first
+    save();
+  });
+  var lay = group("Layout", ["Side by side", "Stacked"], function (k) { s.stack = !!k; save(); });
+  lay.classList.add("op-lay");
+  var times = group("Time", heads, function (k) { t = k; });
+  function arrow(text, label, d) {
+    var b = el("button", "op-ar", text); b.type = "button"; b.setAttribute("aria-label", label);
+    b.addEventListener("click", function () { step(d); }); return b;
+  }
+  var prev = arrow("←", "Earlier chart", -1), next = arrow("→", "Later chart", 1);
+  var top = el("div", "op-bar"), when = el("div", "op-bar op-when"), panes = el("div", "opc-matrix opc-panes");
+  top.appendChild(view); top.appendChild(which); top.appendChild(lay);
+  when.appendChild(prev); when.appendChild(times); when.appendChild(next);
+  panes.tabIndex = 0; panes.setAttribute("role", "group"); panes.setAttribute("aria-label", "Large Pacific charts; left and right arrow keys change the time");
+  // their own wrapper, so the sticky time bar lets go where the charts end instead of following the whole page
+  var wrap = el("div", "op-wrap"); box.parentNode.insertBefore(wrap, box);
+  [top, when, panes, box].forEach(function (e) { wrap.appendChild(e); });
+
+  function step(d) { var k = t + d; if (k >= 0 && k < heads.length) { t = k; draw(); } }
+  function href(r, c) { var a = rows[r].cells[c] && rows[r].cells[c].querySelector("a"); return a && a.querySelector("img") ? a.getAttribute("href") : null; }
+
+  function pane(r) {
+    var f = el("figure", "op-pane"), cell = rows[r].cells[t], src = href(r, t), cap = el("figcaption");
+    cap.appendChild(el("b", "", rows[r].name + " · " + heads[t]));
+    if (src) {
+      var from = cell.querySelector("a"), a = el("a"), im = el("img");
+      a.href = src; a.target = "_blank"; im.src = src; im.alt = from.querySelector("img").alt; im.width = 1200; im.height = 764;
+      im.addEventListener("load", function () { f.style.setProperty("--ar", im.naturalWidth / im.naturalHeight); });
+      a.appendChild(im);
+      if (from.classList.contains("mc")) a.addEventListener("click", function (ev) {      // the front page's own full-size viewer
+        if (ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+        ev.preventDefault(); from.click();
+      });
+      f.appendChild(cap); f.appendChild(a);
+      var m = cell.querySelector(".opc-meta"); if (m) f.appendChild(m.cloneNode(true));
+    } else {
+      f.appendChild(cap); var no = el("div", "op-none"); no.innerHTML = cell.innerHTML; f.appendChild(no);
+    }
+    return f;
+  }
+
+  function draw() {
+    var big = s.view === "panes", n = s.on.length;
+    press(view, function (k) { return !!k === big; });
+    which.hidden = lay.hidden = when.hidden = panes.hidden = !big; table.hidden = big;
+    if (!big) { panes.textContent = ""; return; }
+    lay.hidden = n < 2;
+    press(which, function (k) { return s.on.indexOf(k) >= 0; });
+    press(lay, function (k) { return !!k === s.stack; });
+    press(times, function (k) { return k === t; });
+    prev.disabled = t === 0; next.disabled = t === heads.length - 1;
+    panes.className = "opc-matrix opc-panes op-n" + n + (s.stack || n < 2 ? " op-stack" : "");
+    var fresh = document.createDocumentFragment();
+    s.on.slice().sort().forEach(function (r) { fresh.appendChild(pane(r)); });
+    // the newest runs of the two offices can be 12 h apart, which is close enough to compare
+    var at = [].map.call(fresh.querySelectorAll(".opc-meta"), function (m) { return Date.parse(m.dataset.vt); }).filter(function (x) { return x === x; });
+    var gap = at.length > 1 ? Math.round((Math.max.apply(null, at) - Math.min.apply(null, at)) / 36e5) : 0;
+    if (gap > 12) fresh.insertBefore(el("p", "op-mix opc-flag", "These charts are valid up to " + gap + " h apart: check the time under each."), fresh.firstChild);
+    panes.textContent = ""; panes.appendChild(fresh);
+    [t + 1, t - 1].forEach(function (c) { s.on.forEach(function (r) { var u = c >= 0 && c < heads.length && href(r, c); if (u) new Image().src = u; }); });
+  }
+
+  function keys(ev) {
+    var d = { ArrowLeft: -1, ArrowRight: 1 }[ev.key];
+    if (d && !ev.metaKey && !ev.ctrlKey && !ev.altKey) { ev.preventDefault(); step(d); }
+  }
+  panes.addEventListener("keydown", keys); when.addEventListener("keydown", keys);
+  var x0 = null, y0 = 0;
+  panes.addEventListener("touchstart", function (ev) { x0 = ev.touches.length === 1 ? ev.touches[0].clientX : null; y0 = ev.touches[0].clientY; }, { passive: true });
+  panes.addEventListener("touchend", function (ev) {
+    if (x0 === null) return;
+    var dx = ev.changedTouches[0].clientX - x0, dy = ev.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > 2 * Math.abs(dy)) step(dx < 0 ? 1 : -1);
+  }, { passive: true });
+  draw();
+})();
+</script></section>
+<section class="two"><div><div class="sh"><h2>What's driving it</h2><a href="report.html#experimental">Channel analysis</a></div><div class="chips"><a class="chip" href="report.html#exp-synoptic"><span class="fl">Pacific High</span><b>1029 mb</b><span class="fs">1,228 nm WNW</span><span class="tr">near normal for late December (58th percentile; 77th in 48 h)</span><span class="tr">↑ strengthening: 1032 mb in 48 h</span></a><a class="chip" href="report.html#exp-regional-gradient"><span class="fl">Across the islands</span><b>4.4 mb</b><span class="fs">buoys 51000 – 51002, geostrophic 17 kt</span><span class="tr">→ near its 24 h average (4.0 mb)</span></a><a class="chip" href="report.html#exp-local-gradient"><span class="fl">Along the channel</span><b>3.1 mb</b><span class="fs">per 100 nm toward the exit, stations at Sat 6 AM (mean of 2 readings over 1 h; newest 1.9)</span><span class="tr">↑ RRFS: 3.4 mb now, highest in 24 h 4.4 mb, Sun 12 AM</span></a></div><p class="key"><a href="report.html#exp-twi"><b>Inversion lid</b>: 5,600 ft at Hilo</a>, higher than 12 h before (4,600 ft); warming 9.0 K across it (strong), sounding of 26 Dec 12Z · RRFS over the gap about 3,500 ft. Always part of why the channel is windy; its changes from day to day move the wind little.</p></div><div><div class="sh"><h2>What changed</h2><span>since Fri 25 Dec 18:30 HST</span></div><ul class="wcl"><li>NWS Small Craft Advisory now in effect through early Tuesday morning (was through early Saturday morning).</li><li>NWS lowered Sun night: 20–25 kt (was 25–30).</li><li>Median of the models about the same on average over the next 48 h; biggest change Sat night, 23 → 26 kt at the channel exit.</li><li>New Hilo sounding (26 Dec 12Z): inversion base 5,600 ft (was 4,600).</li></ul></div></section>
+<section><div class="sh"><h2>Next 10 days</h2><span>experimental; faded days are a trend only</span><a href="longrange.html">Chart and track record</a></div><div class="scroll"><table class="tt"><tr><th><span class="sr">Day</span></th><th scope="col">Sat 26</th><th scope="col">Sun 27</th><th scope="col">Mon 28</th><th scope="col">Tue 29</th><th scope="col">Wed 30</th><th scope="col">Thu 31</th><th scope="col">Fri 01</th><th scope="col">Sat 02</th><th scope="col">Sun 03</th><th scope="col">Mon 04</th></tr><tr><th scope="row">Windiest part, kt</th><td><b>26</b><small>24–28</small></td><td><b>27</b><small>25–30</small></td><td><b>25</b><small>22–28</small></td><td><b>24</b><small>22–27</small></td><td><b>27</b><small>24–30</small></td><td><b>30</b><small>26–33</small></td><td><b>27</b><small>23–31</small></td><td><b>25</b><small>21–28</small></td><td class="far"><b>23</b><small>19–26</small></td><td class="far"><b>19</b><small>14–24</small></td></tr><tr><th scope="row">Chance of 25 kt+</th><td>74%</td><td>86%</td><td>46%</td><td>40%</td><td>83%</td><td>94%</td><td>76%</td><td>44%</td><td class="far">23%</td><td class="far">5%</td></tr><tr><th scope="row">Chance of 30 kt+</th><td>2%</td><td>7%</td><td>1%</td><td>1%</td><td>13%</td><td>42%</td><td>18%</td><td>3%</td><td class="far">1%</td><td class="far">under 1%</td></tr></table></div><p class="note">One ensemble at 08:00 and 20:00 HST, scaled to what the satellite measures; its chances are for those two times. The 5-day figures above are other models at their highest hour, and the two can disagree about the same day. When those models showed 30 kt or more two to three days ahead, the satellite's windiest part reached 30 kt on at least half of the passes and 28 kt on nearly all (6 to 18 days, by model), so do not read a low chance here as overruling them.</p></section>
+<section id="fp-all" class="dir"><div class="sh"><h2><a href="report.html">Full briefing</a></h2><span>one long page, by section</span></div>
+<div class="cols keep"><div class="g"><h3>The channel</h3><ul><li><a href="report.html#outlook">Outlook</a> </li><li><a href="report.html#bottom-line">Next 5 days by quarter</a> </li><li><a href="report.html#what-changed">What changed</a> </li><li><a href="report.html#longrange-strip">10-day strip</a> </li><li><a href="report.html#channel-now">Channel now</a> <small>Kohala radar estimate</small></li><li><a href="report.html#last-days">Last few days, checked</a> <small>forecast against measured</small></li><li><a href="report.html#analogs">Past setups like today&#x27;s</a> </li></ul></div><div class="g"><h3>Pacific</h3><ul><li><a href="report.html#matrix">OPC chart matrix</a> <small>issue times and status</small></li><li><a href="report.html#hfo-sa">NWS Honolulu surface analysis</a> </li><li><a href="report.html#high-seas">High Seas Forecast</a> </li></ul></div><div class="g"><h3>Regional</h3><ul><li><a href="report.html#satellite-psw">GOES-West satellite</a> </li><li><a href="report.html#hfo-afd">Honolulu forecast discussion</a> </li><li><a href="report.html#hi-offshore">Offshore waters forecast</a> <small>40–240 nm</small></li><li><a href="report.html#hi-coastal">Coastal waters forecast</a> <small>to 40 nm</small></li><li><a href="report.html#mkwc-discussion">Maunakea discussion</a> </li></ul></div><div class="g"><h3>Marine zones</h3><ul><li><a href="report.html#hi-zones-map">Zone map</a> </li><li><a href="report.html#zone-phz121">Alenuihāhā Channel</a> <small>PHZ121</small></li><li><a href="report.html#zone-phz123">Big Island leeward</a> <small>PHZ123</small></li><li><a href="report.html#zone-phz122">Big Island windward</a> <small>PHZ122</small></li><li><a href="report.html#zone-phz117">Maui County windward</a> <small>PHZ117</small></li><li><a href="report.html#zone-phz118">Maui County leeward</a> <small>PHZ118</small></li><li><a href="report.html#kamuela-radar">Kamuela radar loop</a> <small>PHKM</small></li></ul></div><div class="g"><h3>Wind models</h3><ul><li><a href="report.html#model-compare">Model comparison</a> </li><li><a href="report.html#model-winds">Wind by area</a> </li><li><a href="report.html#model-maps">Wind maps</a> </li><li><a href="report.html#refs">REFS ensemble by area</a> </li><li><a href="report.html#channel-areas">Channel areas used</a> </li><li><a href="report.html#channel-3d">3D channel, in brief</a> </li></ul></div><div class="g"><h3>Seas and satellite winds</h3><ul><li><a href="report.html#seas">Seas, four forecasts</a> </li><li><a href="report.html#currents">Currents</a> </li><li><a href="report.html#seas-maps">Sea-state maps</a> </li><li><a href="report.html#seas-days">Day by day</a> <small>WaveWatch III</small></li><li><a href="report.html#seas-buoys">Wave buoys</a> </li><li><a href="report.html#ascat">ASCAT passes</a> </li><li><a href="report.html#sar-latest">Latest SAR pass</a> </li></ul></div><div class="g"><h3>Channel analysis</h3><ul><li><a href="report.html#exp-synoptic">Pacific High</a> </li><li><a href="report.html#exp-channel-geos">Isobars over the channel</a> </li><li><a href="report.html#exp-local-gradient">Gradient along the channel</a> <small>stations</small></li><li><a href="report.html#exp-regional-gradient">Gradient across the islands</a> <small>buoys</small></li><li><a href="report.html#exp-inflow">Wind at the two buoys</a> </li><li><a href="report.html#exp-radar">Kohala radar</a> </li><li><a href="report.html#exp-twi">Trade-wind inversion</a> <small>Hilo soundings</small></li></ul></div><div class="g"><h3>Sun and sources</h3><ul><li><a href="report.html#sun">Sun and moon</a> </li><li><a href="report.html#uv">UV index</a> </li><li><a href="report.html#source-summary">Source status</a> <small>issue and valid times</small></li><li><a href="report.html#toc">All sections</a> </li></ul></div></div></section>
+<section class="dir"><div class="sh"><h2>Detail pages</h2></div><div class="cols c3"><div class="g"><h3>Forecast</h3><ul class=d><li><a href="longrange.html">10-day outlook</a><small>ECMWF&#x27;s AI ensemble, calibrated on past satellite passes</small></li><li><a href="channel3d.html">3D channel</a><small>Wind through the column, the inversion, waves and currents over 48 hours</small></li><li><a href="models.html">Wind maps</a><small>Each model&#x27;s map, side by side</small></li><li><a href="refs.html">REFS maps</a><small>Ensemble spread and chance of strong wind</small></li><li><a href="seas_maps.html">Sea-state maps</a><small>Wave height and steepness, hour by hour</small></li><li><a href="ai.html">AI briefing</a><small>The day in plain words, written by a model (experimental)</small></li></ul></div><div class="g"><h3>How the channel works</h3><ul class=d><li><a href="drivers.html">What drives it</a><small>Statistics from every satellite pass over the channel</small></li><li><a href="drivers.html#sim">Channel simulator</a><small>How hard does it blow in a setup like this? Answers from past satellite passes</small></li><li><a href="sar.html">Inside the channel</a><small>The jet, shear lines and lee calms at 1 km, from radar satellites</small></li><li><a href="local_winds.html">Local winds</a><small>Sea and land breezes, and drainage off the mountains</small></li><li><a href="flow_lab.html">Flow lab</a><small>Why does it blow there? Watch the air move round the islands</small></li></ul></div><div class="g"><h3>Record and reference</h3><ul class=d><li><a href="gallery.html">Case gallery</a><small>Past passes with the charts and forecasts of the time</small></li><li><a href="verify.html">Verification: ASCAT</a><small>How the forecasts and models have done</small></li><li><a href="verify_sar.html">Verification: SAR</a><small>The same, against the radar satellite</small></li><li><a href="verify_both.html">Verification: both</a><small>Every pass from the two together</small></li><li><a href="methods.html">Measuring the wind</a><small>Each way of measuring it, scored</small></li><li><a href="guide.html">Guide</a><small>What each number means</small></li><li><a href="sea.html">Text for use at sea</a><small>About 40 kB, for a slow connection</small></li></ul></div></div></section></main>
+<footer>The NWS forecast is the official one. Model figures and estimates are experimental; check issue and valid times before relying on them.
+Charts: NOAA Ocean Prediction Center and NWS Honolulu. Buoys: NOAA National Data Buoy Center. Radar: NWS Kohala (PHKM).</footer></div>
+<dialog id="fp-lb" aria-label="Chart"><div class="lbt"><div><b id="fp-lt"></b><span id="fp-lv"></span></div><button id="fp-lp" aria-label="Earlier">←</button><button id="fp-ln" aria-label="Later">→</button><button id="fp-lk">Next chart type</button><button id="fp-lc">Close</button></div><div class="lbi"><img alt=""></div></dialog>
+<script>
+(function(){
+  var btn = document.getElementById('theme-toggle'), root = document.documentElement;
+  function prefs(){ try { return JSON.parse(localStorage.getItem('prefs') || '{}') || {}; } catch (e) { return {}; } }
+  function isDark(){
+    var t = root.getAttribute('data-theme');
+    if (t) return t === 'dark';
+    return !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+  }
+  function label(){ if (btn) btn.textContent = isDark() ? 'Light' : 'Dark'; }
+  function apply(theme){
+    if (theme === 'dark' || theme === 'light') root.setAttribute('data-theme', theme); else root.removeAttribute('data-theme');
+    label();
+    window.dispatchEvent(new Event('themechange'));
+  }
+  if (btn) btn.addEventListener('click', function(){
+    var next = isDark() ? 'light' : 'dark', p = prefs();
+    p.theme = next;
+    try { localStorage.setItem('prefs', JSON.stringify(p)); } catch (e) {}
+    apply(next);
+  });
+  // another page on the site changed it (e.g. the briefing around a framed map viewer)
+  window.addEventListener('storage', function(e){ if (e.key === 'prefs') apply(prefs().theme); });
+  if (window.matchMedia) {
+    var mq = matchMedia('(prefers-color-scheme: dark)');
+    var onChange = function(){ if (!root.getAttribute('data-theme')) apply(null); };
+    if (mq.addEventListener) mq.addEventListener('change', onChange); else if (mq.addListener) mq.addListener(onChange);
+  }
+  label();
+})();
+</script><script>(function(){var S=[{"r": 0, "p": "Surface", "c": 0, "src": "images/synoptic/surface_analysis_latest.gif", "t": "Surface · Latest", "v": "Valid Sat 2 AM HST"}, {"r": 0, "p": "Surface", "c": 1, "src": "images/synoptic/surface_analysis_24h.gif", "t": "Surface · 24 h", "v": "Valid Sat 2 PM HST · older run"}, {"r": 0, "p": "Surface", "c": 2, "src": "images/synoptic/surface_analysis_48h.gif", "t": "Surface · 48 h", "v": "Valid Sun 2 PM HST · older run"}, {"r": 0, "p": "Surface", "c": 3, "src": "images/synoptic/surface_analysis_72h.gif", "t": "Surface · 72 h", "v": "Valid Mon 2 AM HST"}, {"r": 0, "p": "Surface", "c": 4, "src": "images/synoptic/surface_analysis_96h.gif", "t": "Surface · 96 h", "v": "Valid Wed 2 AM HST"}, {"r": 1, "p": "500 mb", "c": 0, "src": "images/synoptic/500mb_latest.gif", "t": "500 mb · Latest", "v": "Valid Sat 2 AM HST"}, {"r": 1, "p": "500 mb", "c": 1, "src": "images/synoptic/500mb_24h.gif", "t": "500 mb · 24 h", "v": "Valid Sat 2 PM HST"}, {"r": 1, "p": "500 mb", "c": 2, "src": "images/synoptic/500mb_48h.gif", "t": "500 mb · 48 h", "v": "Valid Sun 2 PM HST"}, {"r": 1, "p": "500 mb", "c": 3, "src": "images/synoptic/500mb_72h.gif", "t": "500 mb · 72 h", "v": "Valid Mon 2 AM HST"}, {"r": 1, "p": "500 mb", "c": 4, "src": "images/synoptic/500mb_96h.gif", "t": "500 mb · 96 h", "v": "Valid Tue 2 AM HST"}, {"r": 2, "p": "Wind and waves", "c": 0, "src": "images/synoptic/wind_wave_latest.gif", "t": "Wind and waves · Latest", "v": "Valid Sat 2 AM HST"}, {"r": 2, "p": "Wind and waves", "c": 1, "src": "images/synoptic/wind_wave_24h.gif", "t": "Wind and waves · 24 h", "v": "Valid Sat 2 PM HST"}, {"r": 2, "p": "Wind and waves", "c": 2, "src": "images/synoptic/wind_wave_48h.gif", "t": "Wind and waves · 48 h", "v": "Valid Sun 2 PM HST"}, {"r": 2, "p": "Wind and waves", "c": 3, "src": "images/synoptic/wind_wave_72h.gif", "t": "Wind and waves · 72 h", "v": "Valid Mon 2 AM HST"}, {"r": 2, "p": "Wind and waves", "c": 4, "src": "images/synoptic/wind_wave_96h.gif", "t": "Wind and waves · 96 h", "v": "Valid Tue 2 AM HST"}, {"r": 3, "p": "Honolulu surface", "c": 0, "src": "images/synoptic/hfo_surface_latest.gif", "t": "Honolulu surface · Latest", "v": "Valid Sat 2 AM HST"}, {"r": 3, "p": "Honolulu surface", "c": 1, "src": "images/synoptic/hfo_surface_24h.gif", "t": "Honolulu surface · 24 h", "v": "Valid Sat 2 PM HST"}, {"r": 3, "p": "Honolulu surface", "c": 2, "src": "images/synoptic/hfo_surface_48h.gif", "t": "Honolulu surface · 48 h", "v": "Valid Sun 2 PM HST"}, {"r": 3, "p": "Honolulu surface", "c": 3, "src": "images/synoptic/hfo_surface_72h.gif", "t": "Honolulu surface · 72 h", "v": "Valid Mon 2 PM HST"}, {"r": 4, "p": "Honolulu wind / wave", "c": 0, "src": "images/synoptic/hfo_wind_wave_latest.gif", "t": "Honolulu wind / wave · Latest", "v": "Valid Fri 2 PM HST"}, {"r": 4, "p": "Honolulu wind / wave", "c": 1, "src": "images/synoptic/hfo_wind_wave_24h.gif", "t": "Honolulu wind / wave · 24 h", "v": "Valid Sat 2 PM HST"}, {"r": 4, "p": "Honolulu wind / wave", "c": 2, "src": "images/synoptic/hfo_wind_wave_48h.gif", "t": "Honolulu wind / wave · 48 h", "v": "Valid Sun 2 PM HST"}, {"r": 4, "p": "Honolulu wind / wave", "c": 3, "src": "images/synoptic/hfo_wind_wave_72h.gif", "t": "Honolulu wind / wave · 72 h", "v": "Valid Mon 2 PM HST"}],q=function(x){return document.getElementById('fp-'+x)},d=q('lb'),im=d.querySelector('img'),i=0;
+function step(n){var x=S[i+n];return x&&x.r===S[i].r?i+n:-1}
+function other(n){var R=S[S.length-1].r+1,r=(S[i].r+n+R)%R,b=-1;S.forEach(function(x,k){if(x.r===r&&(b<0||Math.abs(x.c-S[i].c)<Math.abs(S[b].c-S[i].c)))b=k});return b}
+function show(k){if(k<0)return;i=k;var x=S[k];im.src=x.src;im.alt=x.t+', '+x.v;q('lt').textContent=x.t;q('lv').textContent=x.v;q('lp').disabled=step(-1)<0;q('ln').disabled=step(1)<0;d.querySelector('.lbi').scrollTo(0,0)}
+document.querySelectorAll('.mc[data-i]').forEach(function(a){a.addEventListener('click',function(ev){if(!d.showModal||ev.metaKey||ev.ctrlKey||ev.shiftKey)return;ev.preventDefault();show(+a.dataset.i);d.showModal()})});
+q('lp').onclick=function(){show(step(-1))};q('ln').onclick=function(){show(step(1))};q('lk').onclick=function(){show(other(1))};q('lc').onclick=function(){d.close()};
+d.addEventListener('click',function(ev){if(ev.target===d)d.close()});
+d.addEventListener('keydown',function(ev){var n={ArrowLeft:function(){return step(-1)},ArrowRight:function(){return step(1)},ArrowDown:function(){return other(1)},ArrowUp:function(){return other(-1)}}[ev.key];if(!n)return;ev.preventDefault();show(n())});
+var a=q('age');function age(){var h=(Date.now()-Date.parse(a.dataset.t))/36e5;a.textContent=h<1?'under an hour ago':Math.round(h)+' h ago';a.style.color=h>14?'var(--late)':''}age();setInterval(age,6e4)})();</script><script>
+(function () {
+  var NS = 'http://www.w3.org/2000/svg';
+  function V() {
+    var cs = getComputedStyle(document.documentElement);
+    function g(n, d) { var v = cs.getPropertyValue(n).trim(); return v || d; }
+    return {grid: g('--ch-grid', '#e6e8eb'), axis: g('--ch-axis', '#666'), ink: g('--ch-ink', '#333'),
+            day: g('--ch-day', '#b9bec6'), now: g('--ch-now', '#1d3557'), cursor: g('--ch-cursor', '#111'),
+            halo: g('--ch-halo', '#fff')};
+  }
+  function mk(n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
+  var DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  function parts(s) {
+    var y = +s.slice(0, 4), mo = +s.slice(5, 7), d = +s.slice(8, 10), h = +s.slice(11, 13), mi = +s.slice(14, 16);
+    return {h: h, mi: mi, d: d, wd: DAYS[new Date(Date.UTC(y, mo - 1, d)).getUTCDay()]};
+  }
+  function nice(lo, hi, n) {
+    var span = hi - lo || 1, raw = span / n, mag = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / mag;
+    var step = (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * mag;
+    return {lo: Math.floor(lo / step) * step, hi: Math.ceil(hi / step) * step, step: step};
+  }
+  function init(root) {
+    var D = JSON.parse(root.querySelector('.tsc-data').textContent), T = D.times, N = T.length;
+    var host = root.querySelector('.tsc-host'), slider = root.querySelector('.tsc-slider'), out = root.querySelector('.tsc-readout');
+    var idx = D.now != null ? D.now : N - 1, G = null;
+    function draw() {
+      var c = V(), W = Math.max(300, host.clientWidth || 700), narrow = W < 560;
+      var PH = narrow ? 105 : 125, GAP = 30, M = {l: 44, r: narrow ? 10 : 18, t: 24, b: 24};
+      var H = M.t + D.panels.length * (PH + GAP) - GAP + M.b;
+      var x = function (i) { return M.l + i * (W - M.l - M.r) / Math.max(1, N - 1); };
+      host.innerHTML = '';
+      var svg = mk('svg', {viewBox: '0 0 ' + W + ' ' + H, width: W, height: H, role: 'img', 'aria-label': root.getAttribute('aria-label') || ''}, host);
+      // day lines and hour labels shared by every panel
+      var lastDay = null;
+      for (var i = 0; i < N; i++) {
+        var p = parts(T[i]);
+        if (lastDay !== null && p.d !== lastDay) {
+          mk('line', {x1: x(i), x2: x(i), y1: M.t - 4, y2: H - M.b, stroke: c.day}, svg);
+          mk('text', {x: x(i) + 3, y: M.t - 8, 'font-size': 11, 'font-weight': 600, fill: c.ink}, svg).textContent = p.wd + ' ' + p.d;
+        }
+        lastDay = p.d;
+        if (p.mi === 0 && p.h % (narrow ? 12 : 6) === 0 && p.h !== 0)
+          mk('text', {x: x(i), y: H - 6, 'text-anchor': 'middle', 'font-size': 10, fill: c.axis}, svg).textContent = (p.h < 10 ? '0' : '') + p.h;
+      }
+      var scales = [];
+      D.panels.forEach(function (pn, k) {
+        var top = M.t + k * (PH + GAP), bot = top + PH, vals = [];
+        pn.series.forEach(function (s) { s.values.concat(s.lo || [], s.hi || []).forEach(function (v) { if (v != null) vals.push(v); }); });
+        (pn.refs || []).forEach(function (r) { vals.push(r[0]); });
+        if (pn.zero) vals.push(0);
+        var lo = vals.length ? Math.min.apply(null, vals) : 0, hi = vals.length ? Math.max.apply(null, vals) : 1;
+        if (hi - lo < 1e-9) { lo -= 1; hi += 1; }
+        if (pn.headroom) hi += (hi - lo) * pn.headroom;      // room for the title above the data
+        var sc = nice(lo, hi, narrow ? 3 : 4);
+        var y = function (v) { return v == null ? null : bot - (v - sc.lo) * PH / (sc.hi - sc.lo); };
+        scales.push({y: y, top: top, bot: bot});
+        for (var t = sc.lo; t <= sc.hi + sc.step / 2; t += sc.step) {
+          mk('line', {x1: M.l, x2: W - M.r, y1: y(t), y2: y(t), stroke: c.grid}, svg);
+          mk('text', {x: M.l - 5, y: y(t) + 4, 'text-anchor': 'end', 'font-size': 10.5, fill: c.axis}, svg).textContent = +t.toFixed(4);
+        }
+        (pn.refs || []).forEach(function (r) {
+          mk('line', {x1: M.l, x2: W - M.r, y1: y(r[0]), y2: y(r[0]), stroke: '#c0392b', 'stroke-dasharray': '4 4', opacity: 0.55}, svg);
+          if (r[1]) mk('text', {x: W - M.r - 2, y: y(r[0]) - 3, 'text-anchor': 'end', 'font-size': 10, fill: '#c0392b', stroke: c.halo, 'stroke-width': 3, 'paint-order': 'stroke'}, svg).textContent = r[1];
+        });
+        mk('text', {x: M.l + 4, y: top + 12, 'font-size': 11.5, 'font-weight': 600, fill: c.ink, stroke: c.halo, 'stroke-width': 3, 'paint-order': 'stroke'}, svg).textContent =
+          pn.title + (pn.unit ? ' (' + pn.unit + ')' : '');
+        pn.series.forEach(function (s) {
+          if (!s.lo || !s.hi) return;
+          var runs = [], run = [];
+          s.lo.forEach(function (v, i) { if (v == null || s.hi[i] == null) { if (run.length) runs.push(run); run = []; } else run.push(i); });
+          if (run.length) runs.push(run);
+          runs.forEach(function (r) {
+            var d = r.map(function (i, j) { return (j ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(s.hi[i]).toFixed(1); }).join('') +
+              r.slice().reverse().map(function (i) { return 'L' + x(i).toFixed(1) + ' ' + y(s.lo[i]).toFixed(1); }).join('') + 'Z';
+            mk('path', {d: d, fill: s.color, opacity: 0.22, stroke: 'none'}, svg);
+          });
+        });
+        pn.series.forEach(function (s) {
+          if (s.points) {
+            var lastI = -1;
+            s.values.forEach(function (v, i) { if (v != null) { lastI = i; mk('circle', {cx: x(i), cy: y(v), r: 4.5, fill: s.color, stroke: c.halo, 'stroke-width': 1.5}, svg); } });
+            if (s.tag && lastI >= 0) {
+              var lv = s.values[lastI], left = x(lastI) > W - M.r - 150;
+              mk('text', {x: x(lastI) + (left ? -8 : 8), y: y(lv) + 17, 'text-anchor': left ? 'end' : 'start', 'font-size': 11, 'font-weight': 600,
+                          fill: s.color === '#1d3557' ? c.now : s.color, stroke: c.halo, 'stroke-width': 3, 'paint-order': 'stroke'}, svg).textContent =
+                s.tag.replace('{v}', lv.toFixed(pn.decimals == null ? 1 : pn.decimals));
+            }
+            return;
+          }
+          var d = '', pen = false;
+          s.values.forEach(function (v, i) { if (v == null) { pen = false; return; } d += (pen ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1); pen = true; });
+          mk('path', {d: d, fill: 'none', stroke: s.color, 'stroke-width': s.dash ? 1.6 : 2, 'stroke-dasharray': s.dash ? '5 4' : 'none', 'stroke-linejoin': 'round'}, svg);
+        });
+      });
+      if (D.now != null) {
+        mk('line', {x1: x(D.now), x2: x(D.now), y1: M.t - 4, y2: H - M.b, stroke: c.now, 'stroke-dasharray': '2 3'}, svg);
+        var atEnd = x(D.now) > W - M.r - 30;   // 'now' at the right edge: put the label on its left
+        mk('text', {x: x(D.now) + (atEnd ? -3 : 3), y: H - M.b - 3, 'text-anchor': atEnd ? 'end' : 'start', 'font-size': 10, fill: c.now,
+                    stroke: c.halo, 'stroke-width': 3, 'paint-order': 'stroke'}, svg).textContent = 'now';
+      }
+      var cur = mk('line', {x1: 0, x2: 0, y1: M.t - 4, y2: H - M.b, stroke: c.cursor, opacity: 0.7}, svg);
+      var dots = mk('g', {}, svg);
+      G = {x: x, cur: cur, dots: dots, scales: scales};
+      function pick(ev) {
+        var r = svg.getBoundingClientRect(); if (!r.width) return;
+        show(Math.round(((ev.clientX - r.left) * (W / r.width) - M.l) / ((W - M.l - M.r) / Math.max(1, N - 1))));
+      }
+      svg.addEventListener('pointermove', function (ev) { if (ev.pointerType === 'mouse' || ev.buttons) pick(ev); });
+      svg.addEventListener('pointerdown', pick);
+      update();
+    }
+    function fmt(v, dec) { return v == null ? '–' : v.toFixed(dec == null ? 1 : dec); }
+    function update() {
+      if (!G) return;
+      slider.value = String(idx);
+      G.cur.setAttribute('x1', G.x(idx)); G.cur.setAttribute('x2', G.x(idx));
+      G.dots.innerHTML = '';
+      var p = parts(T[idx]), rel = D.now != null ? idx - D.now : null;
+      var h = '<div class="tsc-when">' + p.wd + ' ' + p.d + ' ' + T[idx].slice(11, 16) + ' HST' + (rel == null ? '' : rel === 0 ? ' (now)' : '') + '</div><table><tbody>';
+      D.panels.forEach(function (pn, k) {
+        h += '<tr class="ph"><td colspan="2">' + pn.title + (pn.unit ? ' <span class="p">(' + pn.unit + ')</span>' : '') + '</td></tr>';
+        pn.series.forEach(function (s) {
+          var v = s.values[idx], band = s.lo && s.hi && s.lo[idx] != null && s.hi[idx] != null;
+          if (v != null) mk('circle', {cx: G.x(idx), cy: G.scales[k].y(v), r: 3.2, fill: s.color}, G.dots);
+          if (s.points && v == null) return;          // a pass shows in the readout only at its hour
+          var val = band && v == null ? fmt(s.lo[idx], pn.decimals) + '–' + fmt(s.hi[idx], pn.decimals) : fmt(v, pn.decimals);
+          h += '<tr><td><span class="tsc-sw" style="background:' + s.color + (band && v == null ? ';opacity:.35;height:8px' : '') + '"></span>' + s.name + '</td><td class="n">' +
+            val + '</td></tr>';
+        });
+      });
+      out.innerHTML = h + '</tbody></table>';
+    }
+    function show(i) { i = Math.max(0, Math.min(N - 1, i)); if (i === idx && G) return; idx = i; update(); }
+    slider.addEventListener('input', function () { show(+slider.value); });
+    window.addEventListener('themechange', draw);
+    var rt = null;
+    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(draw, 120); });
+    draw();
+  }
+  document.querySelectorAll('.tsc').forEach(init);
+})();
+</script></body></html>

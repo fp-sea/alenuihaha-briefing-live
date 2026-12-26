@@ -1,0 +1,149 @@
+FXHW60 PHFO 261405
+AFDHFO
+
+Area Forecast Discussion
+National Weather Service Honolulu HI
+405 AM HST Sat Dec 26 2026
+
+.SYNOPSIS...
+The coming week will be drier as normal, even as several remnant 
+fronts move across the islands and bring brief increases in 
+showers. These periods of windward-focused showers will arrive 
+Saturday night into Sunday, Tuesday, and Thursday. Breezy trade 
+winds will be moderate to occasionally breezy, with only minor day
+to day fluctuations.
+
+&&
+
+.DISCUSSION...
+Radar showed a few light showers this morning, mainly across
+windward Big Island. Clouds have decreased a little since Friday
+evening, and today is expected to have less cloud cover and fewer
+showers compared to yesterday.
+
+An upper level ridge to our northwest will gradually drift east
+through Thursday, and this will help keep the trade inversion
+relatively low (4-6kft). A low trade inversion means limited
+moisture, and therefore limited showers. It will also result in a
+continuation of moderate to occasionally breezy winds, with the
+possibility of wind advisories and an increase in fire weather
+concerns (see more detail below in the fire weather section).
+
+As the trades continue, they will bring in the remains of old
+fronts. These boundaries, due to previous convergence, contain
+more moisture at low levels than the surrounding air mass.
+Therefore, each time one moves through, we will see a small
+increase in showers. At this time, there is reasonable model
+agreement that one will come through Saturday night through
+Sunday, moving north to south across the state. Another should
+arrive Tuesday, and a third is likely Thursday. Showers will be
+quite limited outside of these times. The pattern is consistent
+with El Nino, in which a drier than normal winter is favored.
+
+&&
+
+.AVIATION...
+Moderate to breezy trade winds with isolated showers are expected
+today before a weakening frontal boundary moves southward through
+the island chain tonight into Sunday. This feature is expected to
+provide an uptick in shower activity and MVFR conditions, 
+especially over windward and mountain areas. Wind speeds are also 
+expected to strengthen once the frontal boundary moves through. 
+VFR conditions are expected outside of any showers. 
+
+No AIRMETs are currently in effect. Low level turbulence downwind
+of island terrain becomes more likely after the passage of the 
+frontal boundary due to strengthening wind speeds. Mountain 
+obscurations over windward slopes will occur tonight as the 
+shower band associated with the feature moves through. 
+
+&&
+
+.MARINE...
+A surface high anchored northwest of the state will maintain a
+tight downstream pressure gradient across the islands. This will
+result in fresh to locally strong trade winds for the remainder 
+of the year. An all water Small Craft Advisory (SCA) remains in 
+effect for the near future due to the combination of 25 knot 
+winds or greater and/or significant seas 10 feet or higher. 
+
+Yesterday's large northwest swell is still falling but a similar
+size reinforcing large northwest to north (330 to 340 degree) 
+swell has come in on its heels and will fill in around the islands
+today. Thus, the High Surf Warning (HSW) remains in effect for 
+the north-facing shores of Niihau, Kauai, Oahu, Molokai, and Maui,
+while a High Surf Advisory (HSA) remains in effect for the west- 
+facing shores of Kauai, Oahu, and the north-facing shores of Big 
+Island. This swell will decline tomorrow and resultant surf will 
+significantly drop off...but just on Sunday. On Sunday, north-
+facing shore HSWs will be replaced by HSAs while all (west- 
+facing) HSAs will drop off with the exception of the north-facing
+shores of Big Island. A large, more northerly-in-direction (350 
+degree) long period swell will arrive early Monday and again lift 
+surf to warning levels along many northern shores. As a result of 
+the magnitude and more northerly angle of Monday's swell, a Marine
+Weather Statement may be required to account for moderate harbor 
+surges within Kahului and Hilo harbors.
+
+Moderately-size rough surf will hold along east-facing shores due
+to these persistent fresh to locally strong trades in tandem and 
+some northerly swell wrap. Surf along south-facing shores will 
+remain tiny to small the next several days.
+
+A Coastal Flood Statement is now in effect through late tonight
+for Maui and Big Island due to the peak astronomical high tides. 
+Water levels are expected to once again reach 3 feet above the 
+mean lower low water (MLLW) datum during high tide. Vulnerable 
+low-lying coastal roads and infrastructure may experience salt 
+water inundation, interior flooding and coastal erosion,
+especially during early morning high tides. The incoming large 
+northwest to north swells today and then again on Monday will only
+exacerbate the inundation.
+
+&&
+
+.FIRE WEATHER...
+A relatively dry airmass with moderate to breezy winds will 
+result in fire weather concerns, as red flag thresholds will be 
+threatened through Monday. The driest days are expected to be 
+today and again Monday, with Sunday not quite as dry. The 
+strongest winds are forecast overnight when RH values are high, so
+as of this forecast, we should remain below threshold in the 
+areas that are dry enough for warnings. Inversion heights should 
+remain low, generally between 4000 and 5000 feet. 
+
+&&
+
+.HFO WATCHES/WARNINGS/ADVISORIES...
+High Surf Warning until noon HST Sunday for Kauai North-Maui 
+Central Valley North-Maui Windward West-Molokai North-Molokai 
+West-Molokai Windward-Niihau-Oahu North Shore-Windward Haleakala.
+
+High Surf Advisory from noon Sunday to midnight HST Sunday night 
+for Kauai North-Maui Central Valley North-Maui Windward West-
+Molokai North-Molokai West-Molokai Windward-Niihau-Oahu North 
+Shore-Windward Haleakala.
+
+High Surf Advisory until noon HST Sunday for Kauai Southwest-
+Waianae Coast.
+
+High Surf Advisory until midnight HST Sunday night for Big 
+Island East-Big Island North.
+
+Small Craft Advisory until 6 AM HST Tuesday for Alenuihaha 
+Channel-Big Island Leeward Waters-Big Island Southeast Waters-
+Big Island Windward Waters-Kaiwi Channel-Kauai Channel-Kauai 
+Leeward Waters-Kauai Northwest Waters-Kauai Windward Waters-
+Maalaea Bay-Maui County Leeward Waters-Maui County Windward 
+Waters-Oahu Leeward Waters-Oahu Windward Waters-Pailolo Channel.
+
+
+&&
+
+$$
+
+DISCUSSION...Parker
+AVIATION...DT
+MARINE...Blood
+
+

@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Local winds: Alenuihāhā Channel</title>
+<script>
+(function(){try{var p=JSON.parse(localStorage.getItem('prefs')||'{}')||{};
+if(p.theme==='dark'||p.theme==='light')document.documentElement.setAttribute('data-theme',p.theme);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.outlook{border:1px solid #d5dae1;border-radius:10px;padding:12px 16px;margin:6px 0 18px;background:#f8fafc}
+.outlook h2{margin:0;border:none;padding:0;font-size:1.3em}
+.ol-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.ol-dim{color:#667;font-size:13px}
+.ol-heads{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+.ol-head{font-size:13px;font-weight:600;border-radius:4px;padding:3px 9px}
+.ol-warn{background:#fde2e0;color:#8f1d15}.ol-adv{background:#fff2d6;color:#7a4f00}.ol-stmt{background:#e8eef7;color:#26405e}
+.ol-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:10px}
+.ol-card{background:#fff;border:1px solid #e1e5ea;border-radius:8px;padding:8px 12px}
+.ol-card h3{margin:0 0 6px;font-size:14px}
+.ol-card h3 a{text-decoration:none}
+.ol-list{list-style:none;margin:0;padding:0;font-size:14px}
+.ol-list li{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;padding:3px 0;border-bottom:1px solid #eef0f3}
+.ol-list li:last-child{border-bottom:none}
+.ol-list span{flex:1 1 150px;color:#445}
+.ol-list em{font-style:normal;color:#667;font-size:12.5px}
+.ol-v{font-size:12.5px;border-radius:10px;padding:1px 8px}
+.ol-links{margin:10px 0 0;font-size:13.5px}
+.ol-cross{margin:8px 0 2px;font-size:14.5px}
+html[data-theme="dark"] .outlook{background:#1a212b;border-color:#2c3643}
+html[data-theme="dark"] .ol-card{background:#161c24;border-color:#2c3643}
+html[data-theme="dark"] .ol-list li{border-bottom-color:#2c3643}
+html[data-theme="dark"] .ol-list span{color:#c7d0da}
+html[data-theme="dark"] .ol-dim,html[data-theme="dark"] .ol-list em{color:#9aa7b4}
+html[data-theme="dark"] .ol-warn{background:#3a1d20;color:#ffb4b4}
+html[data-theme="dark"] .ol-adv{background:#3b2f14;color:#ffd98a}
+html[data-theme="dark"] .ol-stmt{background:#1b2a3c;color:#b7cde6}
+@media (prefers-color-scheme: dark){
+html:not([data-theme="light"]) .outlook{background:#1a212b;border-color:#2c3643}
+html:not([data-theme="light"]) .ol-card{background:#161c24;border-color:#2c3643}
+html:not([data-theme="light"]) .ol-list li{border-bottom-color:#2c3643}
+html:not([data-theme="light"]) .ol-list span{color:#c7d0da}
+html:not([data-theme="light"]) .ol-dim,html:not([data-theme="light"]) .ol-list em{color:#9aa7b4}
+html:not([data-theme="light"]) .ol-warn{background:#3a1d20;color:#ffb4b4}
+html:not([data-theme="light"]) .ol-adv{background:#3b2f14;color:#ffd98a}
+html:not([data-theme="light"]) .ol-stmt{background:#1b2a3c;color:#b7cde6}
+}
+</style>
+<style>
+.bl-chart{margin:6px 0 8px;overflow-x:auto;-webkit-overflow-scrolling:touch}.bl-chart .rv{max-width:none}.bl-chart p{margin:2px 0 0;font-size:12px}
+.bl{margin:10px 0 4px}
+.bl-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.bl-head h3{margin:0;font-size:15px}
+.bl-sum{margin:4px 0 8px;font-size:14.5px;font-weight:600}
+.bl-strip{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+.bl-day{flex:0 0 auto}
+.bl-date{font-size:12px;font-weight:600;color:#445;margin:0 0 3px 2px;white-space:nowrap}
+.bl-cells{display:flex;gap:3px}
+.bl-cell{display:flex;flex-direction:column;align-items:center;min-width:64px;padding:4px 4px 3px;border-radius:6px;line-height:1.25}
+.bl-cell b{font-size:15.5px;white-space:nowrap}
+.bl-part{font-size:11.5px;font-weight:600;white-space:nowrap}
+.bl-where{font-size:11px;opacity:.85;white-space:nowrap}
+.bl-sea{font-size:10.5px;font-weight:600;white-space:nowrap;border:1px solid currentColor;border-radius:3px;padding:0 3px;margin:1px 0;opacity:.9}
+.bl-sea-l{border-width:2px;opacity:1}
+.bl-mid{font-size:11px;opacity:.85;white-space:nowrap}
+.bl-typ{font-size:11px;white-space:nowrap;border-top:1px solid currentColor;margin-top:1px;padding-top:1px;opacity:.9}
+.bl-nws{font-size:11.5px;white-space:nowrap}
+.bl-sure{font-size:9px;letter-spacing:1px;opacity:.8}
+.bl-thin{outline:1.5px dashed #8a8f96;outline-offset:-2px;opacity:.82}
+.bl-legend{margin:6px 0 0;font-size:12px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.bl-key{border-radius:4px;padding:1px 6px}
+.lv-light{background:#e3f4e8;color:#1d5b31}.lv-moderate{background:#dcecfb;color:#1d4a73}
+.lv-fresh{background:#fbf3bd;color:#5e5200}.lv-sca{background:#ffcf99;color:#7a3500}
+.lv-strong{background:#ffb8b0;color:#7d1410}.lv-gale{background:#e2c4f0;color:#4b1466}
+.lv-none{background:#eef1f5;color:#556}
+html[data-theme="dark"] .bl-date{color:#c7d0da}
+html[data-theme="dark"] .lv-light{background:#183626;color:#a9e2bb}html[data-theme="dark"] .lv-moderate{background:#172c45;color:#a9cdf2}
+html[data-theme="dark"] .lv-fresh{background:#33361a;color:#e9e39a}html[data-theme="dark"] .lv-sca{background:#5a2a06;color:#ffb877}
+html[data-theme="dark"] .lv-strong{background:#4a1c19;color:#ffaaa2}html[data-theme="dark"] .lv-gale{background:#35193f;color:#e0b8f2}
+html[data-theme="dark"] .lv-none{background:#232b36;color:#9aa7b4}
+@media (prefers-color-scheme: dark){
+html:not([data-theme="light"]) .bl-date{color:#c7d0da}
+html:not([data-theme="light"]) .lv-light{background:#183626;color:#a9e2bb}html:not([data-theme="light"]) .lv-moderate{background:#172c45;color:#a9cdf2}
+html:not([data-theme="light"]) .lv-fresh{background:#33361a;color:#e9e39a}html:not([data-theme="light"]) .lv-sca{background:#5a2a06;color:#ffb877}
+html:not([data-theme="light"]) .lv-strong{background:#4a1c19;color:#ffaaa2}html:not([data-theme="light"]) .lv-gale{background:#35193f;color:#e0b8f2}
+html:not([data-theme="light"]) .lv-none{background:#232b36;color:#9aa7b4}
+}
+</style>
+<style>
+.rc td.rc-in{background:#e3f4e6}.rc td.rc-hi{background:#fbe3e1}.rc td.rc-lo{background:#e2ecfa}
+html[data-theme="dark"] .rc td.rc-in{background:#1f3a26}html[data-theme="dark"] .rc td.rc-hi{background:#45242a}
+html[data-theme="dark"] .rc td.rc-lo{background:#1f2f4a}
+.rc-svg{width:100%;max-width:620px;height:auto;font:11px system-ui,sans-serif}
+.rc-grid{stroke:#ddd;stroke-width:1}.rc-ax{fill:#667}
+.rc-nws{fill:#cfd6df}.rc-mod{stroke:#d9822b;stroke-width:2.5}.rc-p90{stroke:#333;stroke-width:1.5}
+.rc-dot-in{fill:#2a8a43}.rc-dot-hi{fill:#c8372d}.rc-dot-lo{fill:#2f6db5}.rc-dot{fill:#333}
+html[data-theme="dark"] .rc-grid{stroke:#333}html[data-theme="dark"] .rc-nws{fill:#3a4452}
+html[data-theme="dark"] .rc-p90{stroke:#ccc}html[data-theme="dark"] .rc-mod{stroke:#f0a04b}
+</style>
+<style>
+.rv{max-width:100%;height:auto;font:11px system-ui,sans-serif;display:block}
+.rv-grid{stroke:#e3e6ea;stroke-width:1}.rv-ax,.rv-grp{fill:#667}.rv-grp{font-weight:600}.rv-name{fill:#333}
+.rv-sep{stroke:#c9ced6;stroke-width:1}.rv-thr{stroke:#c8372d;stroke-width:1;stroke-dasharray:4 3;opacity:.55}
+.rv-nws{fill:#cfd6df}.rv-mod{stroke:#d9822b;stroke-width:3}.rv-modbar{fill:#f2c18e}.rv-an{fill:#9fd6cf}
+.rv-midline{stroke:#333;stroke-width:2}.rv-hit{fill:transparent}.rv-typ{stroke:#333;stroke-width:2}
+.rv-in{fill:#2a8a43}.rv-hi{fill:#c8372d}.rv-lo{fill:#2f6db5}.rv-dot{fill:#333}
+html[data-theme="dark"] .rv-grid{stroke:#2c3440}html[data-theme="dark"] .rv-name{fill:#ccd}
+html[data-theme="dark"] .rv-nws{fill:#3a4452}html[data-theme="dark"] .rv-mod{stroke:#f0a04b}
+html[data-theme="dark"] .rv-modbar{fill:#7a5326}html[data-theme="dark"] .rv-an{fill:#2b625c}
+html[data-theme="dark"] .rv-midline{stroke:#ddd}html[data-theme="dark"] .rv-typ{stroke:#ddd}html[data-theme="dark"] .rv-sep{stroke:#3a4452}
+</style>
+<style>
+.ai{margin:14px 0 4px;padding:12px 14px;border:1px dashed var(--border,#c8ccd2);border-radius:10px}
+.ai h3{margin:0 0 4px;font-size:16px}
+.ai-badge{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:2px 7px;
+  border-radius:9px;background:#efe3ff;color:#5b2a9a;vertical-align:middle;margin-left:6px}
+html[data-theme="dark"] .ai-badge{background:#3a2a55;color:#e2d2ff}
+html[data-theme="dark"] .ai{border-color:#3a4656}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) .ai-badge{background:#3a2a55;color:#e2d2ff}
+  html:not([data-theme="light"]) .ai{border-color:#3a4656}}
+.ai-note{font-size:12.5px;opacity:.75;margin:4px 0}
+.ai-head{font-weight:600;font-size:15px}
+.ai p{margin:6px 0;line-height:1.45}
+.ai ul{margin:4px 0;padding-left:20px}
+.ai-lesson summary{cursor:pointer;font-weight:600;margin-top:6px}
+.ai-refs{font-size:12.5px}
+</style>
+<style>
+.an-big{font-size:16px}
+.an-chart{max-width:640px;margin:6px 0 10px}.an-chart p{margin:2px 0 0;font-size:12px}
+.an-t{border-collapse:collapse;font-size:13px}.an-t td,.an-t th{padding:3px 8px;border-bottom:1px solid #ddd;text-align:right}
+.an-t td:first-child,.an-t th:first-child{text-align:left}
+.an-t tr.an-today td{background:#fff6dc;font-weight:600;border-bottom:2px solid #c9a227}
+html[data-theme="dark"] .an-t tr.an-today td{background:#3a3218}
+</style>
+<style>
+.run-line{margin:-18px 0 8px;color:#445;font-size:14px}
+.run-warn{color:#a3261b}
+.jumpbar{position:sticky;top:0;z-index:40;display:flex;flex-wrap:wrap;gap:4px;
+  background:#fff;border-bottom:1px solid #e1e5ea;padding:6px 70px 6px 0;margin:0 0 10px}
+.jumpbar a{font-size:13.5px;padding:4px 10px;border-radius:14px;text-decoration:none;background:#eef2f7;color:#1d3557;white-space:nowrap}
+.jumpbar a:hover{background:#dde6f2}
+details.about,details.toc{border:1px solid #e1e5ea;border-radius:8px;padding:8px 12px;margin:10px 0}
+details.about>summary,details.toc>summary,details.ss-more>summary,details.zone-more>summary{cursor:pointer;font-weight:600}
+details.toc>ul{margin:8px 0 0}
+details.zone-more>summary{font-weight:500;color:#2b6cb0}
+.ascat-wrap img{max-width:min(820px,100%) !important}
+.tw,.table-wrap{overflow-x:auto;max-width:100%}          /* wide tables scroll in their box, not the page */
+html[data-theme="dark"] .jumpbar{background:#161c24;border-bottom-color:#2c3643}
+html[data-theme="dark"] .jumpbar a{background:#1c2430;color:#b7cde6}
+html[data-theme="dark"] .run-line{color:#b4bec9}
+html[data-theme="dark"] .run-warn{color:#ff8a80}
+html[data-theme="dark"] details.about,html[data-theme="dark"] details.toc{border-color:#2c3643}
+html[data-theme="dark"] details.zone-more>summary{color:#7cb7ff}
+@media (prefers-color-scheme: dark){
+html:not([data-theme="light"]) .jumpbar{background:#161c24;border-bottom-color:#2c3643}
+html:not([data-theme="light"]) .jumpbar a{background:#1c2430;color:#b7cde6}
+html:not([data-theme="light"]) .run-line{color:#b4bec9}
+html:not([data-theme="light"]) .run-warn{color:#ff8a80}
+html:not([data-theme="light"]) details.about,html:not([data-theme="light"]) details.toc{border-color:#2c3643}
+html:not([data-theme="light"]) details.zone-more>summary{color:#7cb7ff}
+}
+@media (max-width:700px){.run-line{margin-top:-10px}
+/* phones: one row that scrolls sideways, so the pinned bar stays one line tall; the chip cut off at the edge
+   says there is more, and the spacer lets the last link scroll clear of the theme button */
+.jumpbar{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;gap:4px;padding:6px 0}
+.jumpbar::-webkit-scrollbar{display:none}
+.jumpbar::after{content:"";flex:0 0 64px}
+.jumpbar a{font-size:13px;padding:5px 10px;flex:0 0 auto}}
+</style>
+<style>
+.theme-toggle{position:fixed;top:10px;right:12px;z-index:50;font:inherit;font-size:13px;padding:5px 12px;
+  border:1px solid #c3cad3;border-radius:16px;background:#fff;color:#222;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+@media print{.theme-toggle{display:none}}
+
+html[data-theme="dark"]{color-scheme:dark;
+  --ch-grid:#2a333e;--ch-axis:#9aa7b4;--ch-ink:#d3dae2;--ch-ink2:#b4bec9;--ch-day:#465261;--ch-band:#8fa3b8;
+  --ch-med:#c3ccd6;--ch-now:#7cb7ff;--ch-cursor:#e6edf3;--ch-halo:#161c24;--ch-nws:#f2f5f8;--ch-band-op:.38}
+html[data-theme="dark"] body{background:#0f141a;color:#d8dee6}
+html[data-theme="dark"] .container{background:#161c24;box-shadow:0 2px 12px rgba(0,0,0,.5)}
+html[data-theme="dark"] h1,html[data-theme="dark"] h2,html[data-theme="dark"] h3,html[data-theme="dark"] h4{color:#e6edf3}
+html[data-theme="dark"] h5{color:#b4bec9}
+html[data-theme="dark"] h1{border-bottom-color:#2b6ea8}
+html[data-theme="dark"] h2{border-left-color:#2b6ea8}
+html[data-theme="dark"] a{color:#7cb7ff}
+html[data-theme="dark"] a:visited{color:#b39ddb}
+html[data-theme="dark"] img{filter:brightness(.88);border-radius:6px}
+html[data-theme="dark"] img.dk{filter:invert(.93) hue-rotate(180deg) brightness(1.05) contrast(.95);border-radius:6px}
+html[data-theme="dark"] hr{border-color:#2c3643}
+html[data-theme="dark"] table{background:transparent;color:inherit}
+html[data-theme="dark"] th,html[data-theme="dark"] td{border-color:#2c3643}
+html[data-theme="dark"] th,html[data-theme="dark"] .source-summary .ss-table th,html[data-theme="dark"] .opc-matrix thead th,html[data-theme="dark"] .opc-matrix tr:first-child th{background-color:#23507a;color:#eef3f8}
+html[data-theme="dark"] .table-container{background:#161c24;border-color:#2c3643}
+html[data-theme="dark"] pre,html[data-theme="dark"] code{background:#10161d;color:#d8dee6}
+html[data-theme="dark"] .report-description,html[data-theme="dark"] .toc,html[data-theme="dark"] .nav-controls{background:#1a212b;border-color:#2c3643;color:#d8dee6}
+html[data-theme="dark"] .collapsible{background-color:#23507a}
+html[data-theme="dark"] .collapsible:hover,html[data-theme="dark"] .collapsible.active{background-color:#2b6ea8}
+html[data-theme="dark"] .content,html[data-theme="dark"] .scrollable-container{background:#161c24;border-color:#2c3643;color:#d8dee6}
+html[data-theme="dark"] .error-message{background:#3a1d20;color:#ffb4b4;border-color:#5c2b30}
+html[data-theme="dark"] [style*="color:#444"],html[data-theme="dark"] [style*="color:#555"],html[data-theme="dark"] [style*="color: #444"],html[data-theme="dark"] [style*="color: #555"]{color:#aab4bf !important}
+html[data-theme="dark"] [style*="color:#b00"]{color:#ff8a80 !important}
+html[data-theme="dark"] [style*="background:#eef7ff"]{background:#16283d !important}
+html[data-theme="dark"] iframe{border-color:#2c3643 !important;background:#161c24 !important}
+html[data-theme="dark"] .refresh-note{color:#9aa7b4}
+html[data-theme="dark"] .refreshbtn,html[data-theme="dark"] .theme-toggle{background:#1c2430;border-color:#3a4656;color:#d8dee6}
+html[data-theme="dark"] .bulletin{background:#161c24;border-color:#2c3643}
+html[data-theme="dark"] .bulletin-head{background:#1c2430;border-bottom-color:#2c3643}
+html[data-theme="dark"] .bulletin-head .b-utc,html[data-theme="dark"] .bulletin .b-muted,html[data-theme="dark"] .source-summary .b-utc,html[data-theme="dark"] .source-summary .ss-note{color:#9aa7b4}
+html[data-theme="dark"] .b-segment{color:#e6edf3;border-top-color:#2c3643}
+html[data-theme="dark"] .b-section>.b-title{color:#c7d0da}
+html[data-theme="dark"] .bulletin details summary{color:#7cb7ff}
+html[data-theme="dark"] .bulletin details pre{background:#10161d;border-color:#2c3643}
+html[data-theme="dark"] .b-badge.current,html[data-theme="dark"] .ss-state.current,html[data-theme="dark"] .opc-matrix .opc-badge.fresh,html[data-theme="dark"] .mc-settled{background:#1d3a27;color:#9be3b0}
+html[data-theme="dark"] .b-badge.expired,html[data-theme="dark"] .b-badge.stale,html[data-theme="dark"] .b-badge.missing,html[data-theme="dark"] .ss-state.stale,html[data-theme="dark"] .ss-state.expired,html[data-theme="dark"] .ss-state.missing,html[data-theme="dark"] .opc-matrix .opc-badge.stale,html[data-theme="dark"] .mc-unsettled{background:#4a1f1f;color:#ffb4b4}
+html[data-theme="dark"] .b-badge.late,html[data-theme="dark"] .ss-state.late,html[data-theme="dark"] .ss-state.partial,html[data-theme="dark"] .opc-matrix .opc-badge.late,html[data-theme="dark"] .mc-some-change{background:#4a3a14;color:#ffd98a}
+html[data-theme="dark"] .b-badge.live,html[data-theme="dark"] .b-badge.unknown,html[data-theme="dark"] .ss-state.live,html[data-theme="dark"] .ss-state.unknown,html[data-theme="dark"] .ss-state.not_issued{background:#26303c;color:#c7d0da}
+html[data-theme="dark"] .b-headline.warning,html[data-theme="dark"] .source-summary .ss-alarm{background:#3a1d20;color:#ffb4b4}
+html[data-theme="dark"] .b-headline.watch{background:#3b2a14;color:#ffcf8a}
+html[data-theme="dark"] .b-headline.advisory{background:#35300f;color:#f3df84}
+html[data-theme="dark"] .b-headline.statement{background:#1b2a3c;color:#b7cde6}
+html[data-theme="dark"] .source-summary .ss-counts{color:#b4bec9}
+html[data-theme="dark"] .source-summary .ss-table tr.ss-group td{background:#1c2430;color:#e6edf3}
+html[data-theme="dark"] .opc-matrix th,html[data-theme="dark"] .opc-matrix td{border-color:#2c3643}
+html[data-theme="dark"] .opc-matrix .opc-row-head strong{color:#e6edf3}
+html[data-theme="dark"] .opc-matrix .opc-row-head small,html[data-theme="dark"] .opc-matrix .opc-utc,html[data-theme="dark"] .opc-matrix .opc-note{color:#9aa7b4}
+html[data-theme="dark"] .opc-matrix td.opc-cell.opc-empty{background:#1c2430;color:#9aa7b4}
+html[data-theme="dark"] .mc .mc-dim,html[data-theme="dark"] .chgeos .fitstats{color:#9aa7b4}
+html[data-theme="dark"] .mc-tab,html[data-theme="dark"] .mc-chip,html[data-theme="dark"] .mc-tile{background:#1c2430;border-color:#3a4656;color:#d8dee6}
+html[data-theme="dark"] .mc-tab[aria-pressed=true]{background:#4ea3e6;border-color:#4ea3e6;color:#0f141a}
+html[data-theme="dark"] .mc-chip[aria-pressed=true]{background:#22324a;border-color:#4ea3e6}
+html[data-theme="dark"] .mc-tile[aria-current=true]{border-color:#4ea3e6;box-shadow:0 0 0 2px #4ea3e633}
+html[data-theme="dark"] .mc-readout td,html[data-theme="dark"] .mc-sources td{border-bottom-color:#2c3643}
+html[data-theme="dark"] .mc-readout th,html[data-theme="dark"] .mc-sources th{background:#23507a}
+html[data-theme="dark"] .mc-slider,html[data-theme="dark"] .rf-slider{accent-color:#4ea3e6}
+html[data-theme="dark"] .ch-areas img{border-color:#2c3643}
+html[data-theme="dark"] .chgeos th,html[data-theme="dark"] .exp-table.phigh-compact thead th,html[data-theme="dark"] .phigh-summary th,html[data-theme="dark"] .buoy-summary thead th,html[data-theme="dark"] .twi-summary thead th{background:#1c2430;color:#e6edf3}
+html[data-theme="dark"] .chgeos th,html[data-theme="dark"] .chgeos td,html[data-theme="dark"] .phigh-summary th,html[data-theme="dark"] .phigh-summary td,html[data-theme="dark"] .buoy-summary th,html[data-theme="dark"] .buoy-summary td,html[data-theme="dark"] .twi-summary th,html[data-theme="dark"] .twi-summary td{border-color:#2c3643}
+html[data-theme="dark"] .phigh-summary .good{background:#1d3a27}
+html[data-theme="dark"] .phigh-summary .moderate{background:#3b2f14}
+html[data-theme="dark"] .phigh-summary .poor{background:#3a1d20}
+
+@media (prefers-color-scheme: dark){
+
+html:not([data-theme="light"]){color-scheme:dark;
+  --ch-grid:#2a333e;--ch-axis:#9aa7b4;--ch-ink:#d3dae2;--ch-ink2:#b4bec9;--ch-day:#465261;--ch-band:#8fa3b8;
+  --ch-med:#c3ccd6;--ch-now:#7cb7ff;--ch-cursor:#e6edf3;--ch-halo:#161c24;--ch-nws:#f2f5f8;--ch-band-op:.38}
+html:not([data-theme="light"]) body{background:#0f141a;color:#d8dee6}
+html:not([data-theme="light"]) .container{background:#161c24;box-shadow:0 2px 12px rgba(0,0,0,.5)}
+html:not([data-theme="light"]) h1,html:not([data-theme="light"]) h2,html:not([data-theme="light"]) h3,html:not([data-theme="light"]) h4{color:#e6edf3}
+html:not([data-theme="light"]) h5{color:#b4bec9}
+html:not([data-theme="light"]) h1{border-bottom-color:#2b6ea8}
+html:not([data-theme="light"]) h2{border-left-color:#2b6ea8}
+html:not([data-theme="light"]) a{color:#7cb7ff}
+html:not([data-theme="light"]) a:visited{color:#b39ddb}
+html:not([data-theme="light"]) img{filter:brightness(.88);border-radius:6px}
+html:not([data-theme="light"]) img.dk{filter:invert(.93) hue-rotate(180deg) brightness(1.05) contrast(.95);border-radius:6px}
+html:not([data-theme="light"]) hr{border-color:#2c3643}
+html:not([data-theme="light"]) table{background:transparent;color:inherit}
+html:not([data-theme="light"]) th,html:not([data-theme="light"]) td{border-color:#2c3643}
+html:not([data-theme="light"]) th,html:not([data-theme="light"]) .source-summary .ss-table th,html:not([data-theme="light"]) .opc-matrix thead th,html:not([data-theme="light"]) .opc-matrix tr:first-child th{background-color:#23507a;color:#eef3f8}
+html:not([data-theme="light"]) .table-container{background:#161c24;border-color:#2c3643}
+html:not([data-theme="light"]) pre,html:not([data-theme="light"]) code{background:#10161d;color:#d8dee6}
+html:not([data-theme="light"]) .report-description,html:not([data-theme="light"]) .toc,html:not([data-theme="light"]) .nav-controls{background:#1a212b;border-color:#2c3643;color:#d8dee6}
+html:not([data-theme="light"]) .collapsible{background-color:#23507a}
+html:not([data-theme="light"]) .collapsible:hover,html:not([data-theme="light"]) .collapsible.active{background-color:#2b6ea8}
+html:not([data-theme="light"]) .content,html:not([data-theme="light"]) .scrollable-container{background:#161c24;border-color:#2c3643;color:#d8dee6}
+html:not([data-theme="light"]) .error-message{background:#3a1d20;color:#ffb4b4;border-color:#5c2b30}
+html:not([data-theme="light"]) [style*="color:#444"],html:not([data-theme="light"]) [style*="color:#555"],html:not([data-theme="light"]) [style*="color: #444"],html:not([data-theme="light"]) [style*="color: #555"]{color:#aab4bf !important}
+html:not([data-theme="light"]) [style*="color:#b00"]{color:#ff8a80 !important}
+html:not([data-theme="light"]) [style*="background:#eef7ff"]{background:#16283d !important}
+html:not([data-theme="light"]) iframe{border-color:#2c3643 !important;background:#161c24 !important}
+html:not([data-theme="light"]) .refresh-note{color:#9aa7b4}
+html:not([data-theme="light"]) .refreshbtn,html:not([data-theme="light"]) .theme-toggle{background:#1c2430;border-color:#3a4656;color:#d8dee6}
+html:not([data-theme="light"]) .bulletin{background:#161c24;border-color:#2c3643}
+html:not([data-theme="light"]) .bulletin-head{background:#1c2430;border-bottom-color:#2c3643}
+html:not([data-theme="light"]) .bulletin-head .b-utc,html:not([data-theme="light"]) .bulletin .b-muted,html:not([data-theme="light"]) .source-summary .b-utc,html:not([data-theme="light"]) .source-summary .ss-note{color:#9aa7b4}
+html:not([data-theme="light"]) .b-segment{color:#e6edf3;border-top-color:#2c3643}
+html:not([data-theme="light"]) .b-section>.b-title{color:#c7d0da}
+html:not([data-theme="light"]) .bulletin details summary{color:#7cb7ff}
+html:not([data-theme="light"]) .bulletin details pre{background:#10161d;border-color:#2c3643}
+html:not([data-theme="light"]) .b-badge.current,html:not([data-theme="light"]) .ss-state.current,html:not([data-theme="light"]) .opc-matrix .opc-badge.fresh,html:not([data-theme="light"]) .mc-settled{background:#1d3a27;color:#9be3b0}
+html:not([data-theme="light"]) .b-badge.expired,html:not([data-theme="light"]) .b-badge.stale,html:not([data-theme="light"]) .b-badge.missing,html:not([data-theme="light"]) .ss-state.stale,html:not([data-theme="light"]) .ss-state.expired,html:not([data-theme="light"]) .ss-state.missing,html:not([data-theme="light"]) .opc-matrix .opc-badge.stale,html:not([data-theme="light"]) .mc-unsettled{background:#4a1f1f;color:#ffb4b4}
+html:not([data-theme="light"]) .b-badge.late,html:not([data-theme="light"]) .ss-state.late,html:not([data-theme="light"]) .ss-state.partial,html:not([data-theme="light"]) .opc-matrix .opc-badge.late,html:not([data-theme="light"]) .mc-some-change{background:#4a3a14;color:#ffd98a}
+html:not([data-theme="light"]) .b-badge.live,html:not([data-theme="light"]) .b-badge.unknown,html:not([data-theme="light"]) .ss-state.live,html:not([data-theme="light"]) .ss-state.unknown,html:not([data-theme="light"]) .ss-state.not_issued{background:#26303c;color:#c7d0da}
+html:not([data-theme="light"]) .b-headline.warning,html:not([data-theme="light"]) .source-summary .ss-alarm{background:#3a1d20;color:#ffb4b4}
+html:not([data-theme="light"]) .b-headline.watch{background:#3b2a14;color:#ffcf8a}
+html:not([data-theme="light"]) .b-headline.advisory{background:#35300f;color:#f3df84}
+html:not([data-theme="light"]) .b-headline.statement{background:#1b2a3c;color:#b7cde6}
+html:not([data-theme="light"]) .source-summary .ss-counts{color:#b4bec9}
+html:not([data-theme="light"]) .source-summary .ss-table tr.ss-group td{background:#1c2430;color:#e6edf3}
+html:not([data-theme="light"]) .opc-matrix th,html:not([data-theme="light"]) .opc-matrix td{border-color:#2c3643}
+html:not([data-theme="light"]) .opc-matrix .opc-row-head strong{color:#e6edf3}
+html:not([data-theme="light"]) .opc-matrix .opc-row-head small,html:not([data-theme="light"]) .opc-matrix .opc-utc,html:not([data-theme="light"]) .opc-matrix .opc-note{color:#9aa7b4}
+html:not([data-theme="light"]) .opc-matrix td.opc-cell.opc-empty{background:#1c2430;color:#9aa7b4}
+html:not([data-theme="light"]) .mc .mc-dim,html:not([data-theme="light"]) .chgeos .fitstats{color:#9aa7b4}
+html:not([data-theme="light"]) .mc-tab,html:not([data-theme="light"]) .mc-chip,html:not([data-theme="light"]) .mc-tile{background:#1c2430;border-color:#3a4656;color:#d8dee6}
+html:not([data-theme="light"]) .mc-tab[aria-pressed=true]{background:#4ea3e6;border-color:#4ea3e6;color:#0f141a}
+html:not([data-theme="light"]) .mc-chip[aria-pressed=true]{background:#22324a;border-color:#4ea3e6}
+html:not([data-theme="light"]) .mc-tile[aria-current=true]{border-color:#4ea3e6;box-shadow:0 0 0 2px #4ea3e633}
+html:not([data-theme="light"]) .mc-readout td,html:not([data-theme="light"]) .mc-sources td{border-bottom-color:#2c3643}
+html:not([data-theme="light"]) .mc-readout th,html:not([data-theme="light"]) .mc-sources th{background:#23507a}
+html:not([data-theme="light"]) .mc-slider,html:not([data-theme="light"]) .rf-slider{accent-color:#4ea3e6}
+html:not([data-theme="light"]) .ch-areas img{border-color:#2c3643}
+html:not([data-theme="light"]) .chgeos th,html:not([data-theme="light"]) .exp-table.phigh-compact thead th,html:not([data-theme="light"]) .phigh-summary th,html:not([data-theme="light"]) .buoy-summary thead th,html:not([data-theme="light"]) .twi-summary thead th{background:#1c2430;color:#e6edf3}
+html:not([data-theme="light"]) .chgeos th,html:not([data-theme="light"]) .chgeos td,html:not([data-theme="light"]) .phigh-summary th,html:not([data-theme="light"]) .phigh-summary td,html:not([data-theme="light"]) .buoy-summary th,html:not([data-theme="light"]) .buoy-summary td,html:not([data-theme="light"]) .twi-summary th,html:not([data-theme="light"]) .twi-summary td{border-color:#2c3643}
+html:not([data-theme="light"]) .phigh-summary .good{background:#1d3a27}
+html:not([data-theme="light"]) .phigh-summary .moderate{background:#3b2f14}
+html:not([data-theme="light"]) .phigh-summary .poor{background:#3a1d20}
+
+}</style>
+<style>
+.lw-fig{margin:10px 0 16px}.lw-fig img{width:100%;height:auto;border-radius:6px;display:block;background:#fff}
+.lw-fig figcaption{font-size:.88em;color:#5b6672;margin-top:4px}
+.lw-t{border-collapse:collapse;font-size:.92em;margin:8px 0 14px}.lw-t th,.lw-t td{border-bottom:1px solid #dde2e8;padding:5px 8px;text-align:left;vertical-align:top}
+.lw-t th{background:#f3f5f8}.lw-gl dt{font-weight:600;margin-top:8px}.lw-gl dd{margin:2px 0 0 0}.lw-rules li{margin:6px 0}.lw-box{background:#f3f7fb;border-left:4px solid #1f6fa8;padding:8px 12px;border-radius:4px;margin:10px 0}
+
+html[data-theme="dark"] .lw-t th{background:#1e2731}
+html[data-theme="dark"] .lw-t th,html[data-theme="dark"] .lw-t td{border-color:#33404c}
+html[data-theme="dark"] .lw-box{background:#16212b}
+html[data-theme="dark"] .lw-fig figcaption{color:#a9b4bf}
+html[data-theme="dark"] .lw-fig img{filter:brightness(.92)}
+
+@media (prefers-color-scheme: dark){
+
+html:not([data-theme="light"]) .lw-t th{background:#1e2731}
+html:not([data-theme="light"]) .lw-t th,html:not([data-theme="light"]) .lw-t td{border-color:#33404c}
+html:not([data-theme="light"]) .lw-box{background:#16212b}
+html:not([data-theme="light"]) .lw-fig figcaption{color:#a9b4bf}
+html:not([data-theme="light"]) .lw-fig img{filter:brightness(.92)}
+
+}</style>
+</head>
+<body>
+<button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch between light and dark">Dark</button>
+<div class="container">
+<h1 id="top">Local winds: breezes, night drainage, lee waves and billows</h1>
+<p class="run-line">Built with the briefing of <b>Sat 26 Dec 2026 06:30 HST</b> · research from December 2026, winters 2021–2026 ·
+exploration, not a forecast: the NWS forecast is the official one</p>
+<nav class="jumpbar" aria-label="Sections"><a href="report.html">← Briefing</a><a href="#short">Short version</a>
+<a href="#compare">Breezes vs bands</a><a href="#principles">Principles</a><a href="#where">Where and when</a><a href="#signs">Signs</a><a href="#reach">Offshore reach</a>
+<a href="#channel">The channel's day</a><a href="#waves">Lee waves and billows</a><a href="#eddies">Eddies and rotors</a><a href="#models">Models</a><a href="#expect">What to expect</a>
+<a href="#glossary">Terms</a><a href="#data">Data</a><a href="flow_lab.html">Flow lab</a><a href="guide.html#local-winds-page">Guide</a></nav>
+
+<h2 id="short">The short version</h2>
+<div class="lw-box"><ul>
+<li>Every coast around the channel has a wind that turns with the sun, in winter as well as summer: onshore by day,
+offshore (down the slopes) by night. It is strongest and most regular in the Big Island's lee, at Kona and Kawaihae.</li>
+<li>It reaches only about <b>5 nm off the lee coasts</b> (3 nm off Mākena–La Pérouse). In the channel itself the
+trades rule; the channel's own day adds only about 1 kt by early afternoon.</li>
+<li>On some trade days the channel's wind runs in <b>bands</b>: 3–6 kt more and less every 3–7 nm across the exit, or
+every 1–2 nm along the lee edges. The models don't make them.</li>
+<li>The models get Kona's breezes about right but <b>miss Kawaihae's in trades</b>: they keep the downslope trade over
+the harbour all day, where the gauge shows a 5–6 kt sea breeze on light and moderate trade days.</li>
+</ul></div>
+
+<h2 id="compare">Two different things: breezes and bands in the wind</h2>
+<p>Both change the wind you feel, but they have different causes, live in different places and keep different
+hours.</p>
+<div style="overflow-x:auto"><table class="lw-t"><tr><th></th><th>Sea, land and drainage breezes</th><th>Bands: trapped lee waves and shear-line billows</th></tr>
+<tr><td><b>Driven by</b></td><td>Heat: the land warms by day and cools at night faster than the sea</td><td>The trades
+flowing over and round the mountains, under the inversion lid</td></tr>
+<tr><td><b>What changes</b></td><td>Mainly <b>direction</b>: at Kona the wind turns from east at night to west-south-west by
+mid-morning; 3–8 kt</td><td>Mainly <b>speed</b>: stripes of more and less wind, 3–6 kt apart; the direction barely
+moves (and can't be measured)</td></tr>
+<tr><td><b>When</b></td><td>Every day, on the sun's clock: onshore by day, offshore at night</td><td>Some trade days, at any
+hour, for as long as the setup lasts</td></tr>
+<tr><td><b>Where</b></td><td>The coasts, out to about 5 nm</td><td>Out in the channel: across its exit (long trains) and
+along the lee edges (short bands)</td></tr>
+<tr><td><b>Pattern</b></td><td>One wind for the whole coast that changes with the hour</td><td>Fixed stripes in space: a boat
+sails through them</td></tr>
+<tr><td><b>How we see it</b></td><td>Coastal stations: hourly wind, temperature, dew point, pressure</td><td>Only the
+radar-satellite (SAR) wind maps, at about 6:15 am and 6:30 pm; stations and buoys can't see them</td></tr>
+<tr><td><b>Do the models have it?</b></td><td>Kona yes; Kawaihae in trades no</td><td>No: RRFS's grid is too coarse</td></tr>
+<tr><td><b>What it means for you</b></td><td>Timing departures and landfalls</td><td>Patches of more and less wind as you
+cross; don't read one patch as the trend</td></tr>
+</table></div>
+
+<h2 id="principles">The principles</h2>
+<p><b>Sea breeze and land breeze.</b> By day the land heats faster than the sea; the air over it rises and the air
+over the sea flows in to replace it: an onshore wind a few hundred metres deep. At night the land cools below the sea
+and the flow reverses, more weakly. In Hawaiian, <i>mauka</i> is toward the mountain and <i>makai</i> toward the sea:
+by day the wind blows mauka, up the slopes; by night makai.</p>
+<p><b>Night drainage (katabatic) wind.</b> After sunset the high slopes of Kohala, Mauna Kea, Hualālai and Haleakalā
+cool quickly under clear skies; the chilled air is denser and slides downhill toward the sea, 3–5 kt at the coast
+and stronger in gullies. It often starts before the coast itself is cooler than the sea: at Kona the wind turns
+offshore at about 7 pm while the shore air is still warmer than the sea until about 10 pm, so the first offshore
+wind is drainage from above, not a land breeze. In meteorology this is a <b>gravity current</b> (density current):
+denser air flowing under lighter air, the same kind of flow as a sea-breeze front or a thunderstorm's outflow. It is a
+flow, not a wave: the cold air itself moves downhill and does not come back, though it can surge and pulse as it goes.</p>
+<p><b>With the trades.</b> Where the trades blow onshore (Kahului, Hilo) the sea breeze adds to them. In the lee
+(Kona, Kawaihae) the mountains block the trades, so the thermal wind takes over; at Kawaihae, strong trades spilling
+over the Kohala–Waimea saddle fight it and can win.</p>
+<p><b>Lee waves, a kind of gravity wave.</b> A gravity wave is any wave whose restoring force is buoyancy: in stable
+air a lifted parcel is denser than its surroundings, sinks back, overshoots and oscillates. Air pushed over the
+mountains starts such waves (mountain waves); when the wind strengthens above the trade inversion, they are reflected
+back down and run downwind in a train beneath it (trapped lee waves), and the wind at the sea speeds up and slows down
+under them. <b>Shear-line billows</b> are something else: where the fast jet slides past the calm lee, the shear rolls
+up into a row of curls (Kelvin–Helmholtz billows), an instability rather than a gravity wave. Both make bands in the
+wind; more <a href="#waves">below</a>, and the terms are in the <a href="#glossary">glossary</a>.</p>
+<p>Published work, summarised: Leopold (1949) on how the trades and island sea breezes combine; Chen and Nash (1994)
+and Yang and Chen (2003, 2008) from the 1990 Hawaiian Rainband Project on the Big Island's daily winds, the Kona lee
+breeze and the wake; Smith and Grubišić (1993) on the Big Island's wake; Zhang, Chen, Schroeder and Kodama (2005) on
+the Kohala–Waimea winds, which need grids of about 1 km; Li and Chen (2017) on trapped lee waves downwind of Oʻahu.
+All of these are summer or case studies; the winter numbers below are new.</p>
+
+<h2 id="where">Where, when and how strong</h2>
+<figure class="lw-fig"><a href="local_winds/map.png"><img src="local_winds/map.png" alt="Map of the islands with arrows for the afternoon and pre-dawn wind at each station" loading="lazy"></a><figcaption>Winter trade days: the afternoon wind (orange) and the pre-dawn wind (blue) at each station, mean vectors in kt; boxes: the SAR satellite's wind within 3 nm of shore at dawn and dusk.</figcaption></figure>
+<table class="lw-t"><tr><th>Where</th><th>Night (2–6 am)</th><th>By day</th><th>With the trades</th></tr>
+<tr><td><b>Kona</b> (airport)</td><td>Offshore from the east, 3–5 kt, every night</td><td>Sea breeze from the WSW from
+9–10 am, peak 1–2 pm, about 7 kt onshore (gusts about 11), until about 7 pm</td><td>Hardly matters: 7.6 kt in light trades,
+5.9 in strong; overcast takes off about 3 kt</td></tr>
+<tr><td><b>Kawaihae</b> (harbour)</td><td>Offshore 2–3.5 kt</td><td>Sea breeze 5–6 kt from about 9 am to 6 pm</td>
+<td>Strong trades delay it to 10–11 am and cut it to 4–5 kt; with 22 kt+ at buoy 51000 it stays offshore all day,
+with gusts of 20 kt+ in 10–20% of night and morning hours</td></tr>
+<tr><td><b>Kahului</b></td><td>Trades 5–9 kt; with no trades a SSE drainage of 5–6 kt</td><td>The sea breeze adds to the
+trades: about 13 kt onshore at noon–3 pm, mean 15–18 kt, often 20–23</td><td>Additive in every class; the trades set
+the night wind</td></tr>
+<tr><td><b>Hilo</b> (windward)</td><td>Drainage from the WSW 3–5 kt, every night, even in strong trades</td><td>Onshore
+about 4–5 kt</td><td>Little</td></tr>
+<tr><td><b>Saddle, 1,800 m</b> (Bradshaw)</td><td>East 5–9 kt</td><td>Upslope W–SW about 10 kt on light days, or
+strong trades mixed down to 15–16 kt</td><td>Decides which</td></tr>
+</table>
+<p>Summer sea breezes are 1–4 kt stronger and last longer. Year to year Kona's is steady: 4.9–6.8 kt in the afternoon
+and 3.3–4.1 kt offshore at night across seven winters.</p>
+<figure class="lw-fig"><a href="local_winds/by_trade.png"><img src="local_winds/by_trade.png" alt="Six charts of the onshore wind through the day at each station, by trade strength" loading="lazy"></a><figcaption>The winter daily cycle at each station by the day's trade strength (buoy 51000); above zero onshore, below offshore; shaded: night.</figcaption></figure>
+
+<h2 id="signs">The measurable signs</h2>
+<ul>
+<li><b>Land–sea temperature.</b> When the coast's air warms past the sea's temperature (about 24.6 °C in winter) the sea
+breeze follows: at Kona the coast passes the sea at about 8:30 am and the breeze arrives about an hour later; at Hilo
+about 10:30. The contrast swings from about −2 to −4 °C before dawn to +3 °C at 2 pm.</li>
+<li><b>Humidity.</b> The dew point at Kona rises about 2 °C (17 to 19.4 °C) as the sea air arrives, and the wind backs
+from east to WSW between 9 and 10 am.</li>
+<li><b>Cloud.</b> An overcast afternoon cuts Kona's sea breeze by about 3 kt; on cloudy non-trade days (Kona lows) it
+hardly comes.</li>
+<li><b>Pressure.</b> Kahului's pressure swings 0.6 hPa more by day and night than the open-sea buoys: the heat low over
+the Maui isthmus that draws the afternoon wind.</li>
+<li><b>Sunlight.</b> No station near the channel records sunshine in an open archive, so cloud cover stood in for it.</li>
+</ul>
+<figure class="lw-fig"><a href="local_winds/contrast.png"><img src="local_winds/contrast.png" alt="Charts of air temperature minus sea temperature through the day at each station" loading="lazy"></a><figcaption>Air minus sea temperature through the winter day at each station; the sea breeze starts about an hour after it turns positive.</figcaption></figure>
+
+<h2 id="reach">How far offshore</h2>
+<p>Not far. The satellite's cells nearest the lee coasts, 8–30 nm out, sit in the trades (17–22 kt) at both the morning
+and the evening pass, with no reversal. The radar satellite at 1 km shows the clearest footprint off south Maui:
+within 1.5 nm of Mākena–La Pérouse about 13 kt at dawn and 19 kt at dusk, but by 3–5 nm both 20–21 kt. Kahului Bay:
+13 against 16.5 kt. Off South Kohala the near shore is about 2 kt calmer at dusk. RRFS puts Kona's afternoon onshore
+wind at 6.4 kt at the coast, 5 at 3 nm, 4 at 6 nm and 2–4 at 10 nm, where the Big Island's wake takes over.</p>
+<figure class="lw-fig"><a href="local_winds/reach.png"><img src="local_winds/reach.png" alt="Charts of RRFS&#x27;s onshore wind through the day at increasing distances off the coast" loading="lazy"></a><figcaption>RRFS: the daily cycle of the onshore wind at the coast and 3, 6 and 10 nm out (Kona, Kawaihae, Mahukona, Upolu, mid-channel, Mākena).</figcaption></figure>
+<p>So for a crossing these winds matter at the start and the end: leaving or reaching Kawaihae, Kona or the south Maui
+anchorages. Out in the channel, plan on the trade forecast.</p>
+
+<h2 id="channel">The channel's own day</h2>
+<p>No satellite sees the channel between about 10 am and 6 pm, so the Kohala radar's hourly scans on 170 trade days
+stood in. The channel's wind rises only a little after the morning pass: about <b>+0.6 kt by early afternoon</b>
+(+1.0 in November–February, +0.4 in summer), reached by about noon and then holding. The open-sea buoy eases a little
+over the same hours, so against the open sea the channel gains about 1 kt, and the radar puts the gain on the Big
+Island side, toward Upolu Point (it can't rule out a near-range effect). The early-morning low (6–8 am, about 0.7 kt
+below the morning pass) and the evening and night high (+0.7 kt) are the open ocean's own cycle, seen at the buoys
+too: the evening pass usually reads about 1 kt above the morning one.</p>
+<figure class="lw-fig"><a href="local_winds/channel_day.png"><img src="local_winds/channel_day.png" alt="Chart of the channel&#x27;s wind through the day from the Kohala radar, with the buoys" loading="lazy"></a><figcaption>The channel's wind through the trade day from the Kohala radar, against the morning pass, with buoy 51000.</figcaption></figure>
+
+<h2 id="waves">Bands in the channel's wind: lee waves and shear-line billows</h2>
+<h3>Gravity waves, mountain waves and lee waves</h3>
+<p>These three names nest. A <b>gravity wave</b> is any wave restored by buoyancy; mountains, thunderstorms, fronts
+and jet streams all start them, at sizes from a few kilometres to thousands. A <b>mountain wave</b> is one started by
+air flowing over terrain; it stands still over the ground. Some carry their energy upward, as far as the stratosphere,
+and build the big lens-shaped clouds over mountains. Others are reflected back down by faster or less stable air
+aloft and run downwind in a train near the ground: <b>trapped lee waves</b>, the kind seen across the channel's exit.
+So lee waves are gravity waves, but most gravity waves are not lee waves. Not in the family: <b>gravity currents</b>
+(flows of dense air such as the night drainage), <b>subsidence</b> (the large-scale sinking that builds the
+inversion) and <b>gravitational waves</b> (ripples in spacetime).</p>
+<h3>How a trapped lee wave works here</h3>
+<p>Think of a stream flowing over a rock: behind it the water's surface stands in a row of ripples that stay put
+while the water rushes through them. The atmosphere over Hawaiʻi has a surface of its own: the trade-wind inversion
+(the lid), usually 1.5–2.5 km up, where cool moist trade air below meets warmer, drier air above. The air below is
+denser, so like water it springs back when pushed up or down. Where the trades flow over and round Haleakalā, Kohala
+and Mauna Kea, they push the lid up and down, and it rings on downwind in a row of waves. "Gravity" just names the
+restoring force: lifted air is heavier than its surroundings and sinks back, overshoots, and rises again.</p>
+<svg viewBox="0 0 640 230" role="img" aria-label="Side view: the trades flow over a mountain; the inversion lid and the air beneath it form standing waves downwind; the sea wind is stronger where the air sinks and lighter where it rises" style="width:100%;max-width:680px;height:auto;display:block;margin:8px 0;color:currentColor">
+<defs><marker id="lw-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+<rect x="0" y="196" width="640" height="34" fill="#3d8fb8" opacity=".35"/>
+<path d="M20,196 C70,196 90,90 130,90 C170,90 190,196 240,196 Z" fill="#a39a8c" opacity=".8"/>
+<text x="130" y="82" text-anchor="middle" font-size="15" fill="currentColor">mountain</text>
+<path d="M0,60 C80,60 120,48 170,64 C215,78 245,40 290,40 C335,40 360,82 405,82 C450,82 475,44 520,44 C565,44 590,72 640,70" fill="none" stroke="#d9762b" stroke-width="3"/>
+<text x="632" y="24" text-anchor="end" font-size="15" fill="#d9762b">the lid (inversion)</text>
+<path d="M0,120 C90,120 120,104 170,122 C215,136 245,104 290,104 C335,104 360,138 405,138 C450,138 475,108 520,108 C565,108 590,128 640,126" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1.5"/>
+<text x="10" y="152" font-size="15" fill="currentColor">trades →</text>
+<text x="290" y="72" text-anchor="middle" font-size="14" fill="currentColor">rises ↑</text>
+<text x="405" y="104" text-anchor="middle" font-size="14" fill="currentColor">sinks ↓</text>
+<line x1="258" y1="186" x2="298" y2="186" stroke="currentColor" stroke-width="1.5" marker-end="url(#lw-a)"/>
+<line x1="348" y1="186" x2="400" y2="186" stroke="currentColor" stroke-width="3" marker-end="url(#lw-a)"/>
+<line x1="470" y1="186" x2="508" y2="186" stroke="currentColor" stroke-width="1.5" marker-end="url(#lw-a)"/>
+<line x1="560" y1="186" x2="612" y2="186" stroke="currentColor" stroke-width="3" marker-end="url(#lw-a)"/>
+<text x="278" y="218" text-anchor="middle" font-size="14" fill="currentColor">lighter</text>
+<text x="374" y="218" text-anchor="middle" font-size="14" fill="currentColor">stronger</text>
+<text x="490" y="218" text-anchor="middle" font-size="14" fill="currentColor">lighter</text>
+<text x="586" y="218" text-anchor="middle" font-size="14" fill="currentColor">stronger</text>
+<text x="130" y="218" text-anchor="middle" font-size="14" fill="currentColor">wind at the sea:</text>
+<text x="405" y="168" text-anchor="middle" font-size="14" fill="currentColor" opacity=".8">one wave: 4–15 km</text>
+<line x1="290" y1="152" x2="520" y2="152" stroke="currentColor" stroke-opacity=".4" stroke-dasharray="3 3"/>
+</svg>
+<p class="mc-dim">A sketch, not to scale. The waves stand still over the ground while the air blows through them.</p>
+<p><b>Why it shows at the sea.</b> Where the lid dips, air is pushed down toward the sea and the wind near the surface
+speeds up; where it rises, the surface wind eases. The result is stripes of stronger and lighter wind lying across
+the wind, a few kilometres apart, fixed in place for as long as the setup lasts. The waves are trapped (they run on
+downwind instead of fading upward) when the wind strengthens above the lid: the faster wind aloft acts like a ceiling
+that reflects them back down.</p>
+<p><b>Shear-line billows.</b> Along the edge of a lee, fast jet air slides past calm air. That shear can roll up into a
+row of curls, like wind blowing over water: Kelvin–Helmholtz billows. They are an instability of the shear, not a
+gravity wave (stability only shapes them), but at the sea they also make short bands of more and less wind and look
+much like lee waves.</p>
+<p><b>Direction.</b> The push and pull runs along the wind, so the bands change how hard it blows much more than which
+way: perhaps a few degrees, at most 10–20° where a train crosses at an angle. Under very strong waves over land, air can
+roll over beneath a crest (a rotor) with gusty, shifting wind; nothing suggests that reaches the sea in the channel, but
+nothing here could see it.</p>
+
+<h3>How they are measured</h3>
+<ul>
+<li><b>The radar satellite (Sentinel-1 SAR)</b> maps the sea's roughness at 500 m–1 km, which gives the wind speed. For
+each scene the study looked for repeating stripes: a spectral search (like finding the note in a sound) for patterns
+2–20 km apart, then measured their spacing, their angle to the wind, and the wind's swing along a line across them.
+SAR passes at about 6:15 am and 6:30 pm HST, a few times a week.</li>
+<li><b>What can't:</b> ASCAT's 12.5 km cells are as wide as the waves, so it averages them out. Buoys and stations sit
+in one place outside the bands. SAR's wind direction comes from a global model, so it can't show any turn in the bands.</li>
+<li><b>Hints:</b> Kawaihae's barometer showed slightly larger pressure ripples (12–60 minutes) on wave-train days: a
+hint, not a detector. Satellite pictures sometimes show wave clouds in rows downwind of the islands, when there is
+cloud at the right height.</li>
+<li><b>The setup:</b> Hilo's twice-daily balloon sounding gives the lid's height and the wind above it.</li>
+</ul>
+
+<h3>What the satellite found</h3>
+<ul>
+<li><b>Long wave trains across the exit</b>, on about 1 trade scene in 25: crests nearly square to the wind about
+12 km (6–7 nm) apart, from the narrowest crossing to some 35 nm downwind. The wind swings a median 3 kt between them,
+up to 6 kt (18 to 28 kt on 22 August 2026). They came with a <b>low inversion and strong wind aloft</b> (Hilo's wind at
+3–6 km of 8 m/s or more, or 700 mb wind of 18 kt or more), the recipe for waves trapped under the lid.</li>
+<li><b>Short bands about 3 km (1.5–2 nm) apart</b> on the windy side of the Kohala and ʻAlalākeiki lee edges, on about a
+quarter of trade scenes, with stronger, more north-easterly trades: 2–4 kt pulses on top of the drop across the shear
+line. These look more like shear-line billows than lee waves.</li>
+</ul>
+<figure class="lw-fig"><a href="local_winds/waves.png"><img src="local_winds/waves.png" alt="Two SAR wind maps with banding, each with a profile of the wind along a track" loading="lazy"></a><figcaption>Top: a wave train across the channel's exit (22 August 2026, 6:15 am). Bottom: short bands on the Kohala lee edge (15 September 2024). Right: the wind along the white line. NOAA/NESDIS SAR winds from Copernicus Sentinel-1.</figcaption></figure>
+<figure class="lw-fig"><a href="local_winds/wave_stats.png"><img src="local_winds/wave_stats.png" alt="Charts of how often the bands appear, their spacing and strength, and the setup" loading="lazy"></a><figcaption>How often each kind appears, spacing against strength, and the wind aloft and inversion base on banded days.</figcaption></figure>
+
+<p>To see the flow round the islands, its jet, lees and eddies change with the wind and the lid, try the <a href="flow_lab.html">flow lab</a> (one layer, so it shows eddies and jumps but not these trapped waves).</p>
+
+<h3>What they mean for a crossing</h3>
+<ul>
+<li>On a wave-train day at 6–7 kt boat speed: 15–25 minutes of more wind, then less, across the whole exit. Near the lee
+edges in strong north-east trades: a pulse every 10–15 minutes.</li>
+<li>They are steady patterns, not gusts: a lull between bands isn't the wind dropping, and the next band brings it back.</li>
+<li>Expect them when the sounding shows a low lid (base under about 1,800 m) and a strong wind above it (700 mb 18 kt or
+more). That flag is a lead from 7 cases, not a tested forecast; where the bands will lie can't be forecast with
+today's models.</li>
+</ul>
+
+<h2 id="eddies">Eddies, reversed wind and rotors</h2>
+<p>Where the trades flow round a mountain, the sheltered air behind it turns: a <b>lee eddy</b>. Behind a big enough
+obstacle the eddies can peel off in turn and drift downwind as a vortex street; behind a strong lee wave, air can roll
+over beneath the crest as a <b>rotor</b>. In 825 ASCAT passes (which, unlike SAR, measure direction as well as speed),
+197 SAR scenes, the Kawaihae harbour gauge and the models, this is what shows round the channel in trades:</p>
+<ul>
+<li><b>The Kona wake: one big, nearly permanent eddy.</b> South of about Keāhole the wind blows against the trades on
+about 70% of trade passes, from SW to NW at a median 8 kt (1 pass in 10, 11.5 kt or more), over an area of 1,900 km² or
+more, reaching 60+ km offshore. Its north edge sits at a median 19.75°N (19.5–20.0°N), so it reaches up off Puakō and
+Kawaihae on about 1 pass in 10. It shifts from pass to pass: an unsteady wake, not a fixed eddy. It is the Big Island
+wake that aircraft mapped in 1990 (Smith and Grubišić, 1993).</li>
+<li><b>When:</b> more easterly and lighter trades, a lower inversion, a lower Froude number. With buoy 51000's wind from
+80° or more and the channel under 21 kt, 85% of passes had it; with north-east trades and the channel at 21 kt or
+more, about half.</li>
+<li><b>The shear lines spin.</b> Along the Kohala side of the jet the air turns anticlockwise, along the Maui and
+Kahoʻolawe side clockwise: the two edges of the jet. At 1 km (SAR) the Kohala edge changes by about 2 kt per km.</li>
+<li><b>Small eddies are rare.</b> No reversed wind at 12.5 km off Mākena–La Pérouse, behind Kahoʻolawe or in the
+channel itself (1% of passes or less). SAR found a detached calm core 2–7 km across on only 4% of trade scenes, most in
+one spot north of Kahoʻolawe, south-west of Māʻalaea, where RRFS also puts a 7–12 km eddy about half the time. The
+Kohala shear line is usually straight, wiggling under 1 nm; no vortex streets showed in the SAR frame.</li>
+<li><b>Kawaihae's flips.</b> The harbour gauge swings by 120° or more within six minutes (5 kt or more on both sides) on
+23% of trade days, half of them east to west, and 82% swing back within half an hour; such days rise from 10% in
+12–15 kt trades to 62% at 22 kt or more, with gust bursts on 26% to 77%. SAR shows a small downslope jet at Kawaihae
+with calm patches beside it, so the flips look like that coastal jet switching on and off rather than the offshore
+wake. The harbour gauge is sheltered, so some are local turbulence.</li>
+<li><b>Rotors: not seen.</b> On the seven lee-wave-train days SAR shows a 3–6 kt rise and fall but never calm patches,
+so no sign of rotors reaching the sea. Seeing them would take a scanning lidar on the Kohala coast, low-angle Doppler
+from the Kohala radar on wave days, or boat and drifter tracks.</li>
+</ul>
+<figure class="lw-fig"><a href="local_winds/eddies.png"><img src="local_winds/eddies.png" alt="Four maps of the ASCAT wind&#x27;s spin, the background model&#x27;s, and how often the wind blows against the trade" loading="lazy"></a><figcaption>825 ASCAT trade passes. Top: the wind's spin (red anticlockwise, blue clockwise) as measured, and in the ECMWF background carried in the same files. Bottom: the share of passes with the wind against the trade (the Kona wake) and with under 6 kt.</figcaption></figure>
+<p><b>The models</b> make the pattern (their spin matches ASCAT's at r 0.71 for RRFS and 0.64 for UH WRF) but too much
+of it: RRFS reverses the wind in the Kona lee on 77% of the same passes where ASCAT shows 40%, and off Kohala 38%
+against 7%, with the contrary area too big and too close to the coast; UH WRF is similar. Close in off Kawaihae RRFS's
+light wind is nearer SAR's than ASCAT's smeared 15 kt, so part of the excess may be real. The
+<a href="flow_lab.html">flow lab</a> also makes the Kona wake, its north edge at about 19.9–20.0°N in classic or light
+easterly trades and shrinking in strong north-east trades, a little further north than ASCAT's median, as the models
+do.</p>
+<figure class="lw-fig"><a href="local_winds/eddy_models.png"><img src="local_winds/eddy_models.png" alt="Maps comparing how often RRFS, UH WRF and ASCAT show the wind against the trade, and their spin" loading="lazy"></a><figcaption>The same passes: ASCAT against RRFS 2.5 km (top) and UH WRF 6 km (bottom): the share against the trade, and the models' spin with ASCAT's outlined.</figcaption></figure>
+<p><b>For a sailor:</b> south of Keāhole in easterly or light trades, expect light SW–NW wind against the trades, not
+a lull in them; its edge can reach Puakō. At Kawaihae in trades of 18 kt or more from north of east, expect sudden
+shifts and gust bursts close in. In the channel itself, eddies are not a feature: the shear lines are.</p>
+
+<h2 id="models">How the models do</h2>
+<table class="lw-t"><tr><th>Where</th><th>RRFS (Nov–Dec 2026)</th><th>UH WRF 6 km (three winters)</th></tr>
+<tr><td>Kona, afternoon / night onshore</td><td>6.1 / −3.4 kt against 6.5 / −3.4 observed: good, timing within an hour</td>
+<td>4.3 / −2.0 against 6.1 / −3.4: about a third too weak</td></tr>
+<tr><td>Kawaihae</td><td><b>−0.2 / −8.7</b> against 4.7 / −3.1: in trades it keeps the downslope trade over the harbour
+all day and has no sea breeze</td><td><b>−2.0 / −5.5</b> against 5.4 / −2.3: the same</td></tr>
+<tr><td>Hilo night drainage</td><td>Missing (−0.3 against −2.1)</td><td>Present, a little weak</td></tr>
+<tr><td>Kahului</td><td>Afternoon speed-up right; direction too easterly</td><td>2–4 kt light by day</td></tr>
+<tr><td>Saddle (1,800 m)</td><td>4–6 kt too light</td><td>4–6 kt too light</td></tr>
+<tr><td>Kona wake (wind against the trade)</td><td>Too often and too big: 77% of passes against ASCAT's 40%</td><td>The same: 75% against 44%</td></tr>
+<tr><td>Channel wave bands</td><td>Jet and lee edges about right, but a 0.5 kt swing where SAR shows 3</td><td>–</td></tr>
+</table>
+<figure class="lw-fig"><a href="local_winds/models.png"><img src="local_winds/models.png" alt="Charts comparing the models&#x27; daily wind cycle with each station&#x27;s" loading="lazy"></a><figcaption>The models' winter daily cycle against each station's, same hours.</figcaption></figure>
+<p>The RRFS sample is one winter month of mostly trade days (49 days); the harbour gauge at Kawaihae may be sheltered
+from the east, so the truth a mile out may lie between it and the models.</p>
+
+<h2 id="expect">What to expect (winter)</h2>
+<ol class="lw-rules">
+<li><b>Kona coast, Honokōhau.</b> A WSW onshore breeze of 6–8 kt (gusts about 11) from 10 am to 6 pm, and an easterly
+offshore wind of 3–5 kt from about 8 pm to 8 am, nearly every day. Take 2–3 kt off the afternoon under overcast.</li>
+<li><b>Kawaihae, South Kohala.</b> Light to moderate trades (buoy 51000 under 17 kt): sea breeze 5–6 kt from 9 am to
+6 pm, offshore 2–3 kt at night. Strong trades: the breeze comes at 10–11 am and peaks at 4–5 kt, and expect easterly
+10–15 kt with gusts of 20 kt or more in the night and morning. 22 kt or more at the buoy: offshore all day. Don't trust
+the models' Kawaihae point in trades.</li>
+<li><b>Kahului, north Maui.</b> Add about 6–8 kt to the night wind by noon–3 pm on trade days; in light trades from 2–5 kt
+at night to about 15 kt by mid-afternoon.</li>
+<li><b>Mākena–La Pérouse, within 3 nm.</b> About 6 kt more wind at dusk than at dawn; calmest at first light.</li>
+<li><b>Hilo, windward.</b> A makai drainage of 3–5 kt every night.</li>
+<li><b>In the channel, beyond 5–10 nm from the lee coasts.</b> No usable thermal signal: plan on the trade forecast,
+with the morning pass plus about 1 kt for the early afternoon in winter trades. On days with a low inversion and strong
+wind at 700 mb, allow for 3–6 kt bands across the exit.</li>
+</ol>
+<p>How well can these be forecast? Kona's breeze is so regular that its average is the forecast (held-out R² 0.2–0.26
+from the trades and cloud; its night wind is the same nearly every night). Kawaihae's can't be predicted from the setup
+alone; the afternoon's land–sea contrast, once measured, explains a quarter to a third of it.</p>
+
+<h2 id="glossary">Terms</h2>
+<dl class="lw-gl"><dt>Buoyancy frequency (N)</dt><dd>How fast a parcel of stable air bobs up and down when pushed: the natural rate of a gravity wave. In the lower atmosphere its period is about 5-20 minutes; stronger stability means a stiffer spring.</dd><dt>Gravity wave</dt><dd>Any wave whose restoring force is buoyancy: in stable air a lifted parcel is denser than its surroundings, sinks back, overshoots and oscillates. The name says what pulls it back, not what starts it; mountains, thunderstorms, fronts and jet streams all start them. Not to be confused with gravitational waves.</dd><dt>Mountain wave</dt><dd>A gravity wave started by air flowing over terrain; it stands still over the ground while the air blows through it. Some carry their energy upward, sometimes to the stratosphere (the big lenticular clouds); others are trapped near the ground (lee waves).</dd><dt>Lee wave (trapped)</dt><dd>A mountain wave reflected back down by air aloft (wind strengthening or stability weakening with height) so it runs downwind in a train under a &#x27;ceiling&#x27;. Here: the 4-15 km bands of more and less wind across the channel&#x27;s exit.</dd><dt>Interfacial wave</dt><dd>A wave on the boundary between two layers, like the sea&#x27;s surface; here, on the inversion lid. Its speed sets the Froude number in the flow lab.</dd><dt>Inertia-gravity wave</dt><dd>A large gravity wave (hundreds to thousands of km, hours to a day) on which the Earth&#x27;s rotation also acts.</dd><dt>Gravity current (density current)</dt><dd>Denser air flowing under lighter air: the night drainage off the mountains, a sea-breeze front, a thunderstorm&#x27;s outflow. A flow, not a wave: the air itself moves and does not come back, though it can surge and pulse.</dd><dt>Katabatic (drainage) wind</dt><dd>Air cooled on high slopes at night sliding downhill toward the sea: a gravity current. Blows makai (toward the sea). The daytime upslope wind is anabatic and blows mauka.</dd><dt>Sea breeze / land breeze</dt><dd>The onshore wind by day and offshore wind by night driven by the land heating and cooling faster than the sea; within about 5 nm of the coasts here.</dd><dt>Subsidence</dt><dd>Large-scale sinking air, as on the sinking side of the Hadley circulation that builds the Pacific High. A circulation, not a wave: it warms the air as it sinks and makes the trade inversion.</dd><dt>Kelvin-Helmholtz billows</dt><dd>Curls rolled up where fast air slides past slow air (shear), like wind over water: an instability, not a gravity wave, though stability shapes it. Likely the short 1-2 nm bands on the lee edges.</dd><dt>Rotor</dt><dd>Air rolling over beneath a strong lee-wave crest, with gusty, reversing wind near the ground; well documented over land, unseen at sea here.</dd><dt>Lee eddy / vortex shedding</dt><dd>Turning air in the shelter behind a mountain; when eddies peel off and drift downwind in turn they form a vortex street.</dd><dt>Rossby wave</dt><dd>The jet stream&#x27;s large meanders, restored by the Coriolis effect changing with latitude: a different restoring force, so not a gravity wave.</dd><dt>Gravitational wave</dt><dd>A ripple in spacetime from colliding black holes or neutron stars: nothing to do with the weather.</dd></dl>
+
+<h2 id="data">Data and credits</h2>
+<p>ASOS stations through the Iowa Environmental Mesonet (Kona, Kahului, Hilo, Lānaʻi, Bradshaw); NOAA CO-OPS at Kawaihae
+and Kahului (wind, gusts, air and water temperature, pressure); NDBC buoys 51000, 51002, 51004; EUMETSAT ASCAT; NOAA/NESDIS
+SAR winds from Copernicus Sentinel-1; the NWS Kohala radar (PHKM); Hilo and Līhuʻe soundings (University of Wyoming, IEM);
+RRFS from NOAA Open Data on AWS; UH WRF courtesy of PacIOOS and UH Meteorology. Not available openly: the Waimea, Kapalua,
+Hāna and Upolu stations after 2021–22, the RAWS network's history, and any sunshine record, so the Kohala upslope and
+downslope pair could be seen only at Kawaihae harbour. The write-ups and scripts are in the project's research folder
+(breeze.md, diurnal.md, gravity_waves.md, vortex.md).</p>
+<p class="mc-dim"><a href="#top">↑ Top</a> · <a href="report.html">Briefing</a> · <a href="guide.html">Guide</a></p>
+</div>
+<script>
+(function(){
+  var btn = document.getElementById('theme-toggle'), root = document.documentElement;
+  function prefs(){ try { return JSON.parse(localStorage.getItem('prefs') || '{}') || {}; } catch (e) { return {}; } }
+  function isDark(){
+    var t = root.getAttribute('data-theme');
+    if (t) return t === 'dark';
+    return !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+  }
+  function label(){ if (btn) btn.textContent = isDark() ? 'Light' : 'Dark'; }
+  function apply(theme){
+    if (theme === 'dark' || theme === 'light') root.setAttribute('data-theme', theme); else root.removeAttribute('data-theme');
+    label();
+    window.dispatchEvent(new Event('themechange'));
+  }
+  if (btn) btn.addEventListener('click', function(){
+    var next = isDark() ? 'light' : 'dark', p = prefs();
+    p.theme = next;
+    try { localStorage.setItem('prefs', JSON.stringify(p)); } catch (e) {}
+    apply(next);
+  });
+  // another page on the site changed it (e.g. the briefing around a framed map viewer)
+  window.addEventListener('storage', function(e){ if (e.key === 'prefs') apply(prefs().theme); });
+  if (window.matchMedia) {
+    var mq = matchMedia('(prefers-color-scheme: dark)');
+    var onChange = function(){ if (!root.getAttribute('data-theme')) apply(null); };
+    if (mq.addEventListener) mq.addEventListener('change', onChange); else if (mq.addListener) mq.addListener(onChange);
+  }
+  label();
+})();
+</script></body></html>

@@ -1,0 +1,6 @@
+T-24h valid: 2026-12-25 12:00 UTC / 2026-12-25 02:00 HST
+  Channel-point geostrophic (from PRMSL plane fit)
+    (All directions in degrees true; Isobars ~ ≈ geostrophic to-direction + 90°; channel axis ~066°/246° T)
+    Speed: 25.3 kt | Dir (from): 126° true | Angle to axis: 60° | Isobars ~36° true | Alignment: Poor
+    Components (kt): along-axis≈12.5, across-axis≈22.0
+  Fit diag: n=97, ocean=67% | R²=0.93, RMS=0.23 hPa, cond=4.27e+04 | stability: Vg±0.3 kt, angle±0° | Quality: Moderate
