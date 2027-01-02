@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flow lab: Alenuihāhā Channel</title>
+<script>
+(function(){try{var p=JSON.parse(localStorage.getItem('prefs')||'{}')||{};
+if(p.theme==='dark'||p.theme==='light')document.documentElement.setAttribute('data-theme',p.theme);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.outlook{border:1px solid #d5dae1;border-radius:10px;padding:12px 16px;margin:6px 0 18px;background:#f8fafc}
+.outlook h2{margin:0;border:none;padding:0;font-size:1.3em}
+.ol-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.ol-dim{color:#667;font-size:13px}
+.ol-heads{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+.ol-head{font-size:13px;font-weight:600;border-radius:4px;padding:3px 9px}
+.ol-warn{background:#fde2e0;color:#8f1d15}.ol-adv{background:#fff2d6;color:#7a4f00}.ol-stmt{background:#e8eef7;color:#26405e}
+.ol-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:10px}
+.ol-card{background:#fff;border:1px solid #e1e5ea;border-radius:8px;padding:8px 12px}
+.ol-card h3{margin:0 0 6px;font-size:14px}
+.ol-card h3 a{text-decoration:none}
+.ol-list{list-style:none;margin:0;padding:0;font-size:14px}
+.ol-list li{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;padding:3px 0;border-bottom:1px solid #eef0f3}
+.ol-list li:last-child{border-bottom:none}
+.ol-list span{flex:1 1 150px;color:#445}
+.ol-list em{font-style:normal;color:#667;font-size:12.5px}
+.ol-v{font-size:12.5px;border-radius:10px;padding:1px 8px}
+.ol-links{margin:10px 0 0;font-size:13.5px}
+.ol-cross{margin:8px 0 2px;font-size:14.5px}
+html[data-theme="dark"] .outlook{background:#1a212b;border-color:#2c3643}
+html[data-theme="dark"] .ol-card{background:#161c24;border-color:#2c3643}
+html[data-theme="dark"] .ol-list li{border-bottom-color:#2c3643}
+html[data-theme="dark"] .ol-list span{color:#c7d0da}
+html[data-theme="dark"] .ol-dim,html[data-theme="dark"] .ol-list em{color:#9aa7b4}
+html[data-theme="dark"] .ol-warn{background:#3a1d20;color:#ffb4b4}
+html[data-theme="dark"] .ol-adv{background:#3b2f14;color:#ffd98a}
+html[data-theme="dark"] .ol-stmt{background:#1b2a3c;color:#b7cde6}
+@media (prefers-color-scheme: dark){
+html:not([data-theme="light"]) .outlook{background:#1a212b;border-color:#2c3643}
+html:not([data-theme="light"]) .ol-card{background:#161c24;border-color:#2c3643}
+html:not([data-theme="light"]) .ol-list li{border-bottom-color:#2c3643}
+html:not([data-theme="light"]) .ol-list span{color:#c7d0da}
+html:not([data-theme="light"]) .ol-dim,html:not([data-theme="light"]) .ol-list em{color:#9aa7b4}
+html:not([data-theme="light"]) .ol-warn{background:#3a1d20;color:#ffb4b4}
+html:not([data-theme="light"]) .ol-adv{background:#3b2f14;color:#ffd98a}
+html:not([data-theme="light"]) .ol-stmt{background:#1b2a3c;color:#b7cde6}
+}
+</style>
+<style>
+.bl-chart{margin:6px 0 8px;overflow-x:auto;-webkit-overflow-scrolling:touch}.bl-chart .rv{max-width:none}.bl-chart p{margin:2px 0 0;font-size:12px}
+.bl{margin:10px 0 4px}
+.bl-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.bl-head h3{margin:0;font-size:15px}
+.bl-sum{margin:4px 0 8px;font-size:14.5px;font-weight:600}
+.bl-strip{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+.bl-day{flex:0 0 auto}
+.bl-date{font-size:12px;font-weight:600;color:#445;margin:0 0 3px 2px;white-space:nowrap}
+.bl-cells{display:flex;gap:3px}
+.bl-cell{display:flex;flex-direction:column;align-items:center;min-width:64px;padding:4px 4px 3px;border-radius:6px;line-height:1.25}
+.bl-cell b{font-size:15.5px;white-space:nowrap}
+.bl-part{font-size:11.5px;font-weight:600;white-space:nowrap}
+.bl-where{font-size:11px;opacity:.85;white-space:nowrap}
+.bl-sea{font-size:10.5px;font-weight:600;white-space:nowrap;border:1px solid currentColor;border-radius:3px;padding:0 3px;margin:1px 0;opacity:.9}
+.bl-sea-l{border-width:2px;opacity:1}
+.bl-dir{font-size:11.5px;font-weight:700;white-space:nowrap;border-bottom:2px solid currentColor;margin:1px 0}.bl-from{margin:-4px 0 8px;font-size:14px}
+.bl-mid{font-size:11px;opacity:.85;white-space:nowrap}
+.bl-gust{font-size:11.5px;font-weight:600;white-space:nowrap}
+.bl-own{font-size:11px;opacity:.9;white-space:nowrap}
+.bl-typ{font-size:11px;white-space:nowrap;border-top:1px solid currentColor;margin-top:1px;padding-top:1px;opacity:.9}
+.bl-nws{font-size:11.5px;white-space:nowrap}
+.bl-sure{font-size:9px;letter-spacing:1px;opacity:.8}
+.bl-thin{outline:1.5px dashed #8a8f96;outline-offset:-2px;opacity:.82}
+.bl-legend{margin:6px 0 0;font-size:12px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.bl-key{border-radius:4px;padding:1px 6px}
+.lv-light{background:#e3f4e8;color:#1d5b31}.lv-moderate{background:#dcecfb;color:#1d4a73}
+.lv-fresh{background:#fbf3bd;color:#5e5200}.lv-sca{background:#ffcf99;color:#7a3500}
+.lv-strong{background:#ffb8b0;color:#7d1410}.lv-gale{background:#e2c4f0;color:#4b1466}
+.lv-none{background:#eef1f5;color:#556}
+html[data-theme="dark"] .bl-date{color:#c7d0da}
+html[data-theme="dark"] .lv-light{background:#183626;color:#a9e2bb}html[data-theme="dark"] .lv-moderate{background:#172c45;color:#a9cdf2}
+html[data-theme="dark"] .lv-fresh{background:#33361a;color:#e9e39a}html[data-theme="dark"] .lv-sca{background:#5a2a06;color:#ffb877}
+html[data-theme="dark"] .lv-strong{background:#4a1c19;color:#ffaaa2}html[data-theme="dark"] .lv-gale{background:#35193f;color:#e0b8f2}
+html[data-theme="dark"] .lv-none{background:#232b36;color:#9aa7b4}
+@media (prefers-color-scheme: dark){
+html:not([data-theme="light"]) .bl-date{color:#c7d0da}
+html:not([data-theme="light"]) .lv-light{background:#183626;color:#a9e2bb}html:not([data-theme="light"]) .lv-moderate{background:#172c45;color:#a9cdf2}
+html:not([data-theme="light"]) .lv-fresh{background:#33361a;color:#e9e39a}html:not([data-theme="light"]) .lv-sca{background:#5a2a06;color:#ffb877}
+html:not([data-theme="light"]) .lv-strong{background:#4a1c19;color:#ffaaa2}html:not([data-theme="light"]) .lv-gale{background:#35193f;color:#e0b8f2}
+html:not([data-theme="light"]) .lv-none{background:#232b36;color:#9aa7b4}
+}
+</style>
+<style>
+.rc td.rc-in{background:#e3f4e6}.rc td.rc-hi{background:#fbe3e1}.rc td.rc-lo{background:#e2ecfa}
+html[data-theme="dark"] .rc td.rc-in{background:#1f3a26}html[data-theme="dark"] .rc td.rc-hi{background:#45242a}
+html[data-theme="dark"] .rc td.rc-lo{background:#1f2f4a}
+.rc-svg{width:100%;max-width:620px;height:auto;font:11px system-ui,sans-serif}
+.rc-grid{stroke:#ddd;stroke-width:1}.rc-ax{fill:#667}
+.rc-nws{fill:#cfd6df}.rc-mod{stroke:#d9822b;stroke-width:2.5}.rc-p90{stroke:#333;stroke-width:1.5}
+.rc-dot-in{fill:#2a8a43}.rc-dot-hi{fill:#c8372d}.rc-dot-lo{fill:#2f6db5}.rc-dot{fill:#333}
+html[data-theme="dark"] .rc-grid{stroke:#333}html[data-theme="dark"] .rc-nws{fill:#3a4452}
+html[data-theme="dark"] .rc-p90{stroke:#ccc}html[data-theme="dark"] .rc-mod{stroke:#f0a04b}
+</style>
+<style>
+.rv{max-width:100%;height:auto;font:11px system-ui,sans-serif;display:block}
+.rv-grid{stroke:#e3e6ea;stroke-width:1}.rv-ax,.rv-grp{fill:#667}.rv-grp{font-weight:600}.rv-name{fill:#333}
+.rv-sep{stroke:#c9ced6;stroke-width:1}.rv-thr{stroke:#c8372d;stroke-width:1;stroke-dasharray:4 3;opacity:.55}
+.rv-nws{fill:#cfd6df}.rv-mod{stroke:#d9822b;stroke-width:3}.rv-modbar{fill:#f2c18e}.rv-an{fill:#9fd6cf}
+.rv-midline{stroke:#333;stroke-width:2}.rv-hit{fill:transparent}.rv-typ{stroke:#333;stroke-width:2}
+.rv-in{fill:#2a8a43}.rv-hi{fill:#c8372d}.rv-lo{fill:#2f6db5}.rv-dot{fill:#333}
+html[data-theme="dark"] .rv-grid{stroke:#2c3440}html[data-theme="dark"] .rv-name{fill:#ccd}
+html[data-theme="dark"] .rv-nws{fill:#3a4452}html[data-theme="dark"] .rv-mod{stroke:#f0a04b}
+html[data-theme="dark"] .rv-modbar{fill:#7a5326}html[data-theme="dark"] .rv-an{fill:#2b625c}
+html[data-theme="dark"] .rv-midline{stroke:#ddd}html[data-theme="dark"] .rv-typ{stroke:#ddd}html[data-theme="dark"] .rv-sep{stroke:#3a4452}
+</style>
+<style>
+.ai{margin:14px 0 4px;padding:12px 14px;border:1px dashed var(--border,#c8ccd2);border-radius:10px}
+.ai h3{margin:0 0 4px;font-size:16px}
+.ai-badge{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:2px 7px;
+  border-radius:9px;background:#efe3ff;color:#5b2a9a;vertical-align:middle;margin-left:6px}
+html[data-theme="dark"] .ai-badge{background:#3a2a55;color:#e2d2ff}
+html[data-theme="dark"] .ai{border-color:#3a4656}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) .ai-badge{background:#3a2a55;color:#e2d2ff}
+  html:not([data-theme="light"]) .ai{border-color:#3a4656}}
+.ai-note{font-size:12.5px;opacity:.75;margin:4px 0}
+.ai-head{font-weight:600;font-size:15px}
+.ai p{margin:6px 0;line-height:1.45}
+.ai ul{margin:4px 0;padding-left:20px}
+.ai-lesson summary{cursor:pointer;font-weight:600;margin-top:6px}
+.ai-refs{font-size:12.5px}
+</style>
+<style>
+.an-big{font-size:16px}
+.an-chart{max-width:640px;margin:6px 0 10px}.an-chart p{margin:2px 0 0;font-size:12px}
+.an-t{border-collapse:collapse;font-size:13px}.an-t td,.an-t th{padding:3px 8px;border-bottom:1px solid #ddd;text-align:right}
+.an-t td:first-child,.an-t th:first-child{text-align:left}
+.an-t tr.an-today td{background:#fff6dc;font-weight:600;border-bottom:2px solid #c9a227}
+html[data-theme="dark"] .an-t tr.an-today td{background:#3a3218}
+</style>
+<style>
+.run-line{margin:-18px 0 8px;color:#445;font-size:14px}.run-line+.run-line{margin-top:0}
+.run-warn{color:#a3261b}
+.jumpbar{position:sticky;top:0;z-index:40;display:flex;flex-wrap:wrap;gap:4px;
+  background:#fff;border-bottom:1px solid #e1e5ea;padding:6px 70px 6px 0;margin:0 0 10px}
+.jumpbar a{font-size:13.5px;padding:4px 10px;border-radius:14px;text-decoration:none;background:#eef2f7;color:#1d3557;white-space:nowrap}
+.jumpbar a:hover{background:#dde6f2}
+details.about,details.toc{border:1px solid #e1e5ea;border-radius:8px;padding:8px 12px;margin:10px 0}
+details.about>summary,details.toc>summary,details.ss-more>summary,details.zone-more>summary{cursor:pointer;font-weight:600}
+details.toc>ul{margin:8px 0 0}
+details.zone-more>summary{font-weight:500;color:#2b6cb0}
+.ascat-wrap img{max-width:min(820px,100%) !important}
+.tw,.table-wrap{overflow-x:auto;max-width:100%}          /* wide tables scroll in their box, not the page */
+html[data-theme="dark"] .jumpbar{background:#161c24;border-bottom-color:#2c3643}
+html[data-theme="dark"] .jumpbar a{background:#1c2430;color:#b7cde6}
+html[data-theme="dark"] .run-line{color:#b4bec9}
+html[data-theme="dark"] .run-warn{color:#ff8a80}
+html[data-theme="dark"] details.about,html[data-theme="dark"] details.toc{border-color:#2c3643}
+html[data-theme="dark"] details.zone-more>summary{color:#7cb7ff}
+@media (prefers-color-scheme: dark){
+html:not([data-theme="light"]) .jumpbar{background:#161c24;border-bottom-color:#2c3643}
+html:not([data-theme="light"]) .jumpbar a{background:#1c2430;color:#b7cde6}
+html:not([data-theme="light"]) .run-line{color:#b4bec9}
+html:not([data-theme="light"]) .run-warn{color:#ff8a80}
+html:not([data-theme="light"]) details.about,html:not([data-theme="light"]) details.toc{border-color:#2c3643}
+html:not([data-theme="light"]) details.zone-more>summary{color:#7cb7ff}
+}
+@media (max-width:700px){.run-line{margin-top:-10px}
+/* phones: one row that scrolls sideways, so the pinned bar stays one line tall; the chip cut off at the edge
+   says there is more, and the spacer lets the last link scroll clear of the theme button */
+.jumpbar{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;gap:4px;padding:6px 0}
+.jumpbar::-webkit-scrollbar{display:none}
+.jumpbar::after{content:"";flex:0 0 64px}
+.jumpbar a{font-size:13px;padding:5px 10px;flex:0 0 auto}}
+</style>
+<style>
+.theme-toggle{position:fixed;top:10px;right:12px;z-index:50;font:inherit;font-size:13px;padding:5px 12px;
+  border:1px solid #c3cad3;border-radius:16px;background:#fff;color:#222;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+@media (max-width:700px){.theme-toggle{position:absolute}}   /* on a phone it scrolls away instead of covering the text */
+@media print{.theme-toggle{display:none}}
+:where(button,select,summary,input[type=range]){touch-action:manipulation}   /* a second quick tap is a second press, not a page zoom */
+@media (pointer:coarse){:where(button,select){min-height:36px;min-width:36px}:where(input[type=range]){min-height:32px}button.fp-plb::after{content:"";position:absolute;inset:-9px}}
+:is(.dv-chart,#share-chart,#high-map,#tornado,#dir-chart,#radar-chart,#lags,#sim-sens,#sim-chan,.gl-plot,.gl-looks,#ascat-buoy,#ascat-drift,#coverage,#sar-chart,#doppler-chart,#stations-chart,#goes-channel,#goes-buoy,#cyg-chart,#scores-chart,#sr-pattern,#sr-prof,#sr-vs-a,#sr-vs-s,#sr-shear,#sr-calm,#sr-scene,#cn-chart,#cn-map,.lr-chart,#vf-lead) svg{touch-action:pan-y;-webkit-user-select:none;user-select:none}
+
+html[data-theme="dark"]{color-scheme:dark;
+  --ch-grid:#2a333e;--ch-axis:#9aa7b4;--ch-ink:#d3dae2;--ch-ink2:#b4bec9;--ch-day:#465261;--ch-band:#8fa3b8;
+  --ch-med:#c3ccd6;--ch-now:#7cb7ff;--ch-cursor:#e6edf3;--ch-halo:#161c24;--ch-nws:#f2f5f8;--ch-band-op:.38}
+html[data-theme="dark"] body{background:#0f141a;color:#d8dee6}
+html[data-theme="dark"] .container{background:#161c24;box-shadow:0 2px 12px rgba(0,0,0,.5)}
+html[data-theme="dark"] h1,html[data-theme="dark"] h2,html[data-theme="dark"] h3,html[data-theme="dark"] h4{color:#e6edf3}
+html[data-theme="dark"] h5{color:#b4bec9}
+html[data-theme="dark"] h1{border-bottom-color:#2b6ea8}
+html[data-theme="dark"] h2{border-left-color:#2b6ea8}
+html[data-theme="dark"] a{color:#7cb7ff}
+html[data-theme="dark"] a:visited{color:#b39ddb}
+html[data-theme="dark"] img{filter:brightness(.88);border-radius:6px}
+html[data-theme="dark"] img.dk{filter:invert(.93) hue-rotate(180deg) brightness(1.05) contrast(.95);border-radius:6px}
+html[data-theme="dark"] hr{border-color:#2c3643}
+html[data-theme="dark"] table{background:transparent;color:inherit}
+html[data-theme="dark"] th,html[data-theme="dark"] td{border-color:#2c3643}
+html[data-theme="dark"] th,html[data-theme="dark"] .source-summary .ss-table th,html[data-theme="dark"] .opc-matrix thead th,html[data-theme="dark"] .opc-matrix tr:first-child th{background-color:#23507a;color:#eef3f8}
+html[data-theme="dark"] .table-container{background:#161c24;border-color:#2c3643}
+html[data-theme="dark"] pre,html[data-theme="dark"] code{background:#10161d;color:#d8dee6}
+html[data-theme="dark"] .report-description,html[data-theme="dark"] .toc,html[data-theme="dark"] .nav-controls{background:#1a212b;border-color:#2c3643;color:#d8dee6}
+html[data-theme="dark"] .collapsible{background-color:#23507a}
+html[data-theme="dark"] .collapsible:hover,html[data-theme="dark"] .collapsible.active{background-color:#2b6ea8}
+html[data-theme="dark"] .content,html[data-theme="dark"] .scrollable-container{background:#161c24;border-color:#2c3643;color:#d8dee6}
+html[data-theme="dark"] .error-message{background:#3a1d20;color:#ffb4b4;border-color:#5c2b30}
+html[data-theme="dark"] [style*="color:#444"],html[data-theme="dark"] [style*="color:#555"],html[data-theme="dark"] [style*="color: #444"],html[data-theme="dark"] [style*="color: #555"]{color:#aab4bf !important}
+html[data-theme="dark"] [style*="color:#b00"]{color:#ff8a80 !important}
+html[data-theme="dark"] [style*="background:#eef7ff"]{background:#16283d !important}
+html[data-theme="dark"] iframe{border-color:#2c3643 !important;background:#161c24 !important}
+html[data-theme="dark"] .refresh-note{color:#9aa7b4}
+html[data-theme="dark"] .refreshbtn,html[data-theme="dark"] .theme-toggle{background:#1c2430;border-color:#3a4656;color:#d8dee6}
+html[data-theme="dark"] .bulletin{background:#161c24;border-color:#2c3643}
+html[data-theme="dark"] .bulletin-head{background:#1c2430;border-bottom-color:#2c3643}
+html[data-theme="dark"] .bulletin-head .b-utc,html[data-theme="dark"] .bulletin .b-muted,html[data-theme="dark"] .source-summary .b-utc,html[data-theme="dark"] .source-summary .ss-note{color:#9aa7b4}
+html[data-theme="dark"] .b-segment{color:#e6edf3;border-top-color:#2c3643}
+html[data-theme="dark"] .b-section>.b-title{color:#c7d0da}
+html[data-theme="dark"] .bulletin details summary{color:#7cb7ff}
+html[data-theme="dark"] .bulletin details pre{background:#10161d;border-color:#2c3643}
+html[data-theme="dark"] .b-badge.current,html[data-theme="dark"] .ss-state.current,html[data-theme="dark"] .opc-matrix .opc-badge.fresh,html[data-theme="dark"] .mc-settled{background:#1d3a27;color:#9be3b0}
+html[data-theme="dark"] .b-badge.expired,html[data-theme="dark"] .b-badge.stale,html[data-theme="dark"] .b-badge.missing,html[data-theme="dark"] .ss-state.stale,html[data-theme="dark"] .ss-state.expired,html[data-theme="dark"] .ss-state.missing,html[data-theme="dark"] .opc-matrix .opc-badge.stale,html[data-theme="dark"] .mc-unsettled{background:#4a1f1f;color:#ffb4b4}
+html[data-theme="dark"] .b-badge.late,html[data-theme="dark"] .ss-state.late,html[data-theme="dark"] .ss-state.partial,html[data-theme="dark"] .opc-matrix .opc-badge.late,html[data-theme="dark"] .mc-some-change{background:#4a3a14;color:#ffd98a}
+html[data-theme="dark"] .b-badge.live,html[data-theme="dark"] .b-badge.unknown,html[data-theme="dark"] .ss-state.live,html[data-theme="dark"] .ss-state.unknown,html[data-theme="dark"] .ss-state.not_issued{background:#26303c;color:#c7d0da}
+html[data-theme="dark"] .b-headline.warning,html[data-theme="dark"] .source-summary .ss-alarm{background:#3a1d20;color:#ffb4b4}
+html[data-theme="dark"] .b-headline.watch{background:#3b2a14;color:#ffcf8a}
+html[data-theme="dark"] .b-headline.advisory{background:#35300f;color:#f3df84}
+html[data-theme="dark"] .b-headline.statement{background:#1b2a3c;color:#b7cde6}
+html[data-theme="dark"] .source-summary .ss-counts{color:#b4bec9}
+html[data-theme="dark"] .source-summary .ss-table tr.ss-group td{background:#1c2430;color:#e6edf3}
+html[data-theme="dark"] .opc-matrix th,html[data-theme="dark"] .opc-matrix td{border-color:#2c3643}
+html[data-theme="dark"] .opc-matrix .opc-row-head strong{color:#e6edf3}
+html[data-theme="dark"] .opc-matrix .opc-row-head small,html[data-theme="dark"] .opc-matrix .opc-utc,html[data-theme="dark"] .opc-matrix .opc-note{color:#9aa7b4}
+html[data-theme="dark"] .opc-matrix td.opc-cell.opc-empty{background:#1c2430;color:#9aa7b4}
+html[data-theme="dark"] .mc .mc-dim,html[data-theme="dark"] .chgeos .fitstats{color:#9aa7b4}
+html[data-theme="dark"] .mc-tab,html[data-theme="dark"] .mc-chip,html[data-theme="dark"] .mc-tile{background:#1c2430;border-color:#3a4656;color:#d8dee6}
+html[data-theme="dark"] .mc-tab[aria-pressed=true]{background:#4ea3e6;border-color:#4ea3e6;color:#0f141a}
+html[data-theme="dark"] .mc-chip[aria-pressed=true]{background:#22324a;border-color:#4ea3e6}
+html[data-theme="dark"] .mc-tile[aria-current=true]{border-color:#4ea3e6;box-shadow:0 0 0 2px #4ea3e633}
+html[data-theme="dark"] .mc-readout td,html[data-theme="dark"] .mc-sources td{border-bottom-color:#2c3643}
+html[data-theme="dark"] .mc-readout th,html[data-theme="dark"] .mc-sources th{background:#23507a}
+html[data-theme="dark"] .mc-slider,html[data-theme="dark"] .rf-slider{accent-color:#4ea3e6}
+html[data-theme="dark"] .ch-areas img{border-color:#2c3643}
+html[data-theme="dark"] .chgeos th,html[data-theme="dark"] .exp-table.phigh-compact thead th,html[data-theme="dark"] .phigh-summary th,html[data-theme="dark"] .buoy-summary thead th,html[data-theme="dark"] .twi-summary thead th{background:#1c2430;color:#e6edf3}
+html[data-theme="dark"] .chgeos th,html[data-theme="dark"] .chgeos td,html[data-theme="dark"] .phigh-summary th,html[data-theme="dark"] .phigh-summary td,html[data-theme="dark"] .buoy-summary th,html[data-theme="dark"] .buoy-summary td,html[data-theme="dark"] .twi-summary th,html[data-theme="dark"] .twi-summary td{border-color:#2c3643}
+html[data-theme="dark"] .phigh-summary .good{background:#1d3a27}
+html[data-theme="dark"] .phigh-summary .moderate{background:#3b2f14}
+html[data-theme="dark"] .phigh-summary .poor{background:#3a1d20}
+
+@media (prefers-color-scheme: dark){
+
+html:not([data-theme="light"]){color-scheme:dark;
+  --ch-grid:#2a333e;--ch-axis:#9aa7b4;--ch-ink:#d3dae2;--ch-ink2:#b4bec9;--ch-day:#465261;--ch-band:#8fa3b8;
+  --ch-med:#c3ccd6;--ch-now:#7cb7ff;--ch-cursor:#e6edf3;--ch-halo:#161c24;--ch-nws:#f2f5f8;--ch-band-op:.38}
+html:not([data-theme="light"]) body{background:#0f141a;color:#d8dee6}
+html:not([data-theme="light"]) .container{background:#161c24;box-shadow:0 2px 12px rgba(0,0,0,.5)}
+html:not([data-theme="light"]) h1,html:not([data-theme="light"]) h2,html:not([data-theme="light"]) h3,html:not([data-theme="light"]) h4{color:#e6edf3}
+html:not([data-theme="light"]) h5{color:#b4bec9}
+html:not([data-theme="light"]) h1{border-bottom-color:#2b6ea8}
+html:not([data-theme="light"]) h2{border-left-color:#2b6ea8}
+html:not([data-theme="light"]) a{color:#7cb7ff}
+html:not([data-theme="light"]) a:visited{color:#b39ddb}
+html:not([data-theme="light"]) img{filter:brightness(.88);border-radius:6px}
+html:not([data-theme="light"]) img.dk{filter:invert(.93) hue-rotate(180deg) brightness(1.05) contrast(.95);border-radius:6px}
+html:not([data-theme="light"]) hr{border-color:#2c3643}
+html:not([data-theme="light"]) table{background:transparent;color:inherit}
+html:not([data-theme="light"]) th,html:not([data-theme="light"]) td{border-color:#2c3643}
+html:not([data-theme="light"]) th,html:not([data-theme="light"]) .source-summary .ss-table th,html:not([data-theme="light"]) .opc-matrix thead th,html:not([data-theme="light"]) .opc-matrix tr:first-child th{background-color:#23507a;color:#eef3f8}
+html:not([data-theme="light"]) .table-container{background:#161c24;border-color:#2c3643}
+html:not([data-theme="light"]) pre,html:not([data-theme="light"]) code{background:#10161d;color:#d8dee6}
+html:not([data-theme="light"]) .report-description,html:not([data-theme="light"]) .toc,html:not([data-theme="light"]) .nav-controls{background:#1a212b;border-color:#2c3643;color:#d8dee6}
+html:not([data-theme="light"]) .collapsible{background-color:#23507a}
+html:not([data-theme="light"]) .collapsible:hover,html:not([data-theme="light"]) .collapsible.active{background-color:#2b6ea8}
+html:not([data-theme="light"]) .content,html:not([data-theme="light"]) .scrollable-container{background:#161c24;border-color:#2c3643;color:#d8dee6}
+html:not([data-theme="light"]) .error-message{background:#3a1d20;color:#ffb4b4;border-color:#5c2b30}
+html:not([data-theme="light"]) [style*="color:#444"],html:not([data-theme="light"]) [style*="color:#555"],html:not([data-theme="light"]) [style*="color: #444"],html:not([data-theme="light"]) [style*="color: #555"]{color:#aab4bf !important}
+html:not([data-theme="light"]) [style*="color:#b00"]{color:#ff8a80 !important}
+html:not([data-theme="light"]) [style*="background:#eef7ff"]{background:#16283d !important}
+html:not([data-theme="light"]) iframe{border-color:#2c3643 !important;background:#161c24 !important}
+html:not([data-theme="light"]) .refresh-note{color:#9aa7b4}
+html:not([data-theme="light"]) .refreshbtn,html:not([data-theme="light"]) .theme-toggle{background:#1c2430;border-color:#3a4656;color:#d8dee6}
+html:not([data-theme="light"]) .bulletin{background:#161c24;border-color:#2c3643}
+html:not([data-theme="light"]) .bulletin-head{background:#1c2430;border-bottom-color:#2c3643}
+html:not([data-theme="light"]) .bulletin-head .b-utc,html:not([data-theme="light"]) .bulletin .b-muted,html:not([data-theme="light"]) .source-summary .b-utc,html:not([data-theme="light"]) .source-summary .ss-note{color:#9aa7b4}
+html:not([data-theme="light"]) .b-segment{color:#e6edf3;border-top-color:#2c3643}
+html:not([data-theme="light"]) .b-section>.b-title{color:#c7d0da}
+html:not([data-theme="light"]) .bulletin details summary{color:#7cb7ff}
+html:not([data-theme="light"]) .bulletin details pre{background:#10161d;border-color:#2c3643}
+html:not([data-theme="light"]) .b-badge.current,html:not([data-theme="light"]) .ss-state.current,html:not([data-theme="light"]) .opc-matrix .opc-badge.fresh,html:not([data-theme="light"]) .mc-settled{background:#1d3a27;color:#9be3b0}
+html:not([data-theme="light"]) .b-badge.expired,html:not([data-theme="light"]) .b-badge.stale,html:not([data-theme="light"]) .b-badge.missing,html:not([data-theme="light"]) .ss-state.stale,html:not([data-theme="light"]) .ss-state.expired,html:not([data-theme="light"]) .ss-state.missing,html:not([data-theme="light"]) .opc-matrix .opc-badge.stale,html:not([data-theme="light"]) .mc-unsettled{background:#4a1f1f;color:#ffb4b4}
+html:not([data-theme="light"]) .b-badge.late,html:not([data-theme="light"]) .ss-state.late,html:not([data-theme="light"]) .ss-state.partial,html:not([data-theme="light"]) .opc-matrix .opc-badge.late,html:not([data-theme="light"]) .mc-some-change{background:#4a3a14;color:#ffd98a}
+html:not([data-theme="light"]) .b-badge.live,html:not([data-theme="light"]) .b-badge.unknown,html:not([data-theme="light"]) .ss-state.live,html:not([data-theme="light"]) .ss-state.unknown,html:not([data-theme="light"]) .ss-state.not_issued{background:#26303c;color:#c7d0da}
+html:not([data-theme="light"]) .b-headline.warning,html:not([data-theme="light"]) .source-summary .ss-alarm{background:#3a1d20;color:#ffb4b4}
+html:not([data-theme="light"]) .b-headline.watch{background:#3b2a14;color:#ffcf8a}
+html:not([data-theme="light"]) .b-headline.advisory{background:#35300f;color:#f3df84}
+html:not([data-theme="light"]) .b-headline.statement{background:#1b2a3c;color:#b7cde6}
+html:not([data-theme="light"]) .source-summary .ss-counts{color:#b4bec9}
+html:not([data-theme="light"]) .source-summary .ss-table tr.ss-group td{background:#1c2430;color:#e6edf3}
+html:not([data-theme="light"]) .opc-matrix th,html:not([data-theme="light"]) .opc-matrix td{border-color:#2c3643}
+html:not([data-theme="light"]) .opc-matrix .opc-row-head strong{color:#e6edf3}
+html:not([data-theme="light"]) .opc-matrix .opc-row-head small,html:not([data-theme="light"]) .opc-matrix .opc-utc,html:not([data-theme="light"]) .opc-matrix .opc-note{color:#9aa7b4}
+html:not([data-theme="light"]) .opc-matrix td.opc-cell.opc-empty{background:#1c2430;color:#9aa7b4}
+html:not([data-theme="light"]) .mc .mc-dim,html:not([data-theme="light"]) .chgeos .fitstats{color:#9aa7b4}
+html:not([data-theme="light"]) .mc-tab,html:not([data-theme="light"]) .mc-chip,html:not([data-theme="light"]) .mc-tile{background:#1c2430;border-color:#3a4656;color:#d8dee6}
+html:not([data-theme="light"]) .mc-tab[aria-pressed=true]{background:#4ea3e6;border-color:#4ea3e6;color:#0f141a}
+html:not([data-theme="light"]) .mc-chip[aria-pressed=true]{background:#22324a;border-color:#4ea3e6}
+html:not([data-theme="light"]) .mc-tile[aria-current=true]{border-color:#4ea3e6;box-shadow:0 0 0 2px #4ea3e633}
+html:not([data-theme="light"]) .mc-readout td,html:not([data-theme="light"]) .mc-sources td{border-bottom-color:#2c3643}
+html:not([data-theme="light"]) .mc-readout th,html:not([data-theme="light"]) .mc-sources th{background:#23507a}
+html:not([data-theme="light"]) .mc-slider,html:not([data-theme="light"]) .rf-slider{accent-color:#4ea3e6}
+html:not([data-theme="light"]) .ch-areas img{border-color:#2c3643}
+html:not([data-theme="light"]) .chgeos th,html:not([data-theme="light"]) .exp-table.phigh-compact thead th,html:not([data-theme="light"]) .phigh-summary th,html:not([data-theme="light"]) .buoy-summary thead th,html:not([data-theme="light"]) .twi-summary thead th{background:#1c2430;color:#e6edf3}
+html:not([data-theme="light"]) .chgeos th,html:not([data-theme="light"]) .chgeos td,html:not([data-theme="light"]) .phigh-summary th,html:not([data-theme="light"]) .phigh-summary td,html:not([data-theme="light"]) .buoy-summary th,html:not([data-theme="light"]) .buoy-summary td,html:not([data-theme="light"]) .twi-summary th,html:not([data-theme="light"]) .twi-summary td{border-color:#2c3643}
+html:not([data-theme="light"]) .phigh-summary .good{background:#1d3a27}
+html:not([data-theme="light"]) .phigh-summary .moderate{background:#3b2f14}
+html:not([data-theme="light"]) .phigh-summary .poor{background:#3a1d20}
+
+}</style>
+<style>
+.fl-wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;align-items:start}
+@media (max-width:820px){.fl-wrap{grid-template-columns:minmax(0,1fr)}}
+.fl-stage{position:relative;width:100%;aspect-ratio:161/134;background:#0e2233;border-radius:8px;overflow:hidden}.fl-stage[hidden]{display:none}
+.fl-stage canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:auto}.fl-stage .o{cursor:crosshair;touch-action:manipulation}
+.fl-stage .n{position:absolute;left:8px;top:6px;background:rgba(10,20,30,.75);color:#fff;font-size:.8em;padding:2px 8px;border-radius:10px;pointer-events:none}.fl-stage .n:empty{display:none}
+.fl-two{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}.fl-two.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fl-btns[hidden]{display:none}.fl-why{font-size:.86em;line-height:1.45;margin:6px 0}.fl-x h3{margin:18px 0 4px}.fl-x p{margin:4px 0}
+.fl-plot{display:block;width:100%;height:210px}.fl-plot[hidden]{display:none}.lw-field{display:block;width:100%;height:440px}
+.fl-ctl details{border-top:1px solid rgba(128,140,155,.35);padding:7px 0}.fl-ctl summary{cursor:pointer;font-weight:600;font-size:.93em}
+.fl-ctl select,.fl-ctl input[type=number]{font:inherit;font-size:.9em;padding:3px 5px;max-width:100%}.fl-ctl input[type=number]{width:4.2em}
+.fl-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:.88em;margin:6px 0}.fl-row label{display:inline;margin:0;font-size:1em}
+table.fl-t{border-collapse:collapse;min-width:0;display:table;font-size:.88em;width:100%;margin:4px 0}table.fl-t th,table.fl-t td{padding:3px 6px;text-align:right;font-variant-numeric:tabular-nums;background:none;color:inherit;border:0;border-bottom:1px solid rgba(128,140,155,.35);white-space:normal;font-weight:400}table.fl-t th:first-child{text-align:left;font-weight:600}
+.fl-cards{grid-column:1/-1;display:grid;gap:0 24px;grid-template-columns:minmax(0,1fr)}@media (min-width:760px){.fl-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fl-ctl label{display:block;font-size:.9em;margin:8px 0 2px}.fl-ctl input[type=range]{width:100%}
+.fl-ctl .v{float:right;font-weight:600}.fl-btns{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.fl-btns button,button.fl-b{padding:5px 10px;border-radius:6px;border:1px solid #9fb0c0;background:#f3f6f9;cursor:pointer;font-size:.88em}
+.fl-btns button[aria-pressed=true]{background:#1f6fa8;color:#fff;border-color:#1f6fa8}
+.fl-read{font-size:.9em;line-height:1.45;background:#f3f7fb;border-radius:6px;padding:8px 10px;margin-top:8px}
+.fl-key[hidden]{display:none}.fl-key{display:flex;align-items:center;gap:8px;font-size:.85em;margin:6px 0}.fl-ramp{flex:1;height:10px;border-radius:3px}
+.fl-btns button.fl-today:not([aria-pressed=true]){border-color:#1f6fa8;color:#1a5c8c;font-weight:600}.fl-note{font-size:.85em;line-height:1.4;margin:0 0 8px}
+
+html[data-theme="dark"] .fl-btns button,html[data-theme="dark"] button.fl-b{background:#1e2731;color:#e6edf3;border-color:#3a4652}
+html[data-theme="dark"] .fl-btns button.fl-today:not([aria-pressed=true]){border-color:#4ea3e6;color:#9cd0ff}
+html[data-theme="dark"] .fl-btns button[aria-pressed=true]{background:#1f6fa8;color:#fff;border-color:#1f6fa8}
+html[data-theme="dark"] .fl-read{background:#16212b;color:#d8dee6}
+html[data-theme="dark"] table.fl-t th,html[data-theme="dark"] table.fl-t td{background:none;color:inherit;border-color:#2c3643}
+
+@media (prefers-color-scheme: dark){
+
+html:not([data-theme="light"]) .fl-btns button,html:not([data-theme="light"]) button.fl-b{background:#1e2731;color:#e6edf3;border-color:#3a4652}
+html:not([data-theme="light"]) .fl-btns button.fl-today:not([aria-pressed=true]){border-color:#4ea3e6;color:#9cd0ff}
+html:not([data-theme="light"]) .fl-btns button[aria-pressed=true]{background:#1f6fa8;color:#fff;border-color:#1f6fa8}
+html:not([data-theme="light"]) .fl-read{background:#16212b;color:#d8dee6}
+html:not([data-theme="light"]) table.fl-t th,html:not([data-theme="light"]) table.fl-t td{background:none;color:inherit;border-color:#2c3643}
+
+}</style>
+<style>.gd,html .gd:visited{display:inline-block;margin-left:8px;padding:2px 8px;border:1px solid currentColor;border-radius:9px;font:500 12px/1.3 system-ui,sans-serif;letter-spacing:0;text-decoration:none;opacity:.75;vertical-align:middle;white-space:nowrap}.gd:hover,.gd:focus-visible{opacity:1}@media print{.gd{display:none}}</style></head>
+<body>
+<button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch between light and dark">Dark</button><style>.home-link{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:7px;
+min-height:42px;box-sizing:border-box;padding:0 16px 0 12px;border-radius:21px;background:#1d3557;border:1px solid #ffffff59;box-shadow:0 2px 8px #0005;font:600 14px/1 system-ui,sans-serif;text-decoration:none}
+html .home-link,html .home-link:visited{color:#fff!important}.home-link:hover{background:#2b5a8c}.home-link:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+.home-link::before{content:"";width:18px;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%23fff' d='M10 2 1.5 9.6h2.3V18h4.4v-5h3.6v5h4.4V9.6h2.3z'/%3E%3C/svg%3E")}
+select{max-width:100%}body{padding-bottom:66px!important}      /* so it never sits on the page's last lines */
+@media print{.home-link{display:none}}</style><a class="home-link" href="./">Front page</a>
+<div class="container">
+<h1 id="top">Flow lab: the trades under the lid <small>(teaching models)</small></h1>
+<p class="run-line">Built with the briefing of <b>Sat 02 Jan 2027 06:30 HST</b> · runs in your browser from the real terrain ·
+<span class="run-warn">teaching models, not a forecast: idealised air, no heating, no weather</span></p>
+<p class="edu-note" style="font-size:14px;line-height:1.45;margin:0 0 10px;opacity:.85"><b>For education only</b>; may contain errors. For decisions, use the original sources, starting with <a href="https://www.weather.gov/hfo/marine">NWS Honolulu</a>.</p>
+<p class="run-line"><b>The lab exaggerates the lid.</b> With one layer of air, the lid's height and strength decide
+everything. In this channel's record the lid's changes from day to day move the wind by about a knot (perhaps 2 to 3 kt
+at the jet's core on a low-lid winter day), and much of the exit's wind comes from air sinking and warming in the lees
+and from the afternoon, which one layer does not have (Hitzl and others 2014). Use the lab to see <i>where</i> the
+wind goes, not how much a change in the lid is worth.</p>
+<nav class="jumpbar" aria-label="Sections"><a href="report.html">← Briefing</a><a href="#lab">The lab</a><a href="#waves">Waves and rotors</a><a href="#try">Experiments explained</a>
+<a href="#how">How it works</a><a href="#limits">Limits</a><a href="local_winds.html">Local winds</a><a href="guide.html#flow-lab-page">Guide</a></nav>
+
+<h2 id="lab">The lab <a class="gd" href="guide.html#flow-lab-page" aria-label="Guide: the lab">Guide</a></h2>
+<p><b>Why does it blow there?</b> Watch the air move round the islands. For how hard it blows in a setup like this, ask
+the <a href="drivers.html#sim">channel simulator</a>, which answers from past satellite passes.</p>
+<p>The trade air below the inversion behaves much like a sheet of water under lighter air: it flows round the high
+mountains that poke through the lid, rushes over and through the low gaps, piles up against the slopes and drops into
+the lees. Set the wind and the lid, and watch it settle over about four hours of model time.</p>
+<div class="fl-wrap" id="fl-wrap">
+<div><div class="fl-two" id="fl-stages"><div class="fl-stage" id="fl-a"><canvas class="f"></canvas><canvas class="t"></canvas><canvas class="o"></canvas><span class="n">Kept</span></div><div class="fl-stage" id="fl-b"><canvas class="f"></canvas><canvas class="t"></canvas><canvas class="o"></canvas><span class="n"></span></div></div>
+<div class="fl-key" id="fl-key"><span>Wind, kt</span><span class="fl-ramp" id="fl-ramp"></span><span>0 · 10 · 20 · 30+</span></div>
+<div class="fl-key" id="fl-key2" hidden><span class="fl-ramp fl-div"></span><span id="fl-key2t"></span></div>
+<div class="fl-btns" id="fl-view" role="group" aria-label="Colour"><button data-v="speed" aria-pressed="true">Wind speed</button>
+<button data-v="lid" aria-pressed="false">Lid height</button><button data-v="spin" aria-pressed="false">Spin (eddies)</button></div>
+<div class="fl-row"><button class="fl-b" id="fl-run">Pause</button><button class="fl-b" id="fl-step">Step 5 min</button><button class="fl-b" id="fl-reset">Start again</button><div class="fl-btns" id="fl-pace" role="group" aria-label="Playback speed"><button data-v="slow" aria-pressed="false">Slow</button><button data-v="normal" aria-pressed="true">Normal</button><button data-v="fast" aria-pressed="false">Fast</button></div></div>
+<p class="fl-note" id="fl-clock"></p>
+<div class="fl-read"><b>What you're seeing</b><br><span id="fl-say"></span></div>
+<div class="fl-btns" id="fl-tool" role="group" aria-label="What a tap on the map does"><button data-v="dye" aria-pressed="true">Release dye</button><button data-v="probe" aria-pressed="false">Drop a probe</button><button data-v="slice" aria-pressed="false">Draw a slice</button></div>
+<p class="fl-note mc-dim"><span id="fl-tool-t">Tap the map to release dye there.</span> <label><input type="checkbox" id="fl-stream"> Keep the dye flowing</label> · <button class="fl-b" id="fl-wipe">Clear the dye</button></p>
+<p class="fl-note" id="fl-dye"></p>
+<div class="fl-btns" id="fl-panes" role="group" aria-label="Under the map"><button data-v="graph" aria-pressed="true">Wind over time</button><button data-v="side" aria-pressed="false">Side view</button><button data-v="table" aria-pressed="false">Readings</button></div>
+<div id="fl-p-graph"><canvas class="fl-plot" id="fl-graph" role="img" aria-label="The wind at each probe against model time; the Readings button gives the numbers"></canvas><p class="fl-note" id="fl-graph-t"></p></div>
+<div id="fl-p-side" hidden><canvas class="fl-plot" id="fl-cut" role="img" aria-label="The layer of air along the slice, with the ground below it and the lid on top"></canvas><p class="fl-note" id="fl-cut-t"></p></div>
+<div id="fl-p-table" hidden><div id="fl-out" style="overflow-x:auto"></div></div>
+<p class="mc-dim">North is up; the box runs from Molokaʻi's east end to Hilo. Grey-brown: land above the layer (the
+air goes round it); paler colour over land: low terrain the layer flows across. White streaks and dye move with the
+layer's own wind.</p></div>
+<div class="fl-ctl">
+<div class="fl-btns" id="fl-pre" role="group" aria-label="Presets"><button class="fl-today" data-p="today">Today's setup</button>
+<button data-p="classic">Classic trades</button>
+<button data-p="low">Low strong lid</button><button data-p="high">High weak lid</button><button data-p="light">Light easterlies</button>
+<button data-p="strong">Strong trades</button></div><p class="fl-note mc-dim"><b>Today:</b> 17 kt from 95° (RRFS upwind of the channel, averaged from the sea to the lid, Sat 07:00 to Sun 06:00 HST); lid at 2,100 m, 8 K (Hilo sounding, Sat 02:00 HST).</p>
+<label for="fl-kt">Trade wind upstream <span class="v" id="fl-ktv"></span></label><input type="range" id="fl-kt" min="5" max="35" step="1">
+<label for="fl-dir">Coming from <span class="v" id="fl-dirv"></span></label><input type="range" id="fl-dir" min="30" max="120" step="5">
+<label for="fl-base">The lid&#39;s base <span class="v" id="fl-basev"></span></label><input type="range" id="fl-base" min="600" max="3500" step="100">
+<label for="fl-dth">The lid&#39;s strength (warming across it) <span class="v" id="fl-dthv"></span></label><input type="range" id="fl-dth" min="2" max="15" step="1">
+<p class="fl-note mc-dim">To set the buoys' pressure difference or upstream wind instead, use the
+<a href="drivers.html#sim">channel simulator</a>.</p>
+<div class="fl-read"><b>Froude number upstream: <span id="fl-fr"></span></b> (the wind against the lid's wave speed,
+<span id="fl-c"></span> kt)<br><span id="fl-regime"></span></div>
+<details open><summary>Compare two runs</summary><p class="fl-why">Changes one thing at a time: keep this run, alter the other, and whatever differs is what your change did.</p><div class="fl-row"><button class="fl-b" id="fl-keep">Keep this run and compare</button></div>
+<div class="fl-btns" id="fl-cmp" role="group" aria-label="How to compare" hidden><button data-v="side">Side by side</button><button data-v="diff">Difference</button></div><p class="fl-note" id="fl-keep-t"></p></details>
+<details open><summary>Change the islands</summary>
+<p class="fl-why">Take a mountain away and see what it was doing to the wind. It becomes open sea.</p>
+<div class="fl-btns" id="fl-isl" role="group" aria-label="Islands"><button data-v="all">As they are</button><button data-v="hal">No Haleakalā</button><button data-v="koh">No Kohala</button><button data-v="big">No Big Island</button><button data-v="none">No islands</button></div>
+<details><summary>Raise or lower each mountain</summary><div id="fl-heights"><label for="fl-h-hal">Haleakalā <span class="v" id="fl-h-halv"></span></label><input type="range" id="fl-h-hal" min="0" max="150" step="10">
+<label for="fl-h-west">West Maui <span class="v" id="fl-h-westv"></span></label><input type="range" id="fl-h-west" min="0" max="150" step="10">
+<label for="fl-h-koh">Kohala <span class="v" id="fl-h-kohv"></span></label><input type="range" id="fl-h-koh" min="0" max="150" step="10">
+<label for="fl-h-big">The rest of the Big Island <span class="v" id="fl-h-bigv"></span></label><input type="range" id="fl-h-big" min="0" max="150" step="10">
+<label for="fl-h-small">Molokaʻi, Lānaʻi, Kahoʻolawe <span class="v" id="fl-h-smallv"></span></label><input type="range" id="fl-h-small" min="0" max="150" step="10"></div></details>
+<label for="fl-shape">Or a simple shape</label><select id="fl-shape"><option value="real">The real islands</option><option value="round">One round island</option><option value="gap">Two mountains and a gap</option><option value="ridge">One long low ridge</option></select></details>
+</div>
+<div class="fl-ctl fl-cards"><details open><summary>A surge or a turn of the wind</summary>
+<p class="fl-why">The wind outside changes; how long before each place feels it? The lab settles first, then changes the wind steadily and times when each place has made half its change.</p>
+<div class="fl-row"><select id="fl-ev" aria-label="Kind of change"><option value="surge">The trades rise or fall</option><option value="turn">The trades turn</option></select></div>
+<div class="fl-row"><label for="fl-ev-a">from</label><input type="number" id="fl-ev-a" value="15"><span class="fl-ev-u">kt</span> <label for="fl-ev-b">to</label><input type="number" id="fl-ev-b" value="25"><span class="fl-ev-u">kt</span>
+<label for="fl-ev-h">over</label><select id="fl-ev-h"><option value="1">1 hour</option><option value="3" selected>3 hours</option><option value="6">6 hours</option><option value="12">12 hours</option></select> <button class="fl-b" id="fl-ev-go">Run it</button></div>
+<div class="fl-note" id="fl-ev-out"></div></details>
+<details open><summary>Sweep a setting</summary><p class="fl-why">One picture can mislead. This runs a whole range of one setting and draws the wind at each, so you see the pattern and where it breaks.</p><div class="fl-row"><select id="fl-sw" aria-label="Setting to sweep"><option value="kt">The trade wind, 10 to 35 kt</option><option value="dir">Its direction, 40° to 100°</option><option value="base">The lid's base, 800 to 3,200 m</option><option value="dth">The lid's strength, 3 to 13 K</option></select>
+<button class="fl-b" id="fl-sw-go">Run the sweep</button> <span id="fl-sw-n"></span></div><canvas class="fl-plot" id="fl-sw-c" hidden role="img" aria-label="Wind in the channel against the setting swept; the numbers are below"></canvas><div class="fl-note" id="fl-sw-t">Runs the lab once for each setting and plots the wind at three places in the channel.</div></details>
+</div></div>
+
+<h2 id="waves">Lee waves and rotors: the side view <a class="gd" href="guide.html#flow-lab-page" aria-label="Guide: lee waves and rotors: the side view">Guide</a></h2>
+<p>The map lab has one layer, so it can't show air bouncing up and down behind a mountain. This second lab can: it cuts
+a slice along the wind, 5 km high, with the wind and warmth changing with height. Behind the mountain the air sinks, rises and sinks
+again. Where the waves are trapped below the lid they run on downwind as stripes of more and less wind at the sea; under a
+strong wave's crest the wind at the ground can turn back on itself, a <b>rotor</b>.</p>
+<p class="fl-note"><b>It makes the waves too strong behind a high mountain.</b> In a slice the air can't go round, so all of it must go over.
+Round the real islands most of it goes round; lower the share to allow for that.</p>
+<div class="fl-wrap" id="lw-wrap"><div><canvas class="lw-field" id="lw-field" role="img" aria-label="Side view along the wind: the mountain, the waves in the air behind it and the wind at the ground; the readout gives the numbers"></canvas>
+<div class="fl-key" id="lw-key" hidden><span>Wind, kt</span><span class="fl-ramp" id="lw-ramp"></span><span>0 · 10 · 20 · 30+ (purple: backwards)</span></div>
+<div class="fl-key" id="lw-key2"><span class="fl-ramp fl-div"></span><span>sinking 6 kt ◀ ▶ rising 6 kt</span></div>
+<div class="fl-btns" id="lw-view" role="group" aria-label="Colour"><button data-v="w" aria-pressed="true">Rising and sinking</button><button data-v="u" aria-pressed="false">Wind along the slice</button></div>
+<div class="fl-row"><button class="fl-b" id="lw-run">Pause</button><button class="fl-b" id="lw-reset">Start again</button><div class="fl-btns" id="lw-pace" role="group" aria-label="Playback speed"><button data-v="slow" aria-pressed="false">Slow</button><button data-v="normal" aria-pressed="true">Normal</button><button data-v="fast" aria-pressed="false">Fast</button></div></div>
+<div class="fl-read"><b>What you're seeing</b><br><span id="lw-say"></span></div>
+<div class="fl-read" id="lw-out"></div>
+<p class="mc-dim">The wind blows from left to right, from 70° for the real mountains. Heavy line: the middle of the lid. Thin lines: equal potential
+temperature, which smooth dry flow follows. White: the air's path. The height is stretched.</p></div>
+<div class="fl-ctl"><div class="fl-btns" id="lw-pre" role="group" aria-label="Presets"><button data-p="trapped">Trapped waves</button><button data-p="short">Shorter waves</button><button data-p="rotor">Rotor</button><button data-p="long">Longer waves</button><button data-p="up">Weak lid</button><button data-p="crit">Reversed wind aloft</button></div>
+<label for="lw-m">Mountain</label><select id="lw-m"><option value="ridge">A ridge, 600 m</option><option value="koh">Kohala</option><option value="hal">Haleakalā</option><option value="west">West Maui</option></select>
+<label for="lw-share">Share of its height the air must cross <span class="v" id="lw-sharev"></span></label><input type="range" id="lw-share" min="10" max="100" step="10">
+<label for="lw-kt">Trade wind below the lid <span class="v" id="lw-ktv"></span></label><input type="range" id="lw-kt" min="5" max="35" step="1">
+<label for="lw-aloft">Wind at 5 km <span class="v" id="lw-aloftv"></span></label><input type="range" id="lw-aloft" min="-20" max="50" step="1">
+<label for="lw-base">The lid&#39;s base <span class="v" id="lw-basev"></span></label><input type="range" id="lw-base" min="800" max="3000" step="100">
+<label for="lw-dth">The lid&#39;s strength (warming across it) <span class="v" id="lw-dthv"></span></label><input type="range" id="lw-dth" min="1" max="12" step="1">
+<div class="fl-row"><label><input type="checkbox" id="lw-slip"> No friction at the ground</label></div>
+<div class="fl-row"><button class="fl-b" id="lw-take">Use the map lab's wind and lid</button></div></div></div>
+
+<h2 id="try">The experiments, explained <a class="gd" href="guide.html#met-gap" aria-label="Guide: the experiments, explained">Guide</a></h2>
+<div class="fl-x">
+<p>Numbers here are the lab's own, from <b>Classic trades</b> (20 kt from 70°, a 6 K lid at 1,800 m) once settled, unless another wind is named. Read them against
+each other, not as forecasts.</p>
+<p><b>Start with today:</b> press <b>Today&#39;s setup</b>, then compare the shape of the flow with the briefing: where the jet, the lees and the calm water sit. The speeds are the layer&#39;s, not the 10 m wind.</p>
+<h3>What does each mountain do?</h3>
+<p><b>Try:</b> Classic trades; after four hours press <b>Keep this run and compare</b>, then <b>No Big Island</b>, and look at <b>Difference</b>.</p>
+<p><b>Watch for:</b> mid-channel has 29 kt with all the islands and 20 kt with none, so the islands add about 9 kt. Without the Big
+Island it is 23 kt; without Haleakalā, 27 kt; without Kohala, still 29 kt. But without Kohala the calm off Kawaihae goes, from almost nothing to 31 kt.</p>
+<p><b>Why:</b> a gap needs two sides. The Big Island is the larger dam, so it does more of the squeezing. Kohala alone does little for the jet;
+what it makes is the shelter behind it and the sharp edge between the two.</p>
+
+<h3>Why is the lid lower where the wind is strong?</h3>
+<p><b>Try:</b> <b>Side view</b> on the line it starts with, from outside the channel through the gap and out of the exit. Then draw a slice over Kohala.</p>
+<p><b>Watch for:</b> the lid stands high upwind of the islands, then slopes down through the gap as the colour warms. Just upwind of the gap the air has slowed, to 14 kt.</p>
+<p><b>Why:</b> the air piles up against the mountains, which slows it and raises the pressure there. It runs downhill from the pile to the low side, trading height
+for speed: the same trade that gives the <a href="guide.html#met-gap">gap wind</a> its difference in pressure between the buoys on either side of the islands. In fresh trades the thin, fast
+stream in the exit meets slower, deeper air and thickens abruptly: a <b>hydraulic jump</b>, like the ring where a tap's stream spreads in a sink.</p>
+
+<h3>Where does the air go?</h3>
+<p><b>Try:</b> release dye upwind of ʻUpolu Point, then in the lee off Kawaihae.</p>
+<p><b>Watch for:</b> the first patch is gone from the area within the hour. The second is still there six hours later.</p>
+<p><b>Why:</b> the lee's air turns slowly in place instead of passing through, cut off from the jet by the shear line. Use <b>Spin</b> to see the turning: red is
+anticlockwise, blue clockwise. The real lee is less still than this: nothing in the lab stirs air across the line.</p>
+
+<h3>Does it match the satellites?</h3>
+<p>The best test is where the jet's edge lies on the Big Island side. 205 radar passes give its distance from the channel's middle line, 20 nm downwind of the narrows:</p>
+<table class="fl-t" style="max-width:460px"><tr><th>Trades from</th><th>The lab</th><th>Radar, median</th></tr>
+<tr><th>North-east (60° in the lab)</th><td>20 nm</td><td>20 nm</td></tr><tr><th>East-north-east (70°)</th><td>17½ nm</td><td>18 nm</td></tr><tr><th>East (90°)</th><td>13½ nm</td><td>16½ nm</td></tr></table>
+<p>So the lab puts the line in the right place, and moves it the right way as the wind turns, though too far in easterlies. It does less well on strength: its jet is stronger than the
+radar's, its lees are calmer (0 to 2 kt against 6 to 7), and the line between them is about twice as sharp.</p>
+
+<h3>What happens when the wind turns?</h3>
+<p><b>Try:</b> sweep the direction, or run a turn from 50° to 90°.</p>
+<p><b>Watch for:</b> mid-channel hardly changes, 27 to 29 kt from 40° to 100°. ʻAlalākeiki, between Maui and Kahoʻolawe, goes from 24 kt at 50° to
+6 kt at 70°, and back to 20 kt at 100°.</p>
+<p><b>Why:</b> the channel is wide and lies along the trades. A small channel sits in or out of Haleakalā's lee, and a turn of 20° moves the edge of
+the lee across it. No satellite here can check the lab's figures for so narrow a place, so take the pattern, not the knots.</p>
+
+<h3>Does more wind outside mean as much more inside?</h3>
+<p><b>Try:</b> sweep the trade wind. Then double the lid's strength and sweep again.</p>
+<p><b>Watch for:</b> 10 kt outside gives 18 mid-channel, 20 gives 29, and 35 gives 36. The gap's extra shrinks as the wind grows. With 30 kt outside, mid-channel has 27 kt under a 3 K
+lid, 34 under 6 K and 42 under 12 K.</p>
+<p><b>Why:</b> the gap works like a nozzle. The air gains speed by letting the lid drop, and in the narrows it can only gain until it moves about as fast as waves travel on the lid
+(36 kt here). After that the gap is full: more wind outside piles the lid higher upwind, and the extra speed shows up past the narrows, in the exit. Satellite passes show the same leaning,
+less sharply: see the <a href="drivers.html#sim">channel simulator</a>.</p>
+<p><b>Read with care:</b> off Kawaihae the lab has almost nothing up to 20 kt, 4 kt at 25, and 23 kt at 35, as the layer starts to pour down Kohala's lee side. The trend is
+real: strong trades do bring violent gusts there, between calms. The figures are not: they change a great deal with the size of the lab's cells.</p>
+
+<h3>How long does a change take to arrive?</h3>
+<p><b>Try:</b> a surge from 15 to 25 kt over 3 hours.</p>
+<p><b>Watch for:</b> the wind set outside is half changed at 1.5 hours; the channel at about 3½. The calm off Kawaihae hardly changes.</p>
+<p><b>Why:</b> the change comes in from the edge of the map and has to travel in, then the pile-up against the islands has to rebuild. Take the order of events from this
+more than the hours: on a map with 150 km more sea the channel's half-way point comes at 4. Real trades change over a day or more, so the channel mostly keeps up with them.</p>
+
+<h3>The simplest cases</h3>
+<p><b>Try:</b> <b>One round island</b>, then <b>Two mountains and a gap</b>, then <b>One long low ridge</b>.</p>
+<p><b>Watch for:</b> a round island gives fast air at each side and a calm, turning wake behind. Two give the same with a jet between them. A
+ridge lower than the lid lets the air across, and the lid dips behind it.</p>
+<p><b>Why:</b> these are the channel's parts with nothing else in the way. Learn them here, then find them in the real map.</p>
+
+<h3>Lee waves, trapped waves and rotors</h3>
+<p><b>Try:</b> in the side view, <b>Trapped waves</b>, then <b>Weak lid</b>, then <b>Rotor</b>. Let each run two hours.</p>
+<p><b>Watch for:</b> with a firm lid, a row of waves about 7 km (4 nm) apart that stands still while the air blows through; the blue line shows the wind at the
+sea rise under each dip. With a weak lid the row is gone. Behind the whole of Kohala, the wind at the ground turns backwards. Tick <b>No friction at the ground</b> and the rotor goes.</p>
+<p><b>Why:</b> air pushed down springs back up, overshoots and falls again. The lid is the surface the waves ride on, like ripples on water. They stay on it when the air above is too fast,
+or too weakly layered, to carry them away upward.
+When the waves are strong enough, the pressure rising toward a crest stops the air that friction has slowed at the ground and turns it round: a rotor. The bands the
+radar satellite sees in the channel's exit are waves of this kind, usually 6–7 nm apart: see <a href="local_winds.html#waves">local winds</a>. Stronger wind and a weaker lid stretch them: <b>Longer waves</b> gives 10 km (5 nm). No rotor has been measured
+at the sea there, though little there could detect one.</p>
+</div>
+
+<h3 id="terms">Terms</h3>
+<ul>
+<li><b>The lid</b> (trade-wind inversion): a layer where the air turns suddenly warmer with height. Air below can't easily rise through it.</li>
+<li><b>Its strength</b>, in kelvins (K): how much warmer. Stronger means the layer below behaves more like water under air.</li>
+<li><b>Froude number</b>: the wind's speed over the speed of waves on the lid. Below 1, the pile-up can spread upwind and turn the air aside. Above 1 it can't: the air arrives unwarned, crosses land lower than the lid and breaks
+against anything higher, and a gap slows it instead of speeding it up. How high a mountain stands against the lid matters as much as this number.</li>
+<li><b>Lee</b>: the sheltered side. <b>Shear line</b>: the narrow edge between a lee and the jet.</li>
+<li><b>Spin</b> (vorticity): how fast the air is turning at a point.</li>
+<li><b>Trapped lee wave</b>: a wave behind a mountain that can't escape upward, so it repeats downwind.</li>
+<li><b>Rotor</b>: air rolling over beneath a wave's crest, with the wind at the ground reversed.</li>
+</ul>
+
+<h2 id="how">How it works <a class="gd" href="guide.html#met-gap" aria-label="Guide: how it works">Guide</a></h2>
+<p>One layer of air as deep as the lid's base flows under lighter air above. The lid's strength sets how much
+lighter: the reduced gravity g′ = g·Δθ/θ, so a 6 K lid gives g′ ≈ 0.2 m/s², and waves on the lid travel at
+√(g′h), about 36 kt for a 1.8 km layer. The ratio of the wind to that wave speed, the <b>Froude number</b>, decides the
+pattern together with how high each mountain stands against the lid. Mountains above the lid are always gone round; lower ones are crossed, more easily as the number rises. Near 1 the air in the
+gaps runs as fast as the lid's waves and can jump. Drag slows the layer, more over land than over the sea.
+The terrain is the real one at 1.5 km; peaks higher than the layer stand out of it as islands, lower land is a floor
+the layer crosses. The equations are the shallow-water equations with Coriolis and surface drag, solved by a
+finite-volume method (HLL fluxes, a terrain treatment that keeps still water still, second-order slopes for the velocity), the kind
+used for rivers and tsunamis. A far-field push keeps the upstream trades steady, and a sponge at the edges stops
+reflections. A sweep runs each setting for 11 hours from rest and averages the last four.</p>
+<p><b>The side view</b> solves the two-dimensional Boussinesq equations: air that can speed up vertically, unlike the
+map lab's, with the wind and potential temperature free to change with height. Cells are 250 m by 100 m; the ground cuts through them. Mixing grows
+with shear and fades with stability (Smagorinsky), drag slows the lowest air, more over land, and damped zones at the ends and above
+8 km, outside the picture, absorb what reaches them. Beside each run is what linear theory gives for small waves in the same air: the wavelengths
+at which Scorer's (1949) equation has a wave that dies away above. Over a low hill, in trades of 16 kt or more, the lab's spacing is within about a tenth of the theory's, on the long side; behind higher ground up to a sixth. In lighter wind the
+theory's wave is too short for these mountains to start.</p>
+
+<h2 id="limits">Limits <a class="gd" href="guide.html#flow-lab-page" aria-label="Guide: limits">Guide</a></h2>
+<ul>
+<li><b>Neither lab is a high-fidelity model.</b> For the most realistic flow here, use the RRFS wind on the <a href="channel3d.html">3D page</a>.</li>
+<li>The map lab has one layer: no lee waves, no rotors, no wind changing with height. The speed shown is the layer's average, not the wind at 10 m.
+In strong trades the wind it puts off Kawaihae is not to be trusted.</li>
+<li>Its 1.5 km cells smear anything smaller than about 5 km; the eddies' size and timing are illustrative.</li>
+<li>The side view has no sideways direction: no air going round, no gaps, no eddies like the map's. It shows how a rotor forms, not how strong a real one would be.</li>
+<li>No heating or cooling in either: no sea breezes, no night drainage, no clouds or showers.</li>
+<li>In the map lab nothing mixes air sideways, so its lees are too calm and its shear lines too sharp. The wake off Kona depends on where the map ends, since the south of the Big Island is off it:
+don't read that corner closely.</li>
+<li>An island taken away becomes open sea; one raised keeps its outline.</li>
+</ul>
+<p class="mc-dim">Terrain: AWS Terrain Tiles (Mapzen/Terrarium, from SRTM and others). Shallow-water ideas for Hawaiʻi's
+wakes follow Smith and Grubišić (1993) and Schär and Smith (1993); waves on an inversion, Scorer (1949) and Vosper (2004); all summarised.</p>
+<p class="mc-dim"><a href="#top">↑ Top</a> · <a href="report.html">Briefing</a> · <a href="guide.html">Guide</a></p>
+</div>
+<script id="fl-core">// The flow lab's one-layer solver (flow_lab.py): the trade air under the lid as a sheet of dense air under lighter air.
+// Shallow-water equations with Coriolis and surface drag, HLL finite volumes, hydrostatic reconstruction for the terrain
+// (still air stays still) and limited slopes for the velocities. No drawing here, so Node can test it.
+globalThis.FlowSim = function (NX, NY, DX, terrain) {
+const W = NX + 4, H = NY + 4, N = W * H;                    // two ghost cells each side
+const id = (i, j) => (j + 2) * W + (i + 2);
+const f32 = () => new Float32Array(N);
+const b = f32(), h = f32(), hu = f32(), hv = f32();
+const Fh = f32(), Fu = f32(), Fv = f32();                   // x-face fluxes (face i-1/2)
+const Gh = f32(), Gu = f32(), Gv = f32();                   // y-face fluxes
+const SL = f32(), SR = f32(), TL = f32(), TR = f32();       // momentum corrections
+const su = f32(), sv = f32(), U = f32(), V = f32();         // slopes, and the velocities at the start of a step
+const F = 5.0e-5, CD = 1.5e-3, CDL = 1e-2, HMIN = 5;
+let gp, U0, V0, H0;
+const S = {b, h, hu, hv, id, W, H, NX, NY, DX, HMIN, F, t: 0, step};
+
+// the setup: wind (kt, from), the lid's base (m) and strength (K)
+S.set = p => { S.p = {kt: p.kt, dir: p.dir, base: p.base, dth: p.dth};
+  gp = 9.81 * p.dth / 300; H0 = p.base;
+  const s = p.kt / 1.943844, to = (p.dir + 180) * Math.PI / 180;
+  U0 = s * Math.sin(to); V0 = s * Math.cos(to);
+  S.gp = gp; S.H0 = H0; S.c = Math.sqrt(gp * H0); S.fr = s / S.c; };
+// the air at rest under a level lid, moving with the trades
+S.reset = () => { S.t = 0;
+  for (let k = 0; k < N; k++) { const d = Math.max(H0 - b[k], 0); h[k] = d; hu[k] = d * U0; hv[k] = d * V0; } };
+// new terrain (row 0 south) under the flow as it is: the lid stays where it was, the air keeps its speed
+S.terrain = B => {
+  for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const k = j * W + i;
+    const ii = Math.min(Math.max(i - 2, 0), NX - 1), jj = Math.min(Math.max(j - 2, 0), NY - 1), n = Math.max(B[jj * NX + ii], 0);
+    if (n === b[k]) continue;
+    const wet = h[k] > HMIN, eta = wet ? h[k] + b[k] : H0 || 0, u = wet ? hu[k] / h[k] : 0, v = wet ? hv[k] / h[k] : 0;
+    b[k] = n; h[k] = Math.max(eta - n, 0); hu[k] = h[k] * u; hv[k] = h[k] * v; } };
+S.copy = o => { for (const n of ['b', 'h', 'hu', 'hv']) S[n].set(o[n]); S.t = o.t; S.set(o.p); };
+// the air at a point (cells, fractional), as [u, v] in m/s; null where the ground stands above the layer
+S.uv = (x, y) => { const i = Math.min(Math.max(Math.floor(x), 0), NX - 2), j = Math.min(Math.max(Math.floor(y), 0), NY - 2);
+  const fx = Math.min(Math.max(x - i, 0), 1), fy = Math.min(Math.max(y - j, 0), 1); let u = 0, v = 0, w = 0;
+  for (const [a, c, q] of [[0, 0, (1 - fx) * (1 - fy)], [1, 0, fx * (1 - fy)], [0, 1, (1 - fx) * fy], [1, 1, fx * fy]]) {
+    const k = id(i + a, j + c); if (h[k] > HMIN) { u += q * hu[k] / h[k]; v += q * hv[k] / h[k]; w += q; } }
+  return w > .3 ? [u / w, v / w] : null; };
+S.kt = (x, y) => { const a = S.uv(x, y); return a ? Math.hypot(a[0], a[1]) * 1.943844 : NaN; };
+
+// ghost cells: inflow sides take the far-field state, outflow sides copy the edge
+function ghosts() {
+  for (let j = 0; j < H; j++) for (let g = 0; g < 2; g++) {
+    for (const [gi, ii, inflow] of [[g, 2, U0 > 0], [W - 1 - g, W - 3, U0 < 0]]) {
+      const k = j * W + gi, s = j * W + ii;
+      if (inflow) { const d = Math.max(H0 - b[k], 0); h[k] = d; hu[k] = d * U0; hv[k] = d * V0; }
+      else { h[k] = h[s]; hu[k] = hu[s]; hv[k] = hv[s]; } } }
+  for (let i = 0; i < W; i++) for (let g = 0; g < 2; g++) {
+    for (const [gj, jj, inflow] of [[g, 2, V0 > 0], [H - 1 - g, H - 3, V0 < 0]]) {
+      const k = gj * W + i, s = jj * W + i;
+      if (inflow) { const d = Math.max(H0 - b[k], 0); h[k] = d; hu[k] = d * U0; hv[k] = d * V0; }
+      else { h[k] = h[s]; hu[k] = hu[s]; hv[k] = hv[s]; } } }
+}
+const mm = (a, c) => (a * c <= 0 ? 0 : Math.abs(a) < Math.abs(c) ? a : c);     // minmod
+
+// one face: left state (hL, uL, vL, bL as reconstructed), right state; normal is x (swap for y)
+function face(k, hL, uL, vL, etaL, hR, uR, vR, etaR, out) {
+  const bL = etaL - hL, bR = etaR - hR, bF = Math.max(bL, bR);
+  const hl = Math.max(0, etaL - bF), hr = Math.max(0, etaR - bF);
+  const cl = Math.sqrt(gp * hl), cr = Math.sqrt(gp * hr);
+  let sL = Math.min(uL - cl, uR - cr), sR = Math.max(uL + cl, uR + cr);
+  let f0, f1, f2;
+  const fl0 = hl * uL, fl1 = hl * uL * uL + .5 * gp * hl * hl, fl2 = hl * uL * vL;
+  const fr0 = hr * uR, fr1 = hr * uR * uR + .5 * gp * hr * hr, fr2 = hr * uR * vR;
+  if (hl <= 0 && hr <= 0) { f0 = f1 = f2 = 0; }
+  else if (sL >= 0) { f0 = fl0; f1 = fl1; f2 = fl2; }
+  else if (sR <= 0) { f0 = fr0; f1 = fr1; f2 = fr2; }
+  else { const d = 1 / (sR - sL);
+    f0 = (sR * fl0 - sL * fr0 + sL * sR * (hr - hl)) * d;
+    f1 = (sR * fl1 - sL * fr1 + sL * sR * (hr * uR - hl * uL)) * d;
+    f2 = (sR * fl2 - sL * fr2 + sL * sR * (hr * vR - hl * vL)) * d; }
+  out[0][k] = f0; out[1][k] = f1; out[2][k] = f2;
+  out[3][k] = .5 * gp * (hL * hL - hl * hl);          // added to the left cell's outgoing momentum flux
+  out[4][k] = .5 * gp * (hR * hR - hr * hr);          // and the right cell's incoming
+  return Math.max(Math.abs(sL), Math.abs(sR));
+}
+
+// one step, no longer than `most` seconds; returns the seconds it covered
+function step(most) {
+  ghosts();
+  let amax = 1;
+  // slopes for MUSCL, velocities only (the surface stays first order, so still air over terrain stays still), in x
+  for (let k = 0; k < N; k++) { const w = h[k] > HMIN ? 1 / h[k] : 0; U[k] = hu[k] * w; V[k] = hv[k] * w; }
+  for (let j = 1; j < H - 1; j++) for (let i = 1; i < W - 1; i++) { const k = j * W + i;
+    const wet = h[k] > HMIN && h[k - 1] > HMIN && h[k + 1] > HMIN;
+    su[k] = wet ? mm(U[k] - U[k - 1], U[k + 1] - U[k]) : 0;
+    sv[k] = wet ? mm(V[k] - V[k - 1], V[k + 1] - V[k]) : 0; }
+  const outX = [Fh, Fu, Fv, SL, SR];
+  for (let j = 2; j < H - 2; j++) for (let i = 2; i < W - 1; i++) {      // face between i-1 and i
+    const l = j * W + i - 1, r = l + 1;
+    const hL = h[l], hR = h[r];
+    const a = face(r, hL, U[l] + .5 * su[l], V[l] + .5 * sv[l], h[l] + b[l],
+                   hR, U[r] - .5 * su[r], V[r] - .5 * sv[r], h[r] + b[r], outX);
+    if (a > amax) amax = a; }
+  // slopes in y
+  for (let j = 1; j < H - 1; j++) for (let i = 1; i < W - 1; i++) { const k = j * W + i;
+    const wet = h[k] > HMIN && h[k - W] > HMIN && h[k + W] > HMIN;
+    su[k] = wet ? mm(U[k] - U[k - W], U[k + W] - U[k]) : 0;
+    sv[k] = wet ? mm(V[k] - V[k - W], V[k + W] - V[k]) : 0; }
+  const outY = [Gh, Gv, Gu, TL, TR];                  // normal velocity is v: flux order (h, v, u)
+  for (let j = 2; j < H - 1; j++) for (let i = 2; i < W - 2; i++) {
+    const l = (j - 1) * W + i, r = l + W;
+    const hL = h[l], hR = h[r];
+    const a = face(r, hL, V[l] + .5 * sv[l], U[l] + .5 * su[l], h[l] + b[l],
+                   hR, V[r] - .5 * sv[r], U[r] - .5 * su[r], h[r] + b[r], outY);
+    if (a > amax) amax = a; }
+  const dt = Math.min(.4 * DX / amax, 60, most || 60), q = dt / DX;
+  const fx = -F * V0 + CD * Math.hypot(U0, V0) * U0 / H0, fy = F * U0 + CD * Math.hypot(U0, V0) * V0 / H0;   // keeps the far field steady
+  for (let j = 2; j < H - 2; j++) for (let i = 2; i < W - 2; i++) { const k = j * W + i;
+    const nh = h[k] - q * (Fh[k + 1] - Fh[k] + Gh[k + W] - Gh[k]);
+    let nu = hu[k] - q * (Fu[k + 1] + SL[k + 1] - Fu[k] - SR[k] + Gu[k + W] - Gu[k]);
+    let nv = hv[k] - q * (Fv[k + 1] - Fv[k] + Gv[k + W] + TL[k + W] - Gv[k] - TR[k]);
+    if (nh > HMIN) { const u = nu / nh, v = nv / nh, sp = Math.hypot(u, v), dr = (b[k] > 0 ? CDL : CD) * sp / nh;
+      const cu = (F * v + fx) * dt, cv = (-F * u + fy) * dt;
+      nu = (nu + nh * cu) / (1 + dr * dt); nv = (nv + nh * cv) / (1 + dr * dt); }
+    else { nu = 0; nv = 0; }
+    h[k] = Math.max(nh, 0); hu[k] = nu; hv[k] = nv; }
+  // a sponge round the edges eases the flow back to the far field, so the boundaries don't reflect
+  const SP = 8;
+  for (let j = 2; j < H - 2; j++) for (let i = 2; i < W - 2; i++) {
+    const d = Math.min(i - 2, W - 3 - i, j - 2, H - 3 - j); if (d >= SP) continue;
+    const k = j * W + i, a = Math.min(1e-3 * dt, .1) * (1 - d / SP) ** 2, h0 = Math.max(H0 - b[k], 0);
+    h[k] += a * (h0 - h[k]); hu[k] += a * (h0 * U0 - hu[k]); hv[k] += a * (h0 * V0 - hv[k]); }
+  S.t += dt;
+  return dt;
+}
+
+S.terrain(terrain);
+return S;
+};
+
+// The ground the labs run on. grid: {nx, ny, dx, box}; B0: the real terrain (row 0 south).
+globalThis.FlowLand = function (G, B0) {
+const NX = G.nx, NY = G.ny, KM = G.dx / 1000;
+const at = (la, lo) => [(lo - G.box.w) / (G.box.e - G.box.w) * (NX - 1), (la - G.box.s) / (G.box.n - G.box.s) * (NY - 1)];
+const ll = (x, y) => [G.box.s + y / (NY - 1) * (G.box.n - G.box.s), G.box.w + x / (NX - 1) * (G.box.e - G.box.w)];
+const ease = (d, w) => { const s = Math.min(Math.max(.5 + d / (2 * w), 0), 1); return s * s * (3 - 2 * s); };
+// which mountain a cell belongs to, as shares that add to 1: Kohala joins the rest at Waimea, Haleakala joins West Maui at the isthmus
+const [kx, ky] = at(20.03, -155.84), [wx, wy] = at(20.07, -155.52), kl = Math.hypot(wx - kx, wy - ky);
+const share = (x, y) => { const [la, lo] = ll(x, y), s = {hal: 0, west: 0, koh: 0, big: 0, small: 0};
+  if (la < 20.4) { s.koh = ease(((wx - kx) * (y - ky) - (wy - ky) * (x - kx)) / kl * KM, 4); s.big = 1 - s.koh; }
+  else if (lo < -156.78 || (la > 21.04 && lo < -156.68) || (la < 20.62 && lo < -156.5)) s.small = 1;
+  else { s.west = ease((-156.475 - lo) * 104.5, 3); s.hal = 1 - s.west; }
+  return s; };
+const L = {at, ll, share};
+// the real islands with each mountain at a fraction of its height (0: gone, to the sea)
+L.real = k => { const B = new Float32Array(NX * NY);
+  for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) { const q = j * NX + i, h = B0[q]; if (h <= 0) continue;
+    const s = share(i, j); let f = 0; for (const n in s) f += s[n] * (k[n] === undefined ? 1 : k[n]); B[q] = h * f; }
+  return B; };
+// simple shapes, square to a wind from 70 degrees
+L.shape = kind => { const B = new Float32Array(NX * NY), a = 70 * Math.PI / 180, ax = Math.sin(a), ay = Math.cos(a), cx = 88, cy = 70;
+  const hill = (r, R, H) => r < R ? H * Math.cos(Math.PI / 2 * r / R) ** 2 : 0;
+  for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) { const x = (i - cx) * KM, y = (j - cy) * KM, al = x * ax + y * ay, cr = -x * ay + y * ax;
+    B[j * NX + i] = kind === 'round' ? hill(Math.hypot(x, y), 35, 3000)
+      : kind === 'gap' ? hill(Math.hypot(al, cr - 38), 32, 3000) + hill(Math.hypot(al, cr + 38), 32, 3000)
+      : kind === 'ridge' ? hill(Math.abs(al), 14, 900) * ease(55 - Math.abs(cr), 8) : 0; }
+  return B; };
+// a height along a straight line: n points d km apart, from km `from` before the point, heading `to` degrees
+L.line = (B, la, lo, to, from, d, n) => { const [x0, y0] = at(la, lo), a = to * Math.PI / 180, out = [];
+  for (let m = 0; m < n; m++) { const s = (m * d + from) / KM, x = x0 + s * Math.sin(a), y = y0 + s * Math.cos(a);
+    if (x < 0 || y < 0 || x > NX - 1 || y > NY - 1) { out.push(0); continue; }
+    const i = Math.min(Math.floor(x), NX - 2), j = Math.min(Math.floor(y), NY - 2), fx = x - i, fy = y - j, q = j * NX + i;
+    out.push(Math.max(0, (B[q] * (1 - fx) + B[q + 1] * fx) * (1 - fy) + (B[q + NX] * (1 - fx) + B[q + NX + 1] * fx) * fy)); }
+  return out; };
+return L;
+};
+// the cross-section of a mountain for the side view: 256 points 250 m apart, the summit 20 km in, smoothed, scaled
+globalThis.leeGround = function (L, B0, m, share) {
+  let g = m.ridge ? Array.from({length: 256}, (_, i) => { const x = Math.abs(i * .25 - 20); return x < 4 ? m.ridge * Math.cos(Math.PI / 2 * x / 4) ** 2 : 0; })
+    : L.line(B0, m.at[0], m.at[1], 250, -20, .25, 256);
+  for (let r = 0; r < 12; r++) g = g.map((x, i) => (g[Math.max(i - 1, 0)] + 2 * x + g[Math.min(i + 1, 255)]) / 4);
+  return g.map((x, i) => { const e = Math.min(i, 255 - i) / 24; return (x < 12 ? 0 : x) * share * Math.min(e, 1); });
+};
+</script>
+<script>// The flow lab's side-view solver (flow_lab.py): lee waves, trapped waves and rotors in a vertical slice along the wind.
+// Two-dimensional Boussinesq equations without the hydrostatic shortcut, on a staggered grid; the ground cuts through the
+// cells (open fractions of their faces, after Batty and others 2007), third-order upwind advection, Smagorinsky mixing, bulk
+// surface drag, a damped layer aloft and at the two ends. The pressure is solved by conjugate gradients, preconditioned
+// with an exact solver for flat ground (Fourier along the slice, tridiagonal upwards). No drawing here, so Node can test it.
+globalThis.LeeSim = function (o) {
+const NX = o.nx || 256, NZ = o.nz || 120, DX = o.dx || 250, DZ = o.dz || 100, N = NX * NZ, G = 9.81, T0 = 300;
+const f = (n) => new Float64Array(n || N);
+const u = f(), w = f(), th = f(), pr = f(), phi = f();     // u: left faces; w: bottom faces; th: potential temperature, centres
+const u1 = f(), w1 = f(), t1 = f(), Lu = f(), Lw = f(), Lt = f(), K = f(), dg = f();
+const Ax = f(), Az = f(), solid = new Uint8Array(N), kf = new Int16Array(NX), kc = new Int16Array(NX);
+const r = f(), z = f(), d = f(), q = f();
+const tb = f(NZ), ub = f(NZ), damp = f(NZ), edge = f(NX);
+const S = {NX, NZ, DX, DZ, u, w, th, solid, t: 0, tb, ub, iters: 0};
+const ix = i => i < 0 ? i + NX : i >= NX ? i - NX : i;
+
+// the air upstream: wind (m/s) and potential temperature with height
+S.set = p => { S.p = {...p};
+  const U = p.kt / 1.943844, UA = p.aloft / 1.943844, b = p.base, th_ = 300;
+  S.windAt = h => h <= b ? U : U + (UA - U) * Math.min((h - b) / Math.max(5000 - b, 500), 1);
+  S.thetaAt = h => { const lo = p.low === undefined ? .0008 : p.low, a = Math.min(h, b) * lo;      // K/m below the lid
+    return 298 + a + p.dth * Math.min(Math.max((h - b) / th_, 0), 1) + .004 * Math.max(h - b - th_, 0); };
+  for (let k = 0; k < NZ; k++) { const h = (k + .5) * DZ; ub[k] = S.windAt(h); tb[k] = S.thetaAt(h);
+    const s = (h - .68 * NZ * DZ) / (.32 * NZ * DZ); damp[k] = s > 0 ? .012 * Math.sin(Math.PI / 2 * s) ** 2 : 0; }
+  for (let i = 0; i < NX; i++) { const s = 1 - Math.min(i, NX - 1 - i) * DX / 8000; edge[i] = s > 0 ? .02 * s * s : 0; } };
+
+// the ground: height in metres at the NX left faces
+S.ground = g => { S.g = Float64Array.from(g);
+  for (let i = 0; i < NX; i++) { const a = g[i], c = g[ix(i + 1)];
+    for (let k = 0; k < NZ; k++) { const n = k * NX + i, z0 = k * DZ;
+      let x = Math.min(Math.max((z0 + DZ - a) / DZ, 0), 1); Ax[n] = x < .05 ? 0 : x;
+      const lo = Math.min(a, c), hi = Math.max(a, c); x = z0 >= hi ? 1 : z0 <= lo ? (hi === lo && z0 >= hi ? 1 : 0) : (z0 - lo) / (hi - lo);
+      Az[n] = k === 0 ? 0 : x < .05 ? 0 : x; } }
+  for (let i = 0; i < NX; i++) { kf[i] = NZ; kc[i] = NZ;
+    for (let k = NZ - 1; k >= 0; k--) { const n = k * NX + i, top = k < NZ - 1 ? Az[n + NX] : 0;
+      dg[n] = (Ax[n] + Ax[k * NX + ix(i + 1)]) / DX / DX + (Az[n] + top) / DZ / DZ; solid[n] = dg[n] ? 0 : 1;
+      if (Ax[n] >= .5) kf[i] = k; if (!solid[n]) kc[i] = k; } } };
+
+S.reset = () => { S.t = 0; pr.fill(0); phi.fill(0);
+  for (let k = 0; k < NZ; k++) for (let i = 0; i < NX; i++) { const n = k * NX + i; u[n] = ub[k]; w[n] = 0; th[n] = tb[k]; }
+  fill(u, w, th); project(u, w, 1, 40); fill(u, w, th); };
+
+// values under the ground, for the stencils: the air just above it carried down
+function fill(U, Wv, T) {
+  for (let i = 0; i < NX; i++) {
+    for (let k = kf[i] - 1; k >= 0; k--) if (!Ax[k * NX + i]) U[k * NX + i] = U[(k + 1) * NX + i];
+    for (let k = kc[i] - 1; k >= 0; k--) T[k * NX + i] = T[(k + 1) * NX + i];
+    for (let k = Math.min(kc[i] + 1, NZ - 1); k >= 0; k--) if (!Az[k * NX + i]) Wv[k * NX + i] = k === 0 ? 0 : .5 * Wv[Math.min(k + 1, NZ - 1) * NX + i]; } }
+
+// ---- the pressure
+const nb = Math.log2(NX), cosT = f(NX / 2), sinT = f(NX / 2), rev = new Uint16Array(NX), re = f(), im = f(), cp = f(), lam = f(NX);
+for (let i = 0; i < NX / 2; i++) { cosT[i] = Math.cos(2 * Math.PI * i / NX); sinT[i] = Math.sin(2 * Math.PI * i / NX); }
+for (let i = 0; i < NX; i++) { let x = i, y = 0; for (let a = 0; a < nb; a++) { y = y << 1 | x & 1; x >>= 1; } rev[i] = y; lam[i] = (2 - 2 * Math.cos(2 * Math.PI * i / NX)) / DX / DX; }
+const oz = 1 / DZ / DZ, inv = f();
+for (let i = 0; i < NX; i++) for (let k = 0; k < NZ; k++) { const n = k * NX + i, D = lam[i] + (i ? 0 : 1e-12) + ((k > 0) + (k < NZ - 1)) * oz;
+  const m = D - (k ? oz * cp[n - NX] : 0); inv[n] = 1 / m; cp[n] = oz / m; }
+function fft(a, b, o, sg) {
+  for (let i = 0; i < NX; i++) { const j = rev[i]; if (j > i) { let x = a[o + i]; a[o + i] = a[o + j]; a[o + j] = x; x = b[o + i]; b[o + i] = b[o + j]; b[o + j] = x; } }
+  for (let s = 1; s < NX; s <<= 1) { const st = NX / s / 2;
+    for (let j = 0; j < s; j++) { const c = cosT[j * st], e = sg * sinT[j * st];
+      for (let i = j; i < NX; i += 2 * s) { const p = o + i, m = p + s, x = a[m] * c - b[m] * e, y = a[m] * e + b[m] * c;
+        a[m] = a[p] - x; b[m] = b[p] - y; a[p] += x; b[p] += y; } } } }
+// two rows at a time as one complex transform: the matrix is real and even in the wavenumber, so the pair stays separate
+const Z2 = NZ / 2;
+function flat(R, Z) {
+  for (let k = 0; k < Z2; k++) for (let i = 0; i < NX; i++) { re[k * NX + i] = R[2 * k * NX + i]; im[k * NX + i] = R[(2 * k + 1) * NX + i]; }
+  for (let k = 0; k < Z2; k++) fft(re, im, k * NX, -1);
+  // unpack to the transforms of each row, solve upwards, pack again
+  for (let i = 0; i <= NX / 2; i++) { const j = (NX - i) % NX;
+    for (let k = 0; k < Z2; k++) { const a = k * NX + i, b = k * NX + j, x = re[a], y = im[a], X = re[b], Y = im[b];
+      cr[2 * k] = (x + X) / 2; ci[2 * k] = (y - Y) / 2; cr[2 * k + 1] = (y + Y) / 2; ci[2 * k + 1] = (X - x) / 2; }
+    for (let k = 0; k < NZ; k++) { const n = k * NX + i, v = inv[n]; cr[k] = (cr[k] + (k ? oz * cr[k - 1] : 0)) * v; ci[k] = (ci[k] + (k ? oz * ci[k - 1] : 0)) * v; }
+    for (let k = NZ - 2; k >= 0; k--) { const c = cp[k * NX + i]; cr[k] += c * cr[k + 1]; ci[k] += c * ci[k + 1]; }
+    for (let k = 0; k < Z2; k++) { const a = k * NX + i, b = k * NX + j, x = cr[2 * k], y = ci[2 * k], X = cr[2 * k + 1], Y = ci[2 * k + 1];
+      re[a] = x - Y; im[a] = y + X; re[b] = x + Y; im[b] = X - y; } }
+  for (let k = 0; k < Z2; k++) { fft(re, im, k * NX, 1);
+    for (let i = 0; i < NX; i++) { Z[2 * k * NX + i] = re[k * NX + i] / NX; Z[(2 * k + 1) * NX + i] = im[k * NX + i] / NX; } } }
+const cr = f(NZ), ci = f(NZ);
+function apply(P, Q) {                                              // minus the Laplacian through the open faces
+  for (let k = 0; k < NZ; k++) for (let i = 0; i < NX; i++) { const n = k * NX + i; if (solid[n]) { Q[n] = 0; continue; }
+    const e = k * NX + (i + 1 === NX ? 0 : i + 1), a = k * NX + (i ? i - 1 : NX - 1);
+    Q[n] = dg[n] * P[n] - (Ax[n] * P[a] + Ax[e] * P[e]) / DX / DX - ((k ? Az[n] * P[n - NX] : 0) + (k < NZ - 1 ? Az[n + NX] * P[n + NX] : 0)) * oz; } }
+function project(U, Wv, dt, most) {
+  let s = 0, nn = 0, b2 = 0;
+  for (let k = 0; k < NZ; k++) for (let i = 0; i < NX; i++) { const n = k * NX + i, e = k * NX + (i + 1 === NX ? 0 : i + 1); if (solid[n]) { r[n] = 0; continue; }
+    r[n] = -((Ax[e] * U[e] - Ax[n] * U[n]) / DX + ((k < NZ - 1 ? Az[n + NX] * Wv[n + NX] : 0) - Az[n] * Wv[n]) / DZ) / dt; s += r[n]; nn++; }
+  for (let n = 0; n < N; n++) if (!solid[n]) { r[n] -= s / nn; b2 += r[n] * r[n]; phi[n] = 0; } else phi[n] = 0;
+  const tol = Math.max(b2 * 1e-5, (3e-7 / dt) ** 2 * nn); let rz = 0, it = 0, rr = b2;
+  for (; it < most && rr > tol; it++) { flat(r, z); let m = 0; for (let n = 0; n < N; n++) if (solid[n]) z[n] = 0; else m += z[n]; m /= nn;
+    let c = 0; for (let n = 0; n < N; n++) if (!solid[n]) { z[n] -= m; c += r[n] * z[n]; }
+    const be = it ? c / rz : 0; rz = c; for (let n = 0; n < N; n++) d[n] = z[n] + be * d[n];
+    apply(d, q); let dq = 0; for (let n = 0; n < N; n++) dq += d[n] * q[n]; const a = rz / dq; rr = 0;
+    for (let n = 0; n < N; n++) { phi[n] += a * d[n]; r[n] -= a * q[n]; rr += r[n] * r[n]; } }
+  S.iters = it;
+  for (let k = 0; k < NZ; k++) for (let i = 0; i < NX; i++) { const n = k * NX + i, a = k * NX + (i ? i - 1 : NX - 1);
+    if (Ax[n]) U[n] -= dt * (phi[n] - phi[a]) / DX; else U[n] = 0;
+    if (Az[n]) Wv[n] -= dt * (phi[n] - phi[n - NX]) / DZ; else Wv[n] = 0; } }
+
+// ---- motion: third-order upwind advection, with the mixing and the forces
+function mixing(U, Wv, T) {
+  const L2 = (.18 * .18) * DX * DZ;
+  for (let k = 0; k < NZ; k++) { const kp = Math.min(k + 1, NZ - 1), km = Math.max(k - 1, 0), dz = (kp - km) * DZ;
+    for (let i = 0; i < NX; i++) { const n = k * NX + i, e = ix(i + 1), a = ix(i - 1);
+      const uz = (U[kp * NX + i] - U[km * NX + i] + U[kp * NX + e] - U[km * NX + e]) / 2 / dz, wx = (Wv[k * NX + e] - Wv[k * NX + a]) / 2 / DX, ux = (U[k * NX + e] - U[n]) / DX;
+      const s2 = (uz + wx) ** 2 + 4 * ux * ux, n2 = G / T0 * (T[kp * NX + i] - T[km * NX + i]) / dz;
+      K[n] = Math.min(1 + L2 * Math.sqrt(Math.max(s2 - n2 / .7, 0)), 120); } } }
+function tend(U, Wv, T) {
+  const up = (v, a2, a1, c, b1, b2, h) => (v * (a2 - 8 * a1 + 8 * b1 - b2) + Math.abs(v) * (a2 - 4 * a1 + 6 * c - 4 * b1 + b2)) / (12 * h);
+  for (let k = 0; k < NZ; k++) { const p1 = Math.min(k + 1, NZ - 1) * NX, p2 = Math.min(k + 2, NZ - 1) * NX, m1 = Math.max(k - 1, 0) * NX, m2 = Math.max(k - 2, 0) * NX, kk = k * NX;
+    for (let i = 0; i < NX; i++) { const n = kk + i, e = ix(i + 1), a = ix(i - 1), ee = ix(i + 2), aa = ix(i - 2);
+      const ax = kk + e, bx = kk + a, wU = k < NZ - 1 ? .25 * (Wv[n] + Wv[bx] + Wv[p1 + i] + Wv[p1 + a]) : 0;
+      const k0 = K[n], kx = K[bx], kz = K[m1 + i];
+      Lu[n] = -up(U[n], U[kk + aa], U[bx], U[n], U[ax], U[kk + ee], DX) - up(wU, U[m2 + i], U[m1 + i], U[n], U[p1 + i], U[p2 + i], DZ)
+        + (k0 * (U[ax] - U[n]) - kx * (U[n] - U[bx])) / DX / DX + (.5 * (k0 + K[p1 + i]) * (U[p1 + i] - U[n]) - .5 * (k0 + kz) * (U[n] - U[m1 + i])) / DZ / DZ
+        - (damp[k] + edge[i]) * (U[n] - ub[k]);
+      const wT = k < NZ - 1 ? .5 * (Wv[n] + Wv[p1 + i]) : .5 * Wv[n], uT = .5 * (U[n] + U[ax]);
+      Lt[n] = -up(uT, T[kk + aa], T[bx], T[n], T[ax], T[kk + ee], DX) - up(wT, T[m2 + i], T[m1 + i], T[n], T[p1 + i], T[p2 + i], DZ)
+        + 1.4 * ((.5 * (k0 + K[ax]) * (T[ax] - T[n]) - .5 * (k0 + kx) * (T[n] - T[bx])) / DX / DX + (.5 * (k0 + K[p1 + i]) * (T[p1 + i] - T[n]) - .5 * (k0 + kz) * (T[n] - T[m1 + i])) / DZ / DZ)
+        - (damp[k] + edge[i]) * (T[n] - tb[k]);
+      if (k) { const uW = .25 * (U[n] + U[ax] + U[m1 + i] + U[m1 + e]);
+        Lw[n] = -up(uW, Wv[kk + aa], Wv[bx], Wv[n], Wv[ax], Wv[kk + ee], DX) - up(Wv[n], Wv[m2 + i], Wv[m1 + i], Wv[n], k < NZ - 1 ? Wv[p1 + i] : 0, k < NZ - 2 ? Wv[p2 + i] : 0, DZ)
+          + (.5 * (k0 + K[ax]) * (Wv[ax] - Wv[n]) - .5 * (k0 + kx) * (Wv[n] - Wv[bx])) / DX / DX + (k0 * ((k < NZ - 1 ? Wv[p1 + i] : 0) - Wv[n]) - kz * (Wv[n] - Wv[m1 + i])) / DZ / DZ
+          + G / T0 * .5 * (T[n] - tb[k] + T[m1 + i] - tb[k - 1]) - (damp[k] + edge[i]) * Wv[n]; } } } }
+function press(U, Wv, dt) { for (let k = 0; k < NZ; k++) for (let i = 0; i < NX; i++) { const n = k * NX + i, a = k * NX + (i ? i - 1 : NX - 1);
+  if (Ax[n]) U[n] -= dt * (pr[n] - pr[a]) / DX; if (Az[n]) Wv[n] -= dt * (pr[n] - pr[n - NX]) / DZ; } }
+
+S.step = most => {
+  let m = .1; for (let n = 0; n < N; n++) { const c = Math.abs(u[n]) / DX + Math.abs(w[n]) / DZ; if (c > m / DX && !solid[n]) m = c * DX; }
+  const dt = Math.min(.7 * DX / m, 10, most || 10);
+  mixing(u, w, th);
+  tend(u, w, th); for (let n = 0; n < N; n++) { u1[n] = u[n] + dt * Lu[n]; w1[n] = w[n] + dt * Lw[n]; t1[n] = th[n] + dt * Lt[n]; }
+  press(u1, w1, dt); fill(u1, w1, t1);
+  tend(u1, w1, t1); for (let n = 0; n < N; n++) { u[n] = .5 * (u[n] + u1[n] + dt * Lu[n]); w[n] = .5 * (w[n] + w1[n] + dt * Lw[n]); th[n] = .5 * (th[n] + t1[n] + dt * Lt[n]); }
+  press(u, w, dt / 2);
+  for (let i = 0; i < NX; i++) { const n = kf[i] * NX + i, cd = S.p.slip ? 0 : S.g[i] > 0 ? .01 : .0015; u[n] /= 1 + dt * cd * Math.abs(u[n]) / DZ / Math.max(Ax[n], .5); }
+  project(u, w, dt, 12); for (let n = 0; n < N; n++) pr[n] += phi[n];
+  fill(u, w, th); S.t += dt; return dt; };
+
+// the wind just above the ground at each face (m/s, along the trades)
+S.surface = i => u[kf[i] * NX + i];
+// one stretch of the lee, from x0 to x1 (km): the distance between wave crests at height h, from the rises and falls of w there
+S.crests = (x0, x1, h) => { const k = Math.round(h / DZ), c = [], lo = Math.round(x0 * 1000 / DX), hi = Math.round(x1 * 1000 / DX); let big = 0;
+  for (let i = lo; i < hi; i++) big = Math.max(big, Math.abs(w[k * NX + i]));
+  let was = 0, at = 0;                                             // crest of the air's path: w goes from up to down
+  for (let i = lo + 1; i < hi; i++) { const a = w[k * NX + i - 1], v = w[k * NX + i];
+    if (v > .25 * big) was = 1; if (a > 0 && v <= 0) at = i - 1 + a / (a - v);
+    if (v < -.25 * big && was) { c.push(at * DX / 1000); was = 0; } }
+  return {w: big, at: c, km: c.length > 1 ? (c[c.length - 1] - c[0]) / (c.length - 1) : NaN}; };
+return S;
+};
+
+// Linear theory for the same air: the wavelengths (km) of waves trapped below, longest first. The Taylor-Goldstein equation
+// w'' + (N²/U² - U''/U - k²) w = 0 from the ground up; a trapped wave is one that dies away aloft (Scorer 1949).
+globalThis.leeModes = function (S) {
+  const dz = 20, top = 9000, n = Math.round(top / dz), l2 = new Float64Array(n), W = h => S.windAt(h);
+  for (let i = 0; i < n; i++) { const h = Math.max(i * dz, dz), U = W(h); if (Math.abs(U) < 1 || U * W(0) < 0) return {critical: h, km: []};
+    const nn = 9.81 / 300 * (S.thetaAt(h + 25) - S.thetaAt(h - 25 < 0 ? 0 : h - 25)) / (h < 25 ? h + 25 : 50), cu = (W(h + 100) - 2 * W(h) + W(Math.max(h - 100, 0))) / 1e4;
+    l2[i] = nn / U / U - (h > 100 ? cu / U : 0); }
+  const above = l2[n - 1], count = k => { let a = 0, b = 1, c = 0;      // zeros of w and the sign of growth at the top
+    for (let i = 1; i < n; i++) { const x = 2 * b - a - dz * dz * (l2[i] - k * k) * b; if (x * b < 0) c++; a = b; b = x; if (Math.abs(b) > 1e100) { a /= 1e100; b /= 1e100; } }
+    return c; };
+  const kmin = Math.sqrt(Math.max(above, 0)) * 1.02 + 1e-5, km = [];
+  for (let m = 1, tot = count(kmin); m <= tot && m < 4; m++) { let a = kmin, b = .02;      // the m-th mode from the shortest
+    for (let j = 0; j < 40; j++) { const c = (a + b) / 2; if (count(c) >= m) a = c; else b = c; } km.push(2 * Math.PI / a / 1000); }
+  return {critical: 0, km: km.sort((a, b) => b - a)};
+};
+</script>
+<script>// The flow lab's page (flow_lab.py): draws the two solvers (flow_core.js, lee_core.js) and runs the experiments.
+(() => {
+const G = {"nx":161,"ny":134,"dx":1500,"box":{"s":19.45,"n":21.25,"w":-157.15,"e":-154.85},"b64":"/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////x0AjQAlAQwCdwM8BOQEhAUcBrQGQQe6B0kIAQm+CakKgAtWDDUNLQ4rD6cPwQ+kD1kP0A7mDRcNFAw1C34Ktgn8CGsI2wdBB8sGUAYNBt0FnQVrBS8F9wTRBMcEqAR+BEQE9AOqA2sDQQMVA+ECvwKVAnQCZAI6Ag4C7gHNAcEBpgGSAXsBbAFFAQ4BsABrAEwALgAMAP////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8vALkAdwH+As0DgAQABXwFEwahBikHmAcmCNIImAmKCnELWAwtDSUOMA/FD6APpw9uD/QOGA5MDVAMmAvDCikKfwn8CGQIxwcrB8QGaAYiBuQFrQVsBT8FIQXZBKQEdAQyBO8DnwNeAyMD7gLGAqECbQJRAjACCwLlAcsBqwGWAYEBcQFNAUABHwH/ANoAqQB1AE0AJQD//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////0kAkgBqAZUCkAMHBJYEEQWFBQkGjwYLB5EHBQjDCHYJZQo4CzMMCg0PDhUP9Q+bD4wPgQ/+DiQOcw2dDNkLMAt7CvYJcgnmCHII1wdJB90GgAYvBucFvwVwBTkF/wTGBIAESwQEBLcDcgMXA88CogKBAlsCNwIPAuwBwAGeAX8BbgFJAS8BEwEIAfQA+ADSAL0AogBlACoA////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////PgD9AK8BTgIgA7MDKASSBBYFggX2BXYG/QZ+BxUIuQhjCSMKAAvoC8AMuw2qDnAP0g9/D2UP0w4sDqEN5wwyDFgL0wpECsoJUgndCGMIuQdGB9UGegYpBuoFnQVeBSIFzASoBFAECwTGA2oDEQPKAo8CbgI1AhwC8gHMAZwBdgFmAUUBJwEKAfsA3gDKAMgAugCzAJUAZwAzAP///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////4kAQAEAAq0CWAPaAz8EqQQfBYQFAgZvBvwGZQf+B6MIUwn6CaYKkAtoDEYNJw7WDkwPQg//DqkONA64DR8NdQy9CysLoAo1CtEJTAnACCYIwwc+B9EGYAYBBrgFagUmBeEEjARCBAsEtgNXAwsD0QKLAlICDgLzAeQBtwGGAWABPAErAQYB8ADVALwArgCWAJgAkQCCAF8AOQD/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////CQCiAHABNgLcAnED9ANeBNQEVAWbBQIGfQbRBkIHwQdxCPgIvglsCigLugu0DH4N/w1VDmkOUg47DvQNrw1VDdsMPgyuCxMLsApACqYJGwmGCBcIpgcvB7YGYwYDBn8FGQXZBIYEQQTxA6QDZQMTA9gCkwJBAvUB4gHIAZ8BbAFHATEBAgHpANIAuQClAIkAfAB6AGoAZQBPACwA/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wMAxwCeAVMC+wKRAwIEgATdBFMFlgX2BXMGwwYnB5UHMQjRCHMJEwqzCkALBQy3DD0Nhw2kDYkNhQ13DTkN/AzZDHgMBgyOC/EKbwrfCV0JyAhJCM4HUwfOBnEGBgaKBSgFyQSMBEAE5AOaA1UDCwPCAnUCOQLzAcgBogF6AU8BMQENAeoA0wCwAJwAkAByAGoAagBUAEMAQAAxAP////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8YABAB0QGHAhsDugMxBJYE2wRABZsF4gVaBrUGCgd3BwUImQgoCaAJJwqsCj0L3AtIDJsMsQyuDKkMpAxiDDgMEQznC5QLTwvhCmgK7glxCdEIWAjdB3AH4AZxBhkGpgUzBeEEkwQ5BNoDlgNdA/4CtQJbAg8CyQGfAXUBVgEdAQIB5QC7AKMAlQCLAHEAXwBPAEwAOwAsACMAGAD/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////SgA3AQACwwI4A9ADWAS2BAQFSwWaBegFSwaKBtoGQgfdB1MI2ggnCakJIQqkCiULkAvBC9YL7wvmC+gLugu4C3ULUgsTC9kKfgoICpAJNQmiCC8IsAdlB88GWwYFBqcFOwXcBIIENQTZA38DTAP9Aq4CQgLzAbgBjQFrATgBAAHdAMYAoACIAHYAZgBnAF4AMgAyACQA/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////3QAawE3AhEDrwMXBIME0gQpBW0FqgXhBRQGVQaqBg0HggfjB2YI2wg6Ca0JEgp4CrIK9goXCyALEgsjCyoLBQvTCrkKgQpGCv0JlQkrCcwIUgjqB3oHLAe8BlEG8QWNBSQFvQRpBAsEvgN8AycDzwKJAkECBALAAX0BTQEbAe4AvACWAHwAXABZAEAAOwAzAB8ADAD/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////AgCQAKABdwIaA84DTASpBP0EVwWKBb4F8gUQBkkGjwbgBjkHtQctCHUI0QhWCbMJ+AklCk4KWgp7Co0KlQqZCnQKWgo8CgAK1Al3CScJvghuCPwHmgdMB+gGoQZLBusFgAUEBaIEPwT3A5cDTQMIA78CewIyAvIBqAF2ATABAwHRALUAfgBhAEsARgAwACIAHAD//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////xMAwgC/AYoCUAPvA3ME1QQlBWgFlAXWBfYFBwY9BoAGyQYSB2MHywcjCH0I1QglCWEJjAmmCboJ1AnnCfwJ7wnmCc0JrAl5CTYJ8wisCFAIEwi2B2UHHgfEBmUGGAbBBWAF/QSJBDEE2wN5AyMD3QKNAlkCEALYAY8BZAEYAekAugCNAG0APwA1ACoAJAAYAA0A//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////83AO0A/AG1AmMDBASIBPMEQgWPBdMFBAYOBhoGMAZfBroG9AY4B3cH4AckCIMIyQgFCRYJLgkuCVsJVwljCXIJUwk0CSgJCQnNCI0IQgj6B8EHcQczBwEHpAZKBvUFigUsBfAEhQQTBL0DagMSA7cCfwJLAvwBtQGEATwB+gDNALIAdwBNAD8AKQAkAB8AEwD//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////w4AfQAyASYC6gKpA0wE6gRABZUF7QU7BkAGNAY0BjEGUAaUBsIG9wZBB6QH4AcXCGsIjQigCKoImwjJCOUI5QjgCL8IvwirCJAIUwgdCOIHpweCB0AHAAe3BnYGNgbJBWEFHQXGBGIE+wOWAzwD/wKxAl4CIQLSAYcBTwEbAfUAtQCMAF8AOAA0ACIAEAAOAP//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////BQAvALIAbwFWAjED0AN6BCUFnwUJBoAG2wbPBnAGPwYkBioGUgaNBrEGAwdTB4oHwgf8By4ITghTCFAISwhhCHQIZAh4CG4IXghCCAsI7gfDB5QHXAccB90GpAZXBvsFsAVKBfwEmAQ7BNUDjwM/A+UCnAI7AgUCuAFZASMBCQHQAKUAcQBUADAAGQAVAAEA////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////CQAJADAAdAAKAbgBkgJdAy8E+wSSBR4GswY5BzIHFwe7Bk4GLAYaBjYGXAZ0BsEGDAdUB3IHkQfIB+MH/wcICPYH/gcGCCAIKQgiCB0IFgjzB9MHrAduBzQH+gbABpMGMwbTBZcFLgXYBIQELgSwA20DLwPPAoUCNgL/AYYBNgELAcMAnQB5AFIAQQA4ACMAHQAKAP///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wUAEQBSAL4AZAEbAuECkgOyBKEFbQYXB2YHvQfTB4gH3QZHBhoGFQYfBiIGMQZoBskGFwc4B1sHcweTB7AHxQfKB8kH2AfqB/8H+Af4B/EH0we0B34HUQcPB9oGqQZgBiYGyAV+BR4FzQR1BAkEoQNZAwwDvgJnAhsC2QF1AQ0BywCqAHwAVQBEADkALAAmABQAAAD///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8EAC0AhAD0AJoBcwIkAwAEHQVjBrMHhwiJCDUIgwjMB9IGIwb6BfUF/gUNBiUGQgZ7BsYG7QYWBzgHVAdqB4sHogeeB7YH1wfxB+wH3wfbB78HogeHB04HFgfFBpQGUgYJBrcFYgUWBb4EVAQBBJwDWgMGA7oCXwL9AaUBWwETAcEAlQBnADcAMAAvACUAFAAQAAQA/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wEADgBZAKYAGAH1Ab0CfAOdBMAFCAdeCFAJMAm9CPEHTQdjBugFwAXABcwF5gX8BRoGQwZ+Bq4G3Ab/Bh4HNAdWB3EHggehB8gH1gfjB9wH2wfEB7QHjQdKByQHxAZlBhIG7gWWBVcF/gSsBFIE8wOcAzsD7wKrAk8C5wGUAT4B5ACZAHMAPwAgACUAIgAcABgADwD///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8QACMAbgDdAFABQwIYAw8EEgV0Bo8HbAiwCBYIeQffBnUG+wWeBZQFowWcBaMFtAX3BT0GYAaHBrYG7gYKBxgHMwdTB2sHmwerB84H8Qf/BwcIKAgPCMcHeQciB7gGaQYSBssFgAUrBd0ElAQ9BN4DhwNJA/ECkgJMAuABiQEnAfUAgABlABoADgAbABgAFQAVAA8A/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wEADwAzAHsA+ACdAYECUgN/BLYFmQb+BgcH/AaCBgYGrwWIBVYFRQVIBVcFWAV4BZwFxwUGBkQGYAahBswG6gb7BhkHLQdWB4oHowfEBw4ITghsCM8IjghrCOcHpwcpB6gGOAbNBY4FVAX6BKEETQT8A7MDSwMIA64CYgLmAX0BLAHSAHUAMAADAAcACQANAA0ADwAOAP///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wwAQgB6AOMAqQGKAlwDjAQaBU0FggWEBUsFIgUpBRkF9QT8BP0EAQUjBTgFTQV2BagF2AUKBkMGgwa6BtYG9Ab+BiQHVgeJB60H3QcoCKsI/QiRCW0JKAnPCF0IyAcfB4sGKwbNBYsFSQXzBJEEOwTjA4MDKwPZAosCJwKnAU8B8ACMADIA/////wMADAACAAUA//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8QACcAcADPAJwBiwIlA6ADAgQNBBgEJQQ8BGcEfQSWBLUEsAS2BNYEBAUNBSEFPwVyBZ0F9gUnBm8GqAbABugG9gYaB00HjQfFBwcIhgh0CQQKhwobChAKtwn6CD4IsQcWB70GXAbvBY8FHwXRBGYEAAS4A3UDFAOfAkAC0gF3AQABmwBGAP//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////EQAnAFUA0QBeAf8BiALcAhwDKgMwA3kDkwPEAxUERwRsBGsEfASTBLsE2gTeBAQFOwV3BcgFEgZeBqoGrAbaBv0GIQdSB5AHRwgmCbUJQArBCigLEAvcCj8KVwnKCCkIkAcpB70GTwbKBVIF4QSHBCQE1gOIAzEDxgJZAvQBhwERAagATAD//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wkAGgBSAMMAPwF7AbEByAEYAmoCkgLBAvoCHgNEA8kDHgQLBDEEVQR/BJAErwTSBP8EUAWxBe0FTAaQBqsG/AZ2B98HNQj5CLIJwArCCywMeAz2DNUMCAzBCrkJDAmLCP4HkwcQB58GLAaXBRYFvwRHBPcDqgMyA80CdgIGAnQBFQGaAD4A/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wkALgCHAM0ABgEzAVUBkgH8ASQCPQJxAqIC3QJPA7UDxgPiAwwEPwRcBHAElgTuBDwFjwXfBT0GjwbpBocHSAjzCE0JRQr1Ci4MDA3oDdsNsw1xDQQNlAt9Co4JDQloCMYHXQe+BksGywVbBdAEZwQUBKYDSQPxAoYCBAKOASABsgBGAP///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wUANgBtAJkA4gAQATsBfgGoAcMB9QE8An0CEwNFA28DnAOtA9wDDgQiBG0EuAQPBWgFuQUhBt4GmQdGCNoIiwk0CmILQgyMDZYO7Q7VDnsO8w1UDWIM4QonCkcJhgj4B3YH6AZfBukFYAXiBHQEGAS1A00D9wKPAiwCjwEeAZ4AKAD//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wgANABUAI8AwwDgACEBTgFzAbEBAgKcAr8C9wIeA00DaAOcA8ID+QMpBIoE3gQrBaAFYwYaB8EHXggUCSoKEAs6DA0NLw4SD3kPxw/fDi0OUg2ADDoLbAp0CaUIEwhfB/oGcQbyBVoF8ASFBCIEvQNNA+oCawICAoMBHQGzAGoA/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wcAGQAsAF4AegC0APAAFQFFAWkBRAJ+AqQC2AIEAzADSQNbA5wD7QNXBIcEFwXHBXAGFAfGB5oIZglaCoQLSAwQDQkORw/ED9QPCA97Dq0NvwyTC40KiQm6CPYHNwe0BjkGyAVmBfYEdwQPBK0DNwPDAmACFQJvAQIBtgB1AP///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////w0AEQAYAD8AYgCbAMoA8QBVAR8CPQJlApQCpwLvAukCLANsA70DAwRpBAkFngUsBu8Gpwd9CPwICApKC9sLcQxJDTwOyw70DtsOXw6KDugMswtWCnwJlgjAByoHogY4BsQFPgXrBG0EBASpAy8DmQJIAsgBOAEDAbMAaQD//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////xIAWQCJAJ8AQwG3AdUBEQI1Ak8CegKhAtoCMwN9A+sDYwQCBXwF/AWQBhwHoAdSCPgI4Am1CmELlAzHDTMOLQ4CDrkNhQ2IDIkL2wqtCYoItwcnB5sGKQbNBT0FuQRCBNYDewPrAoIC5wEhAQgBxQCLADkA//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8TABwAVgB6AO0AUwGWAbkB8gEdAj4CbwKmAv4CVAPFA0kExwQ7BaEFDAaKBt4GYwfFB5MIWQkTCpMLsAxrDQENxwyVDEIM1wsdCy0KVAlZCH8H2AZ3BhYGmgUlBawECgSpAy4DuQIqAsgBNwHbAI8ASwD///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8HADcAYwCvAAYBQQFwAZwBygHfASECdwLFAkIDvAMVBIsE9QRHBZIF5wUnBmIGnwZVB/gH2wjRCRALAgxrCygL5grsCgoLVwq1CcQI5wdgB9YGVwb1BYUF8QRoBOUDUAP6AnEC9gF0AQ0BrQBNAP//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////DAAuADEAdQDNAAcBKAFUAYEBmgHnATsCoAILA3oD9AMqBJMEzgQOBVUFiwXUBQgGigYJB7QHFAgdCfYJogmACToJbAmTCU0J/QhmCIIHDQeOBi8GvwVGBdcEMQSiAyUDsQJXAskBRgHmAE0AGgD//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wAACAAVAD4AhAC2AOsAGwFPAZIB1gETAmwCyAJCA4QD0QMcBEkEmgS2BAQFUAWvBf0FZAawBkIH4gcBCPwH6Qc0CEoIUwgvCPAHkQf3BpMGOQbLBW0F9QReBAIEYQPiAnMCCgKQAQwBuwA7AP///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////w0AHAAoAFUAgADLAP0AOQF/Aa8BAgJQApACBgNKA2YDqQPeAxgESgSZBPwEWAWZBecFMAbgBiUHFAcpBxEHOQdHBzsHPwcUB9kGdAYiBtgFbQX7BI8EDQStAwUDcwIFAp0BPQHBAEQA/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////xQAFgAvAG4AkgDoADEBawGpAfYBRAKMAuACJQM1A2UDnwPcAx8EagS0BOIEJAVXBa0FGgaDBn0GlwZ2BoAGhQZyBlEGRQYDBrEFwAVBBeUEXgQeBJADFwN+AgwCTQEoAbMA/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////w0ADwAwAIUA3AAUAUsBmQHhAToCjwLQAv4CHgNoA4ID2AMgBEUEcQS0BOMEIAVIBZ4F2gX6BewF/AXqBe0FCAbFBaEFdgU3BfoEtAQ0BM8DfwP1AoIC9AGPASwBYQAgAP///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wkAEwByALMADQFOAZwB9AFKAoICyQL1AiADSgOPA88D8wMcBH8EkQSxBOEECgU+BVkFcAVlBWkFUgVbBVQFHgX4BM8EjgRKBBAEqAMyA88CagLdAXgBCgGgAAEA/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wwAVgCwABYBZAHAARICXAKjAtYC+gIXA0wDkQOVA7YD5gMeBGgEdQSkBMAE5QTmBPUE3gTQBNUErQSWBHgEPgQBBOMDlQNaA+0ChQIYArMBTAHRAHAA//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8QAE8ArAAfAXAByQEZAmECnAL1AgoDMgNGA28DigOtA8gD4QMeBFQEdwR7BJgEiQSQBHsEXwRIBBoE+QPhA5sDXQMbA/0CiQJHAuwBlAElAagAHAD/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////DgBgALoAGgF6AckBFwJbAqEC5gIUAy8DPwNjA30DlAOpA7sD4gMNBB8EIwQwBCkEDgT+A8wDqgOOA0cDHAPXAn8CXgIjAscBmwFAAf0AfAD//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wcARACsACYBeQHZARUCUQKgAtsCEwMxA0oDWwNuA3YDjAOXA6sD1gPcA9wD2QPCA6cDjgN1A0QDFgPMAnACOQLnAbgBcQEpAfcAmwBWAP////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8MAGEA3wBhAbkBIwKUArYC2QIUA3ADugOPA3YDdANsA3EDcgN1A5UDkQOIA4EDgwNIAwsDEAPLAnACPwLVAXwBOgHtAMQAdAD/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////RwDVAHUB9AFpAvECawPGAwUE/AMZBJwEKwT/A4sDbANfA1EDTwNFA0MDOgMpAyUD6gK9AnACSgLeAZUBSAHlAKUAWQAOAP////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////85AKQASQH5AW8CCQOkA0wEzQT7BAcFrwR5BD8EhwJwAyoDIAMbAwsD/wIOA9oCygKzAmcCLgLgAbABUwHzAK4AWgAJAP///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////w8AkwAdAawBGgLYAoUDZgTwBLwF4gVgBRoFmgRAA7ABaQEZA+gC3ALSArkC1wJ7AmYCKgLJAZoBVQERAb8AagAaAP//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////CgB9APEAdAECApsCQgMEBMEEaQXnBXIGhgUDBYYEBgLdAmoDhgF2AmgCYwIyAhMC6wGoAXkBIgHoAK0AcwADAP///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////zsAygBJAcABUgL7ApkDRQRWBVkFpQVzBUoFEAWLBHIE9AAyA2oABwEBAsoBogF+ATUB9gDSAHoALwD/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////CwCQAAQBnAEoApQCIgPdA28EzgTsBG0DDgUIBbcENQTnAiIAhwIXAgQARgEbAeMAlgB1ACEABQD//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////zAAmQAoAbUBRwLaAnUDFgRtBIAE5ALDApIEbgQuBLYDQgMrAOkBnAEAADUAFgAqAP////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////9aAMIASAHfAWgC7AJjA6cD/wP1A7IDjALJA70DgwMVA7ICGQBlAW8A////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////ZwDXAD8BzgF4AvMCUQNHA1kDVQNYAokCIwPWAq4CZwLqASsA//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8JAIkA7ABQAdsBZALOAu8C0ALTAqcCHgLDAE8CPgLmAWgBOgD/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////GwCBAPsAVgHTAWcCggKSAnMCTwIJAtYBiACbAVAB//8FAP///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////zoAjADxAFQBBgImAigCDQLbAZQBXAEfAdUAFQD//wAA//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8UAIIA3ABOAdoBvgGeAXEBMQEEAc0AoAD///////8AAP//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////CgBrAMIALAFLATAB+QDQAKEAegBBAC8A/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wAAWACgAOEA3wDEAK4AkQBkADwAHQD//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////yYAZwCEAIoAcgBbAC0ABgD//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////xoAOwA0ABcA////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////GgAwAP//AQD///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8LAEQAggCaAKwA0gDkANoA3QCxAHEA////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////FQBfAJoA2QDgAAIBHAE2ATAB7QCbAD4A////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////OwBxAM8A4QAJAUYBZAFlATEBGQD///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8YAEsAjQDiAFUBuAF+AQsA//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8AAFEAqQA7AXEBTQG/AP///////////////////////wAA/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////xwAjQDKAGkA//////////////////////////8hACgASgBPAE0ARQBGADIABQD//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////w8AQAASAP////////////////////8KAAwAaAC4ABABEQEcARUBJAH1ALMAUAAJAP//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////CwBWAAcBbwG/Af4BDQL4AegB9gGtAUsB4ABxABgA//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8LAEcAvgBlAVsCpwLxAhYD+QKoAsQCjAI3ArwBaQEEAWAABwAHABUAUQBbAB4A////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////BQBlAAAB3QG8ArQDPQRQBF4ESQT4A8cDcQMEA8cCOAJfAa0AqQDTAOUA5gCgAEsAIwD/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////TwAMARYCIAMxBC0FjgXSBfQFhQVXBcIEeQQABHYDyQLHAW0BYwGwAd8BRAGvAYgB/ABeAGIA/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////24AAQHqAbUC4APXBF0GRAefB1gHbQcXB34GzAUxBVkEkAMGA6kCFAOEA/ACZQPeAk8CjQEdAXEA//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////9kAPcAwQGoAncDSQS4BUEHpwjwCPAIvwhhCMwHKQeJBtIFTQXEBE4FnQQABWQEQASyAz8CLAJ+AT8ABQD//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wQAWwDWAHsBOQL4Ap4DBAV5BnQH6QhpCnoKXgpVCukJeQl8CFoIIggjBvkF7QZ0BkUFuAN1ArADmwKNAb8ABwD///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8DAFkA0QBnAeIBhAIMAxYETwWiBg0IMglPCqsLOwvNCdUIqgiiCFUIbgc0B3AHCAZ0BIIDMAQpA8gCMgI1AUYA//8HAP//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////BgBTAMIALQGrATECxwKTA2kEegXIBjgInQmuCnoKQgneCLII2ghoCP4HBwiFBxsGdwV9BdYDbAMSA2gCcgFmAA4A/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////x0AEwAdAAUABwARAP///////////////////////////////////////////////////////////////////////////////xcAWACfAAIBZAHnAWUCKQPXA64E0wXuBkQIXAl7ChAKbwhTCEcJFgp9CS4JuwgKCP8GNQZVBZUE8gMXA8kB1gAkAP//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////QADBAMwAzwCxALMAYACRAP////////////////////////////////////////////////////////////////////////////8TAFMAmgDvAFYBvAEoAuYCeAMxBBMFAQZMB0AIUAnpCeMH1AeHCNUHUQcjB6IGgQabBTIF9ARTBF8DcQLdAaUAHgD///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8TAEQBWgFsAXEBdwFYAVwBfwE4AXMAAQD//////////////////////////////////////////////////////////////////wQAFgBFAI8A3gA1AZoBAwKOAicDxgOiBIUFewZ0B0sIgAjrBv8GkQb4BWEFAQXhBLMESgQPBNwDLgOGAqMBAgFXAAgA////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////LwD4AG0BmgF1AWEBXgGiAecB7QHrAGgA/////////////////////////////////////////////////////xEA//////////8EAC4AXgCOANEAGwFsAcYBTALQAnEDQwQFBe8F4QbGB6sHGwd+BToF+wSKBAUEzQOeAxYD9wJ/AjsCuQHkAKQAKgABAP///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////x0AwQBOAYwBeQFQAV0BkAEpAuICCQK6ABoA/////////////////////////////////////////////ysAAwElATEA/////wYABwAjAFAAhwDMAAgBWAHCATYCuAI2A88DhwR5BQ8GhgZ/Br8FJAXGAw0EegMvA/oCtwJfAuUBgwEiAbMANwArABcA//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8SALIAQwGpAawBfwF+ARYCgwKPAxMCBwGSAP////////////////////////////////////8IAAsAkACnAU4C0QF5AA0ABAAFABkAJQBWAJYAuADwAC0BiAEOAoICCQNuA0AE6gQ3BbYFgwXdBJoD7AJMA/gCewJCAu0BbQE5AdMAcADEAEcA////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////EQDJAF0BygHhAdQBNQKKAswDIQNIAl8BgwADAP///////////////////////////////xwAWQA1AUwB2AL7AgoCrQAxABoADwAaADUAXAB4AKQA4QAcAVkB0wEzAqUCFAPLAygEZgSqBJMEMASgAzQCVQI9AuMBoQEQAdMAjABSAP///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wAAAAD//1AAKwFzAcIB0QEFApsC/QIUAk4CrQHaAFQA////////////////////////////////KgDGAL8ArwI4ARAEjAOyAq4ATgAoAB0AJQA/AFQAbACZALQA7QA0AagBEQJjAtMCKwNrA9QD+wPdA3sDAAN8AlABBQGAAf4AHQAPAP////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8AAAAABgAXAYMBrgG4AdABXQJQAkcCDwKlAQcBVgABAP////////////////////////////8qAKoAGwJYA08B5gLXA1gEqwLwAGAAPQAtACYAMgBJAGkAfwCfAOEAIwGOAcgB/wFTApIC8AIzA0EDEAPKAnMC9AGMARsBhwAQAP//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////AAD//8QApQH6AfIBxgFCAjcCWwGcAWYB9ABlAA0A/////////////////////////////xAAYQAkATICZAIPApUCmANCAmIB2wB+AEAAKwAZACcARgBXAG0AhQC0AAUBXgGnAdkBBwJZAo4CgQKxAnACNgL9AXkB8gA3AC4A//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8iAIMA9gBwARECDwIBAtsB3wHwAZcB+wDqAE8ACgD/////////////////////////////BgA9ANYAtwH9A10EiwTTAhkC/ANTA0UBbwAyABgADwAVACIALABJAG8AogDgADIBbwGXAbwB9gEfAiYCNQIBAqMBfQH/AJYA////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////dgDTAFoBxAHDAccBowGLAXkBVgEoAUkAWgAFAP///////////////////////////////xoAcwBtAZsCdwOqBEQFDwM0AmEC+QCXAGEAKgALAAEACQAPABsAMgBPAHoAogADATwBXwFnAX0BhAGdAYsBfgEJAb0A/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////3YAvAAsATUBUwE1AQcBAQERAc0AnwBFAAUA//////////////////////////////////9EALsAXgGTAvADlQRVBtEFfQU4A8oB9gBYACoAAwD//wIABgATABYANgBKAHwAwAADATYBJQEdASgBKAEHAegAnQAgAP////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8fAFIAjgCgAJIAeAB4AE0AZwBGACEAAwD//////////////////////////////////w0AbQDvAJ8BowLEA24EnwQ1BecBcAPDAcIANAAHAP///////wEAAQAFAAUALABHAHMAkwC4ANsA4wDoALsAogCCADEA//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8AABQAGAAjAAkACgADAAAA//////////////////////////////////////////8XAH0A1gCbAZACwAINBKYDfgQ9A7wCrgGMAB8A/////////////////////wwAIwBMAG4AeQCRAKkAfgBRAFYARgD/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////BABWALIAJAFbAkgDeQNMA4cDYAM4AVIBUgD/////////////////////////////BwAtACAANwBIAC4AEgD//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wEAWQCsADEBuAFNAt8C3wHwAsUCGgJtAVIA/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////ywAiAABAZsBAQJEAgsBLAIxAa8B9AD///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8FAF4AzAAHAUoBnQGTAZoBpAEKAccA//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8lAHwAwgDaAMwAPgEaAZgAfgAEAP////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8ZAGYAswBnAL0AsgBGAP////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////9JAD4AigAoAP//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////BwD///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8FAB0ARgCZAFoAfwBRAAwAAQD//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wgAFABKAFAAmAArAXAB7gGKAdQBVAEuAaUARQA0AP///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wgAFwBuAL0AFQFMAWMBdwLnAvwCDgOCA+8CQAICAYYBxAAOAP////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////9fADEABwADAAAAAgAGAAUAGQBAAH4A6wBfAcEBWQKXAggDNgQ4BJAENAV5BPIDEQKaAqEB8wA7AP//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////AAHDAI4AEQAJABoARAA2AGYAvAD7AD4BqAFZAiYDbgNiBKQEJgXFAwYDPAJhAVcB6wOcAkkBAwFoAP///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////4cBQgFeAE0AOwBVAGoAjgCvAAIBFwGWARwC2AJcA/ADDgSqBH4CRAGZA1EEUgGyA60DJwNFAoEBFwFPAP////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8lAbUAfQBmAGYAkACrANQA5AANAVwBzQFYAvoCfAPdA0QBWAReAooAMwM1BIIAlANSA+4CFwLKATEBwgBBAP//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////mADPAIoAgwCMAJoAxQDxAB0BlAGFAQ8CZwL+AoQBfwKhAuECcgGRAMgDYgMpAAQBrQKuAvwBTAAiAFcAhgD//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////3sAegCAAIwApgC0AMwACgE9AXMBzQEuAnQCSQGPANIAggA0ADcADQD//xAACgDHANgBUgAvAo0BRAH///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8sAD0AZgCDAKgAnQDXANcARQGAACEA//88AGMACgD/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////EAAdABwAHAA0AAwADQAOABAA////////DABLAP///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////wQAAwD///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8=","points":[["Mid-channel",20.4,-156.05],["Off Upolu Point",20.32,-155.92],["Narrowest crossing",20.3,-156.0],["Off Kawaihae",20.03,-155.9],["\u02bbAlal\u0101keiki",20.58,-156.55],["Upwind of the gap",20.9,-155.4]],"today":[17,95,2100,8]};
+const NX = G.nx, NY = G.ny, KT = 1.943844;
+const $ = id => document.getElementById(id), all = (q, f) => document.querySelectorAll(q).forEach(f);
+const B0 = Float32Array.from(new Int16Array(Uint8Array.from(atob(G.b64), c => c.charCodeAt(0)).buffer), x => Math.max(x, 0));   // terrain m, row 0 south
+const LAND = FlowLand(G, B0), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (x, a, b) => Math.min(Math.max(x, a), b);
+const hm = s => { const m = Math.round(s / 60); return `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')} min`; };
+const INK = () => getComputedStyle($('fl-out')).color, LINES = ['#c2410c', '#2563eb', '#0d9488', '#9333ea'], DYES = ['#ff2bd6', '#101010', '#7b2cff'];
+const ramp = (S, x) => { if (x <= S[0][0]) return S[0][1]; for (let n = 1; n < S.length; n++) if (x <= S[n][0]) {
+  const f = (x - S[n - 1][0]) / (S[n][0] - S[n - 1][0]); return S[n - 1][1].map((c, m) => c + (S[n][1][m] - c) * f); }
+  return S[S.length - 1][1]; };
+const SPD = [[0, [44, 92, 138]], [8, [61, 143, 184]], [14, [79, 179, 161]], [20, [168, 201, 78]], [25, [240, 180, 60]], [30, [226, 112, 58]], [38, [192, 54, 90]]];
+const DIV = [[-1, [33, 102, 172]], [-.4, [103, 169, 207]], [0, [235, 235, 235]], [.4, [239, 138, 98]], [1, [178, 24, 43]]];
+const press = (q, on) => all(q, x => x.setAttribute('aria-pressed', on(x)));
+// a canvas sized to its box, cleared, in CSS pixels
+function sheet(c) { const w = c.clientWidth, h = c.clientHeight, d = devicePixelRatio || 1, x = c.getContext('2d');
+  if (c.width !== Math.round(w * d) || c.height !== Math.round(h * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d); }
+  x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, w, h); x.font = '12px system-ui, sans-serif'; x.lineWidth = 1; x.setLineDash([]); return [x, w, h]; }
+// keeps the model's clock at a chosen pace, whatever the device: calls run(seconds) in short pieces until done or out of time
+const RATES = {slow: 300, normal: 1200, fast: 5400};
+function pacer(rate) { let last = 0, real = 0, got = 0; const P = {rate, short: false};
+  P.go = (now, run, flat) => { const dt = Math.min((now - (last || now)) / 1000, .1); last = now;
+    let want = flat ? 1e9 : RATES[P.rate] * dt, done = 0; const t0 = performance.now(), budget = flat ? 24 : 15;
+    while (want > .5 && performance.now() - t0 < budget) { const s = run(Math.min(want, 60)); done += s; want -= s; }
+    real += dt; got += done; if (real > 1.5) { P.short = !flat && got < .8 * RATES[P.rate] * real; P.is = got / real; real = got = 0; }
+    return done; };
+  P.idle = () => { last = 0; }; return P; }
+const paceNote = p => p.short ? `, about ${Math.max(1, Math.round(p.is / 60))} model minutes a second: as fast as this device can go` : '';
+
+// ================================================================ the map lab
+const P = {kt: 20, dir: 70, base: 1800, dth: 6}, HT = {hal: 1, west: 1, koh: 1, big: 1, small: 1};
+let SHAPE = 'real', land = LAND.real(HT), VIEW = 'speed', TOOL = 'dye', running = true, forced = 0;
+const B = FlowSim(NX, NY, G.dx, land); let A = null, aLand = null, aText = '', cmp = 'side';
+const pace = pacer('normal'), sims = () => A ? [B, A] : [B];
+const PTS = G.points.map(([n, la, lo]) => { const [x, y] = LAND.at(la, lo); return {n, x, y}; });
+const short = () => `${P.kt} kt from ${P.dir}°, lid ${P.base.toLocaleString()} m, ${P.dth} K${SHAPE !== 'real' ? ', ' + $('fl-shape').selectedOptions[0].text.toLowerCase()
+  : Object.keys(HT).some(k => HT[k] !== 1) ? ', islands changed' : ''}`;
+
+let since = 0; const settled = () => B.t - since >= 4 * 3600;                       // since the last change of setup or land
+// ---- what is on the map: fields, streaks, dye, probes, the slice line
+let probes = [], dyes = [], nDye = 0, REC = [], cut = null;                          // probes {x, y, c}; cut [[x0, y0], [x1, y1]] in cells
+function home() { const p = SHAPE === 'real' ? [PTS[0], PTS[3]] : SHAPE === 'gap' ? [{x: 88, y: 70}, {x: 62, y: 87}] : [{x: 88, y: 97}, {x: 55, y: 58}];
+  probes = p.map((q, c) => ({x: q.x, y: q.y, c})); REC = []; dyes = []; nDye = 0; dyeNote();
+  cut = SHAPE === 'real' ? [LAND.at(20.62, -155.42), LAND.at(20.02, -156.85)] : [[140, 89], [25, 47]]; }
+const spots = () => SHAPE === 'real' ? PTS.concat(probes) : probes;
+function stage(name) { const box = $(name), f = box.querySelector('.f'), o = box.querySelector('.o'), t = box.querySelector('.t'); f.width = NX; f.height = NY;
+  const cx = f.getContext('2d'), img = cx.createImageData(NX, NY), PT = [];
+  const spawn = p => { p.x = Math.random() * NX; p.y = Math.random() * NY; p.a = Math.random() * 60; };
+  for (let n = 0; n < 1300; n++) { const p = {}; spawn(p); PT.push(p); }
+  const Z = {box, img, dye: []};
+  Z.field = (S, D, other) => { const d = img.data;                     // D: the ground under S; other: show S minus this one
+    for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) { const k = S.id(i, j), W = S.W, o4 = ((NY - 1 - j) * NX + i) * 4, q = j * NX + i, bb = D[q], h = S.h;
+      let c; const wet = h[k] > S.HMIN;
+      if (!wet) { const s = Math.min(bb / 4000, 1); c = [140 + 60 * s, 128 + 55 * s, 110 + 50 * s]; }
+      else if (other) c = other.h[k] > S.HMIN ? ramp(DIV, (Math.hypot(S.hu[k], S.hv[k]) / h[k] - Math.hypot(other.hu[k], other.hv[k]) / other.h[k]) * KT / 15) : [150, 120, 190];
+      else if (VIEW === 'speed') c = ramp(SPD, Math.hypot(S.hu[k], S.hv[k]) / h[k] * KT);
+      else if (VIEW === 'lid') c = ramp(DIV, ((h[k] + S.b[k]) - S.H0) / Math.max(S.H0 * .35, 300));
+      else { const m = S.HMIN; c = ramp(DIV, (S.hv[k + 1] / Math.max(h[k + 1], m) - S.hv[k - 1] / Math.max(h[k - 1], m)
+        - S.hu[k + W] / Math.max(h[k + W], m) + S.hu[k - W] / Math.max(h[k - W], m)) / (2 * S.DX) / 1.5e-3); }
+      if (bb > 5 && wet) c = c.map(x => x * .82 + 30);                 // land under the layer: the flow crosses it
+      const edge = T => T[q] > 5 && i && j && i < NX - 1 && j < NY - 1 && (T[q - 1] <= 5 || T[q + 1] <= 5 || T[q - NX] <= 5 || T[q + NX] <= 5);
+      if (edge(D)) c = [20, 30, 40]; else if (SHAPE === 'real' && bb <= 5 && edge(B0) && (i + j) % 3) c = c.map(x => x * .6);      // a coast taken away: dashed
+      d[o4] = c[0]; d[o4 + 1] = c[1]; d[o4 + 2] = c[2]; d[o4 + 3] = 255; }
+    cx.putImageData(img, 0, 0); };
+  Z.streaks = (S, dt) => { const w = t.clientWidth, hh = t.clientHeight, dp = devicePixelRatio || 1, px = t.getContext('2d');
+    if (t.width !== Math.round(w * dp)) { t.width = Math.round(w * dp); t.height = Math.round(hh * dp); }
+    if (still || !dt) return;
+    px.globalCompositeOperation = 'destination-out'; px.fillStyle = 'rgba(0,0,0,.09)'; px.fillRect(0, 0, t.width, t.height);
+    px.globalCompositeOperation = 'source-over'; px.strokeStyle = `rgba(255,255,255,${dyes.length ? .35 : .75})`; px.lineWidth = dp;
+    const sx = t.width / NX, sy = t.height / NY, k = dt / S.DX; px.beginPath();
+    for (const p of PT) { if (++p.a > 110) spawn(p); const a = p.x >= 0 && p.y >= 0 && p.x < NX && p.y < NY && S.uv(p.x, p.y); if (!a) { spawn(p); continue; }
+      const x = p.x, y = p.y; p.x += a[0] * k; p.y += a[1] * k; px.moveTo((x + .5) * sx, (NY - .5 - y) * sy); px.lineTo((p.x + .5) * sx, (NY - .5 - p.y) * sy); }
+    px.stroke(); };
+  Z.clear = () => t.getContext('2d').clearRect(0, 0, t.width, t.height);
+  Z.over = () => { const [x, w, h] = sheet(o), X = q => (q + .5) * w / NX, Y = q => (NY - .5 - q) * h / NY;
+    for (const c of [0, 1, 2]) { x.fillStyle = DYES[c]; for (const p of Z.dye) if (p.c === c) x.fillRect(X(p.x) - 1.3, Y(p.y) - 1.3, 2.6, 2.6); }
+    for (const D of dyes) { x.strokeStyle = '#fff'; x.lineWidth = 3; x.beginPath(); x.arc(X(D.x), Y(D.y), 7, 0, 7); x.stroke(); x.strokeStyle = DYES[D.c]; x.lineWidth = 1.6; x.stroke(); }
+    if (cut && PANE === 'side') { for (const [c, lw] of [['#fff', 4], ['#111', 1.8]]) { x.strokeStyle = c; x.lineWidth = lw; x.beginPath(); x.moveTo(X(cut[0][0]), Y(cut[0][1])); x.lineTo(X(cut[1][0]), Y(cut[1][1])); x.stroke(); }
+      tag(x, 'A', X(cut[0][0]), Y(cut[0][1]), '#111', w); tag(x, 'B', X(cut[1][0]), Y(cut[1][1]), '#111', w); }
+    probes.forEach((p, n) => tag(x, n + 1, X(p.x), Y(p.y), LINES[p.c], w)); };
+  o.addEventListener('pointerdown', e => { const at = ev => { const r = o.getBoundingClientRect(); return [clamp((ev.clientX - r.left) / r.width * NX - .5, 0, NX - 1), clamp(NY - .5 - (ev.clientY - r.top) / r.height * NY, 0, NY - 1)]; };
+    const a = at(e);
+    if (TOOL !== 'slice') return;
+    e.preventDefault(); o.setPointerCapture(e.pointerId); const old = cut; cut = [a, a]; pane('side');
+    const mv = ev => { cut = [a, at(ev)]; paint(); };
+    o.addEventListener('pointermove', mv); const end = () => { o.removeEventListener('pointermove', mv); if (Math.hypot(cut[1][0] - a[0], cut[1][1] - a[1]) < 6) cut = old; paint(); };
+    o.addEventListener('pointerup', end, {once: true}); o.addEventListener('pointercancel', end, {once: true}); });
+  o.addEventListener('click', e => { if (TOOL === 'slice') return; const r = o.getBoundingClientRect(); tap(clamp((e.clientX - r.left) / r.width * NX - .5, 0, NX - 1), clamp(NY - .5 - (e.clientY - r.top) / r.height * NY, 0, NY - 1)); });
+  return Z; }
+function tag(x, s, X, Y, c, w) { X = clamp(X, 9, w - 9); x.fillStyle = c; x.strokeStyle = '#fff'; x.lineWidth = 1.5; x.beginPath(); x.arc(X, Y, 8.5, 0, 7); x.fill(); x.stroke();
+  x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = '700 11px system-ui, sans-serif'; x.fillText(s, X, Y + .5); x.textAlign = 'left'; x.textBaseline = 'alphabetic'; x.font = '12px system-ui, sans-serif'; }
+let PANE = 'graph';
+const ZB = stage('fl-b'), ZA = stage('fl-a');
+
+function tap(x, y) {
+  if (TOOL === 'probe') { if (probes.length === 4) probes.shift();
+    const c = [0, 1, 2, 3].find(q => !probes.some(p => p.c === q)); probes.push({x, y, c, since: B.t}); pane('graph'); }
+  else { const c = nDye++ % 3; dyes = dyes.filter(d => d.c !== c); for (const Z of [ZA, ZB]) Z.dye = Z.dye.filter(p => p.c !== c);
+    dyes.push({c, x, y, t: B.t, due: 0, n: [0, 0]}); puff(dyes[dyes.length - 1], 260); }
+  paint(); }
+function puff(D, n) { for (const [Z, S] of A ? [[ZB, B], [ZA, A]] : [[ZB, B]]) for (let m = 0; m < n; m++) { const r = 2.4 * Math.sqrt(Math.random()), a = 6.2832 * Math.random();
+  const x = D.x + r * Math.cos(a), y = D.y + r * Math.sin(a); if (S.uv(x, y)) { Z.dye.push({x, y, c: D.c}); D.n[Z === ZA ? 1 : 0]++; } } }
+function drift(dt) { if (!dyes.length) return;
+  if ($('fl-stream').checked) for (const D of dyes) { D.due += dt; while (D.due > 120) { D.due -= 120; if (ZB.dye.length < 4000) puff(D, 4); } }
+  for (const [Z, S] of A ? [[ZB, B], [ZA, A]] : [[ZB, B]]) { const k = dt / S.DX;
+    Z.dye = Z.dye.filter(p => { const a = S.uv(p.x, p.y); if (a) { const m = S.uv(p.x + a[0] * k / 2, p.y + a[1] * k / 2) || a; p.x += m[0] * k; p.y += m[1] * k; p.s = 0; }
+      else if ((p.s = (p.s || 0) + dt) > 1800) { const D = dyes.find(d => d.c === p.c); if (D) D.n[Z === ZA ? 1 : 0]--; return false; }      // run into the high ground: no longer counted
+      return p.x > 0 && p.y > 0 && p.x < NX - 1 && p.y < NY - 1; }); } }
+function dyeNote() { const el = $('fl-dye'); if (!dyes.length) { el.textContent = ''; return; }
+  const names = ['Pink', 'Black', 'Violet'];
+  el.innerHTML = dyes.map(D => { const near = Z => { const n = Z.dye.filter(p => p.c === D.c && Math.hypot(p.x - D.x, p.y - D.y) * 1.5 < 30).length; return Math.round(100 * n / Math.max(D.n[Z === ZA ? 1 : 0], 1)); }, all = $('fl-stream').checked ? 'of all released so far is' : 'of it is';
+    return `<b>${names[D.c]}</b>, ${hm(B.t - D.t)} after release: ${near(ZB)}% ${all} still within 30 km${A ? ` (${near(ZA)}% in the kept run)` : ''}`; }).join('<br>'); }
+
+// ---- the record: the wind every five model minutes at the probes and the named places
+let nextRec = 0;
+function record() { if (B.t < nextRec) return; nextRec = (Math.floor(B.t / 300) + 1) * 300;
+  REC.push({t: B.t, b: spots().map(p => [p, B.kt(p.x, p.y)]), a: A && spots().map(p => [p, A.kt(p.x, p.y)])}); if (REC.length > 480) REC.shift(); }
+const val = (r, p, k) => { const e = r[k] && r[k].find(q => q[0] === p); return e ? e[1] : NaN; };
+function graph() { const [x, w, h] = sheet($('fl-graph')), ink = INK(), L = 34, R = 26, T = 10, Bm = 32;
+  if (!w) return; const t1 = Math.max(B.t, 3600), t0 = Math.max(0, t1 - 24 * 3600), rs = REC.filter(r => r.t >= t0);
+  let top = 20; for (const r of rs) for (const p of probes) for (const k of ['a', 'b']) { const v = val(r, p, k); if (v > top) top = v; } top = Math.ceil((top + 2) / 10) * 10;
+  const X = t => L + (t - t0) / (t1 - t0) * (w - L - R), Y = v => h - Bm - v / top * (h - T - Bm);
+  x.strokeStyle = ink; x.fillStyle = ink;
+  for (let v = 0; v <= top; v += 10) { x.globalAlpha = .15; x.beginPath(); x.moveTo(L, Y(v)); x.lineTo(w - R, Y(v)); x.stroke(); x.globalAlpha = .8; x.textAlign = 'right'; x.fillText(v, L - 6, Y(v) + 4); }
+  const st = t1 - t0 > 12 * 3600 ? 4 : t1 - t0 > 5 * 3600 ? 2 : t1 - t0 > 2 * 3600 ? 1 : .5; x.textAlign = 'center';
+  for (let q = Math.ceil(t0 / 3600 / st) * st; q * 3600 <= t1; q += st) x.fillText(q + ' h', X(q * 3600), h - 17);
+  x.fillText('model time · wind in kt', L + (w - L - R) / 2, h - 3);
+  if (EV && EV.t0 !== undefined) { x.globalAlpha = .1; const a = X(Math.max(EV.t0, t0)), b = X(Math.min(EV.t0 + EV.dur, t1)); x.fillRect(a, T, Math.max(b - a, 0), h - T - Bm); x.globalAlpha = .8; if (b - a > 60) x.fillText('wind changing', (a + b) / 2, T + 12); }
+  x.globalAlpha = 1; x.lineWidth = 2; x.textAlign = 'left';
+  const ends = [];
+  probes.forEach((p, n) => { for (const k of ['a', 'b']) { x.strokeStyle = LINES[p.c]; x.setLineDash(k === 'a' ? [5, 4] : []); x.beginPath(); let on = false, last;
+    for (const r of rs) { const v = val(r, p, k); if (isNaN(v)) { on = false; continue; } x[on ? 'lineTo' : 'moveTo'](X(r.t), Y(v)); on = true; last = [X(r.t), Y(v)]; } x.stroke(); if (k === 'b' && last) ends.push([last[1], n, p.c]); } });
+  x.setLineDash([]); ends.sort((a, b) => a[0] - b[0]); let y0 = -99; for (const [y, n, c] of ends) { const yy = Math.max(y, y0 + 18); y0 = yy; tag(x, n + 1, w - 11, yy, LINES[c], w); }
+  $('fl-graph-t').innerHTML = probes.map((p, n) => { const nm = SHAPE === 'real' && PTS.find(q => q.x === p.x && q.y === p.y), v = B.kt(p.x, p.y), a = A && A.kt(p.x, p.y);
+    return `<b>${n + 1}</b> ${nm ? nm.n : 'your probe'}: ${isNaN(v) ? 'above the layer' : v.toFixed(0) + ' kt'}${A && !isNaN(a) ? ` (kept: ${a.toFixed(0)})` : ''}`; }).join(' · ') + (A ? ' · dashed: the kept run' : ''); }
+
+// ---- the side view along the line A to B
+function side() { const [x, w, h] = sheet($('fl-cut')), ink = INK(); if (!w || !cut) return;
+  const L = 40, R = 10, T = 14, Bm = 32, n = Math.round(w - L - R), [a, b] = cut, km = Math.hypot(b[0] - a[0], b[1] - a[1]) * 1.5, top = Math.max(B.H0 * 1.6, 2500), Y = z => h - Bm - Math.min(z, top) / top * (h - T - Bm);
+  const get = (S, f) => { const p = [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f], k = S.id(Math.round(p[0]), Math.round(p[1])); return [S.b[k], S.h[k] > S.HMIN ? S.b[k] + S.h[k] : NaN, S.kt(p[0], p[1])]; };
+  for (let i = 0; i < n; i++) { const [g, lid, v] = get(B, i / (n - 1));
+    if (!isNaN(lid)) { const c = ramp(SPD, v); x.fillStyle = `rgb(${c.map(Math.round)})`; x.fillRect(L + i, Y(lid), 1.3, Y(g) - Y(lid)); }
+    x.fillStyle = '#8a7f70'; if (g > 0) x.fillRect(L + i, Y(g), 1.3, Y(0) - Y(g)); }
+  const line = (S, d) => { x.strokeStyle = ink; x.lineWidth = 2; x.setLineDash(d); x.beginPath(); let on = false; for (let i = 0; i < n; i += 2) { const q = get(S, i / (n - 1))[1]; if (isNaN(q)) { on = false; continue; } x[on ? 'lineTo' : 'moveTo'](L + i, Y(q)); on = true; } x.stroke(); };
+  line(B, []); if (A) line(A, [5, 4]);
+  x.setLineDash([]); x.fillStyle = ink; x.lineWidth = 1; x.globalAlpha = .8; x.textAlign = 'right'; for (let z = 0; z <= top; z += 1000) { x.fillText(z / 1000 + ' km', L - 4, Y(z) + 4); }
+  x.textAlign = 'center'; const nm = km / 1.852, st = nm > 60 ? 20 : nm > 25 ? 10 : 5; for (let q = 0; q <= nm; q += st) x.fillText(q, L + q / nm * n, h - 17);
+  x.fillText('nm from A · height stretched about ' + Math.max(1, Math.round((h - T - Bm) / top * 1000 / (n / km))) + ' times', L + n / 2, h - 3); x.globalAlpha = 1;
+  $('fl-cut-t').textContent = `The layer from A to B, coloured by its wind. The line on top is the lid${A ? '; dashed, the lid in the kept run' : ''}. Pick “Draw a slice” and drag across the map to move it.`; }
+
+function table() { const row = (n, p) => { const c = S => { const a = S.uv(p.x, p.y); if (!a) return null; const k = S.id(Math.round(p.x), Math.round(p.y)), s = Math.hypot(a[0], a[1]);
+      return {v: s * KT, f: (Math.atan2(-a[0], -a[1]) * 180 / Math.PI + 360) % 360, l: S.h[k] + S.b[k], fr: s / Math.sqrt(S.gp * Math.max(S.h[k], 5))}; }, b = c(B), a = A && c(A);
+    if (!b) return `<tr><th>${n}</th><td colspan="${A ? 5 : 4}">above the layer</td></tr>`;
+    return `<tr><th>${n}</th><td>${b.v.toFixed(0)} kt</td>${A ? `<td>${a ? a.v.toFixed(0) + ' kt' : '–'}</td>` : ''}<td>${Math.round(b.f)}°</td><td>${(Math.round(b.l / 10) * 10).toLocaleString()} m</td><td>${b.fr.toFixed(1)}</td></tr>`; };
+  $('fl-out').innerHTML = `<table class="fl-t"><tr><th></th><th>Wind</th>${A ? '<th>Kept run</th>' : ''}<th>From</th><th>Lid</th><th>Froude</th></tr>` + (SHAPE === 'real' ? PTS.map(p => row(p.n, p)).join('') : '') + probes.map((p, n) => row('Probe ' + (n + 1), p)).join('') + '</table>'; }
+function pane(p) { PANE = p; press('#fl-panes button', x => x.dataset.v === p); for (const n of ['graph', 'side', 'table']) $('fl-p-' + n).hidden = n !== p; paint(); }
+
+function paint() { const diff = A && cmp === 'diff';
+  ZB.field(B, land, diff ? A : null); ZB.over(); if (A && !diff) { ZA.field(A, aLand); ZA.over(); }
+  if (PANE === 'graph') graph(); else if (PANE === 'side') side(); else table(); }
+function key() { const d = A && cmp === 'diff', s = VIEW === 'speed' && !d; $('fl-key').hidden = !s; $('fl-key2').hidden = s;
+  $('fl-key2t').textContent = d ? '15 kt less than kept ◀ ▶ 15 kt more' : VIEW === 'lid' ? 'lid lower ◀ ▶ higher' : 'turning clockwise ◀ ▶ anticlockwise'; }
+function regime() { $('fl-fr').textContent = B.fr.toFixed(2); $('fl-c').textContent = (B.c * KT).toFixed(0);
+  $('fl-regime').textContent = B.fr < .35 ? 'mostly round the mountains: blocked flow, big lee eddies' : B.fr < .8 ? 'part over, part round: fast gap flow, eddies and jumps in the lee'
+    : B.fr < 1.3 ? 'near critical: the stream through the gap runs as fast as the lid\'s waves, and can jump' : 'faster than the lid\'s waves: the air crosses land lower than the lid, piles against the rest, and the gap slows it'; }
+// what the map shows, in words
+const SEE = {hal: 'Haleakalā is gone: the channel has lost its north side, and the air spreads across where Maui\'s lee was.', koh: 'Kohala is gone: its calm off Kawaihae fills with wind, while mid-channel hardly notices.',
+  big: 'The Big Island is gone: the larger half of the dam, so the channel loses most of its extra wind.', none: 'No islands: the wind is the same everywhere. All the pattern you saw came from the land.'};
+const SHAPES = {round: 'One round island: the air splits, speeds up past each side and leaves a calm, turning wake.', gap: 'Two mountains and a gap: air piles up in front, runs through as a jet, and leaves a lee behind each mountain.', ridge: 'A ridge lower than the lid: the air crosses it, and the lid dips where it speeds down the far side.'};
+function say() { const i = SHAPE === 'real' && Object.keys(ISL).find(k => k !== 'all' && HK.every(q => HT[q] === (ISL[k][q] === undefined ? 1 : ISL[k][q]))), whole = SHAPE === 'real' && HK.every(k => HT[k] === 1), v = B.kt(PTS[0].x, PTS[0].y), d = Math.round(v) - Math.round(P.kt), out = [];
+  if (!settled()) out.push(since ? 'Still adjusting to the last change: give it about four hours of model time.' : 'Still settling from an even wind: give it about four hours of model time.');
+  if (A && cmp === 'diff') out.push('Red: more wind now than in the kept run. Blue: less. Grey: no change. Purple: land out of the layer in the kept run only.');
+  else out.push({speed: '', lid: 'Red: the lid is pushed up, where air piles against the slopes. Blue: it has dropped, where the air runs fast or fills a lee.', spin: 'Red air turns anticlockwise, blue clockwise. The long streaks are shear lines, the edges between jet and lee; round patches are eddies.'}[VIEW]);
+  if (SHAPE !== 'real') out.push(SHAPES[SHAPE]);
+  else { if (i) out.push(SEE[i]); else if (!whole) out.push('You have changed the mountains.');
+    if (whole) out.push(B.fr < .35 ? 'The lid is firm for this wind, so most of the air goes round the mountains: big lees, slow eddies.' : B.fr < .8 ? 'Some air goes over the low land and the rest is squeezed through the gaps, with calm lees behind the high mountains.' : B.fr < 1.3 ? 'The wind nearly matches the lid\'s waves. The gap is about full: it can add little more, and the air runs thin and fast in the exit before it jumps.' : 'The wind outruns the lid\'s waves. The air crosses land lower than the lid and piles against the rest, and a narrowing now slows it instead of speeding it up.');
+    if (settled() && !isNaN(v)) out.push(`Mid-channel has ${v.toFixed(0)} kt against ${Math.round(P.kt)} kt set upstream: ${d > 0 ? `the islands add ${d} kt there` : d < 0 ? `the islands take away ${-d} kt there` : 'no difference'}.`);
+    const kw = B.kt(PTS[3].x, PTS[3].y); if (whole && kw > 15) out.push('Don\'t trust the steady wind off Kawaihae: it is one layer pouring down Kohala, and its strength changes with the grid. In life strong trades bring gusts and calms there.'); }
+  if (dyes.length) out.push('Dye that streams away is in the jet; dye that lingers and curls is in a lee.');
+  const t = out.filter(Boolean).join(' '), el = $('fl-say'); if (el.textContent !== t) el.textContent = t; }
+function setup(reset) { B.set(P); regime(); since = B.t; if (reset) again(); }
+function again() { B.reset(); if (A) A.reset(); REC = []; nextRec = 0; since = 0; dyes = []; nDye = 0; ZA.dye = []; ZB.dye = []; ZA.clear(); ZB.clear(); dyeNote(); for (const p of probes) p.since = 0; }
+function newLand() { land = SHAPE === 'real' ? LAND.real(HT) : LAND.shape(SHAPE); B.terrain(land); since = B.t; }
+
+function advance(s) { const to = B.t + s; if (EV) event(to); for (const S of sims()) while (to - S.t > .5) S.step(to - S.t); if (A) A.t = B.t; drift(s); record(); return s; }
+
+// ---- a surge or a turn: settle at the first wind, change it steadily, watch each place respond
+let EV = null;
+function event(t) { if (EV.done) return; if (EV.t0 === undefined) return; const f = clamp((t - EV.t0) / EV.dur, 0, 1); P[EV.k] = EV.a + (EV.b - EV.a) * f; B.set(P); if (f < 1) since = t; if (REC.length % 4 === 0 || f === 1) regime(); if (A) A.set({...A.p, [EV.k]: P[EV.k]});
+  $('fl-' + EV.k).value = P[EV.k]; $('fl-' + EV.k + 'v').textContent = FMT[EV.k](Math.round(P[EV.k])); if (f === 1 && !EV.up) { EV.up = 1; regime(); mark(); } }
+function eventTick() { if (!EV || EV.done) return; const el = $('fl-ev-out');
+  if (EV.t0 === undefined) { el.textContent = `Settling at the first wind: ${hm(B.t)} of 5 h…`; if (B.t >= 5 * 3600) { EV.t0 = B.t; forced = 0; } return; }
+  const past = B.t - EV.t0; if (past < EV.dur + 16 * 3600) { el.textContent = past < EV.dur ? `Changing: ${hm(past)} of ${hm(EV.dur)}.` : `Changed; following the response: ${hm(past - EV.dur)} of 16 h.`; return; }
+  EV.done = 1; const mean = (p, k, a, b) => { const v = REC.filter(r => r.t >= a && r.t <= b).map(r => val(r, p, k)).filter(q => !isNaN(q)); return v.length ? v.reduce((q, z) => q + z, 0) / v.length : NaN; };
+  const one = (p, k) => { const a = mean(p, k, EV.t0 - 3600, EV.t0), b = mean(p, k, B.t - 7200, B.t); if (isNaN(a) || isNaN(b)) return null;
+    const hit = Math.abs(b - a) >= 2 && REC.find(r => r.t > EV.t0 && (val(r, p, k) - a) / (b - a) >= .5); return {a, b, t: hit ? (hit.t - EV.t0) / 3600 : NaN}; };
+  const rows = spots().map(p => { const q = one(p, 'b'); if (!q) return ''; const nm = p.n || 'Probe ' + (probes.indexOf(p) + 1);
+    return `<tr><th>${nm}</th><td>${q.a.toFixed(0)} → ${q.b.toFixed(0)} kt</td><td>${isNaN(q.t) ? 'little change' : q.t.toFixed(1) + ' h'}</td></tr>`; }).join('');
+  el.innerHTML = `<table class="fl-t"><tr><th></th><th>Wind before → after</th><th>Half the change by</th></tr>${rows}</table>The incoming wind itself was half changed at ${(EV.dur / 7200).toFixed(1)} h. Eddies can blur the times in the lees.`; }
+function startEvent() { const k = $('fl-ev').value === 'turn' ? 'dir' : 'kt', a = +$('fl-ev-a').value, b = +$('fl-ev-b').value, e = $('fl-' + k), fit = v => clamp(isNaN(v) ? +e.value : v, +e.min, +e.max);
+  EV = {k, a: fit(a), b: fit(b), dur: +$('fl-ev-h').value * 3600}; $('fl-ev-a').value = EV.a; $('fl-ev-b').value = EV.b; P[k] = EV.a; show(k); if (A) A.set({...A.p, [k]: EV.a}); setup(true); mark(); forced = 1; run(true); pane('graph'); }
+function stopEvent() { if (!EV) return; const live = !EV.done, k = EV.k, e = $('fl-' + k); P[k] = clamp(Math.round(P[k] / +e.step) * +e.step, +e.min, +e.max); show(k); EV = null; forced = 0; $('fl-ev-out').textContent = live ? 'Stopped: a setting was changed.' : ''; }
+
+// ---- a sweep: the same run at a range of settings, off the page's thread
+const SW = {kt: ['Trade wind upstream', [10, 15, 20, 25, 30, 35], 'kt'], dir: ['Direction', [40, 50, 60, 70, 80, 90, 100], '°'], base: ["The lid's base", [800, 1200, 1600, 2000, 2400, 2800, 3200], 'm'], dth: ["The lid's strength", [3, 5, 7, 9, 11, 13], 'K']};
+let sweeping = null, swept = null;
+function sweep() { if (sweeping) { sweeping.forEach(w => w.terminate()); sweeping = null; $('fl-sw-go').textContent = 'Run the sweep'; $('fl-sw-n').textContent = 'Stopped.'; return; }
+  const k = $('fl-sw').value, vals = SW[k][1], at = SHAPE === 'real' ? [PTS[0], PTS[1], PTS[3]].map((p, c) => ({n: p.n, x: p.x, y: p.y, c})) : probes.slice(0, 3).map((p, n) => ({n: 'Probe ' + (n + 1), x: p.x, y: p.y, c: p.c}));
+  const src = $('fl-core').textContent + `\nonmessage = e => { const {n, p, land, at} = e.data, S = FlowSim(${NX}, ${NY}, ${G.dx}, land), v = at.map(() => []); S.set(p); S.reset(); let next = 7 * 3600;
+    while (S.t < 11 * 3600) { S.step(); if (S.t >= next) { next += 300; at.forEach((q, m) => v[m].push(S.kt(q.x, q.y))); } }
+    postMessage({n, r: v.map(a => { a = a.filter(z => !isNaN(z)).sort((x, y) => x - y); return a.length ? [a.reduce((x, y) => x + y, 0) / a.length, a[Math.floor(a.length * .1)], a[Math.floor(a.length * .9)]] : null; })}); };`;
+  const url = URL.createObjectURL(new Blob([src], {type: 'text/javascript'})), out = [], todo = vals.map((v, n) => ({n, p: {...P, [k]: v}, land, at})), setupTxt = short(); let left = vals.length;
+  const say = () => $('fl-sw-n').textContent = left ? `Running: ${vals.length - left} of ${vals.length} done…` : ''; say(); $('fl-sw-go').textContent = 'Stop';
+  sweeping = Array.from({length: clamp((navigator.hardwareConcurrency || 2) - 2, 1, 3)}, () => { const w = new Worker(url), next = () => { const j = todo.shift(); if (j) w.postMessage(j); };
+    w.onerror = () => { if (sweeping) sweep(); $('fl-sw-n').textContent = 'The sweep could not run in this browser.'; };
+    w.onmessage = e => { out[e.data.n] = e.data.r; left--; say(); if (left) next(); else { sweeping.forEach(q => q.terminate()); sweeping = null; URL.revokeObjectURL(url); $('fl-sw-go').textContent = 'Run the sweep'; swept = {k, vals, at, out, txt: setupTxt}; drawSweep(); } };
+    next(); return w; }); }
+function drawSweep() { if (!swept) return; const c = $('fl-sw-c'); c.hidden = false; const {k, vals, at, out, txt} = swept, [x, w, h] = sheet(c), ink = INK(), L = 30, R = 24, T = 10, Bm = 34; if (!w) return;
+  const top = Math.ceil((Math.max(...out.flat().filter(Boolean).map(q => q[2]), k === 'kt' ? 35 : 0) + 1) / 10) * 10, v0 = vals[0], v1 = vals[vals.length - 1];
+  const X = v => L + 8 + (v - v0) / (v1 - v0) * (w - L - R - 16), Y = v => h - Bm - v / top * (h - T - Bm); x.fillStyle = x.strokeStyle = ink;
+  for (let v = 0; v <= top; v += 10) { x.globalAlpha = .15; x.beginPath(); x.moveTo(L, Y(v)); x.lineTo(w - R, Y(v)); x.stroke(); x.globalAlpha = .8; x.textAlign = 'right'; x.fillText(v, L - 5, Y(v) + 4); }
+  x.textAlign = 'center'; for (const v of vals) x.fillText(v, X(v), h - 19); x.fillText(`${SW[k][0]}, ${SW[k][2]} · wind there in kt`, L + (w - L - R) / 2, h - 4);
+  if (k === 'kt') { x.globalAlpha = .5; x.setLineDash([3, 4]); x.beginPath(); x.moveTo(X(v0), Y(v0)); x.lineTo(X(v1), Y(v1)); x.stroke(); x.setLineDash([]); }
+  x.globalAlpha = 1; const ends = [];
+  at.forEach((p, m) => { x.strokeStyle = x.fillStyle = LINES[p.c]; x.lineWidth = 2; x.beginPath(); let on = 0; vals.forEach((v, n) => { const q = out[n][m]; if (!q) { on = 0; return; } x[on ? 'lineTo' : 'moveTo'](X(v), Y(q[0])); on = 1; if (n === vals.length - 1) ends.push([Y(q[0]), m, p.c]); }); x.stroke();
+    x.lineWidth = 1.2; vals.forEach((v, n) => { const q = out[n][m]; if (!q) return; x.beginPath(); x.moveTo(X(v), Y(q[1])); x.lineTo(X(v), Y(q[2])); x.stroke(); x.beginPath(); x.arc(X(v), Y(q[0]), 3.5, 0, 7); x.fill(); }); });
+  ends.sort((a, b) => a[0] - b[0]); let y0 = -99; for (const [y, m, c2] of ends) { const yy = Math.max(y, y0 + 18); y0 = yy; tag(x, m + 1, w - 10, yy, LINES[c2], w); }
+  $('fl-sw-t').innerHTML = at.map((p, m) => `<b>${m + 1}</b> ${p.n}`).join(' · ') + `.${k === 'kt' ? ' Grey dashes: the same as the wind upstream.' : ''} Each dot is the mean of hours 7 to 11; its bar runs from the 10th to the 90th percentile, wide where eddies pass. Everything else as in: ${txt}.`
+    + `<details><summary>The numbers</summary><table class="fl-t"><tr><th>${SW[k][2]}</th>${at.map(p => `<th>${p.n}</th>`).join('')}</tr>${vals.map((v, n) => `<tr><th>${v}</th>${out[n].map(q => `<td>${q ? q[0].toFixed(0) + ' kt' : '–'}</td>`).join('')}</tr>`).join('')}</table></details>`; }
+
+// ---- controls
+const FMT = {kt: v => v + ' kt', dir: v => v + '°', base: v => v.toLocaleString() + ' m', dth: v => v + ' K'};
+const show = k => { $('fl-' + k).value = P[k]; $('fl-' + k + 'v').textContent = FMT[k](P[k]); };
+for (const k of Object.keys(FMT)) { $('fl-' + k).addEventListener('input', e => { stopEvent(); P[k] = +e.target.value; show(k); setup(false); mark(); paint(); }); show(k); }
+const PRE = {classic: [20, 70, 1800, 6], low: [24, 65, 1100, 9], high: [16, 75, 2800, 4], light: [11, 85, 2000, 6], strong: [30, 60, 1500, 7], today: G.today};
+// the setup in use is lit; move a slider off it and none is, press it again to go back
+function mark() { press('#fl-pre button', x => { const q = PRE[x.dataset.p]; return q[0] === P.kt && q[1] === P.dir && q[2] === P.base && q[3] === P.dth; }); }
+all('#fl-pre button', b => b.addEventListener('click', () => { stopEvent(); [P.kt, P.dir, P.base, P.dth] = PRE[b.dataset.p]; Object.keys(FMT).forEach(show); setup(true); mark(); paint(); }));
+function run(on) { running = on; $('fl-run').textContent = on ? 'Pause' : 'Run'; if (!on) pace.idle(); }
+$('fl-run').addEventListener('click', () => run(!running));
+$('fl-step').addEventListener('click', () => { run(false); for (let n = 0; n < 5; n++) { advance(60); for (const [Z, S] of A ? [[ZB, B], [ZA, A]] : [[ZB, B]]) Z.streaks(S, 60); } paint(); clock(); dyeNote(); });
+$('fl-reset').addEventListener('click', () => { stopEvent(); again(); paint(); });
+all('#fl-pace button', b => b.addEventListener('click', () => { pace.rate = b.dataset.v; press('#fl-pace button', x => x === b); }));
+all('#fl-view button', b => b.addEventListener('click', () => { VIEW = b.dataset.v; press('#fl-view button', x => x === b); if (A && cmp === 'diff') { cmp = 'side'; layout(); } key(); paint(); }));
+all('#fl-tool button', b => b.addEventListener('click', () => { TOOL = b.dataset.v; press('#fl-tool button', x => x === b); all('.fl-stage .o', o => { o.style.touchAction = TOOL === 'slice' ? 'none' : 'manipulation'; }); if (TOOL === 'slice') pane('side'); if (TOOL === 'probe') pane('graph');
+  $('fl-tool-t').textContent = {dye: 'Tap the map to release dye there.', probe: 'Tap the map to drop a probe (up to four; the oldest goes first).', slice: 'Drag across the map to draw the slice.'}[TOOL]; }));
+all('#fl-panes button', b => b.addEventListener('click', () => pane(b.dataset.v)));
+$('fl-wipe').addEventListener('click', () => { dyes = []; nDye = 0; ZA.dye = []; ZB.dye = []; dyeNote(); paint(); });
+// the islands
+const HK = ['hal', 'west', 'koh', 'big', 'small'], showH = () => HK.forEach(k => { $('fl-h-' + k).value = HT[k] * 100; $('fl-h-' + k + 'v').textContent = HT[k] ? Math.round(HT[k] * 100) + '%' : 'gone'; });
+const ISL = {all: {}, hal: {hal: 0}, koh: {koh: 0}, big: {koh: 0, big: 0}, none: {hal: 0, west: 0, koh: 0, big: 0, small: 0}};
+const markI = () => press('#fl-isl button', x => SHAPE === 'real' && HK.every(k => HT[k] === (ISL[x.dataset.v][k] === undefined ? 1 : ISL[x.dataset.v][k])));
+function toShape(s) { const ch = SHAPE !== s; SHAPE = s; $('fl-shape').value = s; $('fl-heights').hidden = s !== 'real'; newLand(); if (ch) { if (A) keep(false); home(); again(); } markI(); paint(); }
+for (const k of HK) $('fl-h-' + k).addEventListener('input', e => { HT[k] = +e.target.value / 100; showH(); newLand(); markI(); paint(); });
+all('#fl-isl button', b => b.addEventListener('click', () => { for (const k of HK) HT[k] = ISL[b.dataset.v][k] === undefined ? 1 : ISL[b.dataset.v][k]; showH(); toShape('real'); }));
+$('fl-shape').addEventListener('change', e => { stopEvent(); toShape(e.target.value); });
+// keep this run, and change the other
+function layout() { const two = A && cmp === 'side'; $('fl-a').hidden = !two; $('fl-stages').classList.toggle('two', !!two); $('fl-b').querySelector('.n').textContent = !A ? '' : two ? 'Now' : 'Now minus kept';
+  $('fl-cmp').hidden = !A; press('#fl-cmp button', x => x.dataset.v === cmp); $('fl-keep').textContent = A ? 'Stop comparing' : 'Keep this run and compare'; $('fl-keep-t').textContent = A ? `Kept: ${aText}. Now change the sliders or the islands: both run on in step.` : ''; key(); }
+function keep(on) { if (on) { aLand = Float32Array.from(land); aText = short(); A = FlowSim(NX, NY, G.dx, aLand); A.copy(B); ZA.dye = ZB.dye.map(p => ({...p})); for (const D of dyes) D.n[1] = D.n[0]; cmp = 'side'; } else { A = null; ZA.dye = []; } layout(); paint(); }
+$('fl-keep').addEventListener('click', () => keep(!A));
+all('#fl-cmp button', b => b.addEventListener('click', () => { cmp = b.dataset.v; layout(); ZB.clear(); paint(); }));
+$('fl-ev').addEventListener('change', e => { const t = e.target.value === 'turn'; $('fl-ev-a').value = t ? 50 : 15; $('fl-ev-b').value = t ? 90 : 25; all('.fl-ev-u', u => { u.textContent = t ? '°' : 'kt'; }); });
+$('fl-ev-go').addEventListener('click', startEvent); $('fl-sw-go').addEventListener('click', sweep);
+$('fl-ramp').style.background = 'linear-gradient(90deg,' + SPD.map(s => `rgb(${s[1]}) ${s[0] / 38 * 100}%`).join(',') + ')';
+all('.fl-div', e => { e.style.background = 'linear-gradient(90deg,' + DIV.map(s => `rgb(${s[1]}) ${(s[0] + 1) * 50}%`).join(',') + ')'; });
+const clock = () => { $('fl-clock').textContent = `Model time ${hm(B.t)}${forced || !running ? '' : paceNote(pace)}`; };
+
+// ================================================================ the side-view lab
+const S = LeeSim({}), M = {ridge: {ridge: 600}, koh: {at: [20.085, -155.717]}, hal: {at: [20.71, -156.25]}, west: {at: [20.89, -156.587]}};
+const Q = {m: 'ridge', share: 100, kt: 20, aloft: 35, base: 1500, dth: 6, slip: 0}, QF = {share: v => v + '%', kt: v => v + ' kt', aloft: v => v < 0 ? -v + ' kt, reversed' : v + ' kt', base: FMT.base, dth: FMT.dth};
+const QP = {trapped: ['ridge', 100, 20, 35, 1500, 6], short: ['koh', 30, 18, 30, 1300, 8], rotor: ['koh', 100, 20, 30, 1800, 6], long: ['ridge', 100, 24, 39, 1500, 4], up: ['ridge', 100, 20, 20, 2500, 2], crit: ['ridge', 100, 20, -10, 2500, 2]};
+let qView = 'w', qRun = true, theory = null, QT = []; const qp = pacer('normal'), LX = 8, RX = 56, TOPKM = 5;      // the part shown: clear of the damped ends and top
+for (let n = 0; n < 260; n++) QT.push({x: LX + Math.random() * (RX - LX), z: Math.random() * TOPKM, h: []});
+function qSet(reset) { S.set(Q); if (reset) { S.ground(leeGround(LAND, B0, M[Q.m], Q.share / 100)); S.reset(); } theory = leeModes(S);
+  press('#lw-pre button', x => { const q = QP[x.dataset.p]; return !Q.slip && ['m', 'share', 'kt', 'aloft', 'base', 'dth'].every((k, n) => Q[k] === q[n]); }); }
+const qShow = () => { $('lw-m').value = Q.m; for (const k in QF) { $('lw-' + k).value = Q[k]; $('lw-' + k + 'v').textContent = QF[k](Q[k]); } };
+for (const k in QF) $('lw-' + k).addEventListener('input', e => { Q[k] = +e.target.value; qShow(); });
+for (const k in QF) $('lw-' + k).addEventListener('change', () => { qSet(true); qPaint(); });      // a new setup starts from rest, so the run and the theory are for the same air
+$('lw-slip').addEventListener('change', e => { Q.slip = e.target.checked ? 1 : 0; qSet(true); qPaint(); });
+$('lw-m').addEventListener('change', e => { Q.m = e.target.value; qSet(true); qPaint(); });
+all('#lw-pre button', b => b.addEventListener('click', () => { [Q.m, Q.share, Q.kt, Q.aloft, Q.base, Q.dth] = QP[b.dataset.p]; Q.slip = 0; $('lw-slip').checked = false; qShow(); qSet(true); qPaint(); }));
+$('lw-take').addEventListener('click', () => { Q.kt = clamp(Math.round(P.kt), 5, 35); Q.base = clamp(P.base, 800, 3000); Q.dth = clamp(P.dth, 1, 12); qShow(); qSet(true); qPaint(); });
+function qRunSet(on) { qRun = on; $('lw-run').textContent = on ? 'Pause' : 'Run'; if (!on) qp.idle(); }
+$('lw-run').addEventListener('click', () => qRunSet(!qRun)); $('lw-reset').addEventListener('click', () => { S.reset(); qPaint(); });
+all('#lw-pace button', b => b.addEventListener('click', () => { qp.rate = b.dataset.v; press('#lw-pace button', x => x === b); }));
+all('#lw-view button', b => b.addEventListener('click', () => { qView = b.dataset.v; press('#lw-view button', x => x === b); $('lw-key').hidden = qView !== 'u'; $('lw-key2').hidden = qView === 'u'; qPaint(); }));
+$('lw-ramp').style.background = $('fl-ramp').style.background;
+const sm = document.createElement('canvas'); sm.width = 192; sm.height = TOPKM * 10; const smx = sm.getContext('2d'), smi = smx.createImageData(192, TOPKM * 10);
+function qPaint() { const [x, w, h] = sheet($('lw-field')), ink = INK(); if (!w) return; const L = 40, R = 8, strip = 74, T = 8, H = h - strip - 40, X = km => L + (km - LX) / (RX - LX) * (w - L - R), Y = z => T + H - z / TOPKM * H, i0 = LX * 4, d = smi.data;
+  for (let k = 0; k < TOPKM * 10; k++) for (let i = 0; i < 192; i++) { const n = k * S.NX + i + i0, c = qView === 'u' ? (S.u[n] < 0 ? [120, 40, 130] : ramp(SPD, S.u[n] * KT)) : ramp(DIV, .5 * (S.w[n] + S.w[n + S.NX]) / 3), o = ((TOPKM * 10 - 1 - k) * 192 + i) * 4; d[o] = c[0]; d[o + 1] = c[1]; d[o + 2] = c[2]; d[o + 3] = 255; }
+  smx.putImageData(smi, 0, 0); x.imageSmoothingEnabled = true; x.save(); x.beginPath(); x.rect(L, T, w - L - R, H); x.clip(); x.drawImage(sm, L, T, w - L - R, H);
+  // lines of equal potential temperature: in dry smooth flow the air moves along them
+  x.lineWidth = 1; const lid = S.thetaAt(S.p.base + 150);
+  for (const [lv, big] of [[298.6, 0], ...Array.from({length: 9}, (_, n) => [lid + S.p.dth / 2 + .5 + n * 2, 0]), [lid, 1]]) { x.strokeStyle = big ? '#111' : 'rgba(20,20,20,.5)'; x.lineWidth = big ? 2.4 : 1; x.beginPath();
+    for (let k = 0; k < TOPKM * 10; k++) for (let i = i0; i < i0 + 191; i++) { const n = k * S.NX + i, q = [S.th[n], S.th[n + 1], S.th[n + S.NX + 1], S.th[n + S.NX]]; if ((q[0] < lv) === (q[1] < lv) && (q[1] < lv) === (q[2] < lv) && (q[2] < lv) === (q[3] < lv)) continue;
+      const e = [[0, 0], [1, 0], [1, 1], [0, 1]], pt = []; for (let a = 0; a < 4; a++) { const b = (a + 1) % 4; if ((q[a] < lv) !== (q[b] < lv)) { const f = (lv - q[a]) / (q[b] - q[a]); pt.push([X((i + .5 + e[a][0] + f * (e[b][0] - e[a][0])) / 4), Y((k + .5 + e[a][1] + f * (e[b][1] - e[a][1])) / 10)]); } }
+      for (let a = 0; a + 1 < pt.length; a += 2) { x.moveTo(...pt[a]); x.lineTo(...pt[a + 1]); } } x.stroke(); }
+  if (!still) { x.strokeStyle = 'rgba(255,255,255,.8)'; x.lineWidth = 1.2; x.beginPath(); for (const p of QT) p.h.forEach((q, n) => x[n ? 'lineTo' : 'moveTo'](X(q[0]), Y(q[1]))); x.stroke(); }
+  x.fillStyle = '#7d7264'; x.beginPath(); x.moveTo(X(LX), Y(0)); for (let i = i0; i <= i0 + 192; i++) x.lineTo(X(i / 4), Y(S.g[i] / 1000)); x.lineTo(X(RX), Y(0)); x.fill(); x.restore();
+  x.fillStyle = ink; x.strokeStyle = ink; x.textAlign = 'right'; for (let z = 0; z <= TOPKM; z++) x.fillText(z + ' km', L - 4, Y(z) + 4);
+  // the wind just above the ground
+  const y1 = h - 34, y0 = y1 - strip + 14, sp = Array.from({length: 193}, (_, i) => S.surface(i + i0) * KT), top = Math.max(30, Math.ceil(Math.max(...sp) / 10) * 10), low = Math.min(0, Math.floor(Math.min(...sp) / 10) * 10), V = v => y1 - (v - low) / (top - low) * (y1 - y0);
+  for (const v of [low, 0, top]) { x.globalAlpha = .25; x.lineWidth = 1; x.beginPath(); x.moveTo(L, V(v)); x.lineTo(w - R, V(v)); x.stroke(); x.globalAlpha = .8; if (v || !low || V(0) - y0 > 12) x.fillText(v + ' kt', L - 4, V(v) + 4); }
+  x.globalAlpha = 1; x.strokeStyle = LINES[1]; x.lineWidth = 2; x.beginPath(); sp.forEach((v, i) => x[i ? 'lineTo' : 'moveTo'](X(LX + i / 4), V(v))); x.stroke();
+  x.textAlign = 'center'; x.globalAlpha = .8; for (let q = -10; q <= 35; q += w < 480 ? 10 : 5) x.fillText(q, X(20 + q), h - 18); x.fillText(w < 480 ? 'km downwind · blue: wind at the ground' : 'km downwind of the summit · blue: the wind just above the ground', L + (w - L - R) / 2, h - 3); x.globalAlpha = 1; }
+function qTell() { const c = S.crests(23, 54, Math.min(S.p.base * .6, 1200)), sp = []; let on = -1; for (let i = 92; i < 216; i++) sp.push(S.surface(i) * KT);
+  let lo = sp.indexOf(Math.min(...sp)); const rot = sp[lo] < -1, t = theory;
+  const land0 = S.g.reduce((a, g, i) => g > 0 && i < 216 ? i : a, 0), sea = []; for (let i = Math.max(land0 + 4, 92); i < 216; i++) sea.push(S.surface(i) * KT);
+  const waves = c.at.length > 2 && c.w > .25;
+  $('lw-out').innerHTML = `<b>Model time ${hm(S.t)}</b>${paceNote(qp)}<br>` + (S.t < 3600 ? 'Still settling: the waves need an hour or two.<br>' : '')
+    + `<b>Waves in this run:</b> ${waves ? `about ${c.km.toFixed(0)} km (${(c.km / 1.852).toFixed(1)} nm) apart, the air rising and sinking at up to ${(c.w * KT).toFixed(1)} kt` : 'no regular train'}<br>`
+    + `<b>Theory for small waves in this air:</b> ${t.critical ? `the wind falls to nothing about ${(t.critical / 1000).toFixed(1)} km up, and waves are absorbed there; the theory's trapped waves do not apply` : t.km.length ? t.km.map(k => k.toFixed(1)).join(' and ') + ' km apart, trapped below' : 'none trapped; they fade or leak upward'}<br>`
+    + (sea.length > 8 ? `<b>Over the sea in the lee:</b> ${Math.min(...sea).toFixed(0).replace('-', '−')} to ${Math.max(...sea).toFixed(0)} kt just above the water<br>` : '')
+    + `<b>Rotor:</b> ${rot ? `yes: the wind at the ground blows backwards, up to ${(-sp[lo]).toFixed(0)} kt, about ${Math.round((92 + lo) / 4 - 20)} km downwind of the summit` : 'none: the wind at the ground keeps its direction'}`; }
+function qSay() { const t = theory, c = S.crests(23, 54, Math.min(S.p.base * .6, 1200)), out = [], train = c.at.length > 2 && c.w > .25; let lo = 99; for (let i = 92; i < 216; i++) lo = Math.min(lo, S.surface(i) * KT);
+  out.push(qView === 'w' ? 'Blue air is sinking, red is rising.' + (lo < -1 ? '' : ' The pattern stands still while the air blows through it.') : 'The colour is the wind from left to right; purple blows backwards.');
+  if (S.t < 3600) out.push('The first waves are still forming.');
+  else if (train) out.push('A row of waves runs downwind. Follow the blue line below: the wind at the ground is stronger where the lid dips and weaker where it rises.');
+  else out.push('There is no steady row of waves downwind.');
+  if (t.critical) out.push(`Above about ${(t.critical / 1000).toFixed(1)} km the wind blows the other way. ${train ? 'The waves here ride the lid below and never reach that level; one climbing higher would be absorbed there.' : 'Waves can\'t pass the level where the wind is nothing: they are absorbed or turned back there. Compare with Weak lid, where they climb away.'}`);
+  else if (!t.km.length) out.push(train ? 'This row is leaking upward as it goes, so it weakens downwind: theory finds nothing to hold it for good.' : 'Theory finds nothing to trap small waves in this air, so what the mountain makes escapes upward or fades.');
+  else if (train || S.t < 3600) out.push('The waves ride on the lid like ripples on water, and the air above cannot carry them away, so they run on downwind.');
+  else out.push(t.km[0] < 4 ? 'Theory allows a trapped wave, but one so short that this broad mountain barely starts it.' : 'Theory allows a trapped wave here, but this run has no clear row of them.');
+  if (S.p.slip) out.push('With no friction at the ground the lowest air is never slowed, so it cannot turn back: no rotor.');
+  if (lo < -1) out.push('Where the wind at the ground turns negative, air is rolling over: a rotor. Real ones are gusty and dangerous to aircraft; none has been measured at the sea in the channel, though little there could detect one.');
+  if (Q.m !== 'ridge' && Q.share > 60) out.push('Most real air would go round this mountain, so the true waves are weaker: try a smaller share.');
+  const s = out.join(' '), el = $('lw-say'); if (el.textContent !== s) el.textContent = s; }
+function qDrift(dt) { for (const p of QT) { const i = clamp(Math.floor(p.x * 4), 0, 254), k = clamp(Math.floor(p.z * 10), 0, 78), n = k * S.NX + i; p.x += S.u[n] * dt / 1000; p.z += .5 * (S.w[n] + S.w[n + S.NX]) * dt / 1000; p.h.push([p.x, p.z]); if (p.h.length > 12) p.h.shift();
+  if (p.x > RX || p.x < LX || p.z > TOPKM || p.z < S.g[i] / 1000 || Math.random() < .002) { p.x = Math.random() < .5 ? LX : LX + Math.random() * (RX - LX); p.z = Math.random() * TOPKM; p.h = []; } } }
+
+// ================================================================ the clockwork: each lab runs only while it is on screen
+const seen = {}, io = new IntersectionObserver(es => es.forEach(e => { seen[e.target.id] = e.isIntersecting; })); io.observe($('fl-wrap')); io.observe($('lw-wrap'));
+home(); setup(true); mark(); showH(); markI(); layout(); pane('graph'); qShow(); qSet(true);
+let n = 0;
+function loop(now) { n++;
+  if (seen['fl-wrap'] && running) { const d = pace.go(now, advance, forced); eventTick(); paint(); ZB.streaks(B, A && cmp === 'diff' ? 0 : d); if (A && cmp === 'side') ZA.streaks(A, d); if (n % 10 === 0) { clock(); dyeNote(); } if (n % 30 === 0) say(); } else pace.idle();
+  if (seen['lw-wrap'] && qRun) { const d = qp.go(now, s => { const to = S.t + s; while (to - S.t > .3) S.step(to - S.t); return s; }); if (!still) qDrift(d); qPaint(); if (n % 12 === 0) qTell(); if (n % 40 === 0) qSay(); } else qp.idle();
+  requestAnimationFrame(loop); }
+requestAnimationFrame(loop);
+const redraw = () => { paint(); say(); qPaint(); qTell(); qSay(); drawSweep(); }; addEventListener('themechange', () => setTimeout(redraw)); addEventListener('resize', redraw); redraw(); clock();
+window.FL = {B, S, P, Q, advance, redraw, eventTick, get A() { return A; }, get ev() { return EV; }, get dye() { return ZB.dye.length; }};
+})();
+</script>
+<script>
+(function(){
+  var btn = document.getElementById('theme-toggle'), root = document.documentElement;
+  function prefs(){ try { return JSON.parse(localStorage.getItem('prefs') || '{}') || {}; } catch (e) { return {}; } }
+  function isDark(){
+    var t = root.getAttribute('data-theme');
+    if (t) return t === 'dark';
+    return !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+  }
+  function label(){ if (btn) btn.textContent = isDark() ? 'Light' : 'Dark'; }
+  function apply(theme){
+    if (theme === 'dark' || theme === 'light') root.setAttribute('data-theme', theme); else root.removeAttribute('data-theme');
+    label();
+    window.dispatchEvent(new Event('themechange'));
+  }
+  if (btn) btn.addEventListener('click', function(){
+    var next = isDark() ? 'light' : 'dark', p = prefs();
+    p.theme = next;
+    try { localStorage.setItem('prefs', JSON.stringify(p)); } catch (e) {}
+    apply(next);
+  });
+  // another page on the site changed it (e.g. the briefing around a framed map viewer)
+  window.addEventListener('storage', function(e){ if (e.key === 'prefs') apply(prefs().theme); });
+  if (window.matchMedia) {
+    var mq = matchMedia('(prefers-color-scheme: dark)');
+    var onChange = function(){ if (!root.getAttribute('data-theme')) apply(null); };
+    if (mq.addEventListener) mq.addEventListener('change', onChange); else if (mq.addListener) mq.addListener(onChange);
+  }
+  label();
+})();
+</script><script>
+(function(){
+  if (!window.MutationObserver) return;
+  var all = [];
+  function grow(e){
+    var w = e.clientWidth; if (!w) return;
+    if (Math.abs(w - (e.steadyW || 0)) > 1) { e.steadyW = w; e.steadyH = 0; e.style.minHeight = ''; }
+    var h = Math.ceil(e.getBoundingClientRect().height);
+    if (h > (e.steadyH || 0)) { e.steadyH = h; e.style.boxSizing = 'border-box'; e.style.minHeight = h + 'px'; }
+  }
+  function free(){ all.forEach(function(e){ e.steadyH = 0; e.style.minHeight = ''; }); }
+  function start(){
+    all = [].slice.call(document.querySelectorAll('.tsc-readout,.mc-readout,.cn-map,#cn-legend,#cn-mapcap,.g-les-say,.les-f-say,#fp-m-note,#fp-m-voy,#fp-m-wr,#fp-m-cr,#fp-m-sr,#fp-hm-c,#sim-out,#sim-sens,#sim-cases,.ld-out,#ld-msg,#vf-recentbox,#hs-read,#hs-sum'));
+    all.forEach(function(e){ new MutationObserver(function(){ grow(e); }).observe(e, {childList: true, subtree: true, characterData: true}); });
+    document.addEventListener('click', function(ev){ if (ev.target.closest && ev.target.closest('button,select,input[type=checkbox]')) free(); }, true);
+    window.addEventListener('resize', free);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script><script>
+(function(){
+  if (!window.PointerEvent) return;
+  var hosts = '.dv-chart,#share-chart,#high-map,#tornado,#dir-chart,#radar-chart,#lags,#sim-sens,#sim-chan,.gl-plot,.gl-looks,#ascat-buoy,#ascat-drift,#coverage,#sar-chart,#doppler-chart,#stations-chart,#goes-channel,#goes-buoy,#cyg-chart,#scores-chart,#sr-pattern,#sr-prof,#sr-vs-a,#sr-vs-s,#sr-shear,#sr-calm,#sr-scene,#cn-chart,#cn-map', last = null, host = null;
+  function tell(el, type, e){ el.dispatchEvent(new MouseEvent(type, {bubbles: type === 'mousemove', clientX: e.clientX, clientY: e.clientY, view: window})); }
+  function leave(e){ if (last) tell(last, 'mouseleave', e); last = null; }
+  function read(e){
+    if (e.pointerType === 'mouse') return;
+    if (e.type === 'pointerdown') { var h = e.isPrimary && e.target.closest ? e.target.closest(hosts) : null; if (h !== host) leave(e); host = h; }
+    if (!host || !e.isPrimary) return;
+    var el = document.elementFromPoint(e.clientX, e.clientY);
+    if (!el || !host.contains(el)) return;
+    if (last && last !== el) leave(e);
+    last = el; tell(el, 'mousemove', e);
+    document.querySelectorAll('.dv-tip,.gl-tip,.cn-tip').forEach(function(t){            // above the finger, not under it
+      if (getComputedStyle(t).display === 'none') return;
+      var fixed = getComputedStyle(t).position === 'fixed', y = e.clientY - t.offsetHeight - 28;
+      if (y > 4) t.style.top = (y + (fixed ? 0 : window.scrollY)) + 'px';
+    });
+  }
+  document.addEventListener('pointerdown', read, {passive: true});
+  document.addEventListener('pointermove', read, {passive: true});
+  document.addEventListener('pointercancel', function(e){ if (e.pointerType !== 'mouse' && host) { leave(e); host = null; } });   // the page took the finger to scroll
+})();
+</script></body></html>

@@ -1,0 +1,6 @@
+Forecast (+24h) valid: 2027-01-03 12:00 UTC / 2027-01-03 02:00 HST
+  Channel-point geostrophic (from PRMSL plane fit)
+    (All directions in degrees true; Isobars ~ ≈ geostrophic to-direction + 90°; channel axis ~066°/246° T)
+    Speed: 26.7 kt | Dir (from): 121° true | Angle to axis: 55° | Isobars ~31° true | Alignment: Moderate
+    Components (kt): along-axis≈15.2, across-axis≈22.0
+  Fit diag: n=97, ocean=67% | R²=0.96, RMS=0.18 hPa, cond=4.27e+04 | stability: Vg±0.2 kt, angle±0° | Quality: Moderate

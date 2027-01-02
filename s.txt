@@ -1,0 +1,63 @@
+ALENUIHAHA CHANNEL - SHORT TEXT
+Education only; may have errors.
+Official forecast: NWS Honolulu.
+Built Sat 2 Jan 06:49 HST; next about 18:30.
+
+IN FORCE (NWS)
+Small Craft Advisory to Sun 06:00: channel,
+ Big Island leeward
+
+MEASURED OR ESTIMATED
+Channel Sat 06:21: typical 26 kt (estimate,
+ often 2 off)
+Buoy 51000 (220 nm NE) Sat 05:40: 10 kt gust
+ 14 from E
+Buoy 51002 (220 nm SSW) Sat 05:40: 19 kt gust
+ 25 from E
+
+NEXT 48 H: wind, gusts kt; mid-channel sea ft
+HST       NWS   MODELS GUSTS NWSg SEA
+Sat 06-12 20-25 24-28  35-40 34   8
+Sat 12-18 20-25 24-26  33-39 33   7
+Sat 18-24 20-25 24-26  32-37 32   7
+Sun 00-06 20-25 21-24  31-36 31   7
+Sun 06-12 15-20 22-25  31-36 28   7
+Sun 12-18 15-20 19-24  28-33 26   7
+Sun 18-24 15-20 18-21  27-31 23   6
+Mon 00-06 10-15 14-18  20-24 16   5
+Wind: Trades, from the north-east to east, in
+ every quarter.
+5-day peak: Sat 06-12, models 24-28, gusts
+ 35-40
+
+SEA Sat 06h ft, model: NE end 9, mid 7, SW
+ end 5. Swell at NE end 4 at 13 s from N
+Dark 18:20, light 06:37; moon down today
+ 14:00, moon up tomorrow 03:42 (22% lit)
+
+NWS CHANNEL FORECAST, shortened, Sat 03:30
+replaced by Sat 16:15
+Today: ENE 20-25 kt; seas 6-8 ft.
+Tonight: ENE 20-25 kt; seas 6-7 ft.
+Sun: ENE 15-20 kt; seas 5-7 ft.
+Sun Night: E 15-20 kt, easing to 10-15 kt
+ after midnight; seas 4-6 ft.
+Mon: ESE 7-10 kt; seas 3-5 ft.
+Mon Night: Winds variable less than 10 kt;
+ seas 3-4 ft.
+Tue: Winds variable less than 10 kt; seas 3-5
+ ft.
+Wed: ENE 10-15 kt; seas 5-7 ft.
+
+LATER: windiest part, kt; chance of 25, 30
+DAY    08h 20h RANGE  GUST  25+ 30+ NO TRADES
+Wed 06 12  12  9-15   16-18 <1  <1  28% SE
+Thu 07 12  15  8-19   20-23 <1  <1  31%
+Fri 08 17  18  12-22  22-26 2   <1  8%
+Sat 09 16  18  11-22  23-26 1   <1  8%
+Sun 10 18  17  12-22  23-26 2   <1  6%*
+Mon 11 16  16  10-21  20-23 1   <1  39% SE*
+
+Full text (about 55 kB):
+fp-sea.github.io/alenuihaha-briefing-live/sea.txt
+END OF SHORT TEXT

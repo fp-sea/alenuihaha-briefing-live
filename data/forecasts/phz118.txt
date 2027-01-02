@@ -1,0 +1,41 @@
+Expires:202701030215;;135104
+FZHW50 PHFO 021330
+CWFHFO
+
+Coastal Waters Forecast
+National Weather Service Honolulu HI
+330 AM HST Sat Jan 2 2027
+
+Hawaiian coastal waters within 40 nautical miles including the
+Hawaiian Islands Humpback Whale National Marine Sanctuary.
+
+
+PHZ118-030215-
+Maui County Leeward Waters-
+330 AM HST Sat Jan 2 2027
+
+.TODAY...East northeast winds 15 to 20 knots. Seas 4 to 6 feet.
+Wave Detail: East southeast 5 feet at 7 seconds. 
+.TONIGHT...East northeast winds 15 to 20 knots. Seas 4 to 6 feet.
+Wave Detail: East southeast 5 feet at 7 seconds. 
+.SUNDAY...East northeast winds 10 to 15 knots. Seas 4 to 6 feet.
+Wave Detail: East southeast 4 feet at 6 seconds and north
+northwest 4 feet at 15 seconds. 
+.SUNDAY NIGHT...East northeast winds 7 to 10 knots. Seas 3 to
+5 feet. Wave Detail: North northwest 4 feet at 14 seconds and
+east southeast 3 feet at 4 seconds. 
+.MONDAY...East southeast winds 7 to 10 knots in the morning,
+becoming variable less than 10 knots. Seas 3 to 5 feet. Wave
+Detail: North northwest 3 feet at 13 seconds. 
+.MONDAY NIGHT...Winds variable less than 10 knots. Seas 3 to
+4 feet. Wave Detail: North northwest 3 feet at 13 seconds. 
+.TUESDAY...Winds variable less than 10 knots. Seas 3 to 5 feet.
+Wave Detail: North northwest 4 feet at 16 seconds. 
+.WEDNESDAY...Northeast winds 7 to 10 knots in the morning,
+becoming variable less than 10 knots, then becoming north
+northeast 7 to 10 knots after midnight. Seas 5 to 7 feet. Wave
+Detail: Northwest 7 feet at 16 seconds.  
+
+$$
+
+

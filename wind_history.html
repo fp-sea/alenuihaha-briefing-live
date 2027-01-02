@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wind history in the Alenuihāhā Channel</title>
+<script>
+(function(){try{var p=JSON.parse(localStorage.getItem('prefs')||'{}')||{};
+if(p.theme==='dark'||p.theme==='light')document.documentElement.setAttribute('data-theme',p.theme);}catch(e){}})();
+</script><style>
+.theme-toggle{position:fixed;top:10px;right:12px;z-index:50;font:inherit;font-size:13px;padding:5px 12px;
+  border:1px solid #c3cad3;border-radius:16px;background:#fff;color:#222;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+@media (max-width:700px){.theme-toggle{position:absolute}}   /* on a phone it scrolls away instead of covering the text */
+@media print{.theme-toggle{display:none}}
+:where(button,select,summary,input[type=range]){touch-action:manipulation}   /* a second quick tap is a second press, not a page zoom */
+@media (pointer:coarse){:where(button,select){min-height:36px;min-width:36px}:where(input[type=range]){min-height:32px}button.fp-plb::after{content:"";position:absolute;inset:-9px}}
+*{box-sizing:border-box}:root{--ok:#e6f4ea;--oki:#1e6b34;--warn:#fff4e0;--warni:#8a5a00;--bad:#fde8e8;--badi:#9b1c1c;--bg:#f3f6f9;--pan:#fff;--ink:#1f2b38;--dim:#586879;--line:#dbe2ea;--link:#1b5f9e;--head:#14304d;
+--l0:#dff2e4;--l0i:#1c5a30;--l1:#dfeaf8;--l1i:#1d4373;--l2:#f6f0c0;--l2i:#574d00;--l3:#ffdcb5;--l3i:#743b00;--l4:#fbcfca;--l4i:#821a12;--l5:#ead2f6;--l5i:#581a78;--late:#8a5a00}
+html[data-theme=dark]{--ch-grid:#2a333e;--ch-axis:#9aa7b4;--ch-ink:#d3dae2;--ch-day:#465261;--ch-now:#7cb7ff;--ch-cursor:#e6edf3;--ch-halo:#0f141a;--ok:#1d3a27;--oki:#9be3b0;--warn:#4a3a14;--warni:#ffd98a;--bad:#4a1f1f;--badi:#ffb4b4;--bg:#0f141a;--pan:#161c24;--ink:#dde4ec;--dim:#9aa7b4;--line:#2c3643;--link:#7cb7ff;--head:#eef3f8;
+--l0:#1d3a27;--l0i:#a9e6bb;--l1:#1b2f4a;--l1i:#b5d3f7;--l2:#39390f;--l2i:#f0ea9c;--l3:#5a2f0c;--l3i:#ffd0a0;--l4:#5a1d1d;--l4i:#ffc0bc;--l5:#43185a;--l5i:#eac4ff;--late:#ffd98a;color-scheme:dark}@media(prefers-color-scheme:dark){html:not([data-theme=light]){--ch-grid:#2a333e;--ch-axis:#9aa7b4;--ch-ink:#d3dae2;--ch-day:#465261;--ch-now:#7cb7ff;--ch-cursor:#e6edf3;--ch-halo:#0f141a;--ok:#1d3a27;--oki:#9be3b0;--warn:#4a3a14;--warni:#ffd98a;--bad:#4a1f1f;--badi:#ffb4b4;--bg:#0f141a;--pan:#161c24;--ink:#dde4ec;--dim:#9aa7b4;--line:#2c3643;--link:#7cb7ff;--head:#eef3f8;
+--l0:#1d3a27;--l0i:#a9e6bb;--l1:#1b2f4a;--l1i:#b5d3f7;--l2:#39390f;--l2i:#f0ea9c;--l3:#5a2f0c;--l3i:#ffd0a0;--l4:#5a1d1d;--l4i:#ffc0bc;--l5:#43185a;--l5i:#eac4ff;--late:#ffd98a;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.w{max-width:1240px;margin:0 auto;padding:14px 20px 48px}a{color:var(--link)}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+header{padding-right:76px}.about{margin:8px -76px 0 0;font-size:14px;line-height:1.45;color:var(--dim);max-width:110ch}.about b{color:inherit}.mark{font:700 13px ui-monospace,Menlo,monospace;letter-spacing:.05em;text-decoration:none;color:var(--dim)}
+h1{font-size:28px;line-height:1.15;margin:2px 0 2px;color:var(--head);text-wrap:balance}.built{margin:0;color:var(--dim);font-size:14px}
+.top{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}.top a{padding:7px 14px;border:1px solid var(--line);border-radius:6px;background:var(--pan);text-decoration:none;font-size:14px;font-weight:600}
+.top a.pri{background:#1b5f9e;border-color:#1b5f9e;color:#fff}
+.also{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 18px;margin:10px 0 0;font-size:14px}.also span{color:var(--dim)}.also a{padding:3px 0}
+html .theme-toggle{position:absolute}section{margin-top:26px}h2{font-size:19px;margin:0;color:var(--head)}.sh{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;margin-bottom:10px}.sh>a,.sh>span{font-size:13.5px}.sh span{color:var(--dim)}
+.al-line{margin:0 0 8px;padding:8px 12px;border-radius:6px;font-size:14.5px;background:var(--l3);color:var(--l3i)}.al-warn{background:var(--l4);color:var(--l4i)}.al-line .mc-dim{opacity:.85}.trop{margin:0 0 10px;font-size:14px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));border:1px solid var(--line);border-radius:8px;background:var(--pan);overflow:hidden}
+.fig{padding:10px 14px 11px;text-decoration:none;color:inherit;border-left:1px solid var(--line);display:block}.fig:first-child{border-left:0}
+.fl{display:block;font-size:13px;color:var(--dim)}.fv{display:block;font-size:31px;font-weight:700;line-height:1.15;color:var(--head);font-variant-numeric:tabular-nums}.fv i{font:600 15px inherit;font-style:normal;font-size:15px;margin-left:4px;color:var(--dim)}.fs{display:block;font-size:13px;color:var(--dim)}
+.say{margin:12px 0 10px;font-size:15.5px;max-width:none}
+.qt{border-collapse:separate;border-spacing:3px;width:calc(100% + 6px);margin:0 -3px;table-layout:fixed;font-variant-numeric:tabular-nums}.qt th{font-weight:600;font-size:13px;text-align:center;padding:2px}.qt th:first-child{width:70px;text-align:left;font-weight:400;color:var(--dim)}.qt thead span{font-weight:400;color:var(--dim)}
+.q{border-radius:5px;text-align:center;padding:5px 2px}.q b{display:block;font-size:17px;line-height:1.2}.q small{font-size:12px;white-space:nowrap}.gu{display:block;font-size:12.5px;font-weight:600;line-height:1.3;white-space:nowrap}.gs{display:none}
+.dr{display:block;font-style:normal;font-weight:700;font-size:12.5px;line-height:1.25;text-decoration:underline;text-underline-offset:2px}.q-none{background:transparent}.q-thin{outline:1.5px dashed currentColor;outline-offset:-3px}
+.lv-light{background:var(--l0);color:var(--l0i)}.lv-moderate{background:var(--l1);color:var(--l1i)}.lv-fresh{background:var(--l2);color:var(--l2i)}.lv-sca{background:var(--l3);color:var(--l3i)}.lv-strong{background:var(--l4);color:var(--l4i)}.lv-gale{background:var(--l5);color:var(--l5i)}
+.key{font-size:13px;color:var(--dim);margin:6px 0 0;max-width:none}.key i{font-style:normal;border-radius:4px;padding:1px 6px;margin-right:4px;white-space:nowrap}
+.opc-matrix{overflow-x:auto}.opc-matrix table{border-collapse:collapse;width:100%;table-layout:fixed;background:var(--pan)}.opc-matrix th,.opc-matrix td{padding:4px;border:1px solid var(--line);vertical-align:top;text-align:left}.opc-matrix th{background:#2b6cb0;color:#fff;text-align:center;font-size:14px}.opc-matrix th:first-child{width:112px}
+.opc-row-head strong{color:var(--head);font-size:14px}.opc-row-head small{display:block;color:var(--dim);font-size:12px;margin-top:4px}.opc-cell img{display:block;width:100%;height:auto;background:#fff;cursor:zoom-in}.opc-meta{font-size:12.5px;line-height:1.35;margin-top:4px}.opc-empty{color:var(--dim);font-size:12.5px}.state-stale img{opacity:.55}
+.opc-badge{display:inline-block;padding:1px 6px;border-radius:3px;font-size:12px;margin:2px 4px 0 0}.opc-badge.fresh{background:var(--ok);color:var(--oki)}.opc-badge.late{background:var(--warn);color:var(--warni)}.opc-badge.stale{background:var(--bad);color:var(--badi);font-weight:700}.opc-flag{color:var(--late)}
+.op-when{position:sticky;top:0;z-index:3;background:var(--bg);padding:6px 0;margin-bottom:4px}   /* stays in reach over stacked charts */
+.now{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:14px 26px;margin-top:14px}.now .buoylive{margin:0}.note{font-size:13px;color:var(--dim);margin:6px 0 0}
+.cn-live-ctl{margin-top:10px}.cn-live-ctl button,.cn-live button{border:1px solid var(--link);color:var(--link);background:none;border-radius:6px;padding:8px 12px;cursor:pointer;font:inherit;font-size:14px;font-weight:600}.cn-live-ctl button:disabled{opacity:.6}.cn-live-ctl .cn-dim{display:block;margin-top:4px}.cn-dim{font-size:13px;color:var(--dim)}
+.cn-live{border-left:4px solid var(--link);background:var(--pan);padding:6px 10px;margin:8px 0;font-size:14px}.cn-live p{margin:4px 0}.cn-flag{display:inline-block;background:var(--warn);color:var(--warni);border-radius:6px;padding:1px 7px;font-size:13px}
+.two{display:grid;grid-template-columns:1.35fr 1fr;gap:26px}.chips{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:8px;background:var(--pan);overflow:hidden}.chip{padding:9px 14px;text-decoration:none;color:inherit}.chip:nth-child(even){border-left:1px solid var(--line)}.chip:nth-child(n+3){border-top:1px solid var(--line)}.chip b{font-size:20px;color:var(--head)}.tr{display:block;font-size:13px}
+.wcl{margin:0;padding-left:18px}.wcl li{margin:0 0 5px}
+.scroll{overflow-x:auto}.tt{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}.tt th,.tt td{padding:5px 6px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}.tt th:first-child{text-align:left;font-weight:400;color:var(--dim);position:sticky;left:0;background:var(--bg)}.tt b{font-size:16px;display:block}.tt small{color:var(--dim)}.far{opacity:.62}
+.dir{border-top:2px solid var(--line);padding-top:16px}.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 26px}.c3{grid-template-columns:repeat(3,1fr)}h3{margin:0 0 4px;font-size:14px;color:var(--head)}.g ul{list-style:none;margin:0;padding:0}.g li{padding:3px 0;font-size:14.5px}.g small{color:var(--dim);font-size:12.5px}.d li{padding:4px 0}.d small{display:block;font-size:13px}
+footer{margin-top:30px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--dim)}
+dialog{border:0;padding:0;background:#0b1016;color:#e6edf3;width:min(1240px,100vw);max-width:100vw;max-height:100dvh;border-radius:8px}dialog::backdrop{background:rgba(5,9,14,.82)}
+.lbt{display:flex;gap:10px;align-items:center;padding:8px 12px;flex-wrap:wrap}.lbt div{flex:1 1 180px}.lbt b{display:block}.lbt span{font-size:13px;color:#a9b6c3}.lbt button{font:600 14px inherit;font-family:inherit;min-width:44px;min-height:40px;padding:0 12px;border-radius:6px;border:1px solid #3a4656;background:#1c2430;color:#e6edf3;cursor:pointer}.lbt button:disabled{opacity:.35}
+.lbi{overflow:auto;max-height:calc(100dvh - 70px);background:#fff}.lbi img{display:block;width:100%;height:auto}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+@media(max-width:900px){.cols,.c3{grid-template-columns:1fr 1fr}.two,.now{grid-template-columns:1fr}}
+@media(max-width:640px){.w{padding:12px 14px 40px}h1{font-size:23px}.figs{grid-template-columns:1fr 1fr}.fig{padding:8px 11px 9px}.fig:nth-child(odd){border-left:0}.fig:nth-child(n+3){border-top:1px solid var(--line)}.fv{font-size:26px}
+.qt th:first-child{width:52px;font-size:12px}.qt thead span{display:block}.q{padding:5px 0}.q b{font-size:13px}.q small{font-size:11.5px}.nl,.gl{display:none}.gs{display:inline}.gu{font-size:11.5px}.theme-toggle{padding:9px 13px}
+.opc-matrix{margin:0 -14px;padding:0 14px 4px}.opc-matrix table{width:1290px}.opc-matrix th:first-child{width:90px}
+main{display:flex;flex-direction:column}main>section{min-width:0}#fp-channel,#fp-charts{order:-1}      /* on a phone the Pacific charts come before the wind history */
+.top a{padding:10px 13px}.also{flex-wrap:nowrap;overflow-x:auto;gap:0 16px;margin-top:6px}.also>*{white-space:nowrap;flex:none}.also a{padding:9px 0}.g li{padding:6px 0}.lbi img{width:190%;max-width:none}}
+@media(max-width:420px){.cols:not(.keep){grid-template-columns:1fr}.c3{grid-template-columns:1fr}}
+@media print{.top,.also,dialog{display:none}}
+.lv-none{color:var(--dim)}
+html[data-theme=dark] .theme-toggle{background:#1c2430;border-color:#3a4656;color:#d8dee6}
+@media(prefers-color-scheme:dark){html:not([data-theme=light]) .theme-toggle{background:#1c2430;border-color:#3a4656;color:#d8dee6}}
+</style><style>.gd,html .gd:visited{display:inline-block;margin-left:8px;padding:2px 8px;border:1px solid currentColor;border-radius:9px;font:500 12px/1.3 system-ui,sans-serif;letter-spacing:0;text-decoration:none;opacity:.75;vertical-align:middle;white-space:nowrap}.gd:hover,.gd:focus-visible{opacity:1}@media print{.gd{display:none}}</style></head><body><button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch between light and dark">Dark</button><style>.home-link{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:7px;
+min-height:42px;box-sizing:border-box;padding:0 16px 0 12px;border-radius:21px;background:#1d3557;border:1px solid #ffffff59;box-shadow:0 2px 8px #0005;font:600 14px/1 system-ui,sans-serif;text-decoration:none}
+html .home-link,html .home-link:visited{color:#fff!important}.home-link:hover{background:#2b5a8c}.home-link:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+.home-link::before{content:"";width:18px;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%23fff' d='M10 2 1.5 9.6h2.3V18h4.4v-5h3.6v5h4.4V9.6h2.3z'/%3E%3C/svg%3E")}
+select{max-width:100%}body{padding-bottom:66px!important}      /* so it never sits on the page's last lines */
+@media print{.home-link{display:none}}</style><a class="home-link" href="./">Front page</a><div class="w">
+<header><h1>Wind history in the Alenuihāhā Channel</h1><p class="built">Built Sat 2 Jan 2027 06:30 HST</p><p class="edu-note" style="font-size:14px;line-height:1.45;margin:0 0 10px;opacity:.85"><b>For education only</b>; may contain errors. For decisions, use the original sources, starting with <a href="https://www.weather.gov/hfo/marine">NWS Honolulu</a>.</p></header>
+<nav class="top" aria-label="Pages"><a class="pri" href="./">Front page</a><a href="report.html">Full briefing</a><a href="guide.html#wind-history">How to read it</a></nav>
+<main><style>#fp-history{--hc:#3a86d4;--hu:#1a9a7a;--hp:#6b7480;--hs:#d1495b;--hm:#b8860b}
+html[data-theme=dark] #fp-history{--hp:#9aa7b4;--hm:#d9a520}@media(prefers-color-scheme:dark){html:not([data-theme=light]) #fp-history{--hp:#9aa7b4;--hm:#d9a520}}
+.hs{border:1px solid var(--line);border-radius:8px;background:var(--pan);padding:12px 14px 10px}
+.hs-bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:8px}.hs-seg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.hs button{font:600 13.5px/1.2 inherit;font-family:inherit;color:var(--ink);background:none;border:0;padding:8px 11px;cursor:pointer;min-height:36px}
+.hs-seg button+button{border-left:1px solid var(--line)}.hs-seg button[aria-pressed=true]{background:#1b5f9e;color:#fff}
+.hs-chips{display:flex;flex-wrap:wrap;gap:6px}.hs-chips button{border:1px solid var(--line);border-radius:18px;padding:7px 12px;color:var(--dim)}.hs-chips button::before{content:"";display:inline-block;width:12px;height:4px;border-radius:2px;background:var(--k);margin-right:7px;vertical-align:middle;opacity:.35}
+.hs-chips button[aria-pressed=true]{color:var(--ink);border-color:var(--k)}.hs-chips button[aria-pressed=true]::before{opacity:1}
+.hs-read{display:grid;align-items:start;align-content:start;grid-template-columns:minmax(190px,1.3fr) repeat(4,minmax(0,1fr));gap:2px 14px;border-top:1px solid var(--line);padding:9px 0 5px;font-variant-numeric:tabular-nums}
+.hs-read.hs-5{grid-template-columns:minmax(180px,1.3fr) repeat(5,minmax(0,1fr))}.hs-read>div{min-width:0}.hs-read small{display:block;font-size:12.5px;color:var(--dim);line-height:1.35;min-height:1.35em}.hs-read b{font-size:19px;color:var(--head);line-height:1.25;white-space:nowrap}.hs-read .hs-w b{font-size:15.5px;white-space:normal;display:block;min-height:1.25em}
+.hs-src{grid-column:1/-1;font-size:13.5px}.hs-src:empty,.hs-cmp:empty{display:none}.hs-cmp{grid-column:1/-1;font-size:13.5px}.hs-plot{position:relative;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.hs-plot svg{display:block;width:100%;cursor:crosshair}.hs-plot.drag svg{cursor:grabbing}
+.hs-nav{position:relative;touch-action:none;height:58px;margin-top:4px;-webkit-user-select:none;user-select:none;cursor:grab}.hs-nav canvas{display:block;width:100%;height:58px}
+.hs-nav i{position:absolute;top:0;height:42px;border:2px solid var(--link);border-radius:5px;background:rgba(58,134,212,.13);box-sizing:border-box;min-width:14px}.hs-nav i::before,.hs-nav i::after{content:"";position:absolute;top:11px;width:4px;height:16px;border-radius:2px;background:var(--link)}.hs-nav i::before{left:-3px}.hs-nav i::after{right:-3px}
+.hs-sum{margin:8px 0 0;font-size:14px}.hs .note{max-width:none}.hs input[type=date]{font:inherit;font-size:14px;color:inherit;background:var(--pan);border:1px solid var(--line);border-radius:7px;padding:6px 8px;min-height:36px;color-scheme:inherit}
+.hs label{font-size:13.5px;display:inline-flex;gap:6px;align-items:center}.hs-months button{padding:8px 0;width:44px}.hs-row{cursor:pointer}.hs-row:hover rect.bg,.hs-row:focus-visible rect.bg{fill:var(--link);opacity:.09}.hs [hidden]{display:none!important}
+.hs-legend{display:flex;flex-wrap:wrap;gap:3px 16px;font-size:13px;color:var(--dim);margin:6px 0 2px}.hs-legend>span{display:inline-flex;align-items:center;gap:6px}.hs-legend b{color:var(--ink);margin-left:-2px}
+.hs .cap{display:inline-block}@media(max-width:640px){.hs .cap::first-letter{text-transform:uppercase}}
+.hs a.hs-day{display:inline-flex;align-items:center;text-decoration:none;font-weight:600}.hs .hs-day{border:1px solid var(--link);color:var(--link);border-radius:7px;padding:5px 10px;min-height:32px;font-size:13px}.hs .hs-day:disabled{opacity:.35;cursor:default}
+@media(max-width:640px){.hs{padding:10px 10px 8px;margin:0 -4px;display:flex;flex-direction:column}.hs-bar{gap:8px}.hs .f{display:none}.hs-view,.hs-fig{width:100%}.hs-view button,.hs-fig button{flex:1;padding:9px 4px}.hs-chips{width:100%;flex-wrap:nowrap}.hs-chips button{flex:1;padding:7px 4px;white-space:nowrap}.hs-chips button::before{margin-right:5px}
+.hs-when{order:1;margin:10px 0 0}[data-brief] .hs-when{order:0;margin:0 0 8px}.hs-sum,.hs .hs-key{order:2}.hs-step{display:none}.hs-read,.hs-read.hs-5{grid-template-columns:1fr 1fr}.hs-read .hs-w{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:8px}.hs-range,.hs-stat{width:100%}.hs-range button,.hs-stat button{flex:1;padding:9px 2px}.hs-months{display:grid;grid-template-columns:repeat(6,1fr);width:100%}.hs-months button{width:auto;border-left:0!important}}
+</style><section id="fp-history"><div class="sh"><h2>Hour by hour since 2021 <a class="gd" href="guide.html#wind-history" aria-label="Guide: hour by hour since 2021">Guide</a></h2><span>wind in the channel: estimated, not measured</span></div>
+<div class="hs"><div class="hs-bar"><div class="hs-seg hs-view" role="group" aria-label="View"><button type="button" data-v="time" aria-pressed="true">Timeline</button><button type="button" data-v="month" aria-pressed="false">Compare a month</button></div>
+<div class="hs-chips" role="group" aria-label="Show"><button type="button" data-k="c" style="--k:var(--hc)" aria-pressed="true"><span class="f">In the </span><span class="cap">channel</span></button><button type="button" data-k="u" style="--k:var(--hu)" aria-pressed="true">Upstream<span class="f"> buoy</span></button><button type="button" data-k="p" style="--k:var(--hp)" aria-pressed="false">Pressure<span class="f"> difference</span></button><button type="button" data-k="m" style="--k:var(--hm)" aria-pressed="false" hidden>RRFS<span class="f"> model</span></button></div>
+<div class="hs-seg hs-fig" role="group" aria-label="Channel figure"><button type="button" data-v="typ" aria-pressed="true">Typical</button><button type="button" data-v="win" aria-pressed="false">Windiest part</button><button type="button" data-v="both" aria-pressed="false">Both</button></div></div>
+<div class="hs-bar hs-t hs-when"><div class="hs-seg hs-range" role="group" aria-label="Length of time"><button type="button" data-v="2" aria-pressed="false">2 days</button><button type="button" data-v="14" aria-pressed="true">2 weeks</button><button type="button" data-v="91" aria-pressed="false">3 months</button><button type="button" data-v="365" aria-pressed="false">Year</button><button type="button" data-v="0" aria-pressed="false">All</button></div>
+<div class="hs-seg hs-step"><button type="button" class="hs-back" aria-label="Earlier">←</button><button type="button" class="hs-in" aria-label="Zoom in">+</button><button type="button" class="hs-out" aria-label="Zoom out">−</button><button type="button" class="hs-fwd" aria-label="Later">→</button></div>
+<div class="hs-seg hs-stat" hidden role="group" aria-label="Each day or week as"><button type="button" data-v="avg" aria-pressed="true">Average and range</button><button type="button" data-v="top" aria-pressed="false">Highest hour</button></div><label>Go to <input type="date" class="hs-date"></label><label><input type="checkbox" class="hs-us" checked> 25th–75th percentile</label></div>
+<div class="hs-bar hs-m" hidden><div class="hs-seg hs-months" role="group" aria-label="Month"><button type="button" data-v="1" aria-pressed="false">Jan</button><button type="button" data-v="2" aria-pressed="false">Feb</button><button type="button" data-v="3" aria-pressed="false">Mar</button><button type="button" data-v="4" aria-pressed="false">Apr</button><button type="button" data-v="5" aria-pressed="false">May</button><button type="button" data-v="6" aria-pressed="false">Jun</button><button type="button" data-v="7" aria-pressed="false">Jul</button><button type="button" data-v="8" aria-pressed="false">Aug</button><button type="button" data-v="9" aria-pressed="false">Sep</button><button type="button" data-v="10" aria-pressed="false">Oct</button><button type="button" data-v="11" aria-pressed="false">Nov</button><button type="button" data-v="12" aria-pressed="false">Dec</button></div></div>
+<div class="hs-read hs-t" id="hs-read"></div><div class="hs-plot" tabindex="0" role="group" aria-label="Wind history chart. Left and right arrows move through time, plus and minus zoom."></div>
+<div class="hs-legend"><span data-k="c"><svg width="22" height="12" viewBox="0 0 22 12" aria-hidden="true"><path d="M1 6H21" stroke="var(--hc)" stroke-width="2.6"/></svg>Wind in the channel, <b>estimated</b></span><span data-k="u"><svg width="22" height="12" viewBox="0 0 22 12" aria-hidden="true"><path d="M1 6H21" stroke="var(--hu)" stroke-width="2.6"/></svg>Wind at the upstream buoy, measured, raised to 10&nbsp;m</span><span data-k="p"><svg width="22" height="12" viewBox="0 0 22 12" aria-hidden="true"><path d="M1 6H21" stroke="var(--hp)" stroke-width="2.6"/></svg>Pressure difference, measured</span><span data-k="m" hidden><svg width="22" height="12" viewBox="0 0 22 12" aria-hidden="true"><path d="M1 6H11" stroke="var(--hm)" stroke-width="2.6"/><path d="M13 6H21" stroke="var(--hm)" stroke-width="2.6" stroke-dasharray="3 2"/></svg>RRFS model; dashed, its forecast</span><span data-k="r" hidden><svg width="22" height="12" viewBox="0 0 22 12" aria-hidden="true"><rect x="1" y="1" width="20" height="10" fill="var(--hc)" opacity=".28"/></svg><span class="hs-rg">Lowest to highest hour</span></span><span data-k="b"><svg width="22" height="12" viewBox="0 0 22 12" aria-hidden="true"><rect class="hs-sw" x="1" y="1" width="20" height="10" fill="var(--dim)" opacity=".25"/></svg><span class="hs-of">25th–75th percentile</span></span><span data-k="d"><svg width="22" height="12" viewBox="0 0 22 12" aria-hidden="true"><path d="M1 6H21" stroke="var(--dim)" stroke-width="1.6" stroke-dasharray="2 4"/></svg>Median</span><span data-k="a" hidden><svg width="22" height="12" viewBox="0 0 22 12" aria-hidden="true"><path d="M1 9H21" stroke="var(--dim)" stroke-width="4"/></svg>Channel estimated without ʻUpolu Airport: less sure</span><span data-k="w"><svg width="22" height="12" viewBox="0 0 22 12" aria-hidden="true"><circle cx="11" cy="6" r="4.4" fill="var(--hs)"/></svg>ASCAT satellite, measured</span><span data-k="w"><svg width="22" height="12" viewBox="0 0 22 12" aria-hidden="true"><path d="M11 .8L16.2 6L11 11.2L5.8 6Z" fill="var(--pan)" stroke="var(--hs)" stroke-width="1.8"/></svg>SAR satellite, measured</span></div><div class="hs-nav hs-t"><canvas></canvas><i></i></div><p class="hs-sum" id="hs-sum">The history loads as you reach it.</p>
+<p class="note hs-key"></p></div></section><script>/* The wind history (wind_history.py): the last 24 hours or two weeks on the front page (data-brief), two weeks in the briefing (data-brief="slim"), all of it on wind_history.html. Time is Hawaii hours since 1970 throughout (t), so day = floor(t / 24).
+   history/recent.json holds every day and the last 100 days by the hour; history/<year>.json is read when that year is
+   zoomed in far enough to show hours. Hover or drag a finger to read, drag with the mouse or the strip below to move. */
+var WindHistory = (function () {
+  "use strict";
+  const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const NWS = [[25, "Small craft 25", "--ink"], [34, "Gale 34", "--ink"]];      // the wind that brings an NWS advisory or gale warning, kt: a scale, so in the text's colour, never one a data line has
+  const ok = v => v !== null && v !== undefined && Number.isFinite(v);
+  const date = d => new Date(d * 864e5), dayOf = (y, m, d) => Math.round(Date.UTC(y, m, d) / 864e5);
+  const ymd = d => { const x = date(d); return { y: x.getUTCFullYear(), m: x.getUTCMonth(), d: x.getUTCDate(), w: x.getUTCDay() }; };
+  const compass = d => ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"][Math.round(d / 22.5) % 16];
+  const doy = d => { const x = ymd(d); return d - dayOf(x.y, 0, 1); };
+  const mean = v => v.length ? v.reduce((a, b) => a + b, 0) / v.length : null;
+  function quant(v, q) { const s = v.slice().sort((a, b) => a - b), i = (s.length - 1) * q, k = Math.floor(i); return !s.length ? null : s[k] + (s[Math.min(k + 1, s.length - 1)] - s[k]) * (i - k); }
+
+  // how an hour was estimated (wind_history.FROM): the fit's name in the model file, and in words
+  const HOW = [["buoys", "the two buoys alone"], ["both", "the Kohala radar and the buoys"], ["buoys_u", "the buoys and ʻUpolu Airport"], ["upolu", "ʻUpolu Airport alone"],
+    ["both_u", "the Kohala radar, the buoys and ʻUpolu Airport"], ["radar", "the Kohala radar alone"], ["radar_u", "the Kohala radar and ʻUpolu Airport"]];
+  function estimate(M, dp, u, dir, up) {                     // wind_history.estimate, for hours newer than the build: [kt, how]
+    const b = [dp, u, dir].every(ok), v = up && [up.us, up.ux, up.uy, up.ug].every(ok), x = [];
+    if (!b && !v) return [null, 0];
+    if (b) { const q = Math.min(dp, M.dp_max), ca = Math.cos(Math.abs((dir - M.axis + 540) % 360 - 180) * Math.PI / 180); x.push(q, Math.max(q, 0) ** 2, q < 0 ? 1 : 0, u * ca, ca); }
+    if (v) x.push(up.us, up.us ** 2 / 20, up.ux, up.uy, up.ug);
+    const K = M.kinds[b && v ? "buoys_u" : b ? "buoys" : "upolu"];
+    return [Math.max(0, x.reduce((p, q, i) => p + K.w[i + 1] * (q - K.mu[i]) / K.sd[i], K.w[0])), b && v ? 2 : b ? 0 : 3];
+  }
+
+  function rangeOf(M, h) {                                   // the 25th to 75th percentile of what hours estimated like this one turned out to be (radar_now.level)
+    const q = h && ok(h.c) && (M.spread || {})[HOW[h.r || 0][0]], z = q && (q.find(e => h.c >= e[0] && h.c < e[1]) || q[q.length - 1]);
+    return z ? [Math.max(0, h.c + z[2]), h.c + z[3]] : null;
+  }
+
+  // ------------------------------------------------------------------------------------------------ the data
+  function store(R) {
+    const un = a => a.map(v => ok(v) ? v / 10 : null), D = {}, H = new Map(), M = new Map(), P = [], seen = {}, RD = R.rrfs_days;
+    for (const k of "cup") D[k] = R.days[k].map(un);
+    if (RD) { D.m = RD.m.map(un); D.n = RD.n.map(un); }
+    const S = { R, D, H, M, P, tm: 0, d0: R.d0, nd: D.c[0].length, have: new Set(), t0: R.d0 * 24, t1: 0 };
+    S.add = h => {                                           // a block of hours
+      for (let i = 0; i < h.c.length; i++) if (!H.has(h.t0 + i)) H.set(h.t0 + i, { c: ok(h.c[i]) ? h.c[i] / 10 : null, r: h.r[i], u: ok(h.u[i]) ? h.u[i] / 10 : null, d: h.d[i], p: ok(h.p[i]) ? h.p[i] / 10 : null });
+      for (const q of h.ps) if (!seen[q[0]]) { seen[q[0]] = 1; P.push({ t: q[0], typ: q[1] / 10, win: q[2] / 10, sar: !!q[3] }); }
+      S.t1 = Math.max(S.t1, h.t0 + h.c.length - 1);
+      const q = h.rrfs;                                      // RRFS: past hours, and in the newest block two days to come
+      if (q) q.m.forEach((v, i) => { if (ok(v)) { M.set(q.t0 + i, { m: v / 10, n: q.n[i] / 10, l: q.l[i] }); S.tm = Math.max(S.tm, q.t0 + i); } });
+    };
+    S.add(R.hours); S.recent = R.hours.t0;
+    S.live = (a, b, upAt) => {                                     // the buoys read by the page (buoys_live.js hourly()): the hours after the build's last
+      let n = 0;
+      for (const k of Object.keys(a).sort()) {
+        const t = Date.parse(k + ":00:00Z") / 36e5 - 10, x = a[k], y = b[k];
+        if (!(t > S.t1) || !y || !ok(x.w)) continue;
+        const u = x.w * 1.94384, p = ok(x.p) && ok(y.p) ? x.p - y.p : null;
+        for (let j = S.t1 + 1; j < t; j++) H.set(j, { c: null, u: null, d: null, p: null });
+        const [c, r] = estimate(R.model, p, u, x.d, upAt && upAt(k)); H.set(t, { c, r, u, d: x.d, p }); S.t1 = t; n++;
+      }
+      return n;
+    };
+    const lin = v => ok(v) ? R.windiest.a + R.windiest.b * v : null;
+    const own = k => k === "m" || k === "n", up10 = R.buoy10 || 1;      // the buoy is kept as measured (the estimate takes it so) and shown at 10 m, the height of the other winds
+    S.day = (k, d, j) => { const v = own(k) ? RD ? D[k][j || 0][d - RD.d0] : null : k === "w" ? lin((D.c[j || 0] || [])[d - S.d0]) : D[k][j || 0][d - S.d0]; return !ok(v) ? null : k === "u" ? v * up10 : v; };
+    S.hour = (k, t) => { if (own(k)) { const q = M.get(t); return q ? q[k] : null; } const h = H.get(t); return !h ? null : k === "w" ? lin(h.c) : !ok(h[k]) ? null : k === "u" ? h.u * up10 : h[k]; };
+    S.weak = (g, t) => {                                       // the channel here comes from the two buoys alone, or a day's hours mostly do, or a week's days
+      if (g === "hour") { const h = H.get(t); return !!h && ok(h.c) && h.r === 0; }
+      const d = t / 24, one = i => (R.how || [])[i - S.d0] === 0 && ok(S.day("c", i));
+      if (g === "day") return one(d);
+      let n = 0; for (let i = d; i < d + 7; i++) n += one(i); return n > 3;
+    };
+    const tops = {};                                         // the same, of each day's (or any seven days') highest hour, or of any seven days' average
+    const topsOf = (k, d, wk, top) => {
+      const j = Math.min(365, doy(d)), id = k + (wk ? "w" : "") + (top ? "t" : "") + j; if (id in tops) return tops[id];
+      const v = []; for (const y of R.years) for (let i = dayOf(y, 0, 1) + j - 15; i <= dayOf(y, 0, 1) + j + 15; i++) { const q = wk ? S.week(k, i - 3, top ? 2 : 0) : S.day(k, i, 2); if (ok(q)) v.push(q); }
+      return tops[id] = v.length < 30 ? null : [.25, .5, .75].map(q => quant(v, q));
+    };
+    S.usual = (k, d, top, wk) => { if (own(k)) return null; if (top || wk) return topsOf(k, d, wk, top); const u = R.usual[k === "w" ? "c" : k][Math.min(365, doy(d))]; return ok(u[0]) ? u.map(v => k === "w" ? lin(v / 10) : v / 10 * (k === "u" ? up10 : 1)) : null; };
+    S.rank = (k, d, v, j) => {                                  // the share of days within 15 of this date, in the other full years, that it beats
+      if (!ok(v)) return null;
+      const x = ymd(d), c = [];
+      for (const y of R.years) if (y !== x.y) { const m = dayOf(y, 0, 1) + doy(d); for (let i = m - 15; i <= m + 15; i++) { const q = S.day(k, i, j); if (ok(q)) c.push(q); } }
+      return c.length < 30 ? null : c.filter(q => q < v).length / c.length;
+    };
+    S.week = (k, d, j) => { const v = []; for (let i = d; i < d + 7; i++) { const q = S.day(k, i, j); if (ok(q)) v.push(q); } return v.length > 3 ? j ? Math[j === 1 ? "min" : "max"](...v) : mean(v) : null; };      // j: 1 its lowest hour, 2 its highest
+    S.over = (k, d0, d1, v) => { let n = 0, all = 0; for (let d = d0; d < d1; d++) { const q = S.day(k, d, 2); if (ok(q)) { all++; n += q >= v; } } return [n, all]; };      // days that reached v for at least an hour
+    S.month = (k, y, m) => { const v = []; for (let d = dayOf(y, m, 1); d < dayOf(y, m + 1, 1); d++) { const q = S.day(k, d); if (ok(q)) v.push([d, q]); } return v; };
+    return S;
+  }
+  const grain = (px, hours) => px / hours >= 0.4 ? "hour" : px / (hours / 24) >= 1.6 ? "day" : "week";
+
+  // Where the time axis is marked, and what it says there: [{t, s, big}]
+  function ticks(a, b, px) {
+    const days = (b - a) / 24, per = px / days, out = [], room = 54;
+    if (days <= 5) {
+      const st = [1, 3, 6, 12].find(h => per / 24 * h >= 34) || 24;
+      for (let t = Math.ceil(a / st) * st; t <= b; t += st) { const h = ((t % 24) + 24) % 24, x = ymd(Math.floor(t / 24)); out.push(h ? { t, s: String(h).padStart(2, "0") } : { t, s: WD[x.w] + " " + x.d, big: 1 }); }
+      return out;
+    }
+    const step = [1, 2, 3, 4, 7, 14].find(n => per * n >= room);
+    if (step && days < 130) {
+      for (let d = Math.ceil(a / 24); d <= b / 24; d++) { const x = ymd(d); if (step < 7 ? d % step === 0 : x.d === 1 || (step === 7 ? [8, 15, 22] : [15]).includes(x.d)) out.push({ t: d * 24, s: x.d === 1 || !out.length ? MON[x.m] + " " + x.d : step < 7 ? WD[x.w] + " " + x.d : String(x.d), big: x.d === 1 }); }
+      return out;
+    }
+    const mstep = [1, 2, 3, 6, 12].find(n => per * 30.4 * n >= 40) || 12, s = ymd(Math.floor(a / 24));
+    for (let i = 0; ; i++) { const m = s.m + i, d = dayOf(s.y, m, 1); if (d * 24 > b) break; const x = ymd(d); if (d * 24 >= a && x.m % mstep === 0) out.push({ t: d * 24, s: x.m ? MON[x.m] : String(x.y), big: !x.m }); }
+    return out;
+  }
+
+  // ------------------------------------------------------------------------------------------------ the strip
+  function start(root) {
+    const $ = s => root.querySelector(s) || document.createElement("div"), brief = "brief" in root.dataset, $$ = s => [...root.querySelectorAll(s)], plot = $(".hs-plot"), nav = $(".hs-nav"), win = nav.querySelector("i") || nav, cv = nav.querySelector("canvas");      // a control the short version leaves out is a stray element
+    const NS = "http://www.w3.org/2000/svg", calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let S = null, view = "time", fig = "typ", on = { c: true, u: true, p: false, m: false }, cmp = "c", usual = true, stat = "avg", g0 = "", month = 0, a = 0, b = 0, cur = null, G = null, raf = 0, anim = 0, bad = false, faint = false;
+    const mk = (n, at, p, s) => { const e = document.createElementNS(NS, n); for (const k in at) e.setAttribute(k, at[k]); if (s !== undefined) e.textContent = s; if (p) p.appendChild(e); return e; };
+    const css = n => getComputedStyle(root).getPropertyValue(n).trim();
+    const NAME = { c: "Typical wind in the channel", w: "Windiest part of the channel", u: "Wind at the upstream buoy", p: "Pressure difference", m: "RRFS, typical wind in the channel", n: "RRFS, windiest part of the channel" };
+    const color = k => css({ c: "--hc", w: "--hc", u: "--hu", p: "--hp", m: "--hm", n: "--hm" }[k]);
+    const winds = () => (on.c ? fig === "both" ? ["c", "w"] : [fig === "win" ? "w" : "c"] : []).concat(on.u ? ["u"] : []);
+    const model = () => !on.m ? [] : fig === "both" ? ["m", "n"] : [fig === "win" ? "n" : "m"];
+    const lead = () => winds()[0] || (on.p ? "p" : model()[0]);
+    let len = 14;                                            // the short version's days
+    const ahead = () => on.m ? Math.max(0, Math.min(brief && len === 1 ? 24 : 48, S.tm - S.t1)) : 0;      // hours of forecast on the end of the line
+    const pressed = (q, f) => $$(q).forEach(e => e.setAttribute("aria-pressed", f(e.dataset.v || e.dataset.k) ? "true" : "false"));
+    const say = (e, h) => { if (e.innerHTML !== h) e.innerHTML = h; };
+    const f1 = (k, v) => !ok(v) ? "–" : k === "p" ? (v < 0 ? "−" : "") + Math.abs(v).toFixed(1) : String(Math.round(v));
+    const unit = k => k === "p" ? "mb" : "kt";
+    const dname = (d, y) => { const x = ymd(d); return WD[x.w] + " " + x.d + " " + MON[x.m] + (y ? " " + x.y : ""); };
+
+    function need() {                                        // the years in view, by the hour
+      if (!G || G.g !== "hour") return;
+      for (let y = ymd(Math.floor(a / 24)).y; y <= ymd(Math.floor(b / 24)).y; y++) {
+        if (S.have.has(y) || !S.R.files.includes(y) || Math.max(a, dayOf(y, 0, 1) * 24) >= S.recent) continue;
+        S.have.add(y);
+        fetch("history/" + y + ".json").then(r => { if (!r.ok) throw 0; return r.json(); }).then(h => { S.add(h); later(); }).catch(() => { S.have.delete(y); bad = true; summary(); });
+      }
+    }
+    const step = g => g === "hour" ? 1 : g === "day" ? 24 : 168;
+    const of = (g, k, t, j) => g === "day" ? S.day(k, t / 24, j) : S.week(k, t / 24, j);      // a day's or week's average; j 1, its lowest hour; 2, its highest
+    const val = (g, k, t) => g === "hour" ? S.hour(k, t) : of(g, k, t, stat === "top" ? 2 : 0);
+    const topped = g => stat === "top" && g !== "hour", usualAt = (g, k, d) => S.usual(k, d, topped(g), g === "week");
+    const shaded = (g, k) => g !== "hour" && stat === "avg" && (k === "p" || k === (winds()[0] || model()[0])) && !(fig === "both" && "cwmn".includes(k));      // one line in each chart: two shadings hide each other, and "both" already fills between its lines
+    const snap = (g, t) => g === "hour" ? Math.round(t) : g === "day" ? Math.floor(t / 24) * 24 : Math.floor((t / 24 - 4) / 7) * 168 + 96;      // weeks start on Monday
+    const mid = g => g === "hour" ? 0 : step(g) / 2;
+
+    function band(svg, k, y, x, g) {                            // the 25th to 75th percentile, day by day
+      const up = [], dn = [], me = [];
+      const n = Math.max(1, Math.round((b - a) / 24 / 180));
+      for (let d = Math.floor(a / 24) - n; d <= b / 24 + n; d += n) { const u = usualAt(g, k, d); if (!u) continue; const X = x(d * 24 + 12).toFixed(1); up.push(X + " " + y(u[2]).toFixed(1)); dn.unshift(X + " " + y(u[0]).toFixed(1)); me.push(X + " " + y(u[1]).toFixed(1)); }
+      if (!up.length) return;
+      mk("path", { d: "M" + up.concat(dn).join("L") + "Z", fill: css("--dim"), opacity: .17 }, svg);
+      mk("path", { d: "M" + me.join("L"), fill: "none", stroke: css("--dim"), "stroke-width": 1.2, "stroke-dasharray": "2 4", opacity: .9 }, svg);
+    }
+    const own = () => brief && len === 1 && on.c && fig === "typ";      // a day of the typical wind: the estimate's own range, not the time of year's
+    const range = h => rangeOf(S.R.model, h);
+    function ownBand(svg, y, x) {
+      let run = [];
+      const put = () => { if (run.length > 1) mk("path", { d: "M" + run.map(q => x(q[0]).toFixed(1) + " " + y(q[2]).toFixed(1)).concat(run.slice().reverse().map(q => x(q[0]).toFixed(1) + " " + y(q[1]).toFixed(1))).join("L") + "Z", fill: css("--hc"), opacity: .2 }, svg); run = []; };
+      for (let t = Math.floor(a); t <= b; t++) { const q = range(S.H.get(t)); if (q) run.push([t, q[0], q[1]]); else put(); }
+      put();
+    }
+    function draw() {
+      raf = 0;
+      if (!S) return;
+      if (view === "month") return months();
+      const W = Math.max(280, plot.clientWidth), slim = W < 560, L = 34, R = 8, w = W - L - R, g = grain(w, b - a), ws = winds().concat(model()), panes = [];
+      if (ws.length) panes.push({ ks: ws, h: slim ? 172 : 200, u: "kt" });
+      if (on.p) panes.push({ ks: ["p"], h: ws.length ? (slim ? 84 : 92) : 190, u: "mb" });
+      const T = 18, gap = 32, H = T + panes.reduce((s, p) => s + p.h + gap, 0) - 10, x = t => L + (t - a) / (b - a) * w;
+      const old = plot.querySelector("svg"), svg = mk("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img", "aria-label": "Wind history" });
+      const clip = mk("clipPath", { id: "hs-clip" }, svg); mk("rect", { x: L, y: 0, width: w, height: H }, clip);
+      const tk = ticks(a, b, w), bot = H - 22;
+      let prev = null;
+      tk.forEach(k => { mk("line", { x1: x(k.t), x2: x(k.t), y1: T, y2: bot, stroke: css(k.big ? "--ch-day" : "--ch-grid") || "#dde2e8" }, svg);
+        const e = Math.max(L + 2, Math.min(W - 4, x(k.t))), wide = k.s.length * 6.4 + 8;
+        if (prev && e - prev.e < (wide + prev.wide) / 2 + (e > W - 26 ? wide / 2 : 0) + (prev.e < L + 16 ? prev.wide / 2 : 0)) { if (!k.big || prev.big) return; prev.n.remove(); }      // no room for both: the day or year stays
+        prev = { e, wide, big: k.big }; prev.n = mk("text", { x: e, y: H - 5, "text-anchor": e > W - 26 ? "end" : e < L + 16 ? "start" : "middle", "font-size": 11.5, "font-weight": k.big ? 700 : 400, fill: css(k.big ? "--ink" : "--dim") }, svg, k.s); });
+      let top = T; const st = step(g), t0 = snap(g, a) - st; faint = false;
+      for (const p of panes) {
+        const pts = {}, rg = {}, tags = []; let hi = p.u === "kt" ? 26 : 1, lo = 0;
+        for (const k of p.ks) { pts[k] = []; for (let t = t0; t <= b + st; t += st) { let v = val(g, k, t); pts[k].push([t + mid(g), v]); if (ok(v) && t + st > a && t < b) { hi = Math.max(hi, v); lo = Math.min(lo, v); } } }
+        for (const k of p.ks) if (shaded(g, k)) { rg[k] = []; for (let t = t0; t <= b + st; t += st) { const q = [t + mid(g), of(g, k, t, 1), of(g, k, t, 2)]; rg[k].push(q); if (ok(q[1]) && t + st > a && t < b) { hi = Math.max(hi, q[2]); lo = Math.min(lo, q[1]); } } }
+        const dots = g === "hour" && p.u === "kt" && on.c ? S.P.filter(q => q.t >= a && q.t <= b) : [];
+        const dk = fig === "both" ? ["typ", "win"] : [fig === "win" ? "win" : "typ"];
+        dots.forEach(q => dk.forEach(k => { hi = Math.max(hi, q[k]); }));
+        if (usual) for (let d = Math.floor(a / 24); d <= b / 24; d += 7) { const u = usualAt(g, p.ks[0], d); if (u) { hi = Math.max(hi, u[2]); lo = Math.min(lo, u[0]); } }
+        const s = p.u === "kt" ? (hi > 26 ? 10 : 5) : [1, 2, 5].find(n => (hi - lo) / n <= 5) || 5; hi = Math.ceil((hi + (p.u === "kt" ? 1 : .2)) / s) * s; lo = Math.floor(lo / s) * s;
+        const at0 = top, y = v => at0 + p.h - (v - lo) / (hi - lo) * p.h; p.y = y; p.top = top;
+        for (let v = lo; v <= hi + 1e-6; v += s) { mk("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: css(v === 0 && lo < 0 ? "--ch-day" : "--ch-grid") || "#dde2e8" }, svg); mk("text", { x: L - 6, y: y(v) + 4, "text-anchor": "end", "font-size": 11.5, fill: css("--dim") }, svg, String(v).replace("-", "−")); }
+        mk("text", { x: 4, y: top - 7, "font-size": 11.5, fill: css("--dim") }, svg, p.u === "kt" ? "kt" : ws.length ? "mb, 51000 minus 51002" : "mb");
+        const gg = mk("g", { "clip-path": "url(#hs-clip)" }, svg);
+        if (own() && p.ks[0] === "c") ownBand(gg, y, x); else if (usual) band(gg, p.ks[0], y, x, g);
+        if (p.u === "kt") for (const [v, s, k] of NWS) if (v < hi) {
+          mk("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: css(k), "stroke-width": 1.1, "stroke-dasharray": "12 5", opacity: .7 }, svg);
+          tags.push([v, s, k]);
+        }
+        if (on.m && p.u === "kt" && b > S.t1 + 1) { mk("rect", { x: x(S.t1), y: top, width: Math.max(0, x(b) - x(S.t1)), height: p.h, fill: color("m"), opacity: .07 }, gg); mk("line", { x1: x(S.t1), x2: x(S.t1), y1: top, y2: top + p.h, stroke: css("--dim"), "stroke-dasharray": "3 3" }, gg); }      // from here on, a forecast
+        const line = q => { let d = "", pen = false; for (const [t, v] of q) { if (!ok(v)) { pen = false; continue; } d += (pen ? "L" : "M") + x(t).toFixed(1) + " " + y(v).toFixed(1); pen = true; } return d; };
+        for (const k in rg) {                                // each day's or week's lowest to highest hour
+          let run = []; const put = () => { if (run.length > 1) mk("path", { d: "M" + run.map(q => x(q[0]).toFixed(1) + " " + y(q[2]).toFixed(1)).concat(run.slice().reverse().map(q => x(q[0]).toFixed(1) + " " + y(q[1]).toFixed(1))).join("L") + "Z", fill: color(k), opacity: .22 }, gg); run = []; };
+          for (const q of rg[k]) if (ok(q[1])) run.push(q); else put();
+          put();
+        }
+        if (p.ks.includes("c") && p.ks.includes("w")) pts.c.forEach(([t, v], i) => { const n = pts.c[i + 1], q = pts.w[i][1]; if (n && ok(v) && ok(n[1])) mk("path", { d: `M${x(t)} ${y(v)}L${x(n[0])} ${y(n[1])}L${x(n[0])} ${y(pts.w[i + 1][1])}L${x(t)} ${y(q)}Z`, fill: color("c"), opacity: .2 }, gg); });
+        for (const k of model().filter(k => p.ks.includes(k))) for (const [q, dash] of [[pts[k].filter(z => z[0] <= S.t1 + st / 2), ""], [pts[k].filter(z => z[0] >= S.t1 - st / 2), "5 4"]]) mk("path", { d: line(q), fill: "none", stroke: color(k), "stroke-width": k === "n" && fig === "both" ? 1.3 : 1.8, "stroke-linejoin": "round", ...(dash ? { "stroke-dasharray": dash } : {}) }, gg);
+        for (const k of p.ks.filter(k => k !== "m" && k !== "n").reverse()) mk("path", { d: line(pts[k]), fill: "none", stroke: color(k), "stroke-width": k === "w" && fig === "both" ? 1.3 : g === "hour" && w / (b - a) < .7 ? 1.2 : g === "hour" || k === "u" ? 1.8 : 2, "stroke-linejoin": "round", "stroke-linecap": "round" }, gg);
+        if (p.u === "kt" && on.c) {                          // along the foot of the chart: where the channel is the weaker estimate
+          let from = null; const foot = y(lo) - 2;
+          for (let t = t0; t <= b + 2 * st; t += st) { const q = t <= b + st && S.weak(g, t); if (q && from === null) from = t; else if (!q && from !== null) { if (t > a && from < b) { faint = true; mk("line", { x1: x(from), x2: Math.max(x(from) + 1.5, x(t)), y1: foot, y2: foot, stroke: css("--dim"), "stroke-width": 4 }, gg); } from = null; } }
+        }
+        dots.forEach(q => dk.forEach(k => { const X = x(q.t), Y = y(q[k]), r = b - a > 1200 ? 2.1 : b - a > 500 ? 3 : 4.2, n = r * 1.35;
+          if (q.sar) mk("path", { d: `M${X} ${Y - n}L${X + n} ${Y}L${X} ${Y + n}L${X - n} ${Y}Z`, fill: css("--pan"), stroke: css("--hs"), "stroke-width": 1.8 }, gg);
+          else mk("circle", { cx: X, cy: Y, r, fill: css("--hs"), stroke: css("--pan"), "stroke-width": b - a > 1200 ? .5 : 1.5 }, gg); }));
+        let e = W - R;                                       // the levels are named above the chart, where they cover no data
+        for (const [, s, k] of tags.reverse()) { const n = s.length * 5.9; mk("text", { x: e, y: top - 7, "text-anchor": "end", "font-size": 11.5, "font-weight": 600, fill: css(k) }, svg, s); mk("line", { x1: e - n - 25, x2: e - n - 5, y1: top - 11, y2: top - 11, stroke: css(k), "stroke-width": 1.2, "stroke-dasharray": "8 4" }, svg); e -= n + 40; }
+        top += p.h + gap;
+      }
+      const c = mk("g", {}, svg);
+      if (old) old.replaceWith(svg); else plot.appendChild(svg);
+      G = { x, L, w, g, panes, c, W, bot, T };
+      $$('.hs-legend [data-k="a"]').forEach(e => { e.hidden = !faint; });
+      if (g !== g0) controls();                    // hours to days or back: the switch, key and notes follow
+      need(); point(); brush(); summary();
+    }
+    function later() { if (!raf) raf = requestAnimationFrame(draw); }
+
+    function point() {                                       // the reading under the cursor (else the newest)
+      const g = G.g; let t = snap(g, cur === null ? b : Math.max(a, Math.min(b, cur)));
+      const any = q => ["c", "u", "p"].some(k => ok(val(g, k, q)));
+      if (cur === null) for (let i = 0; i < 400 && !any(t); i++) t -= step(g);
+      G.t = t; G.c.textContent = "";
+      const X = G.x(t + mid(g));
+      if (X >= G.L - 1) mk("line", { x1: X, x2: X, y1: G.T, y2: G.bot, stroke: css("--ink"), opacity: cur === null ? .25 : .65 }, G.c);
+      for (const p of G.panes) for (const k of p.ks) { const v = val(g, k, t); if (ok(v)) mk("circle", { cx: X, cy: p.y(v), r: 4, fill: color(k), stroke: css("--pan"), "stroke-width": 1.5 }, G.c); }
+      const box = $("#hs-read"); box.classList.toggle("hs-5", on.m); say(box, reading(g, t)); steady(box, g);
+    }
+    // The figures above the chart keep one height while a finger moves along it: each part is as tall as its longest wording, so nothing under it jumps.
+    let H = [], hkey = "";
+    function steady(box, g) {
+      const key = [box.clientWidth, g, topped(g), brief && len, on.c, on.u, on.p, on.m, brief && S.t1].join();
+      if (key !== hkey) {
+        hkey = key; H = [];
+        const st = step(g), t0 = snap(g, a), n = Math.max(1, Math.round((b - a) / st)), jump = Math.max(1, Math.ceil(n / 80)), all = document.createElement("div");
+        all.style.cssText = "position:absolute;visibility:hidden;left:0;right:0;top:0"; all.setAttribute("aria-hidden", "true");
+        for (let i = 0; i <= n; i += jump) { const e = document.createElement("div"); e.className = box.className; e.innerHTML = reading(g, t0 + i * st); all.appendChild(e); }
+        plot.appendChild(all);
+        for (const e of all.children) grow(e);
+        all.remove();
+      }
+      for (const e of box.children) e.style.minHeight = "";      // its own height, not the one set last time
+      grow(box);                                             // a wording the sample missed: the height goes up once and stays
+      [...box.children].forEach((e, i) => { e.style.minHeight = H[i] ? H[i] + "px" : ""; if (H[i]) e.style.display = i ? "block" : ""; });
+    }
+    function grow(e) { [...e.children].forEach((c, i) => { H[i] = Math.max(H[i] || 0, Math.ceil(c.getBoundingClientRect().height)); }); }
+    function reading(g, t) {                                 // the figures for one hour, day or week
+      const d = Math.floor(t / 24), h = S.H.get(t), when = g === "hour" ? dname(d, true) + ", " + String(t - d * 24).padStart(2, "0") + ":00" : g === "day" ? dname(d, true) : "Week of " + dname(d, true).slice(4);
+      const cell = (name, k, sub) => `<div><small>${name}</small><b>${f1(k, val(g, k, t))} <i style="font:600 13px inherit;font-style:normal;color:var(--dim)">${unit(k)}</i></b><small>${sub || "&nbsp;"}</small></div>`;
+      const rng = k => { if (g === "hour") return ""; if (topped(g)) { const q = of(g, k, t, 0); return ok(q) ? "averaging " + f1(k, q) : ""; } const lo = of(g, k, t, 1), hi = of(g, k, t, 2); return ok(lo) ? f1(k, lo) + " to " + f1(k, hi) + " in the " + g : ""; };
+      const sat = g === "hour" && S.P.find(q => Math.abs(q.t - t) <= .5), seen = k => sat ? (sat.sar ? "SAR" : "ASCAT") + " measured " + sat[k].toFixed(1) : "";
+      const what = g === "hour" ? "Hour" : (topped(g) ? "Highest hour" : "Average") + " of the " + g;
+      const q = S.M.get(t), mk_ = model()[0], into = !on.m ? "" : g !== "hour" ? rng(mk_) : !q ? "" : t > S.t1 ? `forecast, ${q.l} h into its run` : `model, ${q.l} h into its run`;
+      return `<div class="hs-w"><div><small>${what}</small><b>${when}</b></div>${brief ? `<a class="hs-day" href="wind_history.html#${date(d).toISOString().slice(0, 10)}">Open this day</a>` : `<button type="button" class="hs-day"${g === "hour" && b - a <= 60 ? " disabled" : ""}>Open this ${g === "week" ? "week" : "day"}</button>`}</div>`
+        + cell("In the channel, typical", "c", g === "hour" ? seen("typ") || (!h || !ok(h.c)) ? seen("typ") : "estimate" : rng("c")) + cell("In the channel, windiest", "w", seen("win") || rng("w") || (g === "hour" && h && ok(h.c) ? "estimate" : ""))
+        + cell("At the upstream buoy", "u", g === "hour" ? h && ok(h.u) ? `measured ${f1("u", h.u)} at 4 m${ok(h.d) ? ", from " + compass(h.d) : ""}` : "" : rng("u")) + cell("Pressure difference", "p", rng("p")) + (on.m ? cell(mk_ === "n" ? "RRFS, windiest part" : "RRFS, typical", mk_, into) : "") + `<div class="hs-src">${made(d, g, h, t)}</div><div class="hs-cmp">${against(d, g)}</div>`;
+    }
+    function made(d, g, h, t) {                                 // which fit made the channel figures being read, and how well it does
+      if (!on.c || g === "week") return "";
+      if (d * 24 > S.t1 || g === "hour" && t > S.t1) return "Still to come: RRFS's forecast, not an estimate. The <a href=\"report.html#outlook\">channel outlook</a> has the other models and the NWS.";
+      const k = g === "hour" ? h && ok(h.c) ? h.r || 0 : null : S.R.how ? S.R.how[d - S.d0] : null;
+      if (!ok(k)) return g === "hour" ? "No estimate for this hour: neither the buoys nor ʻUpolu Airport reported." : "";
+      const q = g === "hour" && range(h), late = g === "hour" && (k === 1 || k === 4) && !(ok(h.u) && ok(h.p));      // the radar's hours take the buoys' nearest report when this hour's is not in (radar_now.timeline)
+      return `Channel estimated ${g === "day" ? "mostly " : ""}from <b style="font-size:inherit">${HOW[k][1]}</b>${q ? `: typical wind ${Math.round(q[0])} to ${Math.round(q[1])} kt, 25th–75th percentile` : ""}; hourly estimates like this typically miss by ${S.R.model.rmse[HOW[k][0]].toFixed(1)} kt. ${late ? "The buoys' own report for this hour was not in at the last build, so it uses their nearest one, up to 3 hours away. " : ""}<a href="guide.html#channel-models">The formulas</a>`;
+    }
+    const nth = n => n + (n % 100 > 10 && n % 100 < 14 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
+    const both = () => { const k = lead(); return on.u && k !== "u" && winds().includes(k) ? [k, "u"] : [k]; };      // the lines summed up in words: the first, and the buoy beside the channel
+    const against = (d, g) => both().map(k => against1(k, d, g)).filter(Boolean).map(s => `<div>${s}</div>`).join("");
+    function against1(k, d, g) {                             // this day beside the same time of year
+      const top = topped(g), j = top ? 2 : 0, u = usualAt(g, k, d), v = g === "week" ? S.week(k, d, j) : S.day(k, d, j), x = ymd(d), it = k === "u" ? "at the upstream buoy" : k === "p" ? "pressure difference" : "in the channel";
+      if (!u) return "";
+      const base = `25th–75th percentile for ${x.d < 11 ? "early" : x.d < 21 ? "mid" : "late"} ${LONG[x.m]}, ${it}${top ? `, highest hour of the ${g}` : g === "week" ? ", averages of seven days" : ""}: <b style="font-size:inherit">${f1(k, u[0])} to ${f1(k, u[2])} ${unit(k)}</b>, median ${f1(k, u[1])}`;
+      const r = g === "week" ? null : S.rank(k, d, v, j);
+      return base + (!ok(v) || r === null ? "." : `. This day ${top ? "reached" : "averaged"} ${f1(k, v)}: ${r > .995 ? "above every such day" : r < .005 ? "below every such day" : nth(Math.round(r * 100)) + " percentile"}.`);
+    }
+    function thin(k, lo, hi) {                               // a count that includes days estimated from the buoys alone, which miss more of the strong wind
+      if (k !== "c" && k !== "w") return "";
+      let n = 0; for (let d = lo; d < hi; d++) n += S.weak("day", d * 24);
+      return n < 3 ? "" : ` On ${n} of the channel's days most hours had no reading from ʻUpolu Airport (marked along the foot of the chart). Estimates from the buoys alone read strong wind low, so the channel's count is probably too low.`;
+    }
+    function summary() {
+      const low1 = s => s.startsWith("RRFS") ? s : s.toLowerCase(), k = lead(), v = [], us = [], lo = Math.ceil(a / 24), hi = Math.floor(b / 24);
+      for (let d = lo; d < hi; d++) { const q = S.day(k, d), u = S.usual(k, d); if (ok(q)) { v.push([d, q]); if (u) us.push(u[1]); } }
+      const name = low1(NAME[k]), y = b - a > 24 * 300;
+      if (bad) { bad = false; say($("#hs-sum"), "That year's hours could not be loaded; move the view to try again. The days still show when zoomed out."); return; }
+      if (brief && len === 1) {                            // a day: hour by hour
+        const q = []; for (let t = Math.ceil(a); t <= S.t1; t++) { const z = S.hour(k, t); if (ok(z)) q.push(z); }
+        say($("#hs-sum"), q.length < 6 ? "Too few hours reported in the last day to sum up." : `<b>Last 24 hours, ${name}:</b> ${f1(k, Math.min(...q))} to ${f1(k, Math.max(...q))} ${unit(k)}, averaging ${f1(k, mean(q))}.`); return;
+      }
+      if (v.length < 3) { say($("#hs-sum"), "Zoom out for a summary of the days in view."); return; }
+      const m = mean(v.map(q => q[1])), top = v.reduce((p, q) => q[1] > p[1] ? q : p), low = v.reduce((p, q) => q[1] < p[1] ? q : p), n = mean(us), df = m - n, tiny = k === "p" ? .25 : .75;
+      say($("#hs-sum"), `<b>In view, ${name}:</b> ${v.length} days averaging ${f1(k, m)} ${unit(k)}` + (ok(n) ? Math.abs(df) < tiny ? ", about the median for these dates" : `, ${k === "p" ? Math.abs(df).toFixed(1) : Math.max(1, Math.round(Math.abs(df)))} ${unit(k)} ${df > 0 ? "above" : "below"} the median for these dates` : "")
+        + `. ${k === "p" ? "Biggest" : "Windiest"} day ${dname(top[0], y)} (${f1(k, top[1])}), ${k === "p" ? "smallest" : "lightest"} ${dname(low[0], y)} (${f1(k, low[1])}).` + (k === "p" ? "" : ` ${NWS[0][0]} kt or more for at least an hour on ` + both().map((q, i, w) => { const [n, all] = S.over(q, lo, hi, NWS[0][0]); return `${n} of ${all} days` + (w.length < 2 ? "" : i ? " at the upstream buoy" : " in the channel"); }).join(", and ") + "." + thin(k, lo, hi)));
+    }
+
+    // ------------------------------------------------------------------------------------- the strip below: all of it
+    const full = () => [S.t0, S.t1 + 1 + ahead()];
+    function overview() {
+      if (!cv) return;
+      const W = nav.clientWidth, r = window.devicePixelRatio || 1, c = cv.getContext("2d"), [f0, f1_] = full(), k = lead();
+      if (!W) return;
+      cv.width = W * r; cv.height = 58 * r; c.setTransform(r, 0, 0, r, 0, 0); c.clearRect(0, 0, W, 58);
+      const span = (f1_ - f0) / 24, per = span / W; let v = [];
+      for (let i = 0; i < W; i++) { const q = []; for (let d = Math.floor(S.d0 + i * per); d < S.d0 + i * per + Math.max(3, per); d++) { const z = S.day(k, d); if (ok(z)) q.push(z); } v.push(q.length ? mean(q) : null); }
+      const top = Math.max(...v.filter(ok)), lo = Math.min(0, ...v.filter(ok));
+      c.fillStyle = color(k);
+      v.forEach((q, i) => { if (!ok(q)) return; const s = (q - lo) / (top - lo); c.globalAlpha = .18 + .82 * s * s; c.fillRect(i, 42 - s * 40, 1, s * 40); });
+      c.globalAlpha = 1; c.fillStyle = css("--dim"); c.font = "11.5px -apple-system,sans-serif";
+      for (let y = ymd(S.d0).y; y <= ymd(Math.floor(f1_ / 24)).y; y++) { const X = (dayOf(y, 0, 1) * 24 - f0) / (f1_ - f0) * W; if (W - X > 26) c.fillText(y, X + 3, 55); c.fillRect(Math.round(X), 42, 1, 14); }
+    }
+    function brush() { const W = nav.clientWidth, [p, q] = full(), l = (a - p) / (q - p) * W, w = Math.max(14, (b - a) / (q - p) * W); win.style.left = Math.max(0, Math.min(W - w, l)) + "px"; win.style.width = w + "px"; }
+
+    // ------------------------------------------------------------------------------------- moving about
+    function go(p, q, smooth) {
+      if (brief) return;                                     // the short version stays at the newest hours: span()
+      const [f0, f1_] = full(), n = Math.max(24, Math.min(f1_ - f0, q - p)); p = Math.max(f0, Math.min(f1_ - n, (p + q - n) / 2)); q = p + n;
+      const near = [2, 14, 91, 365].find(d => Math.abs(Math.min(q, S.t1 + 1) - p - d * 24) < 2);
+      pressed(".hs-range button", v => +v ? +v === near : n > f1_ - f0 - 25);
+      cancelAnimationFrame(anim);
+      if (!smooth || calm || document.hidden) { a = p; b = q; later(); return; }
+      const a0 = a, b0 = b, s = performance.now();
+      (function f(t) { const k = Math.min(1, Math.max(0, (t - s) / 260)), e = 1 - Math.pow(1 - k, 3); a = a0 + (p - a0) * e; b = b0 + (q - b0) * e; later(); if (k < 1) anim = requestAnimationFrame(f); })(s);
+    }
+    const span = d => { len = d; const [f0, e] = full(); b = e; a = Math.max(f0, S.t1 + 1 - d * 24); cur = null; pressed(".hs-range button", v => +v === d); refresh(); };
+    const zoom = (f, t, smooth) => { const k = t === undefined ? (cur === null ? (b > S.t1 - 2 ? b : (a + b) / 2) : cur) : t, n = Math.max(24, (b - a) * f), r = (k - a) / (b - a); go(k - n * r, k + n * (1 - r), smooth); };
+    const open = d => { const wk = G.g === "week"; cur = d * 24 + 12; go(d * 24 - (wk ? 24 : 12), d * 24 + (wk ? 192 : 36), true); };
+    const at = e => { const r = plot.getBoundingClientRect(); return a + ((e.clientX - r.left) - G.L) / G.w * (b - a); };
+    const F = new Map(); let grab = null;
+    plot.addEventListener("pointerdown", e => {
+      if (view !== "time" || !G) return;
+      F.set(e.pointerId, e.clientX);
+      if (F.size === 2 && !brief) { const [p, q] = [...F.values()]; grab = { two: true, d: Math.max(20, Math.abs(p - q)), t: at({ clientX: (p + q) / 2 }), n: b - a }; }
+      else if (e.pointerType === "mouse" && !brief) { grab = { x: e.clientX, a, b, moved: false }; }
+      else { cur = at(e); point(); }
+      try { plot.setPointerCapture(e.pointerId); } catch (_) { }
+    });
+    plot.addEventListener("pointermove", e => {
+      if (view !== "time" || !G) return;
+      if (F.has(e.pointerId)) F.set(e.pointerId, e.clientX);
+      if (grab && grab.two && F.size === 2) { const [p, q] = [...F.values()], n = Math.max(24, grab.n * grab.d / Math.max(20, Math.abs(p - q))), r = ((p + q) / 2 - plot.getBoundingClientRect().left - G.L) / G.w; go(grab.t - n * r, grab.t + n * (1 - r)); return; }
+      if (grab && !grab.two && Math.abs(e.clientX - grab.x) > 3) { grab.moved = true; plot.classList.add("drag"); const s = (grab.x - e.clientX) / G.w * (grab.b - grab.a); go(grab.a + s, grab.b + s); return; }
+      if (e.pointerType === "mouse" || F.size === 1) { cur = at(e); point(); }
+    });
+    const drop = e => { F.delete(e.pointerId); if (!F.size) { grab = null; plot.classList.remove("drag"); } };
+    plot.addEventListener("pointerup", drop); plot.addEventListener("pointercancel", drop);
+    plot.addEventListener("dblclick", e => { if (view === "time" && G) zoom(.4, at(e), true); });
+    plot.addEventListener("wheel", e => {                    // pinch on a trackpad zooms, sideways moves; an ordinary scroll stays the page's
+      if (view !== "time" || !G || brief) return;
+      if (e.ctrlKey || e.metaKey) { e.preventDefault(); zoom(Math.exp(Math.max(-24, Math.min(24, e.deltaY * (e.deltaMode === 1 ? 16 : 1))) * .015), at(e)); }
+      else if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); const s = e.deltaX / G.w * (b - a); go(a + s, b + s); }
+    }, { passive: false });
+    let gs = 1;                                              // Safari on a Mac reports a trackpad pinch as gesture events, not a wheel
+    plot.addEventListener("gesturestart", e => { if (brief) return; e.preventDefault(); gs = e.scale || 1; });
+    plot.addEventListener("gesturechange", e => { if (brief) return; e.preventDefault(); if (view === "time" && G && !navigator.maxTouchPoints && e.scale > 0) { zoom(Math.pow(gs / e.scale, 1.5), at(e)); gs = e.scale; } });
+    plot.addEventListener("keydown", e => {
+      if (view !== "time" || !G || e.target !== plot) return;
+      const k = e.key, m = { ArrowLeft: -1, ArrowRight: 1 }[k];
+      if (m) { const [p, q] = brief ? [a, b] : full(); cur = Math.max(p, Math.min(q - 1, G.t + m * step(G.g))) + mid(G.g); if (cur < a || cur > b) go(cur - (b - a) / 2, cur + (b - a) / 2); else point(); }
+      else if (k === "+" || k === "=") zoom(.5, undefined, true); else if (k === "-") zoom(2, undefined, true); else return;
+      e.preventDefault();
+    });
+    let hold = null;
+    nav.addEventListener("pointerdown", e => {
+      if (!S) return;
+      const r = nav.getBoundingClientRect(), q = win.getBoundingClientRect(), [p0, p1] = full(), px = (p1 - p0) / r.width, X = e.clientX, near = Math.min(14, q.width / 3);
+      const how = Math.abs(X - q.left) < near ? "l" : Math.abs(X - q.right) < near ? "r" : X > q.left && X < q.right ? "m" : "j";
+      if (how === "j") { const t = p0 + (X - r.left) * px, n = b - a; go(t - n / 2, t + n / 2); }
+      cancelAnimationFrame(anim); cur = null;
+      hold = { x: X, a: how === "j" ? Math.max(p0, Math.min(p1 - (b - a), p0 + (X - r.left) * px - (b - a) / 2)) : a, n: b - a, how, px }; nav.setPointerCapture(e.pointerId);
+    });
+    nav.addEventListener("pointermove", e => {
+      if (!hold) return;
+      const s = (e.clientX - hold.x) * hold.px, p = hold.a, q = hold.a + hold.n;
+      if (hold.how === "l") go(Math.min(p + s, q - 48), q); else if (hold.how === "r") go(p, Math.max(q + s, p + 48)); else go(p + s, q + s);
+    });
+    ["pointerup", "pointercancel"].forEach(n => nav.addEventListener(n, () => { hold = null; }));
+
+    // ------------------------------------------------------------------------------------- one month, every year
+    function months() {
+      const k = cmp === "c" ? (fig === "win" ? "w" : "c") : cmp, W = Math.max(280, plot.clientWidth), slim = W < 560, now = ymd(Math.floor(S.t1 / 24)), rows = [];
+      for (let y = now.y; y >= ymd(S.d0).y; y--) { const v = S.month(k, y, month); if (v.length >= 5) rows.push({ y, v, m: quant(v.map(q => q[1]), .5), a: quant(v.map(q => q[1]), .25), b: quant(v.map(q => q[1]), .75) }); }
+      const all = rows.flatMap(r => r.v.map(q => q[1])), RH = 38, T = 24, H = T + rows.length * RH + 6, L = 44, R = slim ? 54 : 210, lo = Math.min(0, ...all), hi = Math.max(k === "p" ? 5 : 30, ...all) + (k === "p" ? .3 : 1), x = v => L + (v - lo) / (hi - lo) * (W - L - R);
+      const svg = mk("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "group", "aria-label": LONG[month] + " in every year" });
+      for (let v = Math.ceil(lo / (k === "p" ? 1 : 5)) * (k === "p" ? 1 : 5); v <= hi; v += k === "p" ? 1 : 5) { mk("line", { x1: x(v), x2: x(v), y1: T - 4, y2: H - 6, stroke: css("--ch-grid") || "#dde2e8" }, svg); mk("text", { x: x(v), y: 13, "text-anchor": "middle", "font-size": 11.5, fill: css("--dim") }, svg, String(v).replace("-", "−") + (v === 0 ? " " + unit(k) : "")); }
+      if (k !== "p") for (const [v, , c] of NWS) if (v < hi) mk("line", { x1: x(v), x2: x(v), y1: T - 4, y2: H - 6, stroke: css(c), "stroke-width": 1.1, "stroke-dasharray": "12 5", opacity: .7 }, svg);
+      rows.forEach((r, i) => {
+        const y = T + i * RH + RH / 2, now_ = r.y === now.y, c = color(k), e = mk("g", { class: "hs-row", tabindex: 0, role: "button", "aria-label": `${LONG[month]} ${r.y}: median day ${f1(k, r.m)} ${unit(k)}. Open it on the timeline` }, svg);
+        mk("rect", { class: "bg", x: 0, y: y - RH / 2, width: W, height: RH, fill: "transparent" }, e);
+        mk("text", { x: 2, y: y + 5, "font-size": 14, "font-weight": now_ ? 700 : 400, fill: css("--ink") }, e, r.y);
+        mk("rect", { x: x(r.a), y: y - 9, width: Math.max(2, x(r.b) - x(r.a)), height: 18, rx: 4, fill: c, opacity: now_ ? .34 : .17 }, e);
+        r.v.forEach(([d, q]) => mk("circle", { cx: x(q), cy: y + ((d * 7) % 5 - 2) * 2.6, r: 2.6, fill: c, opacity: now_ ? .95 : .55 }, e));
+        mk("line", { x1: x(r.m), x2: x(r.m), y1: y - 12, y2: y + 12, stroke: css("--ink"), "stroke-width": 2.5 }, e);
+        const top = r.v.reduce((p, q) => q[1] > p[1] ? q : p);
+        mk("text", { x: W - R + 12, y: y + 5, "font-size": 14, "font-weight": 700, fill: css("--ink") }, e, f1(k, r.m) + " " + unit(k));
+        if (!slim) mk("text", { x: W - R + 66, y: y + 5, "font-size": 12.5, fill: css("--dim") }, e, `${k === "p" ? "biggest" : "windiest"} ${dname(top[0])}, ${f1(k, top[1])}`);
+        const jump = () => { view = "time"; on[cmp] = true; const d = dayOf(r.y, month, 1); cur = null; controls(); go(d * 24, dayOf(r.y, month + 1, 1) * 24); };
+        e.addEventListener("click", jump); e.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); jump(); } });
+      });
+      const old = plot.querySelector("svg"); if (old) old.replaceWith(svg); else plot.appendChild(svg);
+      const me = rows.find(r => r.y === now.y), rest = rows.filter(r => r !== me), part = me && now.m === month, ms = rest.map(r => r.m), strong = r => Math.round(100 * r.v.filter(q => q[1] >= 20).length / r.v.length);
+      let s = "";
+      if (me && rest.length) s = `<b>${LONG[month]} ${me.y}${part ? " so far" : ""}, ${NAME[k].toLowerCase()}:</b> the median day was ${f1(k, me.m)} ${unit(k)}; in the other years it was ${f1(k, Math.min(...ms))} to ${f1(k, Math.max(...ms))}.` + (k === "p" ? "" : ` Days averaging 20 kt or more: ${strong(me)}%, against ${Math.min(...rest.map(strong))} to ${Math.max(...rest.map(strong))}%.`);
+      else if (rest.length) s = `<b>${LONG[month]}, ${NAME[k].toLowerCase()}:</b> the median day ran from ${f1(k, Math.min(...ms))} to ${f1(k, Math.max(...ms))} ${unit(k)} by year.`;
+      say($("#hs-sum"), s);
+    }
+
+    function controls() {
+      const t = view === "time";
+      $$(".hs-t").forEach(e => { e.hidden = !t; }); $(".hs-m").hidden = t;
+      pressed(".hs-view button", v => v === view); pressed(".hs-chips button", k => t ? on[k] : k === cmp); pressed(".hs-fig button", v => v === (!t && fig === "both" ? "typ" : fig)); pressed(".hs-months button", v => +v === month + 1);
+      $(".hs-fig").hidden = t ? !on.c && !on.m : cmp !== "c"; $('.hs-fig [data-v="both"]').hidden = !t;
+      g0 = G ? G.g : "";                                     // what these were set for: draw() asks again when it differs
+      const far = t && G && G.g !== "hour", top = far && stat === "top"; $(".hs-stat").hidden = !far; pressed(".hs-stat button", v => v === stat);
+      const yrs = S.R.years, Y = yrs[0] + "–" + yrs[yrs.length - 1];
+      const est = `<b>The wind shown in the channel is an estimate, not a measurement.</b> It is for the water of the Alenuihāhā Channel between Maui and Hawaiʻi Island: <i>typical</i> is the median across it, <i>windiest part</i> its 90th percentile. This site's own model works it out from the two buoys and the wind at ʻUpolu Airport beside the channel (and the Kohala radar since 25 Dec 2026). It typically misses by about ${S.R.model.rmse.buoys_u.toFixed(1)} kt, ${S.R.model.rmse.buoys.toFixed(1)} in the gaps in the airport's record (much of 2025), and reads high on calm days (<a href="guide.html#wind-history">how it is made</a>). The pressure and the red satellite marks are measured. `, buoy = `The upstream buoy measures at about 4 m above the sea; its wind is raised here by ${Math.round((S.R.buoy10 - 1) * 100)}% to 10 m, the height the channel and satellite winds are for, so the two can be compared. `;
+      $('.hs-chips [data-k="m"]').hidden = !t || !S.tm;
+      $$(".hs-legend [data-k]").forEach(e => { const k = e.dataset.k; e.hidden = !t || (k === "a" ? !faint : k === "r" ? !far || !winds().concat(on.p ? ["p"] : [], model()).some(q => shaded(G.g, q)) : k === "w" ? !on.c || far : k === "d" || k === "b" ? !winds().length && !on.p || k === "d" && own() : !on[k]); });
+      $(".hs-sw").setAttribute("fill", own() ? "var(--hc)" : "var(--dim)");
+      say($(".hs-of"), own() ? "25th–75th percentile of this estimate" : `25th–75th percentile for the time of year, ${top ? `highest hour of the ${G.g}, ` : far && G.g === "week" ? "averages of seven days, " : ""}${NAME[lead()].toLowerCase()}`);
+      if (far) say($(".hs-rg"), `Lowest to highest hour of the ${G.g}, ${NAME[winds().concat(model(), "p").find(q => shaded(G.g, q)) || "p"].toLowerCase()}`);
+      const pc = top ? `of the highest hour in ${G.g === "day" ? "each day" : "any seven days"}` : far && G.g === "week" ? "of averages of any seven days" : "of daily averages";
+      const rr = on.m && t ? "<b>RRFS</b> is NOAA's 2.5 km weather model over the same water, drawn as it is: each past hour from the run that began 1 to 6 hours before, and the dashed line its forecast for the next two days. It has no part in the estimate. NOAA's archive of it starts on 12 Aug 2026. " : "";
+      say($(".hs-key"), brief ? est + (on.u ? buoy : "") + rr + (own() ? "The shaded range is how far estimates like this one have missed before. " : `The percentiles are of daily averages within 15 days of the date, ${Y}. `) + `Contains modified Copernicus Sentinel data.` : t ? est + (on.u ? buoy : "") + rr + (far && on.c ? "One hour's estimate is less certain than a day's average, so take a highest hour as a guide. " : "") + `The percentiles are ${pc} within 15 days of the date, ${Y}. ${winds().length ? "Dashed lines: the winds that bring an NWS small craft advisory (25 kt) and, when in view, a gale warning (34 kt); compare the windiest part with them. " : ""}The satellite marks show when you are close enough to see hours: dots are ASCAT, about 10:00 and 22:00; hollow diamonds are SAR (Sentinel-1 radar images), about 06:15 and 18:30, which reads about 1.4 kt lower than ASCAT. Contains modified Copernicus Sentinel data. Drag, pinch or use the strip to move through time.`
+        : (cmp === "c" ? est : cmp === "u" ? buoy : "") + `Each dot is one day's average, the bar the 25th to 75th percentile, the upright line the median. ${cmp === "p" ? "" : "Dashed: 25 kt, the wind for an NWS small craft advisory. "} Tap a year to open that month on the timeline.`);
+      if (t) overview();
+    }
+    const refresh = () => { controls(); later(); };
+    root.addEventListener("click", e => {
+      const q = e.target.closest("button"); if (!q || !S) return;
+      const v = q.dataset.v, k = q.dataset.k, par = q.parentElement.classList;
+      if (par.contains("hs-view")) { if (v !== view) { view = v; G = null; } refresh(); }
+      else if (par.contains("hs-chips")) { if (view === "month") cmp = k; else {
+        const end = b > S.t1 - 2; on[k] = !on[k]; if (!on.c && !on.u && !on.p && !on.m) on[k] = true;
+        if (k === "m" && brief) { span(len); return; }
+        if (k === "m" && end) { const n = Math.min(S.t1 + 1, b) - a; cur = null; go(S.t1 + 1 - n, full()[1]); }      // the forecast joins on at the end, and goes again
+      } refresh(); }
+      else if (par.contains("hs-fig")) { fig = v; refresh(); }
+      else if (par.contains("hs-stat")) { stat = v; refresh(); }
+      else if (par.contains("hs-months")) { month = +v - 1; refresh(); }
+      else if (par.contains("hs-range") && brief) span(+v);
+      else if (par.contains("hs-range")) { const [p0, p1] = full(), n = +v ? +v * 24 : p1 - p0, end = cur === null || !+v ? (b > S.t1 - 2 || !+v ? p1 : (a + b + n) / 2) : cur + n / 2; go(end === p1 && +v ? S.t1 + 1 - n : end - n, end, true); }
+      else if (q.classList.contains("hs-day")) open(Math.floor(G.t / 24));
+      else if (q.classList.contains("hs-in")) zoom(.5, undefined, true); else if (q.classList.contains("hs-out")) zoom(2, undefined, true);
+      else if (q.classList.contains("hs-back") || q.classList.contains("hs-fwd")) { const s = (b - a) * (q.classList.contains("hs-back") ? -.8 : .8); cur = null; go(a + s, b + s, true); }
+    });
+    $(".hs-us").addEventListener("change", e => { usual = e.target.checked; later(); });
+    $(".hs-date").addEventListener("change", e => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(e.target.value); if (!m || !S) return; const d = dayOf(+m[1], m[2] - 1, +m[3]); if (d < S.d0 || d * 24 > S.t1) return; cur = d * 24 + 12; go(d * 24 - 12, d * 24 + 36, true); });
+    window.addEventListener("themechange", () => { if (S) refresh(); });
+    let rs = 0; window.addEventListener("resize", () => { clearTimeout(rs); rs = setTimeout(() => { if (S) refresh(); }, 120); });
+    let L0 = null;
+    const live = L => { L0 = L; if (!S || !L.got["51000"] || !L.got["51002"]) return; const end = b > S.t1 - 2; const n = S.live(BuoysLive.hourly(L.got["51000"]), BuoysLive.hourly(L.got["51002"]), k => BuoysLive.upoluAt(L.upolu, k, S.R.model.axis)); if (n) { if (end) { a += n; b = Math.min(b + n, full()[1]); } refresh(); } };
+    document.addEventListener("buoyslive", e => live(e.detail));
+
+    async function load() {
+      try {
+        const r = await fetch("history/recent.json"); if (!r.ok) throw 0;
+        S = store(await r.json()); const [, e] = full(); b = e; a = e - 14 * 24; month = ymd(Math.floor(S.t1 / 24)).m;
+        const iso = d => date(d).toISOString().slice(0, 10); $(".hs-date").min = iso(S.d0); $(".hs-date").max = iso(Math.floor(S.t1 / 24));
+        if (L0) live(L0); refresh();
+        const h = /^#(\d{4})-(\d\d)-(\d\d)$/.exec(brief ? "" : location.hash), d = h && dayOf(+h[1], h[2] - 1, +h[3]);      // a day opened from the front page
+        if (h && d >= S.d0 && d * 24 <= S.t1) { cur = d * 24 + 12; go(d * 24 - 12, d * 24 + 36); }
+      } catch (_) { say($("#hs-sum"), "The history could not be loaded. Reload the page to try again."); }
+    }
+    if (window.IntersectionObserver) { const io = new IntersectionObserver(q => { if (q.some(z => z.isIntersecting)) { io.disconnect(); load(); } }, { rootMargin: "700px" }); io.observe(root); } else load();
+    return { state: () => ({ a, b, cur, view, S, G }), go };
+  }
+  return { store, grain, ticks, estimate, rangeOf, start };
+})();
+if (typeof document !== "undefined") { var hsRoot = document.getElementById("fp-history"); if (hsRoot) window.windHistory = WindHistory.start(hsRoot); }
+</script></main>
+<footer>The NWS forecast is the official one. Buoys: NOAA National Data Buoy Center. ʻUpolu Airport: station UPLH1, through the Iowa Environmental Mesonet. Radar: NWS Kohala (PHKM). Satellite winds: ASCAT; Sentinel-1 SAR from NOAA and ESA, contains modified Copernicus Sentinel data.</footer></div><script>
+(function(){
+  var btn = document.getElementById('theme-toggle'), root = document.documentElement;
+  function prefs(){ try { return JSON.parse(localStorage.getItem('prefs') || '{}') || {}; } catch (e) { return {}; } }
+  function isDark(){
+    var t = root.getAttribute('data-theme');
+    if (t) return t === 'dark';
+    return !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+  }
+  function label(){ if (btn) btn.textContent = isDark() ? 'Light' : 'Dark'; }
+  function apply(theme){
+    if (theme === 'dark' || theme === 'light') root.setAttribute('data-theme', theme); else root.removeAttribute('data-theme');
+    label();
+    window.dispatchEvent(new Event('themechange'));
+  }
+  if (btn) btn.addEventListener('click', function(){
+    var next = isDark() ? 'light' : 'dark', p = prefs();
+    p.theme = next;
+    try { localStorage.setItem('prefs', JSON.stringify(p)); } catch (e) {}
+    apply(next);
+  });
+  // another page on the site changed it (e.g. the briefing around a framed map viewer)
+  window.addEventListener('storage', function(e){ if (e.key === 'prefs') apply(prefs().theme); });
+  if (window.matchMedia) {
+    var mq = matchMedia('(prefers-color-scheme: dark)');
+    var onChange = function(){ if (!root.getAttribute('data-theme')) apply(null); };
+    if (mq.addEventListener) mq.addEventListener('change', onChange); else if (mq.addListener) mq.addListener(onChange);
+  }
+  label();
+})();
+</script><script>
+(function(){
+  if (!window.MutationObserver) return;
+  var all = [];
+  function grow(e){
+    var w = e.clientWidth; if (!w) return;
+    if (Math.abs(w - (e.steadyW || 0)) > 1) { e.steadyW = w; e.steadyH = 0; e.style.minHeight = ''; }
+    var h = Math.ceil(e.getBoundingClientRect().height);
+    if (h > (e.steadyH || 0)) { e.steadyH = h; e.style.boxSizing = 'border-box'; e.style.minHeight = h + 'px'; }
+  }
+  function free(){ all.forEach(function(e){ e.steadyH = 0; e.style.minHeight = ''; }); }
+  function start(){
+    all = [].slice.call(document.querySelectorAll('.tsc-readout,.mc-readout,.cn-map,#cn-legend,#cn-mapcap,.g-les-say,.les-f-say,#fp-m-note,#fp-m-voy,#fp-m-wr,#fp-m-cr,#fp-m-sr,#fp-hm-c,#sim-out,#sim-sens,#sim-cases,.ld-out,#ld-msg,#vf-recentbox,#hs-read,#hs-sum'));
+    all.forEach(function(e){ new MutationObserver(function(){ grow(e); }).observe(e, {childList: true, subtree: true, characterData: true}); });
+    document.addEventListener('click', function(ev){ if (ev.target.closest && ev.target.closest('button,select,input[type=checkbox]')) free(); }, true);
+    window.addEventListener('resize', free);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script><script>
+(function(){
+  if (!window.PointerEvent) return;
+  var hosts = '.dv-chart,#share-chart,#high-map,#tornado,#dir-chart,#radar-chart,#lags,#sim-sens,#sim-chan,.gl-plot,.gl-looks,#ascat-buoy,#ascat-drift,#coverage,#sar-chart,#doppler-chart,#stations-chart,#goes-channel,#goes-buoy,#cyg-chart,#scores-chart,#sr-pattern,#sr-prof,#sr-vs-a,#sr-vs-s,#sr-shear,#sr-calm,#sr-scene,#cn-chart,#cn-map', last = null, host = null;
+  function tell(el, type, e){ el.dispatchEvent(new MouseEvent(type, {bubbles: type === 'mousemove', clientX: e.clientX, clientY: e.clientY, view: window})); }
+  function leave(e){ if (last) tell(last, 'mouseleave', e); last = null; }
+  function read(e){
+    if (e.pointerType === 'mouse') return;
+    if (e.type === 'pointerdown') { var h = e.isPrimary && e.target.closest ? e.target.closest(hosts) : null; if (h !== host) leave(e); host = h; }
+    if (!host || !e.isPrimary) return;
+    var el = document.elementFromPoint(e.clientX, e.clientY);
+    if (!el || !host.contains(el)) return;
+    if (last && last !== el) leave(e);
+    last = el; tell(el, 'mousemove', e);
+    document.querySelectorAll('.dv-tip,.gl-tip,.cn-tip').forEach(function(t){            // above the finger, not under it
+      if (getComputedStyle(t).display === 'none') return;
+      var fixed = getComputedStyle(t).position === 'fixed', y = e.clientY - t.offsetHeight - 28;
+      if (y > 4) t.style.top = (y + (fixed ? 0 : window.scrollY)) + 'px';
+    });
+  }
+  document.addEventListener('pointerdown', read, {passive: true});
+  document.addEventListener('pointermove', read, {passive: true});
+  document.addEventListener('pointercancel', function(e){ if (e.pointerType !== 'mouse' && host) { leave(e); host = null; } });   // the page took the finger to scroll
+})();
+</script><script type="application/json" class="buoylive-data">{"axis":66.0,"axis_from":66,"upolu_up":{"step":[1.1,1.05],"day":[1.057,1.071,1.082,1.089,1.092,1.092,1.078,1.046,1.004,0.965,0.937,0.921,0.913,0.914,0.919,0.929,0.943,0.963,0.982,0.998,1.008,1.018,1.03,1.043],"live":1.12},"ug":3.80153,"latest":"2027-01-02T05:40:00-10:00","buoys":[{"id":"51000","name":"51000","where":"220 nm NE, upwind","cdip":null,"wind":true,"url":"https://www.ndbc.noaa.gov/station_page.php?station=51000"},{"id":"51002","name":"51002","where":"220 nm SSW","cdip":null,"wind":true,"url":"https://www.ndbc.noaa.gov/station_page.php?station=51002"},{"id":"51205","name":"Pauwela","where":"off Maui's north shore","cdip":"187","wind":false,"url":"https://www.ndbc.noaa.gov/station_page.php?station=51205"},{"id":"51206","name":"Hilo","where":"upwind, off the Big Island","cdip":"188","wind":false,"url":"https://www.ndbc.noaa.gov/station_page.php?station=51206"},{"id":"51202","name":"Mokapu","where":"windward Oʻahu, 110 nm NW","cdip":"098","wind":false,"url":"https://www.ndbc.noaa.gov/station_page.php?station=51202"}]}</script><script>/* The buoys, read when the page opens (buoys_live.py). NDBC does not let other web pages read its files, so its two
+   buoys come from the IOOS sensor server and the Scripps wave buoys from CDIP; both allow it. Fills every .buoylive panel,
+   carries the buoy charts (ts_chart.py) on to the newest reading, and gives the radar refresh (radar_now.py) current
+   buoys. It also reads the wind at ʻUpolu Airport beside the channel from the NWS API, one reading an hour, for the channel
+   estimates. Whatever fails, the build's figures stay as they were. */
+var BuoysLive = (function () {
+  "use strict";
+  const IOOS = "https://erddap.sensors.ioos.us/erddap/tabledap/gov-ndbc-", CDIP = "https://erddap.cdip.ucsd.edu/erddap/tabledap/wave_agg.csv0";
+  const UPOLU = "https://api.weather.gov/stations/UPLH1/observations?limit=36";
+  const COLS = ["sea_surface_wave_significant_height", "sea_surface_wave_period_at_variance_spectral_density_maximum",
+    "sea_surface_wave_from_direction", "wind_speed", "wind_speed_of_gust", "wind_from_direction", "air_pressure_at_mean_sea_level"];
+  const KEYS = ["hs", "tp", "dir", "w", "g", "wd", "p"], KT = 1.94384, H = 3600e3;
+  const RANGE = { hs: [0.05, 25], tp: [1, 30], dir: [0, 360], w: [0, 60], g: [0, 80], wd: [0, 360], p: [950, 1050] };
+  const iso = ms => new Date(ms).toISOString().slice(0, 19) + "Z", ok = v => v !== null && Number.isFinite(v);
+
+  function parse(text, keys, skip) {                        // CSV rows -> [{t, ...}] oldest first; blanks and impossible values null
+    const out = [];
+    for (const ln of text.trim().split("\n")) {
+      const f = ln.split(","), o = { t: Date.parse(f[skip]) };
+      if (!Number.isFinite(o.t)) continue;
+      if (skip) o.id = f[0].replace(/"/g, "");
+      keys.forEach((k, i) => { const s = (f[i + 1 + skip] || "").trim(), v = s === "" ? NaN : +s, r = RANGE[k];
+        o[k] = Number.isFinite(v) && v >= r[0] && v <= r[1] ? v : null; });
+      out.push(o);
+    }
+    return out.sort((a, b) => a.t - b.t);
+  }
+  async function get(url) {
+    const c = new AbortController(), k = setTimeout(() => c.abort(), 25e3);
+    try {
+      const r = await fetch(url.replace(/>/g, "%3E").replace(/"/g, "%22"), { signal: c.signal });
+      if (r.ok) return await r.text();
+      if (r.status === 404 && /no matching results/.test(await r.text())) return "";
+      throw new Error("HTTP " + r.status);
+    } finally { clearTimeout(k); }
+  }
+  const newest = (R, k) => { for (let i = R.length - 1; i >= 0; i--) if (k ? ok(R[i][k]) : true) return R[i]; return null; };
+  // A server that has not looked at the buoy for a while answers with what it had, then fetches: ask once more.
+  async function fresh(url, read, lateH) {
+    let R = null, err = null;
+    try { R = read(await get(url)); } catch (e) { err = e; }
+    if (R && R.length && Date.now() - newest(R).t < lateH * H) return R;
+    await new Promise(r => setTimeout(r, 6000));
+    try { const S = read(await get(url)); return R && R.length && !S.length ? R : S; } catch (e) { if (R) return R; throw err || e; }
+  }
+  const ndbc = id => fresh(IOOS + id + ".csv0?time," + COLS.join(",") + "&time>=" + iso(Date.now() - 27 * H), t => parse(t, KEYS, 0), 2.5);
+  const cdip = () => fresh(CDIP + "?station_id,time,waveHs,waveTp,waveDp&waveFlagPrimary=1&latitude>=19&latitude<=21.6&longitude>=-158&longitude<=-154&time>=".replace(/</g, "%3C")
+    + iso(Date.now() - 36 * H), t => parse(t, ["hs", "tp", "dir"], 1), 3);
+
+  // -------------------------------------------------------------------------------- the pair, as the build works it out
+  const off = (a, b) => Math.abs((a - b + 540) % 360 - 180);
+  function pair(A, B, C) {                                   // pressure_wind_io.main: the times both buoys have, 24 h to the last pressure pair
+    const at = new Map(B.map(r => [r.t, r])), kt = v => ok(v) ? v * KT : null, rows = [];
+    const ax = d => ok(d) ? Math.min(off(d, C.axis), off(d, C.axis + 180)) : null;
+    for (const a of A) {
+      const b = at.get(a.t); if (!b) continue;
+      const dp = ok(a.p) && ok(b.p) ? a.p - b.p : null;
+      rows.push({ t: a.t, PRES_51000: a.p, PRES_51002: b.p, dP_mb: dp, Ug_kt: dp === null ? null : Math.abs(dp) * C.ug,
+        WSPD_51000: kt(a.w), GUST_51000: kt(a.g), WSPD_51002: kt(b.w), GUST_51002: kt(b.g), align_51000_deg: ax(a.wd), align_51002_deg: ax(b.wd) });
+    }
+    while (rows.length && rows[rows.length - 1].dP_mb === null) rows.pop();
+    return rows.length ? rows.filter(r => r.t >= rows[rows.length - 1].t - 24 * H) : rows;
+  }
+  function hourly(R) {                                       // analogs._parse: hourly means, the direction's circular
+    const by = {};
+    for (const r of R) (by[iso(r.t).slice(0, 13)] = by[iso(r.t).slice(0, 13)] || []).push(r);
+    const out = {}, mean = v => v.length ? v.reduce((a, b) => a + b, 0) / v.length : null;
+    for (const k in by) {
+      const d = by[k].map(r => r.wd).filter(ok), rad = Math.PI / 180;
+      out[k] = { w: mean(by[k].map(r => r.w).filter(ok)), p: mean(by[k].map(r => r.p).filter(ok)),
+        d: d.length ? (Math.round(Math.atan2(mean(d.map(x => Math.sin(x * rad))), mean(d.map(x => Math.cos(x * rad)))) / rad) + 360) % 360 : null };
+    }
+    return out;
+  }
+  function upoluHours(j, up) {                                   // the NWS API's observations -> upolu.hourly's {hour: [mean, east, north, peak]}, kt, adjusted as upolu.level_up does (up: {step, day})
+    const by = {}, kt = x => x && ok(x.value) ? x.value * 0.539957 : null;
+    for (const f of (j && j.features) || []) {
+      const p = f.properties, s = kt(p.windSpeed), d = p.windDirection && p.windDirection.value, t = Date.parse(p.timestamp);
+      if (!Number.isFinite(t) || !ok(s) || !ok(d) || s <= 0 || s > 45) continue;
+      const a = d * Math.PI / 180; (by[iso(t).slice(0, 13)] = by[iso(t).slice(0, 13)] || []).push([s, s * Math.sin(a), s * Math.cos(a), kt(p.windGust)]);
+    }
+    const out = {};
+    for (const k in by) { const v = by[k], m = i => v.reduce((q, x) => q + x[i], 0) / v.length, g = v.map(x => x[3]).filter(x => ok(x) && x < 90 && x - m(0) <= 40); out[k] = [m(0), m(1), m(2), g.length ? Math.max(...g) : null].map((x, i) => ok(x) && up ? x * (i < 3 ? up.step[0] : up.step[1] * up.live) * up.day[(+k.slice(11) + 14) % 24] : x); }
+    return out;
+  }
+  function upoluAt(hours, key, axisFrom) {                   // upolu.at: the three hours ending with this one ("2026-12-28T17"), two of them there
+    if (!hours) return null;
+    const t = Date.parse(key + ":00:00Z"), v = [2, 1, 0].map(k => iso(t - k * H).slice(0, 13)).filter(k => hours[k]).map(k => [k, hours[k]]);
+    if (v.length < 2) return null;
+    const m = i => v.reduce((q, x) => q + x[1][i], 0) / v.length, s = m(0), e = m(1), n = m(2), g = v.map(x => x[1][3]).filter(ok), a = axisFrom * Math.PI / 180;
+    return { us: s, ux: e * Math.sin(a) + n * Math.cos(a), uy: e * Math.cos(a) - n * Math.sin(a), ug: g.length ? Math.max(...g) : 1.77 * s, uhour: v[v.length - 1][0] };
+  }
+  function forRadar(A, B, axisFrom) {                        // analogs.latest_buoy + radar_now.buoy_at: what the estimate's model takes
+    const a = hourly(A), b = hourly(B);
+    for (const k of Object.keys(a).sort().reverse()) {
+      const x = a[k], y = b[k];
+      if (y && x.p !== null && y.p !== null && x.w !== null && x.d !== null)
+        return { dp: Math.round((x.p - y.p) * 100) / 100, u: Math.round(x.w * KT * 10) / 10, dir: x.d, off_axis: off(x.d, axisFrom), hour: k };
+    }
+    return null;
+  }
+
+  // -------------------------------------------------------------------------------- the page
+  const DAY = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], P2 = n => String(n).padStart(2, "0");
+  const hst = ms => { const d = new Date(ms - 10 * H); return DAY[d.getUTCDay()] + " " + P2(d.getUTCHours()) + ":" + P2(d.getUTCMinutes()); };
+  const ago = ms => { const m = Math.max(1, Math.round((Date.now() - ms) / 60e3)); return m < 90 ? m + " min ago" : (m / 60).toFixed(m < 600 ? 1 : 0) + " h ago"; };
+  const compass = d => ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"][Math.round(d / 22.5) % 16];
+  const wind = r => !r ? "–" : "<b>" + Math.round(r.w * KT) + " kt</b>" + (ok(r.g) ? ", gusts " + Math.round(r.g * KT) : "") + (ok(r.wd) ? " from " + compass(r.wd) : "");
+  const sea = (r, R) => {
+    if (!r) return "–";
+    let q = r; if (!ok(r.tp)) for (const x of R) if (ok(x.hs) && ok(x.tp) && r.t - x.t <= 1.5 * H) q = x;       // a height sent without its period
+    return "<b>" + (r.hs * 3.28084).toFixed(0) + " ft</b>" + (ok(q.tp) ? " at " + q.tp.toFixed(0) + "&nbsp;s" : "") + (ok(r.dir) ? " from " + compass(r.dir) : "");
+  };
+  function pressure(rows, C) {
+    if (!rows.length) return "<p>One of the two buoys has sent no pressure in the last day, so there is no difference to show.</p>";
+    const l = rows[rows.length - 1], near = h => { const v = rows.filter(r => r.dP_mb !== null && Math.abs(l.t - h * H - r.t) <= 30 * 60e3).map(r => r.dP_mb); return v.length > 1 ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+    const now = near(0), was = near(3), d = now === null || was === null ? null : now - was, y = near(23.5);
+    const how = d === null ? "" : Math.abs(d) < 0.3 ? ", steady over 3 h" : ", " + (d > 0 ? "up " : "down ") + Math.abs(d).toFixed(1) + " in 3 h";
+    return "<p><b>" + Math.abs(l.dP_mb).toFixed(1) + " mb</b> " + (l.dP_mb >= 0 ? "higher" : "lower") + " at 51000 than at 51002" + how
+      + (y === null ? "" : "; a day earlier " + y.toFixed(1)) + ". Geostrophic wind from it " + Math.round(l.Ug_kt) + " kt. <span class=\"buoylive-dim\">" + hst(l.t) + " HST, " + ago(l.t) + "</span></p>";
+  }
+  function table(C, got) {
+    let h = "<div class=\"buoylive-wrap\"><table><thead><tr><th>Buoy</th><th>Wind</th><th>Seas</th><th>Read (HST)</th></tr></thead><tbody>";
+    const quiet = [];
+    for (const b of C.buoys) {
+      const R = got[b.id]; if (R === null) { quiet.push(b.name + ": its server did not answer"); continue; }
+      const w = newest(R, "w"), s = newest(R, "hs"), t = Math.max(w ? w.t : 0, s ? s.t : 0);
+      if (!t) { quiet.push(b.name + ": nothing sent in the last day"); continue; }
+      const lag = w && s && Math.abs(w.t - s.t) > 1.2 * H ? "<br><span class=\"buoylive-dim\">" + (w.t < s.t ? "wind " + hst(w.t) : "seas " + hst(s.t)) + "</span>" : "";
+      h += "<tr><th><a href=\"" + b.url + "\">" + b.name + "</a><span class=\"buoylive-dim\">" + b.where + "</span></th><td>" + (b.wind ? wind(w) : "<span class=\"buoylive-dim\">waves only</span>") + "</td><td>" + sea(s, R) + "</td><td>" + hst(t) + "<span class=\"buoylive-dim\">" + ago(t) + "</span>" + lag + "</td></tr>";
+    }
+    return h + "</tbody></table></div>" + (quiet.length ? "<p class=\"buoylive-dim\">" + quiet.join("; ") + ".</p>" : "");
+  }
+  function charts(rows) {                                    // the 24 h charts, carried on to the newest reading
+    const T = rows.map(r => { const d = new Date(r.t - 10 * H); return d.toISOString().slice(0, 19) + "-10:00"; });
+    let n = 0;
+    document.querySelectorAll('.tsc[id$="-buoy-pressure"],.tsc[id$="-buoy-wind"],.tsc[id="fp-buoy-pressure"],.tsc[id="fp-buoy-wind"]').forEach(el => {
+      if (el.tscSet && el.tscSet(T, k => rows.map(r => ok(r[k]) ? Math.round(r[k] * 100) / 100 : null))) n++;
+    });
+    return n;
+  }
+  let last = null;
+  async function load(C) {
+    const [a, b, w, o] = await Promise.allSettled([ndbc("51000"), ndbc("51002"), cdip(), get(UPOLU).then(t => upoluHours(JSON.parse(t), C.upolu_up))]), v = x => x.status === "fulfilled" ? x.value : null;
+    const got = { "51000": v(a), "51002": v(b) }, W = v(w);
+    for (const x of C.buoys) if (x.cdip) got[x.id] = W && W.filter(r => r.id === x.cdip);
+    const rows = got["51000"] && got["51002"] ? pair(got["51000"], got["51002"], C) : [];
+    last = { got, rows, upolu: v(o) || last && last.upolu, axis: C.axis_from, radar: got["51000"] && got["51002"] ? forRadar(got["51000"], got["51002"], C.axis_from) : last && last.radar, at: Date.now() };
+    return last;
+  }
+  function start() {
+    const P = [...document.querySelectorAll(".buoylive")], el = document.querySelector("script.buoylive-data");
+    if (!P.length || !el) return;
+    const C = JSON.parse(el.textContent), say = t => P.forEach(p => { p.querySelector(".buoylive-state").textContent = t; });
+    let good = 0;
+    const failed = () => good ? "The buoys could not be read again; still showing the readings loaded at " + hst(good) + " HST."
+      : "Live readings could not be loaded. The briefing's own buoy figures stand.";
+    const busy = on => P.forEach(p => { p.querySelector("button").disabled = on; });
+    async function go() {
+      busy(true); say("Reading the buoys…");
+      try {
+        const L = await load(C), any = C.buoys.some(b => L.got[b.id] && L.got[b.id].length);
+        if (!any) { say(failed()); return; }
+        P.forEach(p => { p.querySelector(".buoylive-body").innerHTML = (p.dataset.show !== "seas" && L.got["51000"] && L.got["51002"] ? pressure(L.rows, C) : "") + (p.dataset.show !== "pressure" ? table(C, L.got) : ""); });
+        const built = Date.parse(C.latest || ""), l = L.rows[L.rows.length - 1];
+        const n = l && !(built >= l.t) ? charts(L.rows) : 0;
+        good = L.at;
+        document.dispatchEvent(new CustomEvent("buoyslive", { detail: L }));     // the history strip (wind_history.js) carries on from here
+        say("Read live at " + hst(L.at) + " HST" + (n ? "; the buoy charts now run to " + hst(l.t) : "") + ".");
+        document.querySelectorAll(".buoylive-old").forEach(e => { e.hidden = !!l; });
+      } catch (e) { say(failed()); }
+      finally { busy(false); }
+    }
+    P.forEach(p => { p.querySelector("button").onclick = go; });
+    go();
+  }
+  // for the radar refresh: buoys read in the last 20 minutes, else read again
+  async function buoyForRadar() {
+    const el = document.querySelector("script.buoylive-data"); if (!el) return null;
+    if (!last || Date.now() - last.at > 20 * 60e3) { try { await load(JSON.parse(el.textContent)); } catch (e) { return null; } }
+    return last && last.radar;
+  }
+  function upoluForRadar() {                                 // after buoyForRadar: ʻUpolu's last three whole hours, or null when they are not in
+    if (!last || !last.upolu) return null;
+    for (const back of [1, 2]) { const u = upoluAt(last.upolu, iso(Date.now() - back * H).slice(0, 13), last.axis); if (u) return u; }
+    return null;
+  }
+  return { parse, pair, hourly, upoluHours, upoluAt, forRadar, load, start, buoyForRadar, upoluForRadar };
+})();
+
+BuoysLive.start();</script></body></html>

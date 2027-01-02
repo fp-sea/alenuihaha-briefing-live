@@ -1,0 +1,48 @@
+FZHW60 PHFO 021514
+OFFHFO
+
+Offshore Waters Forecast for Hawaii
+National Weather Service Honolulu HI
+514 AM HST Sat Jan 2 2027
+
+Hawaiian offshore waters beyond 40 nautical miles out to 240
+nautical miles including the portion of the Papahanaumokuakea
+Marine National Monument east of French Frigate Shoals
+
+Seas given as significant wave height, which is the average height
+of the highest 1/3 of the waves. Individual waves may be more than
+twice the significant wave height.
+
+PHZ105-022230-
+514 AM HST Sat Jan 2 2027
+
+.Synopsis for the Hawaiian offshore waters...
+Surface high pressure N of the area will gradually shift south 
+and weaken, eventually settling over the state by Monday. A weak 
+front may move into the N waters during the middle of next week. 
+
+$$
+
+PHZ180-022230-
+Hawaiian Offshore Waters-
+514 AM HST Sat Jan 2 2027
+
+.TODAY...N of 24N, E winds 10 to 15 kt. Elsewhere, NE to E
+winds 15 to 25 kt. Seas 7 to 11 ft. 
+.TONIGHT...NE to E winds 10 to 20 kt. Seas 7 to 10 ft. 
+.SUNDAY AND SUNDAY NIGHT...N of 20N, E to SE winds up to 10 kt. 
+Elsewhere, NE to E winds 10 to 20 kt. Seas 8 to 9 ft. 
+.MONDAY...N of 24N, SW winds 10 to 20 kt. S of 18N, NE to E winds
+10 to 20 kt. Elsewhere, variable winds up to 10 kt. Seas 6 to 9 
+ft. 
+.TUESDAY...N of 23N, SW to W winds 10 to 20 kt becoming W to NW
+Tuesday night. S of 18N, NE to E winds 10 to 15 kt. Elsewhere, 
+variable winds up to 10 kt. N of 23N, seas 8 to 15 ft. Elsewhere,
+6 to 10 ft. 
+.WEDNESDAY...S of 20N, NE to E winds 10 to 20 kt. Elsewhere,
+variable winds up to 10 kt. NW Half, seas 9 to 19 ft. SE Half, 6 
+to 15 ft.
+
+$$
+
+
